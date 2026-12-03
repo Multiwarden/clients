@@ -71,6 +71,9 @@ $themes: (
   ),
 );
 
+// Multiwarden: Multiwarden palette for these themes.
+@import "../../multiwarden/legacy-theme";
+
 @mixin themify($themes: $themes) {
   @each $theme, $map in $themes {
     .theme_#{$theme} & {

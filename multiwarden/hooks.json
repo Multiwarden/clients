@@ -39,6 +39,14 @@
     "markers": 2,
     "references": 3
   },
+  "apps/browser/src/autofill/content/components/constants/styles.ts": {
+    "markers": 1,
+    "references": 5
+  },
+  "apps/browser/src/autofill/content/components/icons/shield.ts": {
+    "markers": 1,
+    "references": 2
+  },
   "apps/browser/src/autofill/content/components/notification/button-row.ts": {
     "markers": 2,
     "references": 4
@@ -58,6 +66,14 @@
   "apps/browser/src/autofill/notification/bar.ts": {
     "markers": 2,
     "references": 17
+  },
+  "apps/browser/src/autofill/overlay/inline-menu/iframe-content/autofill-inline-menu-iframe.service.ts": {
+    "markers": 1,
+    "references": 1
+  },
+  "apps/browser/src/autofill/popup/default-password-manager/default-password-manager-prompt.component.ts": {
+    "markers": 1,
+    "references": 3
   },
   "apps/browser/src/autofill/popup/fido2/fido2-cipher-row.component.ts": {
     "markers": 1,
@@ -84,6 +100,14 @@
     "references": 2
   },
   "apps/browser/src/autofill/services/autofill.service.ts": {
+    "markers": 2,
+    "references": 4
+  },
+  "apps/browser/src/autofill/shared/styles/variables.scss": {
+    "markers": 1,
+    "references": 3
+  },
+  "apps/browser/src/autofill/utils/svg-icons.ts": {
     "markers": 2,
     "references": 4
   },
@@ -115,6 +139,14 @@
     "markers": 2,
     "references": 6
   },
+  "apps/browser/src/dirt/health/popup/services/multiwarden-health.spec.ts": {
+    "markers": 1,
+    "references": 7
+  },
+  "apps/browser/src/platform/browser/browser-popup-utils.ts": {
+    "markers": 1,
+    "references": 2
+  },
   "apps/browser/src/platform/ipc/transports/desktop-ipc.transport.ts": {
     "markers": 1,
     "references": 6
@@ -132,14 +164,22 @@
     "references": 3
   },
   "apps/browser/src/popup/app-routing.module.ts": {
-    "markers": 1,
-    "references": 19
+    "markers": 2,
+    "references": 26
   },
   "apps/browser/src/popup/app.component.ts": {
     "markers": 1,
     "references": 6
   },
   "apps/browser/src/popup/components/extension-anon-layout-wrapper/extension-anon-layout-wrapper.component.ts": {
+    "markers": 1,
+    "references": 3
+  },
+  "apps/browser/src/popup/scss/tailwind.css": {
+    "markers": 1,
+    "references": 4
+  },
+  "apps/browser/src/popup/scss/variables.scss": {
     "markers": 1,
     "references": 3
   },
@@ -155,6 +195,26 @@
     "markers": 1,
     "references": 4
   },
+  "apps/browser/src/tools/popup/settings/about-dialog/about-dialog.component.html": {
+    "markers": 1,
+    "references": 2
+  },
+  "apps/browser/src/tools/popup/settings/about-dialog/about-dialog.component.ts": {
+    "markers": 1,
+    "references": 4
+  },
+  "apps/browser/src/tools/popup/settings/import/import-confirmation-browser.component.ts": {
+    "markers": 1,
+    "references": 3
+  },
+  "apps/browser/src/tools/popup/settings/import/import-confirmation-states.component.ts": {
+    "markers": 1,
+    "references": 3
+  },
+  "apps/browser/src/tools/popup/settings/import/import-shell-browser.component.ts": {
+    "markers": 1,
+    "references": 3
+  },
   "apps/browser/src/tools/popup/settings/settings-v2.component.html": {
     "markers": 2,
     "references": 10
@@ -168,10 +228,18 @@
     "references": 3
   },
   "apps/browser/src/vault/popup/components/vault/vault-popup-list-table/vault-popup-list-table.component.html": {
+    "markers": 2,
+    "references": 6
+  },
+  "apps/browser/src/vault/popup/components/vault/vault-popup-list-table/vault-popup-list-table.component.ts": {
+    "markers": 4,
+    "references": 17
+  },
+  "apps/browser/src/vault/popup/components/vault/view/view.component.html": {
     "markers": 1,
     "references": 3
   },
-  "apps/browser/src/vault/popup/components/vault/view/view.component.html": {
+  "apps/browser/src/vault/popup/components/vault/welcome-page/welcome-page.component.ts": {
     "markers": 1,
     "references": 3
   },
@@ -259,6 +327,18 @@
     "markers": 3,
     "references": 15
   },
+  "apps/desktop/src/main/window.main.ts": {
+    "markers": 1,
+    "references": 1
+  },
+  "apps/desktop/src/scss/tailwind.css": {
+    "markers": 1,
+    "references": 4
+  },
+  "apps/desktop/src/scss/variables.scss": {
+    "markers": 1,
+    "references": 3
+  },
   "apps/desktop/src/vault/app/vault-v3/vault-items/vault-cipher-row.component.html": {
     "markers": 1,
     "references": 2
@@ -279,9 +359,13 @@
     "markers": 7,
     "references": 26
   },
-  "libs/assets/src/svg/svgs/index.ts": {
+  "apps/web/src/css/tailwind.css": {
     "markers": 1,
     "references": 4
+  },
+  "libs/assets/src/svg/svgs/index.ts": {
+    "markers": 1,
+    "references": 6
   },
   "libs/common/src/autofill/utils/index.ts": {
     "markers": 1,
@@ -299,6 +383,10 @@
     "markers": 4,
     "references": 5
   },
+  "libs/components/src/avatar/avatar.component.ts": {
+    "markers": 2,
+    "references": 2
+  },
   "libs/components/src/landing-layout/landing-header.component.ts": {
     "markers": 1,
     "references": 3
@@ -306,6 +394,10 @@
   "libs/components/src/navigation/nav-logo.component.ts": {
     "markers": 2,
     "references": 7
+  },
+  "libs/components/src/styles.css": {
+    "markers": 1,
+    "references": 4
   },
   "libs/tools/send/send-ui/src/send-list-items-container/send-list-items-container.component.html": {
     "markers": 1,
@@ -320,16 +412,20 @@
     "references": 6
   },
   "libs/vault/src/components/my-folders/my-folders.component.ts": {
-    "markers": 3,
-    "references": 13
+    "markers": 4,
+    "references": 15
+  },
+  "libs/vault/src/components/shared-folders/shared-folders.component.ts": {
+    "markers": 1,
+    "references": 2
   },
   "libs/vault/src/components/vault-items-table/vault-items-table.component.html": {
     "markers": 1,
     "references": 2
   },
   "libs/vault/src/components/vault-items-table/vault-items-table.component.ts": {
-    "markers": 1,
-    "references": 4
+    "markers": 2,
+    "references": 6
   },
   "libs/vault/src/components/vault-manage-nav/vault-manage-nav.component.html": {
     "markers": 1,

@@ -257,7 +257,7 @@ export class AutofillInlineMenuIframeService implements AutofillInlineMenuIframe
     }
 
     if (verifiedTheme === ThemeTypes.Dark) {
-      borderColor = "#4c525f";
+      borderColor = "#52525b"; // Multiwarden: zinc (upstream #4c525f).
     }
     if (borderColor) {
       this.updateElementStyles(this.iframe, { borderColor });

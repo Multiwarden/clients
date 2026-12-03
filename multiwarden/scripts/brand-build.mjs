@@ -14,6 +14,8 @@ import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } fr
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { recolorDir } from "./recolor.mjs";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
 const forStore = args.includes("--store");
@@ -107,12 +109,12 @@ for (const locale of readdirSync(localesDir)) {
 const imagesDir = join(buildDir, "images");
 let icons = 0;
 for (const target of readdirSync(imagesDir)) {
-  const match = target.match(/^icon(\d+)(_gray|_locked)?(_beta)?\.png$/);
+  const match = target.match(/^icon(\d+)(_safari)?(_gray|_locked)?(_beta)?(@2x)?\.png$/);
   if (!match) {
     continue;
   }
-  const [, size, variant = ""] = match;
-  const source = join(iconsDir, `icon${size}${variant}.png`);
+  const [, size, safari = "", variant = "", , retina = ""] = match;
+  const source = join(iconsDir, `icon${size}${safari}${variant}${retina}.png`);
   const fallback = join(iconsDir, `icon${size}.png`);
   const from = existsSync(source) ? source : fallback;
   if (existsSync(from)) {
@@ -121,7 +123,10 @@ for (const target of readdirSync(imagesDir)) {
   }
 }
 
-// 4. Version details for Settings → Multiwarden.
+// 4. Colours: Bitwarden's blues in illustrations and inline SVGs become the Multiwarden indigo.
+const recolored = recolorDir(buildDir);
+
+// 5. Version details for Settings → Multiwarden.
 const upstreamCommit = readFileSync(join(root, "multiwarden/upstream-commit"), "utf8").trim();
 writeFileSync(
   join(buildDir, "multiwarden.json"),
@@ -141,5 +146,5 @@ writeFileSync(
 
 console.log(
   `Branded ${buildDir} as Multiwarden ${version}${forStore ? " (store build)" : ""}: ` +
-    `${locales} locales, ${icons} icons.`,
+    `${locales} locales, ${icons} icons, ${recolored} recoloured files.`,
 );

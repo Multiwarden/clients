@@ -1,5 +1,6 @@
 import { Theme } from "@bitwarden/common/platform/enums";
 
+import { applyMultiwardenPalette } from "../../../multiwarden/notification-palette";
 import { IconProps } from "../common-types";
 
 const lightTheme = {
@@ -123,6 +124,9 @@ const darkTheme = {
   passwordSpecial: `rgba(255, 141, 133)`,
   passwordNumber: `rgba(111, 157, 241)`,
 };
+
+// Multiwarden: Multiwarden palette.
+applyMultiwardenPalette(lightTheme, darkTheme);
 
 export const themes = {
   light: lightTheme,

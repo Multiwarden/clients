@@ -3,6 +3,7 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
 import { Observable, combineLatest, defer, map } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import { MultiwardenIcon } from "@bitwarden/assets/svg";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -12,6 +13,7 @@ import {
   DialogRef,
   ButtonModule,
   DialogModule,
+  SvgModule,
   ToastService,
   TypographyModule,
 } from "@bitwarden/components";
@@ -20,13 +22,15 @@ import {
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
 @Component({
   templateUrl: "about-dialog.component.html",
-  imports: [CommonModule, JslibModule, DialogModule, ButtonModule, TypographyModule],
+  // Multiwarden: SvgModule for the Multiwarden icon.
+  imports: [CommonModule, JslibModule, DialogModule, ButtonModule, TypographyModule, SvgModule],
 })
 export class AboutDialogComponent {
   // FIXME(https://bitwarden.atlassian.net/browse/CL-903): Migrate to Signals
   // eslint-disable-next-line @angular-eslint/prefer-signals
   @ViewChild("version") protected version!: ElementRef;
 
+  protected readonly icon = MultiwardenIcon;
   protected year = new Date().getFullYear();
   protected version$: Observable<string>;
 
