@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 
 import { CollectionService } from "@bitwarden/admin-console/common";
-import { BitwardenLogo } from "@bitwarden/assets/svg";
+import { MultiwardenLogo } from "@bitwarden/assets/svg";
 import { SvgModule, TypographyModule } from "@bitwarden/components";
 import {
   ImportOutcomePresenter,
@@ -37,5 +37,6 @@ import { BrowserImportOutcomePresenter } from "./browser-import-outcome-presente
   ],
 })
 export class ImportShellBrowserComponent {
-  protected readonly logo = BitwardenLogo;
+  // Multiwarden: own logo (upstream: BitwardenLogo).
+  protected readonly logo = MultiwardenLogo;
 }

@@ -122,3 +122,4 @@ export * from "./wave.icon";
 export * from "./health.icon";
 // Multiwarden: the Multiwarden logo.
 export * from "./multiwarden/multiwarden-logo.icon";
+export * from "./multiwarden/multiwarden-icon.icon";

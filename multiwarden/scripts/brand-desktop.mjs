@@ -16,10 +16,12 @@
  *    data folder (Electron names it after the product), keychain service names and window
  *    titles.
  * 2. build/index.html, menu strings in build/locales: "Multiwarden" instead of "Bitwarden".
- * 3. build/images: Multiwarden's app and tray icons (multiwarden/branding/desktop).
+ * 3. build/images: Multiwarden's app and tray icons (multiwarden/branding/desktop); Bitwarden's
+ *    blues in the built scripts, styles and SVGs become the Multiwarden indigo (recolor.mjs).
  * 4. multiwarden/.build/electron-builder.json: own app ID, name, icons and artifact names; unsigned;
  *    Multiwarden's update feed instead of Bitwarden's; no App Group, provisioning profiles, store
- *    targets or Windows passkey plugin.
+ *    targets or Windows passkey plugin; Multiwarden's Windows installer sidebar and macOS DMG
+ *    background.
  * 5. build/multiwarden.json: version information, like the extension.
  */
 import {
@@ -32,6 +34,8 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { recolorDir } from "./recolor.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const desktopDir = join(root, "apps/desktop");
@@ -103,6 +107,9 @@ for (const file of readdirSync(imagesDir)) {
   copyFileSync(join(imagesDir, file), join(buildDir, "images", file));
 }
 
+// Colours: Bitwarden's blues in illustrations and inline SVGs become the Multiwarden indigo.
+const recolored = recolorDir(buildDir);
+
 // 4. electron-builder config: Bitwarden's, with Multiwarden's identity.
 const config = readJson(join(desktopDir, "electron-builder.json"));
 const branding = (file) => `../../multiwarden/branding/desktop/${file}`;
@@ -150,6 +157,7 @@ config.mac.signIgnore = (config.mac.signIgnore ?? []).filter((p) => !p.startsWit
 config.dmg = {
   ...config.dmg,
   icon: branding("icon.icns"),
+  background: branding("background.png"),
   artifactName: artifact("-mac-${arch}.${ext}"),
 };
 
@@ -171,6 +179,8 @@ config.nsis = {
   include: config.nsisWeb.include,
   artifactName: artifact("-Setup.${ext}"),
   uninstallDisplayName: NAME,
+  installerSidebar: branding("installerSidebar.bmp"),
+  uninstallerSidebar: branding("installerSidebar.bmp"),
 };
 config.portable = { artifactName: artifact("-Portable.${ext}") };
 delete config.nsisWeb;
@@ -205,4 +215,7 @@ writeJson(join(buildDir, "multiwarden.json"), {
   repository: HOMEPAGE,
 });
 
-console.log(`Branded the desktop build as ${NAME} ${version} (Bitwarden ${bitwardenVersion}).`);
+console.log(
+  `Branded the desktop build as ${NAME} ${version} (Bitwarden ${bitwardenVersion}), ` +
+    `${recolored} recoloured files.`,
+);

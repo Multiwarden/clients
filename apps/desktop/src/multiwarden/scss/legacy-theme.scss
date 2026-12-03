@@ -1,0 +1,71 @@
+// Multiwarden: the Multiwarden palette (indigo brand, zinc greys) for the desktop app's older
+// SCSS themes. Imported by apps/desktop/src/scss/variables.scss right after `$themes`, so the
+// values below replace upstream's without editing their map. The Tailwind-based parts of the app
+// get the same palette from libs/components/src/multiwarden/multiwarden-theme.css.
+
+$multiwarden-brand: #4c46dd;
+$multiwarden-brand-accent: #3f38c2;
+$multiwarden-brand-dark: #8a86f2;
+
+$themes: map-merge(
+  $themes,
+  (
+    light: map-merge(
+        map-get($themes, light),
+        (
+          headerInputBackgroundColor: darken($multiwarden-brand, 20%),
+          headerInputBackgroundFocusColor: darken($multiwarden-brand, 25%),
+          headerInputPlaceholderColor: lighten($multiwarden-brand, 35%),
+          totpStrokeColor: $multiwarden-brand,
+          boxRowButtonColor: $multiwarden-brand,
+          boxRowButtonHoverColor: darken($multiwarden-brand, 10%),
+          buttonPrimaryColor: darken($multiwarden-brand, 8%),
+          primaryColor: $multiwarden-brand,
+          primaryAccentColor: $multiwarden-brand-accent,
+        )
+      ),
+    dark: map-merge(
+        map-get($themes, dark),
+        (
+          borderColor: #09090b,
+          backgroundColor: #18181b,
+          borderColorAlt: #71717a,
+          backgroundColorAlt: #27272a,
+          // Keep in step with the dark background in apps/desktop/src/main/window.main.ts.
+          backgroundColorAlt2: #09090b,
+          boxBackgroundColor: #27272a,
+          boxBackgroundHoverColor: #3f3f46,
+          boxBorderColor: #52525b,
+          headerInputBackgroundColor: #3f3f46,
+          headerInputBackgroundFocusColor: #52525b,
+          headerInputPlaceholderColor: #a1a1aa,
+          listItemBackgroundColor: #18181b,
+          listItemBackgroundHoverColor: #27272a,
+          listItemBorderColor: #52525b,
+          disabledIconColor: #71717a,
+          headingColor: #a1a1aa,
+          headingButtonColor: #a1a1aa,
+          labelColor: #a1a1aa,
+          mutedColor: #a1a1aa,
+          totpStrokeColor: #52525b,
+          boxRowButtonColor: #a1a1aa,
+          inputBorderColor: #52525b,
+          inputBackgroundColor: #27272a,
+          inputPlaceholderColor: #a1a1aa,
+          buttonBackgroundColor: #27272a,
+          buttonBorderColor: #52525b,
+          buttonColor: #a1a1aa,
+          buttonPrimaryColor: $multiwarden-brand-dark,
+          primaryColor: $multiwarden-brand-dark,
+          primaryAccentColor: $multiwarden-brand-dark,
+          infoColor: #a1a1aa,
+          passwordNumberColor: $multiwarden-brand-dark,
+          calloutBorderColor: #52525b,
+          calloutBackgroundColor: #3f3f46,
+          toastTextColor: #18181b,
+          accountSwitcherBackgroundColor: #27272a,
+          hrColor: #a1a1aa,
+        )
+      ),
+  )
+);

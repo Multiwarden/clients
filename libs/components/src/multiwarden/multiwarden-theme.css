@@ -1,0 +1,138 @@
+/**
+ * Multiwarden theme
+ *
+ * Re-colours the shared design tokens from tw-theme.css with the Multiwarden palette used on
+ * multiwarden.com: an indigo brand built around #5e5feb, and neutral zinc greys in place of the
+ * blue-tinted slate. Only primitives and the legacy RGB tokens are overridden here; the semantic
+ * tokens in tw-theme.css keep pointing at the same primitive steps, so both light and dark mode
+ * pick the new colours up without touching any component.
+ *
+ * Imported (with a `Multiwarden:` hook) directly after tw-theme.css or tw-theme-preflight.css so these rules come
+ * later in the cascade and win over the defaults at equal specificity. Keeping the palette in its
+ * own file keeps upstream merges of tw-theme.css conflict-free.
+ */
+
+:root {
+  /* ========================================
+   * BRAND: Multiwarden indigo
+   * The step that buttons and links use (700) is the site's #4c46dd, so white text keeps a 6.5:1
+   * contrast; #5e5feb, the site's headline colour, sits at 600.
+   * ======================================== */
+  --color-brand-050: #f0f0fe;
+  --color-brand-100: #e2e2fd;
+  --color-brand-200: #cacafb;
+  --color-brand-300: #a9a8f7;
+  --color-brand-400: #8a86f2;
+  --color-brand-500: #7472ee;
+  --color-brand-600: #5e5feb;
+  --color-brand-700: #4c46dd;
+  --color-brand-700-rgb: 76, 70, 221;
+  --color-brand-800: #3f38c2;
+  --color-brand-800-rgb: 63, 56, 194;
+  --color-brand-900: #34309c;
+  --color-brand-950: #1c1a48;
+  --color-brand-950-rgb: 28, 26, 72;
+
+  /* ========================================
+   * GREY: zinc, as on multiwarden.com
+   * ======================================== */
+  --color-gray-050: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
+  --color-gray-400: #a1a1aa;
+  --color-gray-400-rgb: 161, 161, 170;
+  --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
+  --color-gray-700: #3f3f46;
+  --color-gray-700-rgb: 63, 63, 70;
+  --color-gray-800: #27272a;
+  --color-gray-800-rgb: 39, 39, 42;
+  --color-gray-900: #18181b;
+  --color-gray-950: #09090b;
+  --color-gray-950-rgb: 9, 9, 11;
+
+  /* ========================================
+   * LEGACY RGB TOKENS (Light Mode)
+   * ======================================== */
+  --color-shadow: 161 161 170;
+
+  --color-background-alt: 244 244 245;
+  --color-background-alt2: 76 70 221;
+  --color-background-alt3: 63 56 194;
+  --color-background-alt4: 28 26 72;
+
+  --color-primary-100: 226 226 253;
+  --color-primary-300: 169 168 247;
+  --color-primary-600: 76 70 221;
+  --color-primary-700: 63 56 194;
+
+  --color-secondary-100: 228 228 231;
+  --color-secondary-300: 161 161 170;
+  --color-secondary-500: 113 113 122;
+  --color-secondary-600: 82 82 91;
+  --color-secondary-700: 63 63 70;
+
+  --color-info-100: 226 226 253;
+  --color-info-600: 138 134 242;
+  --color-info-700: 46 45 123;
+
+  --color-text-main: 24 24 27;
+  --color-text-muted: 113 113 122;
+
+  --color-hover-default: rgb(63 56 194 / 0.1);
+
+  --color-marketing-logo: 76 70 221;
+  --color-bw-blue: 76 70 221;
+  --color-illustration-logo: 76 70 221;
+}
+
+.theme_dark {
+  /* ========================================
+   * LEGACY RGB TOKENS (Dark Mode)
+   * Zinc surfaces like the site's dark mode, with the lighter indigo for accents.
+   * ======================================== */
+  --color-background: 24 24 27;
+  --color-background-alt: 9 9 11;
+  --color-background-alt2: 39 39 42;
+  --color-background-alt3: 63 63 70;
+  --color-background-alt4: 9 9 11;
+
+  --color-primary-100: 46 45 123;
+  --color-primary-300: 63 56 194;
+  --color-primary-600: 138 134 242;
+  --color-primary-700: 202 202 251;
+
+  --color-secondary-100: 39 39 42;
+  --color-secondary-300: 82 82 91;
+  --color-secondary-500: 113 113 122;
+  --color-secondary-600: 161 161 170;
+  --color-secondary-700: 212 212 216;
+
+  --color-info-100: 46 45 123;
+  --color-info-600: 138 134 242;
+  --color-info-700: 226 226 253;
+
+  --color-text-main: 244 244 245;
+  --color-text-muted: 161 161 170;
+  --color-text-contrast: 9 9 11;
+
+  --color-hover-default: rgb(202 202 251 / 0.1);
+
+  --color-marketing-logo: 255 255 255;
+  --color-bw-blue: 76 70 221;
+  --color-illustration-logo: 255 255 255;
+
+  --tw-ring-offset-color: #18181b;
+
+  /* Side navigation: near-black zinc, a step darker than the content area. */
+  --color-nav-bg-brand-soft: var(--color-gray-800);
+  --color-nav-bg-brand: var(--color-gray-950);
+  --color-nav-bg-brand-hover: rgba(var(--color-gray-700-rgb), 0.6);
+  --color-nav-bg-primary: var(--color-gray-950);
+  --color-nav-bg-secondary: var(--color-gray-950);
+  --color-nav-bg-primary-strong: var(--color-gray-800);
+  --color-nav-bg-secondary-strong: var(--color-gray-800);
+  --color-nav-border-primary: var(--color-gray-800);
+  --color-nav-border-secondary: var(--color-gray-800);
+}

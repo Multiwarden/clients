@@ -160,6 +160,9 @@ $themes: (
   ),
 );
 
+// Multiwarden: Multiwarden palette for these themes.
+@import "../multiwarden/scss/legacy-theme";
+
 @mixin themify($themes: $themes) {
   @each $theme, $map in $themes {
     html.theme_#{$theme} & {

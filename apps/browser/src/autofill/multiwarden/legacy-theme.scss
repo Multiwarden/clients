@@ -1,0 +1,34 @@
+// Multiwarden: the Multiwarden palette (indigo brand, zinc greys) for the autofill inline menu.
+// Imported by apps/browser/src/autofill/shared/styles/variables.scss right after `$themes`.
+
+$themes: map-merge(
+  $themes,
+  (
+    light: map-merge(
+        map-get($themes, light),
+        (
+          primaryColor: #4c46dd,
+          buttonPrimaryColor: #4c46dd,
+          focusOutlineColor: #3f38c2,
+          passkeysAuthenticating: #71717a,
+        )
+      ),
+    dark: map-merge(
+        map-get($themes, dark),
+        (
+          mutedTextColor: #a1a1aa,
+          backgroundColor: #27272a,
+          backgroundOffsetColor: darken(#27272a, 2.75%),
+          buttonPrimaryColor: #8a86f2,
+          primaryColor: #8a86f2,
+          textContrast: #27272a,
+          inputBorderColor: #52525b,
+          inputBackgroundColor: #27272a,
+          borderColor: #52525b,
+          focusOutlineColor: lighten(#3f38c2, 25%),
+          passkeysAuthenticating: #a1a1aa,
+          passwordNumberColor: #8a86f2,
+        )
+      ),
+  )
+);

@@ -1,8 +1,9 @@
 <bit-simple-dialog>
+  <!-- Multiwarden: own icon and name (upstream: bwi-shield, "Bitwarden"). -->
   <div bitDialogIcon>
-    <i class="bwi bwi-shield bwi-3x" aria-hidden="true"></i>
+    <bit-svg [content]="icon" class="tw-inline-block tw-size-12"></bit-svg>
   </div>
-  <div bitDialogTitle>Bitwarden</div>
+  <div bitDialogTitle>Multiwarden</div>
   <div bitDialogContent>
     <p>&copy; Bitwarden Inc. 2015-{{ year }}</p>
 
