@@ -2,6 +2,8 @@
 // @ts-strict-ignore
 import { filter, firstValueFrom, interval, of, switchMap, takeWhile, timeout } from "rxjs";
 
+import { popoutCorrection } from "../../multiwarden/popout-placement";
+
 import { ScrollOptions } from "./abstractions/browser-popup-utils.abstractions";
 import { BrowserApi } from "./browser-api";
 import {
@@ -189,7 +191,13 @@ export default class BrowserPopupUtils {
       return;
     }
 
-    return await BrowserApi.createWindow(popoutWindowOptions);
+    const popout = await BrowserApi.createWindow(popoutWindowOptions);
+    // Multiwarden: move the pop-out over the browser window if it opened out of sight.
+    const correction = popout?.id != null ? popoutCorrection(popout, senderWindow) : null;
+    if (correction) {
+      await BrowserApi.updateWindowProperties(popout.id, { ...correction, focused: true });
+    }
+    return popout;
   }
 
   /**

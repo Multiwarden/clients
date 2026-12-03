@@ -5,6 +5,8 @@ import { ConsoleLogService } from "@bitwarden/common/platform/services/console-l
 import { BrowserApi } from "../platform/browser/browser-api";
 import BrowserLocalStorageService from "../platform/services/browser-local-storage.service";
 
+import { ItemSort } from "./item-sort";
+
 /**
  * Multiwarden: settings that only exist in Multiwarden. Stored in the extension's local storage,
  * shared by the background and the popup, and the same for every account.
@@ -18,6 +20,10 @@ export type MultiwardenSettings = {
   rememberSaveAccountPerSite: boolean;
   /** Which account autofill on page load may use when several are unlocked. */
   pageLoadAutofillAccount: PageLoadAutofillAccount;
+  /** One-click folder chips and the sort button above the popup's item list. */
+  folderShortcuts: boolean;
+  /** The order of "All items" in the popup. */
+  itemSort: ItemSort;
 };
 
 /**
@@ -38,6 +44,8 @@ export const DEFAULT_MULTIWARDEN_SETTINGS: MultiwardenSettings = Object.freeze({
   hidePremiumNotices: false,
   rememberSaveAccountPerSite: true,
   pageLoadAutofillAccount: PageLoadAutofillAccount.Remembered,
+  folderShortcuts: true,
+  itemSort: ItemSort.Name,
 });
 
 const STORAGE_KEY = "multiwarden_settings";
@@ -76,6 +84,10 @@ export const multiwardenSettings$: Observable<MultiwardenSettings> = new Observa
         subscriber.next();
       }
     };
+    // Without extension storage events (unit tests, stories) the settings are read once.
+    if (typeof chrome === "undefined" || chrome.storage?.onChanged == null) {
+      return;
+    }
     BrowserApi.storageChangeListener(listener);
     return () => BrowserApi.removeListener(chrome.storage.onChanged, listener);
   },

@@ -9553,5 +9553,29 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Only the active account"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Folder shortcuts"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Show folder shortcuts and sorting above the list"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Your folders as one-click chips, and a button to sort All items by name or by date."
+  },
+  "multiwardenSortItems": {
+    "message": "Sort items"
+  },
+  "multiwardenSortName": {
+    "message": "Name"
+  },
+  "multiwardenSortModified": {
+    "message": "Recently modified"
+  },
+  "multiwardenSortCreated": {
+    "message": "Recently added"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Recently used"
   }
 }

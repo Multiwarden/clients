@@ -97,5 +97,29 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Alleen het actieve account"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Mapsnelkoppelingen"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Mapsnelkoppelingen en sorteren boven de lijst tonen"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Je mappen als knoppen die met één klik filteren, en een knop om Alle items op naam of datum te sorteren."
+  },
+  "multiwardenSortItems": {
+    "message": "Items sorteren"
+  },
+  "multiwardenSortName": {
+    "message": "Naam"
+  },
+  "multiwardenSortModified": {
+    "message": "Laatst gewijzigd"
+  },
+  "multiwardenSortCreated": {
+    "message": "Laatst toegevoegd"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Laatst gebruikt"
   }
 }

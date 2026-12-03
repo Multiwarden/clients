@@ -1,3 +1,10 @@
+<!-- Multiwarden: one-click folders and the item order. -->
+<app-multiwarden-vault-bar
+  class="tw-flex-none"
+  [folders]="nestedFolderOptions()"
+  [selected]="selectedFolders()"
+  (foldersChange)="setFolderFilter($event)"
+></app-multiwarden-vault-bar>
 <bit-table-v2
   bitScrollCollapseSource
   [tableDef]="table"

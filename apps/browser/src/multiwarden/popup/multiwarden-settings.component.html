@@ -58,6 +58,19 @@
         }}</bit-label>
         <bit-hint>{{ "multiwardenHidePremiumNoticesHint" | i18n }}</bit-hint>
       </bit-form-control>
+      <bit-form-control disableMargin class="tw-mt-4">
+        <input
+          bitCheckbox
+          id="multiwarden-settings_input_folder-shortcuts"
+          type="checkbox"
+          [checked]="settings().folderShortcuts"
+          (change)="toggle('folderShortcuts', $event)"
+        />
+        <bit-label for="multiwarden-settings_input_folder-shortcuts">{{
+          "multiwardenFolderShortcutsSetting" | i18n
+        }}</bit-label>
+        <bit-hint>{{ "multiwardenFolderShortcutsHint" | i18n }}</bit-hint>
+      </bit-form-control>
     </bit-card>
   </bit-section>
 
