@@ -31,11 +31,19 @@ export const MULTIWARDEN_NATIVE_HOST = "com.multiwarden.desktop";
 export const MULTIWARDEN_NATIVE_MANIFEST = `${MULTIWARDEN_NATIVE_HOST}.json`;
 
 /**
- * Chromium origins allowed to talk to the desktop app: the Multiwarden extension from GitHub
- * releases (fixed by multiwarden/branding/extension-key.txt). Add the Chrome Web Store ID here
- * once the store listing has one.
+ * Chromium origins allowed to talk to the desktop app. Both installs of the Multiwarden
+ * extension need to be listed, because a browser only lets an extension open a native
+ * messaging port when its own origin is in the manifest:
+ * - the GitHub releases build, whose ID is fixed by multiwarden/branding/extension-key.txt;
+ * - the Chrome Web Store listing, which Google gave its own ID.
+ *
+ * Add the ID of any further store listing (Edge Add-ons has its own) here as well, otherwise
+ * browser integration — biometric unlock included — stays unavailable for that install.
  */
-export const MULTIWARDEN_CHROME_ORIGINS = ["chrome-extension://geefkjbbjaipgadampajlkghfamlljll/"];
+export const MULTIWARDEN_CHROME_ORIGINS = [
+  "chrome-extension://geefkjbbjaipgadampajlkghfamlljll/",
+  "chrome-extension://cdigmfigoadangkckfadcmhabplleakc/",
+];
 
 /** Firefox add-on ID of the Multiwarden extension. */
 export const MULTIWARDEN_FIREFOX_IDS = ["multiwarden@mteij.nl"];
