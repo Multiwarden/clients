@@ -26,6 +26,7 @@ import {
   FeatureFlagValueType,
   getFeatureFlagValue,
 } from "../../../enums/feature-flag.enum";
+import { multiwardenPinnedFlag } from "../../../multiwarden/feature-flag-pins";
 import { UserId } from "../../../types/guid";
 import { ConfigApiServiceAbstraction } from "../../abstractions/config/config-api.service.abstraction";
 import { ConfigService } from "../../abstractions/config/config.service";
@@ -213,6 +214,11 @@ export class DefaultConfigService implements ConfigService {
   ): FeatureFlagValueType<Flag> {
     if (overrides != null && overrides[key] != null) {
       return overrides[key] as FeatureFlagValueType<Flag>;
+    }
+    // Multiwarden: flags Multiwarden keeps off (or on) whatever the server sends.
+    const pinned = multiwardenPinnedFlag(key);
+    if (pinned !== undefined) {
+      return pinned as FeatureFlagValueType<Flag>;
     }
     return getFeatureFlagValue(serverConfig, key);
   }

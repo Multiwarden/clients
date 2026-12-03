@@ -19,7 +19,14 @@ import {
 import { UserId } from "@bitwarden/common/types/guid";
 import { StateProvider } from "@bitwarden/state";
 
+// Multiwarden: these are Bitwarden's tests, which check the Premium gating. Multiwarden opens
+// Health to every account; that is tested in apps/browser/src/dirt/health/popup/services/multiwarden-health.spec.ts.
+import { multiwardenHealth } from "../../../../multiwarden/health-for-everyone";
+
 import { canAccessHealthDetail, HealthAccessService } from "./health-access.service";
+
+beforeAll(() => (multiwardenHealth.forEveryone = false));
+afterAll(() => (multiwardenHealth.forEveryone = true));
 
 describe("HealthAccessService", () => {
   const userId = Utils.newGuid() as UserId;

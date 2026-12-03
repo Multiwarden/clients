@@ -23,6 +23,7 @@ import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { DialogService } from "@bitwarden/components";
 
 import { CurrentAccountComponent } from "../../../auth/popup/account-switching/current-account.component";
+import { multiwardenHealth } from "../../../multiwarden/health-for-everyone";
 import { PopOutComponent } from "../../../platform/popup/components/pop-out.component";
 import { PopupHeaderComponent } from "../../../platform/popup/layout/popup-header.component";
 import { PopupPageComponent } from "../../../platform/popup/layout/popup-page.component";
@@ -32,6 +33,13 @@ import { HealthScanErrorComponent } from "./components/health-scan-error/health-
 import { HealthScanningComponent } from "./components/health-scanning/health-scanning.component";
 import { HealthComponent } from "./health.component";
 import { HealthAccessService } from "./services/health-access.service";
+
+// Multiwarden: these are Bitwarden's tests, which check the Premium gating. Multiwarden opens
+// Health to every account; that is tested in apps/browser/src/dirt/health/popup/services/multiwarden-health.spec.ts.
+
+beforeAll(() => (multiwardenHealth.forEveryone = false));
+afterAll(() => (multiwardenHealth.forEveryone = true));
+
 
 @Component({
   selector: "popup-page",

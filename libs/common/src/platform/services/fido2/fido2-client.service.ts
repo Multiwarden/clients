@@ -6,6 +6,7 @@ import { parse } from "tldts";
 import { AuthService } from "../../../auth/abstractions/auth.service";
 import { AuthenticationStatus } from "../../../auth/enums/authentication-status";
 import { DomainSettingsService } from "../../../autofill/services/domain-settings.service";
+import { hostnameInDomainList } from "../../../multiwarden/domain-patterns";
 import { VaultSettingsService } from "../../../vault/abstractions/vault-settings/vault-settings.service";
 import { ConfigService } from "../../abstractions/config/config.service";
 import {
@@ -88,14 +89,16 @@ export class Fido2ClientService<
     const blockedInteractionsUris = await firstValueFrom(
       this.domainSettingsService.blockedInteractionsUris$,
     );
-    const isBlockedDomain = blockedInteractionsUris != null && hostname in blockedInteractionsUris;
+    // Multiwarden: wildcard entries such as *.example.com block too.
+    const isBlockedDomain = hostnameInDomainList(hostname, blockedInteractionsUris, false);
     if (isBlockedDomain) {
       return false;
     }
 
     const neverDomains = await firstValueFrom(this.domainSettingsService.neverDomains$);
 
-    const isExcludedDomain = neverDomains != null && hostname in neverDomains;
+    // Multiwarden: wildcard entries such as *.example.com exclude too.
+    const isExcludedDomain = hostnameInDomainList(hostname, neverDomains, false);
     if (isExcludedDomain) {
       return false;
     }

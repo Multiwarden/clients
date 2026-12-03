@@ -5,6 +5,7 @@ import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { DomainSettingsService } from "@bitwarden/common/autofill/services/domain-settings.service";
 import { isUrlInList } from "@bitwarden/common/autofill/utils";
+import { hostnameInDomainList } from "@bitwarden/common/multiwarden/domain-patterns";
 import { Fido2ActiveRequestManager } from "@bitwarden/common/platform/abstractions/fido2/fido2-active-request-manager.abstraction";
 import {
   AssertCredentialParams,
@@ -403,7 +404,8 @@ export class Fido2Background implements Fido2BackgroundInterface {
 
       const frameHostname = Utils.getHostname(frameUrl);
 
-      return excludedDomains != null && frameHostname != null && frameHostname in excludedDomains;
+      // Multiwarden: wildcard entries such as *.example.com exclude too.
+      return hostnameInDomainList(frameHostname, excludedDomains, false);
     });
   }
 

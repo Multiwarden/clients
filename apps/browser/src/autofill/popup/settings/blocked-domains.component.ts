@@ -20,8 +20,8 @@ import { Subject, takeUntil } from "rxjs";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { DomainSettingsService } from "@bitwarden/common/autofill/services/domain-settings.service";
 import { NeverDomains } from "@bitwarden/common/models/domain/domain-service";
+import { normalizeDomainEntry } from "@bitwarden/common/multiwarden/domain-patterns";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
-import { Utils } from "@bitwarden/common/platform/misc/utils";
 import {
   ButtonModule,
   CardComponent,
@@ -170,7 +170,8 @@ export class BlockedDomainsComponent implements AfterViewInit, OnDestroy {
 
     for (const uri of uniqueBlockedDomains) {
       if (uri && uri !== "") {
-        const validatedHost = Utils.getHostname(uri);
+        // Multiwarden: wildcard entries such as *.example.com are kept as patterns.
+        const validatedHost = normalizeDomainEntry(uri);
 
         if (!validatedHost) {
           this.toastService.showToast({
