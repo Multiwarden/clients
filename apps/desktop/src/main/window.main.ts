@@ -653,7 +653,7 @@ export class WindowMain {
       case "light":
         return "#ededed";
       case "dark":
-        return "#09090b";
+        return "#09090b"; // Multiwarden: zinc (upstream #15181e).
     }
   }
 

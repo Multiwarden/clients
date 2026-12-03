@@ -1,2 +1,3 @@
 @import "../../../../libs/components/src/tw-theme.css";
-@import "../../../../libs/components/src/multiwarden-theme.css";
+/* Multiwarden: Multiwarden palette, after the default theme so it wins. */
+@import "../../../../libs/components/src/multiwarden/multiwarden-theme.css";

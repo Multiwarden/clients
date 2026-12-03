@@ -8,7 +8,7 @@ $font-family-sans-serif: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
 $font-family-monospace: Menlo, Monaco, Consolas, "Courier New", monospace;
 $text-color: #000000;
 $border-color-dark: #ddd;
-$brand-primary: #4c46dd;
+$brand-primary: #175ddc;
 $brand-success: #017e45;
 $background-color: #f0f0f0;
 $button-color-primary: darken($brand-primary, 8%);
@@ -28,17 +28,20 @@ $themes: (
   ),
   dark: (
     textColor: #ffffff,
-    borderColor: #09090b,
-    backgroundColor: #09090b,
-    inputBorderColor: #52525b,
-    inputBackgroundColor: #27272a,
-    buttonPrimaryColor: #8a86f2,
-    primaryColor: #8a86f2,
+    borderColor: #161c26,
+    backgroundColor: #161c26,
+    inputBorderColor: #4c525f,
+    inputBackgroundColor: #2f343d,
+    buttonPrimaryColor: #6f9df1,
+    primaryColor: #6f9df1,
     successColor: #52e07c,
-    passwordNumberColor: #8a86f2,
+    passwordNumberColor: #6f9df1,
     passwordSpecialColor: #ff8d85,
   ),
 );
+
+// Multiwarden: Multiwarden palette for these themes.
+@import "../../multiwarden/popup/legacy-theme";
 
 @mixin themify($themes: $themes) {
   @each $theme, $map in $themes {

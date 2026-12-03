@@ -10,7 +10,7 @@ export type AccountAvatar = { background: string; foreground: string; initials: 
 const DEFAULT_COLORS = [
   ["teal", "#007c95"],
   ["coral", "#c71800"],
-  ["brand", "#4c46dd"],
+  ["brand", "#4c46dd"], // Multiwarden indigo, as in the avatar component.
   ["green", "#008236"],
   ["purple", "#8200db"],
 ] as const;

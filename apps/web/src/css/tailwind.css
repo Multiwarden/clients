@@ -1,5 +1,6 @@
 @import "../../../../libs/components/src/tw-theme-preflight.css";
-@import "../../../../libs/components/src/multiwarden-theme.css";
+/* Multiwarden: Multiwarden palette, after the default theme so it wins. */
+@import "../../../../libs/components/src/multiwarden/multiwarden-theme.css";
 @import "@angular/cdk/overlay-prebuilt.css";
 @import "@angular/cdk/text-field-prebuilt.css";
 @import "../../../../libs/angular/src/scss/bwicons/styles/style.css";

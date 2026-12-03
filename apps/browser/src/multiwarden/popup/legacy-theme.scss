@@ -1,0 +1,28 @@
+// Multiwarden: the Multiwarden palette (indigo brand, zinc greys) for the popup's older SCSS
+// themes. Imported by apps/browser/src/popup/scss/variables.scss right after `$themes`. The
+// Tailwind-based popup gets the same palette from libs/components/src/multiwarden/multiwarden-theme.css.
+
+$themes: map-merge(
+  $themes,
+  (
+    light: map-merge(
+        map-get($themes, light),
+        (
+          buttonPrimaryColor: darken(#4c46dd, 8%),
+          primaryColor: #4c46dd,
+        )
+      ),
+    dark: map-merge(
+        map-get($themes, dark),
+        (
+          borderColor: #09090b,
+          backgroundColor: #09090b,
+          inputBorderColor: #52525b,
+          inputBackgroundColor: #27272a,
+          buttonPrimaryColor: #8a86f2,
+          primaryColor: #8a86f2,
+          passwordNumberColor: #8a86f2,
+        )
+      ),
+  )
+);

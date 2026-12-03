@@ -58,7 +58,7 @@ const sizeClasses: Record<AvatarSize, string[]> = {
 export const defaultAvatarColors: Record<AvatarColor, string> = {
   teal: "#007c95",
   coral: "#c71800",
-  brand: "#4c46dd",
+  brand: "#4c46dd", // Multiwarden: indigo (upstream #175ddc).
   green: "#008236",
   purple: "#8200db",
 };
@@ -71,7 +71,7 @@ export const defaultAvatarColors: Record<AvatarColor, string> = {
 export const defaultAvatarHoverColors: Record<AvatarColor, string> = {
   teal: "#006278",
   coral: "#a81400",
-  brand: "#3f38c2",
+  brand: "#3f38c2", // Multiwarden: indigo (upstream #0d43af).
   green: "#016630",
   purple: "#6e11b0",
 };

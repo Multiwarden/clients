@@ -7,7 +7,7 @@
  * tokens in tw-theme.css keep pointing at the same primitive steps, so both light and dark mode
  * pick the new colours up without touching any component.
  *
- * Import this file directly after tw-theme.css (or tw-theme-preflight.css) so these rules come
+ * Imported (with a `Multiwarden:` hook) directly after tw-theme.css or tw-theme-preflight.css so these rules come
  * later in the cascade and win over the defaults at equal specificity. Keeping the palette in its
  * own file keeps upstream merges of tw-theme.css conflict-free.
  */

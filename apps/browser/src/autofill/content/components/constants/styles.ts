@@ -1,24 +1,25 @@
 import { Theme } from "@bitwarden/common/platform/enums";
 
+import { applyMultiwardenPalette } from "../../../multiwarden/notification-palette";
 import { IconProps } from "../common-types";
 
 const lightTheme = {
   transparent: {
     hover: `rgb(0 0 0 / 0.02)`,
   },
-  shadow: `rgba(161 161 170)`,
+  shadow: `rgba(168 179 200)`,
   primary: {
-    100: `rgba(226, 226, 253)`,
-    300: `rgba(169, 168, 247)`,
-    600: `rgba(76, 70, 221)`,
-    700: `rgba(63, 56, 194)`,
+    100: `rgba(219, 229, 246)`,
+    300: `rgba(121, 161, 233)`,
+    600: `rgba(23, 93, 220)`,
+    700: `rgba(26, 65, 172)`,
   },
   secondary: {
-    100: `rgba(228, 228, 231)`,
-    300: `rgba(161, 161, 170)`,
-    500: `rgba(113, 113, 122)`,
-    600: `rgba(82, 82, 91)`,
-    700: `rgba(63, 63, 70)`,
+    100: `rgba(230, 233, 239)`,
+    300: `rgba(168, 179, 200)`,
+    500: `rgba(90, 109, 145)`,
+    600: `rgba(83, 99, 131)`,
+    700: `rgba(63, 75, 99)`,
   },
   success: {
     100: `rgba(219, 229, 246)`,
@@ -36,29 +37,29 @@ const lightTheme = {
     700: `rgba(172, 88, 0)`,
   },
   info: {
-    100: `rgba(226, 226, 253)`,
-    600: `rgba(138, 134, 242)`,
-    700: `rgba(46, 45, 123)`,
+    100: `rgba(219, 229, 246)`,
+    600: `rgba(121, 161, 233)`,
+    700: `rgba(26, 65, 172)`,
   },
   art: {
-    primary: `rgba(28, 26, 72)`,
+    primary: `rgba(2, 15, 102)`,
     accent: `rgba(44, 221, 223)`,
   },
   text: {
-    main: `rgba(24, 24, 27)`,
-    muted: `rgba(113, 113, 122)`,
+    main: `rgba(27, 32, 41)`,
+    muted: `rgba(90, 109, 145)`,
     contrast: `rgba(255, 255, 255)`,
     alt2: `rgba(255, 255, 255)`,
     code: `rgba(192, 17, 118)`,
   },
   background: {
     DEFAULT: `rgba(255, 255, 255)`,
-    alt: `rgba(244, 244, 245)`,
-    alt2: `rgba(76, 70, 221)`,
-    alt3: `rgba(63, 56, 194)`,
-    alt4: `rgba(28, 26, 72)`,
+    alt: `rgba(243, 246, 249)`,
+    alt2: `rgba(23, 92, 219)`,
+    alt3: `rgba(26, 65, 172)`,
+    alt4: `rgba(2, 15, 102)`,
   },
-  brandLogo: `rgba(76, 70, 221)`,
+  brandLogo: `rgba(23, 93, 220)`,
   passwordSpecial: `rgba(184, 0, 23)`,
   passwordNumber: `rgba(20, 82, 193)`,
 };
@@ -69,17 +70,17 @@ const darkTheme = {
   },
   shadow: `rgba(0, 0, 0)`,
   primary: {
-    100: `rgba(46, 45, 123)`,
-    300: `rgba(63, 56, 194)`,
-    600: `rgba(138, 134, 242)`,
-    700: `rgba(202, 202, 251)`,
+    100: `rgba(26, 39, 78)`,
+    300: `rgba(26, 65, 172)`,
+    600: `rgba(101, 171, 255)`,
+    700: `rgba(170, 195, 239)`,
   },
   secondary: {
-    100: `rgba(39, 39, 42)`,
-    300: `rgba(82, 82, 91)`,
-    500: `rgba(113, 113, 122)`,
-    600: `rgba(161, 161, 170)`,
-    700: `rgba(212, 212, 216)`,
+    100: `rgba(48, 57, 70)`,
+    300: `rgba(82, 91, 106)`,
+    500: `rgba(121, 128, 142)`,
+    600: `rgba(143, 152, 166)`,
+    700: `rgba(158, 167, 181)`,
   },
   success: {
     100: `rgba(11, 111, 21)`,
@@ -97,32 +98,35 @@ const darkTheme = {
     700: `rgba(255, 248, 228)`,
   },
   info: {
-    100: `rgba(46, 45, 123)`,
-    600: `rgba(138, 134, 242)`,
-    700: `rgba(226, 226, 253)`,
+    100: `rgba(26, 65, 172)`,
+    600: `rgba(121, 161, 233)`,
+    700: `rgba(219, 229, 246)`,
   },
   art: {
-    primary: `rgba(244, 244, 245)`,
+    primary: `rgba(243, 246, 249)`,
     accent: `rgba(44, 221, 233)`,
   },
   text: {
-    main: `rgba(244, 244, 245)`,
-    muted: `rgba(161, 161, 170)`,
-    contrast: `rgba(9, 9, 11)`,
+    main: `rgba(243, 246, 249)`,
+    muted: `rgba(136, 152, 181)`,
+    contrast: `rgba(18 26 39)`,
     alt2: `rgba(255, 255, 255)`,
     code: `rgba(255, 143, 208)`,
   },
   background: {
-    DEFAULT: `rgba(24, 24, 27)`,
-    alt: `rgba(9, 9, 11)`,
-    alt2: `rgba(39, 39, 42)`,
-    alt3: `rgba(63, 63, 70)`,
-    alt4: `rgba(9, 9, 11)`,
+    DEFAULT: `rgba(32, 39, 51)`,
+    alt: `rgba(18, 26, 39)`,
+    alt2: `rgba(47, 52, 61)`,
+    alt3: `rgba(48, 57, 70)`,
+    alt4: `rgba(18, 26, 39)`,
   },
   brandLogo: `rgba(255, 255, 255)`,
   passwordSpecial: `rgba(255, 141, 133)`,
-  passwordNumber: `rgba(138, 134, 242)`,
+  passwordNumber: `rgba(111, 157, 241)`,
 };
+
+// Multiwarden: Multiwarden palette.
+applyMultiwardenPalette(lightTheme, darkTheme);
 
 export const themes = {
   light: lightTheme,

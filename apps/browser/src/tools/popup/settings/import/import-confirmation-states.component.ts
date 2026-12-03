@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
 
-import { BitwardenIcon, BrowserExtensionIcon, Party } from "@bitwarden/assets/svg";
+import { BrowserExtensionIcon, MultiwardenIcon, Party } from "@bitwarden/assets/svg";
 import { ButtonModule, SpinnerComponent, SvgModule, TypographyModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
@@ -27,5 +27,6 @@ export class ImportConfirmationStatesComponent {
 
   protected readonly celebration = Party;
   protected readonly extensionIllustration = BrowserExtensionIcon;
-  protected readonly toolbarIcon = BitwardenIcon;
+  // Multiwarden: own icon (upstream: BitwardenIcon).
+  protected readonly toolbarIcon = MultiwardenIcon;
 }
