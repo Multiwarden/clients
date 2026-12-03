@@ -10,7 +10,7 @@ export type AccountAvatar = { background: string; foreground: string; initials: 
 const DEFAULT_COLORS = [
   ["teal", "#007c95"],
   ["coral", "#c71800"],
-  ["brand", "#175ddc"],
+  ["brand", "#4c46dd"],
   ["green", "#008236"],
   ["purple", "#8200db"],
 ] as const;

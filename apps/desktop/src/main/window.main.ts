@@ -653,7 +653,7 @@ export class WindowMain {
       case "light":
         return "#ededed";
       case "dark":
-        return "#15181e";
+        return "#09090b";
     }
   }
 

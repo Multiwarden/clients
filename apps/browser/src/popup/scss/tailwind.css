@@ -1,4 +1,5 @@
 @import "../../../../../libs/components/src/tw-theme-preflight.css";
+@import "../../../../../libs/components/src/multiwarden-theme.css";
 
 @layer base {
   html {
