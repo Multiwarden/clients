@@ -13,6 +13,17 @@
     <bit-label>{{ "multiwardenHidePremiumNotices" | i18n }}</bit-label>
     <bit-hint>{{ "multiwardenHidePremiumNoticesHint" | i18n }}</bit-hint>
   </bit-form-control>
+  <bit-form-control>
+    <input
+      id="multiwarden-settings_checkbox_compact-layout"
+      type="checkbox"
+      bitCheckbox
+      [ngModel]="settings()?.compactLayout ?? false"
+      (ngModelChange)="setCompactLayout($event)"
+    />
+    <bit-label>{{ "multiwardenCompactLayout" | i18n }}</bit-label>
+    <bit-hint>{{ "multiwardenCompactLayoutHint" | i18n }}</bit-hint>
+  </bit-form-control>
 </bit-section>
 
 <bit-section disableMargin>

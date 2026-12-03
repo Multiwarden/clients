@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "רק החשבון הפעיל"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "קיצורי דרך לתיקיות"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "הצג קיצורי דרך לתיקיות ומיון מעל הרשימה"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "התיקיות שלך כשבבים בלחיצה אחת, וכפתור למיון כל הפריטים לפי שם או לפי תאריך."
+  },
+  "multiwardenSortItems": {
+    "message": "מיון פריטים"
+  },
+  "multiwardenSortName": {
+    "message": "שם"
+  },
+  "multiwardenSortModified": {
+    "message": "שונו לאחרונה"
+  },
+  "multiwardenSortCreated": {
+    "message": "נוספו לאחרונה"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "שימשו לאחרונה"
+  },
+  "multiwardenVaultSection": {
+    "message": "כספת"
+  },
+  "multiwardenTidyButton": {
+    "message": "סידור הכספת"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "מצא כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג."
+  },
+  "multiwardenTidyTitle": {
+    "message": "סידור הכספת"
+  },
+  "multiwardenTidyIntro": {
+    "message": "כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג, בכל החשבונות שאינם נעולים."
+  },
+  "multiwardenDuplicates": {
+    "message": "כפילויות"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "לא נמצאו כניסות כפולות."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "כניסות לאותו אתר ולאותו שם משתמש. מיזוג שומר את העותק החדש ביותר, מוסיף לו את האתרים של העותקים האחרים ומעביר את העותקים האחרים באותו חשבון לסל המחזור."
+  },
+  "multiwardenMerge": {
+    "message": "מיזוג"
+  },
+  "multiwardenMergeTitle": {
+    "message": "למזג כפילויות?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" נשמר, עם כל האתרים. $COUNT$ עותקים אחרים עוברים לסל המחזור, שם תוכל לשחזר אותם במשך 30 יום.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "מוזג. $COUNT$ עותקים הועברו לסל המחזור.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "שונה ב-$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "החדש ביותר"
+  },
+  "multiwardenShowAll": {
+    "message": "הצג הכול ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "תוקף עומד לפוג"
+  },
+  "multiwardenExpiringHint": {
+    "message": "הוסף שדה מותאם אישית בשם \"Expires\" עם תאריך, למשל 2027-01-31, כדי לקבל כאן תזכורת 30 יום מראש."
+  },
+  "multiwardenExpiresOn": {
+    "message": "תוקף עד $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "סיסמאות ישנות"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "כל הסיסמאות שונו ב-12 החודשים האחרונים."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "סיסמאות שלא שונו יותר מ-12 חודשים."
+  },
+  "multiwardenPasswordSince": {
+    "message": "ללא שינוי מאז $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

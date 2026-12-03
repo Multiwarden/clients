@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Ang aktibong account lang"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Mga shortcut ng folder"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Ipakita ang mga shortcut ng folder at pag-uuri sa itaas ng listahan"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Ang iyong mga folder bilang mga chip na isang click lang, at isang button para ayusin ang Lahat ng item ayon sa pangalan o petsa."
+  },
+  "multiwardenSortItems": {
+    "message": "Ayusin ang mga item"
+  },
+  "multiwardenSortName": {
+    "message": "Pangalan"
+  },
+  "multiwardenSortModified": {
+    "message": "Kamakailang binago"
+  },
+  "multiwardenSortCreated": {
+    "message": "Kamakailang idinagdag"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Kamakailang ginamit"
+  },
+  "multiwardenVaultSection": {
+    "message": "Vault"
+  },
+  "multiwardenTidyButton": {
+    "message": "Ayusin ang vault"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Hanapin ang mga duplicate, lumang password at mga item na malapit nang mag-expire."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Ayusin ang vault"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Mga duplicate, lumang password at mga item na malapit nang mag-expire."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Mga duplicate, lumang password at mga item na malapit nang mag-expire, sa lahat ng naka-unlock na account."
+  },
+  "multiwardenDuplicates": {
+    "message": "Mga duplicate"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Walang nakitang duplicate na login."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Mga login para sa parehong website at username. Pinapanatili ng Pagsamahin ang pinakabagong kopya, idinadagdag dito ang mga website ng ibang kopya at inililipat sa basurahan ang ibang kopya sa parehong account."
+  },
+  "multiwardenMerge": {
+    "message": "Pagsamahin"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Pagsamahin ang mga duplicate?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "Pinapanatili ang \"$NAME$\", kasama ang bawat website. Mapupunta sa basurahan ang $COUNT$ pang kopya, kung saan maibabalik mo sila sa loob ng 30 araw.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Napagsama na. $COUNT$ kopya ang nailipat sa basurahan.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Binago noong $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Pinakabago"
+  },
+  "multiwardenShowAll": {
+    "message": "Ipakita lahat ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Malapit nang mag-expire"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Magdagdag ng custom field na may pangalang \"Expires\" at isang petsa, gaya ng 2027-01-31, para mapaalalahanan dito 30 araw bago."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Mag-e-expire sa $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Mga lumang password"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Nabago ang bawat password sa nakalipas na 12 buwan."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Mga password na hindi nabago nang higit sa 12 buwan."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Hindi nagbago mula $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

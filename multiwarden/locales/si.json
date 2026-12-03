@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "සක්‍රිය ගිණුම පමණි"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "ෆෝල්ඩර කෙටිමං"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "ලැයිස්තුවට ඉහළින් ෆෝල්ඩර කෙටිමං සහ පිළිවෙළ පෙන්වන්න"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "ඔබේ ෆෝල්ඩර එක ක්ලික් චිප ලෙස, සහ සියලු අයිතම නම හෝ දිනය අනුව පිළිවෙළට සැකසීමට බොත්තමක්."
+  },
+  "multiwardenSortItems": {
+    "message": "අයිතම පිළිවෙළට සකසන්න"
+  },
+  "multiwardenSortName": {
+    "message": "නම"
+  },
+  "multiwardenSortModified": {
+    "message": "මෑතකදී වෙනස් කළ"
+  },
+  "multiwardenSortCreated": {
+    "message": "මෑතකදී එක් කළ"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "මෑතකදී භාවිත කළ"
+  },
+  "multiwardenVaultSection": {
+    "message": "සුරක්ෂිතාගාරය"
+  },
+  "multiwardenTidyButton": {
+    "message": "සුරක්ෂිතාගාරය පිළිවෙළ කරන්න"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම සොයන්න."
+  },
+  "multiwardenTidyTitle": {
+    "message": "සුරක්ෂිතාගාරය පිළිවෙළ කරන්න"
+  },
+  "multiwardenTidyIntro": {
+    "message": "අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "අගුළු හරින ලද සියලු ගිණුම්වල අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම."
+  },
+  "multiwardenDuplicates": {
+    "message": "අනුපිටපත්"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "අනුපිටපත් පිවිසුම් හමු නොවීය."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "එකම වෙබ් අඩවිය සහ පරිශීලක නාමය සඳහා පිවිසුම්. ඒකාබද්ධ කිරීම නවතම පිටපත තබා, අනෙක් පිටපත්වල වෙබ් අඩවි එයට එක් කර, එම ගිණුමේම අනෙක් පිටපත් කුණු බඳුනට ගෙන යයි."
+  },
+  "multiwardenMerge": {
+    "message": "ඒකාබද්ධ කරන්න"
+  },
+  "multiwardenMergeTitle": {
+    "message": "අනුපිටපත් ඒකාබද්ධ කරන්නද?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" සියලු වෙබ් අඩවි සමඟ තබා ගනී. අනෙක් පිටපත් $COUNT$ කුණු බඳුනට යන අතර, දින 30ක් දක්වා ඒවා ප්‍රතිසාධනය කළ හැක.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "ඒකාබද්ධ කළා. පිටපත් $COUNT$ක් කුණු බඳුනට ගෙන ගියා.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ දින වෙනස් කළා",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "නවතම"
+  },
+  "multiwardenShowAll": {
+    "message": "සියල්ල පෙන්වන්න ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "කල් ඉකුත් වෙමින්"
+  },
+  "multiwardenExpiringHint": {
+    "message": "දින 30කට පෙර මෙහි මතක් කිරීමට, \"Expires\" නමින් අභිරුචි ක්ෂේත්‍රයක් 2027-01-31 වැනි දිනයක් සමඟ එක් කරන්න."
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ දින කල් ඉකුත් වේ",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "පැරණි මුරපද"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "පසුගිය මාස 12 තුළ සෑම මුරපදයක්ම වෙනස් කර ඇත."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "මාස 12කට වඩා වෙනස් නොකළ මුරපද."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ සිට නොවෙනස්ව",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

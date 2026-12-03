@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Hanya akun aktif"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Pintasan folder"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Tampilkan pintasan folder dan pengurutan di atas daftar"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Folder Anda sebagai chip sekali klik, dan tombol untuk mengurutkan Semua item berdasarkan nama atau tanggal."
+  },
+  "multiwardenSortItems": {
+    "message": "Urutkan item"
+  },
+  "multiwardenSortName": {
+    "message": "Nama"
+  },
+  "multiwardenSortModified": {
+    "message": "Baru diubah"
+  },
+  "multiwardenSortCreated": {
+    "message": "Baru ditambahkan"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Baru digunakan"
+  },
+  "multiwardenVaultSection": {
+    "message": "Brankas"
+  },
+  "multiwardenTidyButton": {
+    "message": "Rapikan brankas"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Temukan duplikat, kata sandi lama, dan item yang akan kedaluwarsa."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Rapikan brankas"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikat, kata sandi lama, dan item yang akan kedaluwarsa."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikat, kata sandi lama, dan item yang akan kedaluwarsa, di semua akun yang tidak terkunci."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikat"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Tidak ditemukan login duplikat."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Login untuk situs web dan nama pengguna yang sama. Gabungkan menyimpan salinan terbaru, menambahkan situs web dari salinan lain ke dalamnya, dan memindahkan salinan lain di akun yang sama ke tempat sampah."
+  },
+  "multiwardenMerge": {
+    "message": "Gabungkan"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Gabungkan duplikat?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" disimpan, dengan semua situs web. $COUNT$ salinan lainnya dipindahkan ke tempat sampah, dan dapat dipulihkan selama 30 hari.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Digabungkan. $COUNT$ salinan dipindahkan ke tempat sampah.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Diubah $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Terbaru"
+  },
+  "multiwardenShowAll": {
+    "message": "Tampilkan semua ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Akan kedaluwarsa"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Tambahkan bidang khusus bernama \"Expires\" dengan tanggal, seperti 2027-01-31, untuk diingatkan di sini 30 hari sebelumnya."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Kedaluwarsa $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Kata sandi lama"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Semua kata sandi telah diubah dalam 12 bulan terakhir."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Kata sandi yang belum diubah selama lebih dari 12 bulan."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Tidak berubah sejak $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

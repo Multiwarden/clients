@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Iba aktívny účet"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Skratky priečinkov"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Zobraziť skratky priečinkov a zoradenie nad zoznamom"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Vaše priečinky ako čipy na jedno kliknutie a tlačidlo na zoradenie Všetkých položiek podľa názvu alebo dátumu."
+  },
+  "multiwardenSortItems": {
+    "message": "Zoradiť položky"
+  },
+  "multiwardenSortName": {
+    "message": "Názov"
+  },
+  "multiwardenSortModified": {
+    "message": "Nedávno zmenené"
+  },
+  "multiwardenSortCreated": {
+    "message": "Nedávno pridané"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Nedávno použité"
+  },
+  "multiwardenVaultSection": {
+    "message": "Trezor"
+  },
+  "multiwardenTidyButton": {
+    "message": "Upratať trezor"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Nájdite duplikáty, staré heslá a položky, ktorým čoskoro vyprší platnosť."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Upratať trezor"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikáty, staré heslá a položky, ktorým čoskoro vyprší platnosť."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikáty, staré heslá a položky, ktorým čoskoro vyprší platnosť, vo všetkých odomknutých účtoch."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikáty"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Nenašli sa žiadne duplicitné prihlasovacie údaje."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Prihlasovacie údaje pre rovnakú stránku a používateľské meno. Zlúčenie ponechá najnovšiu kópiu, pridá do nej stránky ostatných kópií a ostatné kópie v rovnakom účte presunie do koša."
+  },
+  "multiwardenMerge": {
+    "message": "Zlúčiť"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Zlúčiť duplikáty?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$“ zostane zachovaný so všetkými stránkami. Ostatné kópie ($COUNT$) sa presunú do koša, odkiaľ ich môžete 30 dní obnoviť.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Zlúčené. Kópie presunuté do koša: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Zmenené $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Najnovšia"
+  },
+  "multiwardenShowAll": {
+    "message": "Zobraziť všetko ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Čoskoro vyprší"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Pridajte vlastné pole s názvom „Expires“ a dátumom, napríklad 2027-01-31, a 30 dní vopred vám to tu pripomenieme."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Vyprší $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Staré heslá"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Všetky heslá boli zmenené za posledných 12 mesiacov."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Heslá, ktoré neboli zmenené viac ako 12 mesiacov."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Bez zmeny od $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

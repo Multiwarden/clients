@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Nur das aktive Konto"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Ordnerkürzel"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Ordnerkürzel und Sortierung über der Liste anzeigen"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Deine Ordner als Chips mit einem Klick und eine Schaltfläche, um Alle Einträge nach Name oder Datum zu sortieren."
+  },
+  "multiwardenSortItems": {
+    "message": "Einträge sortieren"
+  },
+  "multiwardenSortName": {
+    "message": "Name"
+  },
+  "multiwardenSortModified": {
+    "message": "Zuletzt geändert"
+  },
+  "multiwardenSortCreated": {
+    "message": "Zuletzt hinzugefügt"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Zuletzt verwendet"
+  },
+  "multiwardenVaultSection": {
+    "message": "Tresor"
+  },
+  "multiwardenTidyButton": {
+    "message": "Tresor aufräumen"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Duplikate, alte Passwörter und bald ablaufende Einträge finden."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Tresor aufräumen"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikate, alte Passwörter und bald ablaufende Einträge."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikate, alte Passwörter und bald ablaufende Einträge in allen entsperrten Konten."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikate"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Keine doppelten Zugangsdaten gefunden."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Zugangsdaten für dieselbe Website und denselben Benutzernamen. Zusammenführen behält die neueste Kopie, fügt ihr die Websites der anderen Kopien hinzu und verschiebt die anderen Kopien im selben Konto in den Papierkorb."
+  },
+  "multiwardenMerge": {
+    "message": "Zusammenführen"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Duplikate zusammenführen?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$\" bleibt mit allen Websites erhalten. $COUNT$ andere Kopien kommen in den Papierkorb, wo du sie 30 Tage lang wiederherstellen kannst.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Zusammengeführt. $COUNT$ Kopien in den Papierkorb verschoben.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Geändert am $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Neueste"
+  },
+  "multiwardenShowAll": {
+    "message": "Alle anzeigen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Läuft bald ab"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Füge ein benutzerdefiniertes Feld namens „Expires\" mit einem Datum wie 2027-01-31 hinzu, um hier 30 Tage vorher erinnert zu werden."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Läuft ab am $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Alte Passwörter"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Jedes Passwort wurde in den letzten 12 Monaten geändert."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Passwörter, die seit mehr als 12 Monaten nicht geändert wurden."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Unverändert seit $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

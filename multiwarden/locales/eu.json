@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Kontu aktiboa soilik"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Karpeta-lasterbideak"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Erakutsi karpeta-lasterbideak eta ordenatzea zerrendaren gainean"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Zure karpetak klik bakarreko txip gisa, eta botoi bat Elementu guztiak izenaren edo dataren arabera ordenatzeko."
+  },
+  "multiwardenSortItems": {
+    "message": "Ordenatu elementuak"
+  },
+  "multiwardenSortName": {
+    "message": "Izena"
+  },
+  "multiwardenSortModified": {
+    "message": "Azkenaldian aldatuak"
+  },
+  "multiwardenSortCreated": {
+    "message": "Azkenaldian gehituak"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Azkenaldian erabiliak"
+  },
+  "multiwardenVaultSection": {
+    "message": "Kutxa gotorra"
+  },
+  "multiwardenTidyButton": {
+    "message": "Txukundu kutxa gotorra"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Aurkitu bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Txukundu kutxa gotorra"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak, desblokeatutako kontu guztietan."
+  },
+  "multiwardenDuplicates": {
+    "message": "Bikoiztuak"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Ez da saio-hasiera bikoizturik aurkitu."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Webgune eta erabiltzaile-izen bereko saio-hasierak. Bateratu aukerak kopia berriena gordetzen du, beste kopien webguneak gehitzen dizkio eta kontu bereko beste kopiak zakarrontzira eramaten ditu."
+  },
+  "multiwardenMerge": {
+    "message": "Bateratu"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Bikoiztuak bateratu?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" gordetzen da, webgune guztiekin. Beste $COUNT$ kopia zakarrontzira doaz, eta 30 egunez leheneratu ditzakezu.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Bateratuta. $COUNT$ kopia zakarrontzira eraman dira.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Aldatua: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Berriena"
+  },
+  "multiwardenShowAll": {
+    "message": "Erakutsi guztiak ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Iraungitzear"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Gehitu \"Expires\" izeneko eremu pertsonalizatua data batekin, adibidez 2027-01-31, hemen 30 egun lehenago gogorarazteko."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Iraungitze-data: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Pasahitz zaharrak"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Pasahitz guztiak azken 12 hilabeteetan aldatu dira."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 hilabete baino gehiagoan aldatu ez diren pasahitzak."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Aldatu gabe $DATE$ geroztik",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

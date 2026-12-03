@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Nëmmen den aktive Kont"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Dossier-Ofkierzungen"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Dossier-Ofkierzungen a Sortéierung iwwer der Lëscht weisen"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Deng Dossiere als Chips mat engem Klick, an e Knäppchen, fir All Elementer no Numm oder Datum ze sortéieren."
+  },
+  "multiwardenSortItems": {
+    "message": "Elementer sortéieren"
+  },
+  "multiwardenSortName": {
+    "message": "Numm"
+  },
+  "multiwardenSortModified": {
+    "message": "Rezent geännert"
+  },
+  "multiwardenSortCreated": {
+    "message": "Rezent derbäigesat"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Rezent benotzt"
+  },
+  "multiwardenVaultSection": {
+    "message": "Tresor"
+  },
+  "multiwardenTidyButton": {
+    "message": "Tresor opraumen"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Duplikater, al Passwierder an Elementer, déi geschwë oflafen, fannen."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Tresor opraumen"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikater, al Passwierder an Elementer, déi geschwë oflafen."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikater, al Passwierder an Elementer, déi geschwë oflafen, an alle entspaarte Konten."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikater"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Keng duebel Login-Donnéeë fonnt."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Login-Donnéeë fir déiselwecht Websäit an dee selwechte Benotzernumm. Zesummeféieren hält déi neist Kopie, setzt d'Websäite vun den anere Kopien derbäi a réckelt déi aner Kopien am selwechte Kont an d'Dreckskëscht."
+  },
+  "multiwardenMerge": {
+    "message": "Zesummeféieren"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Duplikater zesummeféieren?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$\" bleift, mat alle Websäiten. $COUNT$ aner Kopie kommen an d'Dreckskëscht, wou s du se 30 Deeg laang restauréiere kanns.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Zesummegefouert. $COUNT$ Kopien an d'Dreckskëscht geréckelt.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Geännert de(n) $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Neist"
+  },
+  "multiwardenShowAll": {
+    "message": "All weisen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Leeft geschwë of"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Setz e personaliséiert Feld mam Numm „Expires\" an engem Datum, z. B. 2027-01-31, derbäi, fir hei 30 Deeg virdru erënnert ze ginn."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Leeft of de(n) $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Al Passwierder"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "All Passwuert gouf an de leschten 12 Méint geännert."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Passwierder, déi zënter méi wéi 12 Méint net geännert goufen."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Onverännert zënter $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

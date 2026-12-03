@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Solo l'account attivo"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Scorciatoie cartelle"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Mostra scorciatoie cartelle e ordinamento sopra l'elenco"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Le tue cartelle come chip a un clic e un pulsante per ordinare Tutti gli elementi per nome o per data."
+  },
+  "multiwardenSortItems": {
+    "message": "Ordina elementi"
+  },
+  "multiwardenSortName": {
+    "message": "Nome"
+  },
+  "multiwardenSortModified": {
+    "message": "Modificati di recente"
+  },
+  "multiwardenSortCreated": {
+    "message": "Aggiunti di recente"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Usati di recente"
+  },
+  "multiwardenVaultSection": {
+    "message": "Cassaforte"
+  },
+  "multiwardenTidyButton": {
+    "message": "Riordina la cassaforte"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Trova duplicati, password vecchie ed elementi in scadenza."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Riordina la cassaforte"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplicati, password vecchie ed elementi in scadenza."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplicati, password vecchie ed elementi in scadenza, in tutti gli account sbloccati."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplicati"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Nessun login duplicato trovato."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Login per lo stesso sito web e nome utente. Unisci mantiene la copia più recente, le aggiunge i siti web delle altre copie e sposta le altre copie dello stesso account nel cestino."
+  },
+  "multiwardenMerge": {
+    "message": "Unisci"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Unire i duplicati?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" viene mantenuto, con tutti i siti web. $COUNT$ altre copie vanno nel cestino, dove puoi ripristinarle per 30 giorni.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Uniti. $COUNT$ copie spostate nel cestino.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Modificato il $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Più recente"
+  },
+  "multiwardenShowAll": {
+    "message": "Mostra tutto ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "In scadenza"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Aggiungi un campo personalizzato chiamato \"Expires\" con una data, ad esempio 2027-01-31, per ricevere un promemoria qui 30 giorni prima."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Scade il $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Password vecchie"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Ogni password è stata cambiata negli ultimi 12 mesi."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Password che non sono state cambiate da più di 12 mesi."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Invariata dal $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

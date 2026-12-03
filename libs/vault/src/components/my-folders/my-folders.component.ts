@@ -53,15 +53,12 @@ import { I18nPipe } from "@bitwarden/ui-common";
 import { TableRowNameDirective } from "../../directives/table-row-name.directive";
 import { buildFolderRows, FolderTableRow } from "../../models/folder-table-row";
 import { folderCommands } from "../../models/vault-scope";
+import { vaultTableRowHeight } from "../../multiwarden/compact-rows";
 import { MyFolderActionsService } from "../../services/my-folder-actions.service";
 import { isRowActivationClick } from "../../utils/row-activation";
 import { AddEditFolderDialogComponent } from "../add-edit-folder-dialog/add-edit-folder-dialog.component";
 import { openDeleteFolderDialog } from "../delete-folder-dialog/delete-folder-dialog.component";
-import {
-  BULK_BAR_CLEARANCE,
-  VAULT_TABLE_MIN_HEIGHT,
-  VAULT_TABLE_ROW_HEIGHT,
-} from "../vault-table-sizing";
+import { BULK_BAR_CLEARANCE, VAULT_TABLE_MIN_HEIGHT } from "../vault-table-sizing";
 
 import { EmptyFoldersComponent } from "./empty-folders.component";
 
@@ -168,7 +165,8 @@ export class MyFoldersComponent {
 
   protected readonly trackById: TrackByFunction<FolderTableRow> = (_, row) => row.id;
 
-  protected readonly rowHeight = VAULT_TABLE_ROW_HEIGHT;
+  // Multiwarden: shorter rows in compact mode.
+  protected readonly rowHeight = vaultTableRowHeight();
   protected readonly minTableHeight = VAULT_TABLE_MIN_HEIGHT;
 
   protected readonly selected = computed(() => this.tableRef()?.selectionModel()?.selected() ?? []);

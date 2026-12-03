@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Yalnız aktiv hesab"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Qovluq qısayolları"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Qovluq qısayollarını və sıralamanı siyahının üstündə göstər"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Qovluqlarınız bir kliklik düymələr kimi və Bütün elementləri ada və ya tarixə görə sıralamaq üçün bir düymə."
+  },
+  "multiwardenSortItems": {
+    "message": "Elementləri sırala"
+  },
+  "multiwardenSortName": {
+    "message": "Ad"
+  },
+  "multiwardenSortModified": {
+    "message": "Son dəyişdirilənlər"
+  },
+  "multiwardenSortCreated": {
+    "message": "Son əlavə edilənlər"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Son istifadə edilənlər"
+  },
+  "multiwardenVaultSection": {
+    "message": "Anbar"
+  },
+  "multiwardenTidyButton": {
+    "message": "Anbarı səliqəyə sal"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Təkrarları, köhnə parolları və müddəti bitmək üzrə olan elementləri tapın."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Anbarı səliqəyə sal"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Təkrarlar, köhnə parollar və müddəti bitmək üzrə olan elementlər."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Kilidi açılmış bütün hesablarda təkrarlar, köhnə parollar və müddəti bitmək üzrə olan elementlər."
+  },
+  "multiwardenDuplicates": {
+    "message": "Təkrarlar"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Təkrarlanan giriş tapılmadı."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Eyni veb sayt və istifadəçi adı üçün girişlər. Birləşdir ən yeni nüsxəni saxlayır, digər nüsxələrin veb saytlarını ona əlavə edir və eyni hesabdakı digər nüsxələri zibil qutusuna köçürür."
+  },
+  "multiwardenMerge": {
+    "message": "Birləşdir"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Təkrarlar birləşdirilsin?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" bütün veb saytlarla saxlanılır. Digər $COUNT$ nüsxə zibil qutusuna köçürülür, onları 30 gün ərzində bərpa edə bilərsiniz.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Birləşdirildi. $COUNT$ nüsxə zibil qutusuna köçürüldü.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Dəyişdirilib: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Ən yeni"
+  },
+  "multiwardenShowAll": {
+    "message": "Hamısını göstər ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Müddəti bitir"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Burada 30 gün əvvəl xatırladılmaq üçün \"Expires\" adlı fərdi sahəyə 2027-01-31 kimi bir tarix əlavə edin."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Bitmə tarixi: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Köhnə parollar"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Bütün parollar son 12 ayda dəyişdirilib."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 aydan çoxdur dəyişdirilməmiş parollar."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ tarixindən bəri dəyişməyib",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

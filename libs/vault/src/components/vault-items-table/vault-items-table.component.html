@@ -9,7 +9,7 @@
   [loading]="loading()"
   [selection]="selection"
   [trackBy]="trackByCipherId"
-  [virtualRowHeight]="rowHeight"
+  [virtualRowHeight]="rowHeight()"
   [queryParam]="filterNamespace"
   height="fill"
   (selectedChange)="selectedChange.emit($event)"

@@ -1,4 +1,5 @@
 import { NeverDomains } from "../../models/domain/domain-service";
+import { hostnameInDomainList } from "../../multiwarden/domain-patterns";
 import { Utils } from "../../platform/misc/utils";
 import { CardView } from "../../vault/models/view/card.view";
 import {
@@ -350,7 +351,8 @@ export function isUrlInList(url: string = "", urlList: NeverDomains = {}): boole
     }
 
     if (tabHostname) {
-      return urlListKeys.some((blockedHostname) => tabHostname.endsWith(blockedHostname));
+      // Multiwarden: whole-domain and wildcard matching instead of a bare `endsWith`.
+      return hostnameInDomainList(tabHostname, urlList);
     }
   }
 

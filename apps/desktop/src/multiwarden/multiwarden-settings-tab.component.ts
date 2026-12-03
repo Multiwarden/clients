@@ -57,6 +57,10 @@ export class MultiwardenSettingsTabComponent {
     await this.settingsService.update({ hidePremiumNotices: hide });
   }
 
+  protected async setCompactLayout(compact: boolean) {
+    await this.settingsService.update({ compactLayout: compact });
+  }
+
   protected open(url: string) {
     this.platformUtilsService.launchUri(url);
   }

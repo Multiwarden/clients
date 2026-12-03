@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "सक्रिय खाता मात्र"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "फोल्डर सर्टकटहरू"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "सूचीमाथि फोल्डर सर्टकट र क्रमबद्धता देखाउनुहोस्"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "तपाईंका फोल्डरहरू एक क्लिकका चिपका रूपमा, र सबै वस्तुहरू नाम वा मितिअनुसार क्रमबद्ध गर्ने बटन।"
+  },
+  "multiwardenSortItems": {
+    "message": "वस्तुहरू क्रमबद्ध गर्नुहोस्"
+  },
+  "multiwardenSortName": {
+    "message": "नाम"
+  },
+  "multiwardenSortModified": {
+    "message": "हालै परिवर्तन गरिएका"
+  },
+  "multiwardenSortCreated": {
+    "message": "हालै थपिएका"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "हालै प्रयोग गरिएका"
+  },
+  "multiwardenVaultSection": {
+    "message": "भल्ट"
+  },
+  "multiwardenTidyButton": {
+    "message": "भल्ट मिलाउनुहोस्"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू खोज्नुहोस्।"
+  },
+  "multiwardenTidyTitle": {
+    "message": "भल्ट मिलाउनुहोस्"
+  },
+  "multiwardenTidyIntro": {
+    "message": "दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू।"
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "अनलक गरिएका सबै खाताहरूमा दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू।"
+  },
+  "multiwardenDuplicates": {
+    "message": "दोहोरिएका"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "कुनै दोहोरिएको लगइन भेटिएन।"
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "एउटै वेबसाइट र प्रयोगकर्ता नामका लगइनहरू। मर्ज गर्दा सबैभन्दा नयाँ प्रति राखिन्छ, अरू प्रतिका वेबसाइटहरू त्यसमा थपिन्छन् र एउटै खाताका अरू प्रतिहरू रद्दीटोकरीमा सारिन्छन्।"
+  },
+  "multiwardenMerge": {
+    "message": "मर्ज गर्नुहोस्"
+  },
+  "multiwardenMergeTitle": {
+    "message": "दोहोरिएकाहरू मर्ज गर्ने?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" सबै वेबसाइटसहित राखिन्छ। अरू $COUNT$ प्रति रद्दीटोकरीमा जान्छन्, जहाँबाट तपाईं तिनलाई 30 दिनसम्म पुनर्स्थापना गर्न सक्नुहुन्छ।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "मर्ज भयो। $COUNT$ प्रति रद्दीटोकरीमा सारियो।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ मा परिवर्तन गरियो",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "सबैभन्दा नयाँ"
+  },
+  "multiwardenShowAll": {
+    "message": "सबै देखाउनुहोस् ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "म्याद सकिँदै"
+  },
+  "multiwardenExpiringHint": {
+    "message": "\"Expires\" नामको अनुकूल फिल्ड मितिसहित थप्नुहोस्, जस्तै 2027-01-31, ताकि 30 दिनअघि यहाँ सम्झाइयोस्।"
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ मा म्याद सकिन्छ",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "पुराना पासवर्ड"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "हरेक पासवर्ड पछिल्लो 12 महिनामा परिवर्तन भएको छ।"
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 महिनाभन्दा बढी समयदेखि परिवर्तन नभएका पासवर्डहरू।"
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ देखि अपरिवर्तित",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

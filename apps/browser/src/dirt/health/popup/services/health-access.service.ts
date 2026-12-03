@@ -14,6 +14,8 @@ import { UserId } from "@bitwarden/common/types/guid";
 import { BottomNavigationButton, ToastService } from "@bitwarden/components";
 import { BROWSER_HEALTH_DISK, StateProvider, UserKeyDefinition } from "@bitwarden/state";
 
+import { multiwardenHealth } from "../../../../multiwarden/health-for-everyone";
+
 /**
  * Service responsible for determining access to the browser extension Health report feature.
  */
@@ -33,6 +35,10 @@ export class HealthAccessService {
    * @returns An observable that emits true if the User has access to the Health report feature, false otherwise.
    */
   healthEnabled$(userId: UserId): Observable<boolean> {
+    // Multiwarden: the Health tab is shown to every account.
+    if (multiwardenHealth.forEveryone) {
+      return of(true);
+    }
     return combineLatest([
       this.configService.getFeatureFlag$(FeatureFlag.BrowserExtensionHealthReport),
       of(userId).pipe(
@@ -187,6 +193,12 @@ export const canAccessHealthDetail: CanActivateFn = () => {
     switchMap((user) =>
       user?.id ? billingAccountProfileStateService.hasPremiumFromAnySource$(user.id) : of(false),
     ),
-    map((hasPremium) => hasPremium || router.createUrlTree([HEALTH_OVERVIEW_ROUTE])),
+    // Multiwarden: the risk-category details are open to every account.
+    map(
+      (hasPremium) =>
+        multiwardenHealth.forEveryone ||
+        hasPremium ||
+        router.createUrlTree([HEALTH_OVERVIEW_ROUTE]),
+    ),
   );
 };

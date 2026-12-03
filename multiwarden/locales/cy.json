@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Y cyfrif gweithredol yn unig"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Llwybrau byr ffolderi"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Dangos llwybrau byr ffolderi a threfnu uwchben y rhestr"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Eich ffolderi fel sglodion un clic, a botwm i drefnu Pob eitem yn ôl enw neu ddyddiad."
+  },
+  "multiwardenSortItems": {
+    "message": "Trefnu eitemau"
+  },
+  "multiwardenSortName": {
+    "message": "Enw"
+  },
+  "multiwardenSortModified": {
+    "message": "Newidiwyd yn ddiweddar"
+  },
+  "multiwardenSortCreated": {
+    "message": "Ychwanegwyd yn ddiweddar"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Defnyddiwyd yn ddiweddar"
+  },
+  "multiwardenVaultSection": {
+    "message": "Cell"
+  },
+  "multiwardenTidyButton": {
+    "message": "Tacluso'r gell"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Dod o hyd i ddyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Tacluso'r gell"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Dyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Dyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben, ar draws pob cyfrif sydd wedi'i ddatgloi."
+  },
+  "multiwardenDuplicates": {
+    "message": "Dyblygion"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Heb ddod o hyd i fewngofnodion dyblyg."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Mewngofnodion ar gyfer yr un wefan a'r un enw defnyddiwr. Mae Uno yn cadw'r copi mwyaf newydd, yn ychwanegu gwefannau'r copïau eraill ato ac yn symud y copïau eraill yn yr un cyfrif i'r sbwriel."
+  },
+  "multiwardenMerge": {
+    "message": "Uno"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Uno dyblygion?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "Mae \"$NAME$\" yn cael ei gadw, gyda phob gwefan. Mae $COUNT$ copi arall yn mynd i'r sbwriel, lle gallwch eu hadfer am 30 diwrnod.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Wedi uno. Symudwyd $COUNT$ copi i'r sbwriel.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Newidiwyd $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Mwyaf newydd"
+  },
+  "multiwardenShowAll": {
+    "message": "Dangos y cyfan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Yn dod i ben"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Ychwanegwch faes personol o'r enw \"Expires\" gyda dyddiad, fel 2027-01-31, i gael eich atgoffa yma 30 diwrnod ymlaen llaw."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Yn dod i ben $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Hen gyfrineiriau"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Mae pob cyfrinair wedi newid yn ystod y 12 mis diwethaf."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Cyfrineiriau sydd heb newid ers dros 12 mis."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Heb newid ers $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

@@ -58,7 +58,39 @@
         }}</bit-label>
         <bit-hint>{{ "multiwardenHidePremiumNoticesHint" | i18n }}</bit-hint>
       </bit-form-control>
+      <bit-form-control disableMargin class="tw-mt-4">
+        <input
+          bitCheckbox
+          id="multiwarden-settings_input_folder-shortcuts"
+          type="checkbox"
+          [checked]="settings().folderShortcuts"
+          (change)="toggle('folderShortcuts', $event)"
+        />
+        <bit-label for="multiwarden-settings_input_folder-shortcuts">{{
+          "multiwardenFolderShortcutsSetting" | i18n
+        }}</bit-label>
+        <bit-hint>{{ "multiwardenFolderShortcutsHint" | i18n }}</bit-hint>
+      </bit-form-control>
     </bit-card>
+  </bit-section>
+
+  <bit-section>
+    <bit-section-header>
+      <h2 bitTypography="h6">{{ "multiwardenVaultSection" | i18n }}</h2>
+    </bit-section-header>
+    <bit-item>
+      <a
+        bit-item-content
+        id="multiwarden-settings_link_tidy"
+        routerLink="/multiwarden-tidy"
+        data-testid="multiwarden-tidy-link"
+      >
+        <bit-icon slot="start" name="bwi-wrench" aria-hidden="true"></bit-icon>
+        {{ "multiwardenTidyButton" | i18n }}
+        <span slot="secondary" class="tw-text-muted">{{ "multiwardenTidyButtonHint" | i18n }}</span>
+        <bit-icon slot="end" name="bwi-angle-right" aria-hidden="true"></bit-icon>
+      </a>
+    </bit-item>
   </bit-section>
 
   <bit-section>

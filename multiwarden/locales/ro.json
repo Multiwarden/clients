@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Doar contul activ"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Comenzi rapide pentru foldere"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Afișează comenzi rapide pentru foldere și sortarea deasupra listei"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Folderele tale ca butoane cu un singur clic și un buton pentru a sorta Toate elementele după nume sau după dată."
+  },
+  "multiwardenSortItems": {
+    "message": "Sortează elementele"
+  },
+  "multiwardenSortName": {
+    "message": "Nume"
+  },
+  "multiwardenSortModified": {
+    "message": "Modificate recent"
+  },
+  "multiwardenSortCreated": {
+    "message": "Adăugate recent"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Folosite recent"
+  },
+  "multiwardenVaultSection": {
+    "message": "Seif"
+  },
+  "multiwardenTidyButton": {
+    "message": "Pune ordine în seif"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Găsește duplicate, parole vechi și elemente care expiră în curând."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Pune ordine în seif"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplicate, parole vechi și elemente care expiră în curând."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplicate, parole vechi și elemente care expiră în curând, în toate conturile deblocate."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplicate"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Nu s-au găsit autentificări duplicate."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Autentificări pentru același site și același nume de utilizator. Combinarea păstrează cea mai nouă copie, îi adaugă site-urile celorlalte copii și mută celelalte copii din același cont în coșul de gunoi."
+  },
+  "multiwardenMerge": {
+    "message": "Combină"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Combini duplicatele?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$” este păstrat, cu toate site-urile. Celelalte copii ($COUNT$) ajung în coșul de gunoi, de unde le poți restaura timp de 30 de zile.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Combinat. Copii mutate în coșul de gunoi: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Modificat pe $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Cel mai nou"
+  },
+  "multiwardenShowAll": {
+    "message": "Afișează tot ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Expiră curând"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Adaugă un câmp personalizat numit „Expires” cu o dată, de exemplu 2027-01-31, pentru a primi aici un memento cu 30 de zile înainte."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Expiră pe $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Parole vechi"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Toate parolele au fost schimbate în ultimele 12 luni."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Parole care nu au fost schimbate de peste 12 luni."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Neschimbată din $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

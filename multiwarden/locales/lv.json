@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Tikai aktīvo kontu"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Mapju saīsnes"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Rādīt mapju saīsnes un kārtošanu virs saraksta"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Jūsu mapes kā viena klikšķa pogas un poga, ar ko kārtot Visus vienumus pēc nosaukuma vai datuma."
+  },
+  "multiwardenSortItems": {
+    "message": "Kārtot vienumus"
+  },
+  "multiwardenSortName": {
+    "message": "Nosaukums"
+  },
+  "multiwardenSortModified": {
+    "message": "Nesen mainītie"
+  },
+  "multiwardenSortCreated": {
+    "message": "Nesen pievienotie"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Nesen izmantotie"
+  },
+  "multiwardenVaultSection": {
+    "message": "Glabātava"
+  },
+  "multiwardenTidyButton": {
+    "message": "Sakārtot glabātavu"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Atrodiet dublikātus, vecas paroles un vienumus, kuru derīgums drīz beigsies."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Sakārtot glabātavu"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Dublikāti, vecas paroles un vienumi, kuru derīgums drīz beigsies."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Dublikāti, vecas paroles un vienumi, kuru derīgums drīz beigsies, visos atslēgtajos kontos."
+  },
+  "multiwardenDuplicates": {
+    "message": "Dublikāti"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Netika atrasti dublēti pieteikšanās vienumi."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Pieteikšanās vienumi tai pašai vietnei un lietotājvārdam. Apvienošana saglabā jaunāko kopiju, pievieno tai pārējo kopiju vietnes un pārvieto pārējās tā paša konta kopijas uz atkritni."
+  },
+  "multiwardenMerge": {
+    "message": "Apvienot"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Apvienot dublikātus?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "“$NAME$” tiek saglabāts ar visām vietnēm. Pārējās kopijas ($COUNT$) tiek pārvietotas uz atkritni, kur tās var atjaunot 30 dienas.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Apvienots. Uz atkritni pārvietotas kopijas: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Mainīts $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Jaunākā"
+  },
+  "multiwardenShowAll": {
+    "message": "Rādīt visus ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Drīz beigsies"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Pievienojiet pielāgotu lauku ar nosaukumu “Expires” un datumu, piemēram, 2027-01-31, lai šeit saņemtu atgādinājumu 30 dienas iepriekš."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Beidzas $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Vecas paroles"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Visas paroles ir mainītas pēdējo 12 mēnešu laikā."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Paroles, kas nav mainītas vairāk nekā 12 mēnešus."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Nemainīts kopš $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

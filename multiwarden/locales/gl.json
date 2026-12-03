@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Só a conta activa"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Atallos de cartafoles"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Amosar atallos de cartafoles e ordenación enriba da lista"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Os teus cartafoles como chips dun clic e un botón para ordenar Todos os elementos por nome ou por data."
+  },
+  "multiwardenSortItems": {
+    "message": "Ordenar elementos"
+  },
+  "multiwardenSortName": {
+    "message": "Nome"
+  },
+  "multiwardenSortModified": {
+    "message": "Modificados recentemente"
+  },
+  "multiwardenSortCreated": {
+    "message": "Engadidos recentemente"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Usados recentemente"
+  },
+  "multiwardenVaultSection": {
+    "message": "Caixa forte"
+  },
+  "multiwardenTidyButton": {
+    "message": "Ordenar a caixa forte"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Atopa duplicados, contrasinais antigos e elementos a piques de caducar."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Ordenar a caixa forte"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplicados, contrasinais antigos e elementos a piques de caducar."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplicados, contrasinais antigos e elementos a piques de caducar, en todas as contas desbloqueadas."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplicados"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Non se atoparon inicios de sesión duplicados."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Inicios de sesión para o mesmo sitio web e nome de usuario. Combinar conserva a copia máis recente, engádelle os sitios web das outras copias e move as outras copias da mesma conta ao lixo."
+  },
+  "multiwardenMerge": {
+    "message": "Combinar"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Combinar duplicados?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "Consérvase «$NAME$», con todos os sitios web. $COUNT$ copias máis van ao lixo, onde podes restauralas durante 30 días.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Combinado. $COUNT$ copias movidas ao lixo.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Modificado o $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Máis recente"
+  },
+  "multiwardenShowAll": {
+    "message": "Amosar todo ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "A piques de caducar"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Engade un campo personalizado chamado «Expires» cunha data, como 2027-01-31, para recibir un aviso aquí 30 días antes."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Caduca o $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Contrasinais antigos"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Todos os contrasinais cambiaron nos últimos 12 meses."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Contrasinais que non cambiaron en máis de 12 meses."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Sen cambios desde o $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Только активный аккаунт"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Ярлыки папок"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Показывать ярлыки папок и сортировку над списком"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Ваши папки в виде кнопок в один клик и кнопка для сортировки раздела «Все элементы» по имени или дате."
+  },
+  "multiwardenSortItems": {
+    "message": "Сортировка элементов"
+  },
+  "multiwardenSortName": {
+    "message": "Название"
+  },
+  "multiwardenSortModified": {
+    "message": "Недавно изменённые"
+  },
+  "multiwardenSortCreated": {
+    "message": "Недавно добавленные"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Недавно использованные"
+  },
+  "multiwardenVaultSection": {
+    "message": "Хранилище"
+  },
+  "multiwardenTidyButton": {
+    "message": "Навести порядок в хранилище"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Найдите дубликаты, старые пароли и элементы, срок действия которых скоро истекает."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Навести порядок в хранилище"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Дубликаты, старые пароли и элементы, срок действия которых скоро истекает."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Дубликаты, старые пароли и элементы, срок действия которых скоро истекает, во всех разблокированных аккаунтах."
+  },
+  "multiwardenDuplicates": {
+    "message": "Дубликаты"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Повторяющиеся логины не найдены."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Логины для одного и того же сайта и имени пользователя. Объединение сохраняет самую новую копию, добавляет к ней сайты из других копий и перемещает остальные копии в том же аккаунте в корзину."
+  },
+  "multiwardenMerge": {
+    "message": "Объединить"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Объединить дубликаты?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "«$NAME$» сохраняется со всеми сайтами. Остальные копии ($COUNT$) переместятся в корзину, где их можно восстановить в течение 30 дней.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Объединено. Копий перемещено в корзину: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Изменено $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Новейший"
+  },
+  "multiwardenShowAll": {
+    "message": "Показать все ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Скоро истекает"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Добавьте пользовательское поле с именем «Expires» и датой, например 2027-01-31, чтобы получить здесь напоминание за 30 дней."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Истекает $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Старые пароли"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Все пароли были изменены за последние 12 месяцев."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Пароли, которые не менялись более 12 месяцев."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Без изменений с $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

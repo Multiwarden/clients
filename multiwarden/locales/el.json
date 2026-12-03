@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Μόνο τον ενεργό λογαριασμό"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Συντομεύσεις φακέλων"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Εμφάνιση συντομεύσεων φακέλων και ταξινόμησης πάνω από τη λίστα"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Οι φάκελοί σας ως κουμπιά με ένα κλικ και ένα κουμπί για ταξινόμηση όλων των στοιχείων κατά όνομα ή ημερομηνία."
+  },
+  "multiwardenSortItems": {
+    "message": "Ταξινόμηση στοιχείων"
+  },
+  "multiwardenSortName": {
+    "message": "Όνομα"
+  },
+  "multiwardenSortModified": {
+    "message": "Τροποποιήθηκαν πρόσφατα"
+  },
+  "multiwardenSortCreated": {
+    "message": "Προστέθηκαν πρόσφατα"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Χρησιμοποιήθηκαν πρόσφατα"
+  },
+  "multiwardenVaultSection": {
+    "message": "Θυρίδα"
+  },
+  "multiwardenTidyButton": {
+    "message": "Τακτοποίηση θυρίδας"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Βρείτε διπλότυπα, παλιούς κωδικούς και στοιχεία που λήγουν σύντομα."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Τακτοποίηση θυρίδας"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Διπλότυπα, παλιοί κωδικοί και στοιχεία που λήγουν σύντομα."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Διπλότυπα, παλιοί κωδικοί και στοιχεία που λήγουν σύντομα, σε όλους τους ξεκλείδωτους λογαριασμούς."
+  },
+  "multiwardenDuplicates": {
+    "message": "Διπλότυπα"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Δεν βρέθηκαν διπλότυπες συνδέσεις."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Συνδέσεις για τον ίδιο ιστότοπο και το ίδιο όνομα χρήστη. Η συγχώνευση κρατά το νεότερο αντίγραφο, του προσθέτει τους ιστότοπους των άλλων αντιγράφων και μεταφέρει τα άλλα αντίγραφα του ίδιου λογαριασμού στον κάδο."
+  },
+  "multiwardenMerge": {
+    "message": "Συγχώνευση"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Συγχώνευση διπλοτύπων;"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "Το «$NAME$» διατηρείται, με όλους τους ιστότοπους. Άλλα $COUNT$ αντίγραφα πηγαίνουν στον κάδο, όπου μπορείτε να τα επαναφέρετε για 30 ημέρες.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Συγχωνεύτηκαν. $COUNT$ αντίγραφα μεταφέρθηκαν στον κάδο.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Αλλαγή $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Νεότερο"
+  },
+  "multiwardenShowAll": {
+    "message": "Εμφάνιση όλων ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Λήγουν σύντομα"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Προσθέστε ένα προσαρμοσμένο πεδίο με όνομα «Expires» και μια ημερομηνία, π.χ. 2027-01-31, για να λάβετε υπενθύμιση εδώ 30 ημέρες πριν."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Λήγει $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Παλιοί κωδικοί"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Όλοι οι κωδικοί άλλαξαν τους τελευταίους 12 μήνες."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Κωδικοί που δεν έχουν αλλάξει για περισσότερους από 12 μήνες."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Χωρίς αλλαγή από $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

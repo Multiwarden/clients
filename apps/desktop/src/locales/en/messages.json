@@ -7917,5 +7917,11 @@
   },
   "multiwardenAboutDesktop": {
     "message": "Multiwarden is an unofficial, open-source fork of the Bitwarden desktop app. It is not affiliated with Bitwarden, Inc."
+  },
+  "multiwardenCompactLayout": {
+    "message": "Compact layout"
+  },
+  "multiwardenCompactLayoutHint": {
+    "message": "Shorter rows and less spacing, so more items fit on screen."
   }
 }

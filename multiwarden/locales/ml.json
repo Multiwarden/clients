@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "സജീവ അക്കൗണ്ട് മാത്രം"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "ഫോൾഡർ കുറുക്കുവഴികൾ"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "ലിസ്റ്റിന് മുകളിൽ ഫോൾഡർ കുറുക്കുവഴികളും ക്രമീകരണവും കാണിക്കുക"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "നിങ്ങളുടെ ഫോൾഡറുകൾ ഒറ്റ ക്ലിക്ക് ചിപ്പുകളായി, കൂടാതെ എല്ലാ ഇനങ്ങളും പേര് അല്ലെങ്കിൽ തീയതി പ്രകാരം ക്രമീകരിക്കാനുള്ള ബട്ടൺ."
+  },
+  "multiwardenSortItems": {
+    "message": "ഇനങ്ങൾ ക്രമീകരിക്കുക"
+  },
+  "multiwardenSortName": {
+    "message": "പേര്"
+  },
+  "multiwardenSortModified": {
+    "message": "അടുത്തിടെ മാറ്റിയവ"
+  },
+  "multiwardenSortCreated": {
+    "message": "അടുത്തിടെ ചേർത്തവ"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "അടുത്തിടെ ഉപയോഗിച്ചവ"
+  },
+  "multiwardenVaultSection": {
+    "message": "വോൾട്ട്"
+  },
+  "multiwardenTidyButton": {
+    "message": "വോൾട്ട് വൃത്തിയാക്കുക"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "തനിപ്പകർപ്പുകൾ, പഴയ പാസ്‌വേഡുകൾ, ഉടൻ കാലഹരണപ്പെടുന്ന ഇനങ്ങൾ എന്നിവ കണ്ടെത്തുക."
+  },
+  "multiwardenTidyTitle": {
+    "message": "വോൾട്ട് വൃത്തിയാക്കുക"
+  },
+  "multiwardenTidyIntro": {
+    "message": "തനിപ്പകർപ്പുകൾ, പഴയ പാസ്‌വേഡുകൾ, ഉടൻ കാലഹരണപ്പെടുന്ന ഇനങ്ങൾ."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "അൺലോക്ക് ചെയ്ത എല്ലാ അക്കൗണ്ടുകളിലെയും തനിപ്പകർപ്പുകൾ, പഴയ പാസ്‌വേഡുകൾ, ഉടൻ കാലഹരണപ്പെടുന്ന ഇനങ്ങൾ."
+  },
+  "multiwardenDuplicates": {
+    "message": "തനിപ്പകർപ്പുകൾ"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "തനിപ്പകർപ്പ് ലോഗിനുകളൊന്നും കണ്ടെത്തിയില്ല."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "ഒരേ വെബ്‌സൈറ്റിനും ഉപയോക്തൃനാമത്തിനുമുള്ള ലോഗിനുകൾ. ലയിപ്പിക്കൽ ഏറ്റവും പുതിയ പകർപ്പ് നിലനിർത്തി, മറ്റ് പകർപ്പുകളുടെ വെബ്‌സൈറ്റുകൾ അതിൽ ചേർത്ത്, അതേ അക്കൗണ്ടിലെ മറ്റ് പകർപ്പുകൾ ട്രാഷിലേക്ക് നീക്കുന്നു."
+  },
+  "multiwardenMerge": {
+    "message": "ലയിപ്പിക്കുക"
+  },
+  "multiwardenMergeTitle": {
+    "message": "തനിപ്പകർപ്പുകൾ ലയിപ്പിക്കണോ?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" എല്ലാ വെബ്‌സൈറ്റുകളോടും കൂടി നിലനിർത്തും. മറ്റ് $COUNT$ പകർപ്പുകൾ ട്രാഷിലേക്ക് പോകും, അവിടെ നിന്ന് 30 ദിവസം വരെ പുനഃസ്ഥാപിക്കാം.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "ലയിപ്പിച്ചു. $COUNT$ പകർപ്പുകൾ ട്രാഷിലേക്ക് നീക്കി.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ ന് മാറ്റി",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "ഏറ്റവും പുതിയത്"
+  },
+  "multiwardenShowAll": {
+    "message": "എല്ലാം കാണിക്കുക ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "കാലഹരണപ്പെടുന്നു"
+  },
+  "multiwardenExpiringHint": {
+    "message": "30 ദിവസം മുമ്പ് ഇവിടെ ഓർമ്മപ്പെടുത്താൻ, \"Expires\" എന്ന പേരിൽ ഒരു ഇഷ്‌ടാനുസൃത ഫീൽഡ് 2027-01-31 പോലുള്ള തീയതിയോടെ ചേർക്കുക."
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ ന് കാലഹരണപ്പെടും",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "പഴയ പാസ്‌വേഡുകൾ"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "കഴിഞ്ഞ 12 മാസത്തിനുള്ളിൽ എല്ലാ പാസ്‌വേഡുകളും മാറ്റിയിട്ടുണ്ട്."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 മാസത്തിലേറെയായി മാറ്റാത്ത പാസ്‌വേഡുകൾ."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ മുതൽ മാറ്റമില്ല",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

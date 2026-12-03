@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Només el compte actiu"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Dreceres de carpetes"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Mostra les dreceres de carpetes i l'ordenació a sobre de la llista"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Les teves carpetes com a xips d'un clic i un botó per ordenar Tots els elements per nom o per data."
+  },
+  "multiwardenSortItems": {
+    "message": "Ordena els elements"
+  },
+  "multiwardenSortName": {
+    "message": "Nom"
+  },
+  "multiwardenSortModified": {
+    "message": "Modificats recentment"
+  },
+  "multiwardenSortCreated": {
+    "message": "Afegits recentment"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Utilitzats recentment"
+  },
+  "multiwardenVaultSection": {
+    "message": "Caixa forta"
+  },
+  "multiwardenTidyButton": {
+    "message": "Endreça la caixa forta"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Troba duplicats, contrasenyes antigues i elements a punt de caducar."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Endreça la caixa forta"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplicats, contrasenyes antigues i elements a punt de caducar."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplicats, contrasenyes antigues i elements a punt de caducar, a tots els comptes desbloquejats."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplicats"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "No s'han trobat inicis de sessió duplicats."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Inicis de sessió per al mateix lloc web i nom d'usuari. Fusiona conserva la còpia més nova, hi afegeix els llocs web de les altres còpies i mou les altres còpies del mateix compte a la paperera."
+  },
+  "multiwardenMerge": {
+    "message": "Fusiona"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Voleu fusionar els duplicats?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "Es conserva «$NAME$», amb tots els llocs web. $COUNT$ còpies més van a la paperera, on les pots restaurar durant 30 dies.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Fusionat. $COUNT$ còpies s'han mogut a la paperera.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Modificat el $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Més recent"
+  },
+  "multiwardenShowAll": {
+    "message": "Mostra-ho tot ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "A punt de caducar"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Afegeix un camp personalitzat anomenat «Expires» amb una data, com ara 2027-01-31, per rebre un avís aquí 30 dies abans."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Caduca el $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Contrasenyes antigues"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Totes les contrasenyes s'han canviat en els últims 12 mesos."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Contrasenyes que no s'han canviat en més de 12 mesos."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Sense canvis des del $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

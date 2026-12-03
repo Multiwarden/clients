@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Uniquement le compte actif"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Raccourcis de dossiers"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Afficher les raccourcis de dossiers et le tri au-dessus de la liste"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Vos dossiers sous forme de puces en un clic, et un bouton pour trier Tous les éléments par nom ou par date."
+  },
+  "multiwardenSortItems": {
+    "message": "Trier les éléments"
+  },
+  "multiwardenSortName": {
+    "message": "Nom"
+  },
+  "multiwardenSortModified": {
+    "message": "Modifiés récemment"
+  },
+  "multiwardenSortCreated": {
+    "message": "Ajoutés récemment"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Utilisés récemment"
+  },
+  "multiwardenVaultSection": {
+    "message": "Coffre"
+  },
+  "multiwardenTidyButton": {
+    "message": "Ranger le coffre"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Trouver les doublons, les anciens mots de passe et les éléments sur le point d'expirer."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Ranger le coffre"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Doublons, anciens mots de passe et éléments sur le point d'expirer."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Doublons, anciens mots de passe et éléments sur le point d'expirer, dans tous les comptes déverrouillés."
+  },
+  "multiwardenDuplicates": {
+    "message": "Doublons"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Aucun identifiant en double trouvé."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Identifiants pour le même site web et le même nom d'utilisateur. Fusionner conserve la copie la plus récente, y ajoute les sites web des autres copies et met les autres copies du même compte à la corbeille."
+  },
+  "multiwardenMerge": {
+    "message": "Fusionner"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Fusionner les doublons ?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "« $NAME$ » est conservé, avec tous les sites web. $COUNT$ autres copies vont à la corbeille, où vous pouvez les restaurer pendant 30 jours.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Fusionné. $COUNT$ copies mises à la corbeille.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Modifié le $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Le plus récent"
+  },
+  "multiwardenShowAll": {
+    "message": "Tout afficher ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Expire bientôt"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Ajoutez un champ personnalisé nommé « Expires » avec une date, par exemple 2027-01-31, pour recevoir un rappel ici 30 jours avant."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Expire le $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Anciens mots de passe"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Tous les mots de passe ont été modifiés au cours des 12 derniers mois."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Mots de passe qui n'ont pas été modifiés depuis plus de 12 mois."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Inchangé depuis le $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

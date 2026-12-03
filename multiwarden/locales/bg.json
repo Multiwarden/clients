@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Само активният акаунт"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Преки пътища към папки"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Показване на преки пътища към папки и сортиране над списъка"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Вашите папки като чипове с едно щракване и бутон за сортиране на Всички елементи по име или дата."
+  },
+  "multiwardenSortItems": {
+    "message": "Сортиране на елементи"
+  },
+  "multiwardenSortName": {
+    "message": "Име"
+  },
+  "multiwardenSortModified": {
+    "message": "Наскоро променени"
+  },
+  "multiwardenSortCreated": {
+    "message": "Наскоро добавени"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Наскоро използвани"
+  },
+  "multiwardenVaultSection": {
+    "message": "Трезор"
+  },
+  "multiwardenTidyButton": {
+    "message": "Подреждане на трезора"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Намерете дубликати, стари пароли и елементи, които скоро изтичат."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Подреждане на трезора"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Дубликати, стари пароли и елементи, които скоро изтичат."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Дубликати, стари пароли и елементи, които скоро изтичат, във всички отключени акаунти."
+  },
+  "multiwardenDuplicates": {
+    "message": "Дубликати"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Не са намерени дублирани данни за вход."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Данни за вход за един и същ уебсайт и потребителско име. Обединяването запазва най-новото копие, добавя към него уебсайтовете на другите копия и премества другите копия в същия акаунт в кошчето."
+  },
+  "multiwardenMerge": {
+    "message": "Обединяване"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Обединяване на дубликатите?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$“ се запазва с всички уебсайтове. Другите копия ($COUNT$) отиват в кошчето, откъдето можете да ги възстановите в рамките на 30 дни.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Обединено. Копия, преместени в кошчето: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Променено на $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Най-ново"
+  },
+  "multiwardenShowAll": {
+    "message": "Показване на всички ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Изтичащи"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Добавете персонализирано поле с име „Expires“ и дата, например 2027-01-31, за да получите напомняне тук 30 дни по-рано."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Изтича на $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Стари пароли"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Всички пароли са сменени през последните 12 месеца."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Пароли, които не са сменяни повече от 12 месеца."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Без промяна от $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

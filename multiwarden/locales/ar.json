@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "الحساب النشط فقط"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "اختصارات المجلدات"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "إظهار اختصارات المجلدات والفرز فوق القائمة"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "مجلداتك كشرائح بنقرة واحدة، وزر لفرز كل العناصر حسب الاسم أو التاريخ."
+  },
+  "multiwardenSortItems": {
+    "message": "فرز العناصر"
+  },
+  "multiwardenSortName": {
+    "message": "الاسم"
+  },
+  "multiwardenSortModified": {
+    "message": "المعدّلة مؤخرًا"
+  },
+  "multiwardenSortCreated": {
+    "message": "المضافة مؤخرًا"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "المستخدمة مؤخرًا"
+  },
+  "multiwardenVaultSection": {
+    "message": "الخزنة"
+  },
+  "multiwardenTidyButton": {
+    "message": "ترتيب الخزنة"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "ابحث عن العناصر المكررة وكلمات المرور القديمة والعناصر التي توشك على الانتهاء."
+  },
+  "multiwardenTidyTitle": {
+    "message": "ترتيب الخزنة"
+  },
+  "multiwardenTidyIntro": {
+    "message": "العناصر المكررة وكلمات المرور القديمة والعناصر التي توشك على الانتهاء."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "العناصر المكررة وكلمات المرور القديمة والعناصر التي توشك على الانتهاء، في كل الحسابات غير المقفلة."
+  },
+  "multiwardenDuplicates": {
+    "message": "المكررات"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "لم يتم العثور على تسجيلات دخول مكررة."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "تسجيلات دخول للموقع نفسه واسم المستخدم نفسه. يحتفظ الدمج بأحدث نسخة، ويضيف إليها مواقع النسخ الأخرى، وينقل النسخ الأخرى في الحساب نفسه إلى سلة المهملات."
+  },
+  "multiwardenMerge": {
+    "message": "دمج"
+  },
+  "multiwardenMergeTitle": {
+    "message": "هل تريد دمج المكررات؟"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "يتم الاحتفاظ بـ \"$NAME$\" مع كل المواقع. تنتقل النسخ الأخرى ($COUNT$) إلى سلة المهملات، حيث يمكنك استعادتها لمدة 30 يومًا.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "تم الدمج. عدد النسخ المنقولة إلى سلة المهملات: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "تم التغيير في $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "الأحدث"
+  },
+  "multiwardenShowAll": {
+    "message": "عرض الكل ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "توشك على الانتهاء"
+  },
+  "multiwardenExpiringHint": {
+    "message": "أضف حقلًا مخصصًا باسم \"Expires\" مع تاريخ، مثل 2027-01-31، لتلقي تذكير هنا قبل 30 يومًا."
+  },
+  "multiwardenExpiresOn": {
+    "message": "تنتهي في $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "كلمات مرور قديمة"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "تم تغيير كل كلمات المرور خلال آخر 12 شهرًا."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "كلمات مرور لم تتغير منذ أكثر من 12 شهرًا."
+  },
+  "multiwardenPasswordSince": {
+    "message": "دون تغيير منذ $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

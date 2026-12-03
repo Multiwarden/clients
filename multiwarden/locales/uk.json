@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Лише активний обліковий запис"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Ярлики папок"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Показувати ярлики папок і сортування над списком"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Ваші папки у вигляді кнопок в один клік і кнопка для сортування розділу «Усі записи» за назвою або датою."
+  },
+  "multiwardenSortItems": {
+    "message": "Сортування записів"
+  },
+  "multiwardenSortName": {
+    "message": "Назва"
+  },
+  "multiwardenSortModified": {
+    "message": "Нещодавно змінені"
+  },
+  "multiwardenSortCreated": {
+    "message": "Нещодавно додані"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Нещодавно використані"
+  },
+  "multiwardenVaultSection": {
+    "message": "Сховище"
+  },
+  "multiwardenTidyButton": {
+    "message": "Навести лад у сховищі"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Знайдіть дублікати, старі паролі та записи, термін дії яких скоро закінчується."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Навести лад у сховищі"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Дублікати, старі паролі та записи, термін дії яких скоро закінчується."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Дублікати, старі паролі та записи, термін дії яких скоро закінчується, в усіх розблокованих облікових записах."
+  },
+  "multiwardenDuplicates": {
+    "message": "Дублікати"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Повторюваних записів входу не знайдено."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Записи входу для того самого сайту та імені користувача. Об'єднання зберігає найновішу копію, додає до неї сайти з інших копій і переміщує інші копії в тому самому обліковому записі в смітник."
+  },
+  "multiwardenMerge": {
+    "message": "Об'єднати"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Об'єднати дублікати?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "«$NAME$» зберігається з усіма сайтами. Інші копії ($COUNT$) переміщуються в смітник, звідки їх можна відновити протягом 30 днів.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Об'єднано. Копій переміщено в смітник: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Змінено $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Найновіший"
+  },
+  "multiwardenShowAll": {
+    "message": "Показати все ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Скоро закінчується"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Додайте власне поле з назвою «Expires» і датою, наприклад 2027-01-31, щоб отримати тут нагадування за 30 днів."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Закінчується $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Старі паролі"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Усі паролі було змінено протягом останніх 12 місяців."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Паролі, які не змінювалися понад 12 місяців."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Без змін з $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

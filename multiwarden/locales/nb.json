@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Bare den aktive kontoen"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Mappesnarveier"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Vis mappesnarveier og sortering over listen"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Mappene dine som brikker med ett klikk, og en knapp for å sortere Alle elementer etter navn eller dato."
+  },
+  "multiwardenSortItems": {
+    "message": "Sorter elementer"
+  },
+  "multiwardenSortName": {
+    "message": "Navn"
+  },
+  "multiwardenSortModified": {
+    "message": "Nylig endret"
+  },
+  "multiwardenSortCreated": {
+    "message": "Nylig lagt til"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Nylig brukt"
+  },
+  "multiwardenVaultSection": {
+    "message": "Hvelv"
+  },
+  "multiwardenTidyButton": {
+    "message": "Rydd opp i hvelvet"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Finn duplikater, gamle passord og elementer som snart utløper."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Rydd opp i hvelvet"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikater, gamle passord og elementer som snart utløper."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikater, gamle passord og elementer som snart utløper, i alle opplåste kontoer."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikater"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Fant ingen dupliserte pålogginger."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Pålogginger for samme nettsted og brukernavn. Slå sammen beholder den nyeste kopien, legger til nettstedene fra de andre kopiene og flytter de andre kopiene i samme konto til papirkurven."
+  },
+  "multiwardenMerge": {
+    "message": "Slå sammen"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Slå sammen duplikater?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "«$NAME$» beholdes, med alle nettsteder. $COUNT$ andre kopier flyttes til papirkurven, der du kan gjenopprette dem i 30 dager.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Slått sammen. $COUNT$ kopier flyttet til papirkurven.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Endret $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Nyeste"
+  },
+  "multiwardenShowAll": {
+    "message": "Vis alle ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Utløper snart"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Legg til et egendefinert felt kalt «Expires» med en dato, for eksempel 2027-01-31, for å få en påminnelse her 30 dager før."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Utløper $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Gamle passord"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Alle passord er endret i løpet av de siste 12 månedene."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Passord som ikke er endret på mer enn 12 måneder."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Uendret siden $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

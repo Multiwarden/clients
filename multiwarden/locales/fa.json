@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "فقط حساب فعال"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "میان‌برهای پوشه"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "نمایش میان‌برهای پوشه و مرتب‌سازی بالای فهرست"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "پوشه‌های شما به‌صورت تراشه‌های یک‌کلیکی، و دکمه‌ای برای مرتب‌سازی همه موارد بر اساس نام یا تاریخ."
+  },
+  "multiwardenSortItems": {
+    "message": "مرتب‌سازی موارد"
+  },
+  "multiwardenSortName": {
+    "message": "نام"
+  },
+  "multiwardenSortModified": {
+    "message": "اخیراً ویرایش‌شده"
+  },
+  "multiwardenSortCreated": {
+    "message": "اخیراً افزوده‌شده"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "اخیراً استفاده‌شده"
+  },
+  "multiwardenVaultSection": {
+    "message": "گاوصندوق"
+  },
+  "multiwardenTidyButton": {
+    "message": "مرتب کردن گاوصندوق"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند را پیدا کنید."
+  },
+  "multiwardenTidyTitle": {
+    "message": "مرتب کردن گاوصندوق"
+  },
+  "multiwardenTidyIntro": {
+    "message": "موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند، در همه حساب‌های باز."
+  },
+  "multiwardenDuplicates": {
+    "message": "موارد تکراری"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "ورود تکراری پیدا نشد."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "ورودهایی برای یک وب‌سایت و نام کاربری یکسان. ادغام جدیدترین نسخه را نگه می‌دارد، وب‌سایت‌های نسخه‌های دیگر را به آن می‌افزاید و نسخه‌های دیگر در همان حساب را به سطل زباله منتقل می‌کند."
+  },
+  "multiwardenMerge": {
+    "message": "ادغام"
+  },
+  "multiwardenMergeTitle": {
+    "message": "موارد تکراری ادغام شوند؟"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "«$NAME$» با همه وب‌سایت‌ها نگه داشته می‌شود. $COUNT$ نسخه دیگر به سطل زباله می‌روند و تا ۳۰ روز می‌توانید آن‌ها را بازیابی کنید.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "ادغام شد. $COUNT$ نسخه به سطل زباله منتقل شد.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "تغییر در $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "جدیدترین"
+  },
+  "multiwardenShowAll": {
+    "message": "نمایش همه ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "در حال انقضا"
+  },
+  "multiwardenExpiringHint": {
+    "message": "یک فیلد سفارشی به نام «Expires» با تاریخی مانند 2027-01-31 بیفزایید تا ۳۰ روز پیش از آن اینجا یادآوری شود."
+  },
+  "multiwardenExpiresOn": {
+    "message": "انقضا در $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "گذرواژه‌های قدیمی"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "همه گذرواژه‌ها در ۱۲ ماه گذشته تغییر کرده‌اند."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "گذرواژه‌هایی که بیش از ۱۲ ماه تغییر نکرده‌اند."
+  },
+  "multiwardenPasswordSince": {
+    "message": "بدون تغییر از $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

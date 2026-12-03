@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Csak az aktív fiókot"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Mappa-parancsikonok"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Mappa-parancsikonok és rendezés megjelenítése a lista felett"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "A mappáid egy kattintással elérhető gombokként, és egy gomb az Összes elem név vagy dátum szerinti rendezéséhez."
+  },
+  "multiwardenSortItems": {
+    "message": "Elemek rendezése"
+  },
+  "multiwardenSortName": {
+    "message": "Név"
+  },
+  "multiwardenSortModified": {
+    "message": "Nemrég módosított"
+  },
+  "multiwardenSortCreated": {
+    "message": "Nemrég hozzáadott"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Nemrég használt"
+  },
+  "multiwardenVaultSection": {
+    "message": "Széf"
+  },
+  "multiwardenTidyButton": {
+    "message": "Széf rendbetétele"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Duplikátumok, régi jelszavak és hamarosan lejáró elemek keresése."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Széf rendbetétele"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikátumok, régi jelszavak és hamarosan lejáró elemek."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikátumok, régi jelszavak és hamarosan lejáró elemek az összes feloldott fiókban."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikátumok"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Nem található ismétlődő bejelentkezés."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Ugyanahhoz a webhelyhez és felhasználónévhez tartozó bejelentkezések. Az egyesítés megtartja a legújabb példányt, hozzáadja a többi példány webhelyeit, és az ugyanabban a fiókban lévő többi példányt a lomtárba helyezi."
+  },
+  "multiwardenMerge": {
+    "message": "Egyesítés"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Egyesíted a duplikátumokat?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "A(z) „$NAME$” megmarad az összes webhellyel. A többi példány ($COUNT$) a lomtárba kerül, ahonnan 30 napig visszaállíthatod őket.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Egyesítve. Lomtárba helyezett példányok: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Módosítva: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Legújabb"
+  },
+  "multiwardenShowAll": {
+    "message": "Összes megjelenítése ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Hamarosan lejár"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Adj hozzá egy „Expires” nevű egyéni mezőt egy dátummal, például 2027-01-31, hogy 30 nappal előtte itt emlékeztessünk."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Lejár: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Régi jelszavak"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Minden jelszó megváltozott az elmúlt 12 hónapban."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Jelszavak, amelyek több mint 12 hónapja nem változtak."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Változatlan $DATE$ óta",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

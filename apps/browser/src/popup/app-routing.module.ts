@@ -87,6 +87,7 @@ import {
 import { PhishingWarningComponent } from "../dirt/phishing-detection/popup/phishing-warning.component";
 import { ProtectedByComponent } from "../dirt/phishing-detection/popup/protected-by-component";
 import { MultiwardenSettingsComponent } from "../multiwarden/popup/multiwarden-settings.component";
+import { MultiwardenTidyComponent } from "../multiwarden/popup/multiwarden-tidy.component";
 import BrowserPopupUtils from "../platform/browser/browser-popup-utils";
 import { popupRouterCacheGuard } from "../platform/popup/view-cache/popup-router-cache.service";
 import { RouteCacheOptions } from "../platform/services/popup-view-cache-background.service";
@@ -398,6 +399,13 @@ const routes: Routes = [
     component: NotificationsSettingsComponent,
     canActivate: [authGuard],
     data: { elevation: 1 } satisfies RouteDataProperties,
+  },
+  {
+    // Multiwarden: Settings → Multiwarden → Tidy up vault.
+    path: "multiwarden-tidy",
+    component: MultiwardenTidyComponent,
+    canActivate: [authGuard],
+    data: { elevation: 2 } satisfies RouteDataProperties,
   },
   {
     // Multiwarden: Multiwarden's own settings page.
