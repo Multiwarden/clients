@@ -121,5 +121,114 @@
   },
   "multiwardenSortLastUsed": {
     "message": "Laatst gebruikt"
+  },
+  "multiwardenVaultSection": {
+    "message": "Kluis"
+  },
+  "multiwardenTidyButton": {
+    "message": "Kluis opruimen"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Vind dubbele items, oude wachtwoorden en items die bijna verlopen."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Kluis opruimen"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Dubbele items, oude wachtwoorden en items die bijna verlopen."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Dubbele items, oude wachtwoorden en items die bijna verlopen, in alle ontgrendelde accounts."
+  },
+  "multiwardenDuplicates": {
+    "message": "Dubbele items"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Geen dubbele logins gevonden."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Logins voor dezelfde website en gebruikersnaam. Samenvoegen houdt de nieuwste kopie, voegt de websites van de andere kopieën eraan toe en verplaatst de andere kopieën in hetzelfde account naar de prullenbak."
+  },
+  "multiwardenMerge": {
+    "message": "Samenvoegen"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Dubbele items samenvoegen?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" blijft bewaard, met alle websites. $COUNT$ andere kopieën gaan naar de prullenbak, waar je ze 30 dagen kunt terugzetten.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Voorbeeldlogin"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Samengevoegd. $COUNT$ kopieën naar de prullenbak verplaatst.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Gewijzigd $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "31-1-2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Nieuwste"
+  },
+  "multiwardenShowAll": {
+    "message": "Alles tonen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Verloopt binnenkort"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Voeg een aangepast veld \"Verloopt\" met een datum toe, zoals 2027-01-31, om hier 30 dagen van tevoren een herinnering te zien."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Verloopt $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "31-1-2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Oude wachtwoorden"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Elk wachtwoord is in de afgelopen 12 maanden gewijzigd."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Wachtwoorden die al meer dan 12 maanden niet zijn gewijzigd."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Ongewijzigd sinds $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "31-1-2024"
+      }
+    }
   }
 }

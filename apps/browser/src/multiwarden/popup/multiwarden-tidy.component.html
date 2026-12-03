@@ -1,0 +1,140 @@
+<popup-page [loading]="loading()">
+  <popup-header slot="header" [pageTitle]="'multiwardenTidyTitle' | i18n" showBackButton>
+    <ng-container slot="end">
+      <app-pop-out></app-pop-out>
+    </ng-container>
+  </popup-header>
+
+  <p bitTypography="body2" class="tw-text-muted">
+    {{ (multipleAccounts() ? "multiwardenTidyIntroAccounts" : "multiwardenTidyIntro") | i18n }}
+  </p>
+
+  <!-- Duplicates -->
+  <bit-section>
+    <bit-section-header>
+      <h2 bitTypography="h6">{{ "multiwardenDuplicates" | i18n }}</h2>
+      <span slot="end" bitTypography="body2" class="tw-text-muted">{{ duplicates().length }}</span>
+    </bit-section-header>
+    @if (duplicates().length === 0) {
+      <p bitTypography="body2" class="tw-text-muted">{{ "multiwardenNoDuplicates" | i18n }}</p>
+    } @else {
+      <p bitTypography="helper" class="tw-text-muted">{{ "multiwardenDuplicatesHint" | i18n }}</p>
+      @for (group of shown("duplicates", duplicates()); track groupKey(group)) {
+        <bit-item-group class="tw-mb-3">
+          <div
+            class="tw-flex tw-items-center tw-justify-between tw-gap-2 tw-px-3 tw-pt-2 tw-pb-1 tw-bg-background"
+          >
+            <div class="tw-min-w-0">
+              <div bitTypography="body2" class="tw-font-semibold tw-truncate">{{ group.site }}</div>
+              <div bitTypography="helper" class="tw-text-muted tw-truncate">
+                {{ group.username }}
+              </div>
+            </div>
+            @if (canMerge(group)) {
+              <button
+                type="button"
+                bitButton
+                size="small"
+                buttonType="secondary"
+                [loading]="merging() === groupKey(group)"
+                (click)="merge(group)"
+              >
+                {{ "multiwardenMerge" | i18n }}
+              </button>
+            }
+          </div>
+          @for (item of group.items; track item.cipher.id; let first = $first) {
+            <bit-item>
+              <button bit-item-content type="button" (click)="open(item)">
+                <app-vault-icon slot="start" [cipher]="item.cipher"></app-vault-icon>
+                {{ item.cipher.name }}
+                <span slot="secondary" class="tw-text-muted">
+                  @if (multipleAccounts()) {
+                    {{ accountLabel(item.userId) }} ·
+                  }
+                  {{ "multiwardenChanged" | i18n: date(item.cipher.revisionDate) }}
+                </span>
+                @if (first) {
+                  <span slot="end" bitBadge variant="success">{{
+                    "multiwardenNewest" | i18n
+                  }}</span>
+                }
+              </button>
+            </bit-item>
+          }
+        </bit-item-group>
+      }
+      @if (duplicates().length > preview && !showAll()["duplicates"]) {
+        <button type="button" bitButton buttonType="secondary" block (click)="expand('duplicates')">
+          {{ "multiwardenShowAll" | i18n: duplicates().length }}
+        </button>
+      }
+    }
+  </bit-section>
+
+  <!-- Expiring -->
+  <bit-section>
+    <bit-section-header>
+      <h2 bitTypography="h6">{{ "multiwardenExpiring" | i18n }}</h2>
+      <span slot="end" bitTypography="body2" class="tw-text-muted">{{ expiring().length }}</span>
+    </bit-section-header>
+    @if (expiring().length === 0) {
+      <p bitTypography="body2" class="tw-text-muted">{{ "multiwardenExpiringHint" | i18n }}</p>
+    } @else {
+      <bit-item-group>
+        @for (entry of shown("expiring", expiring()); track entry.item.cipher.id) {
+          <bit-item>
+            <button bit-item-content type="button" (click)="open(entry.item)">
+              <app-vault-icon slot="start" [cipher]="entry.item.cipher"></app-vault-icon>
+              {{ entry.item.cipher.name }}
+              <span slot="secondary" class="tw-text-muted">
+                {{ "multiwardenExpiresOn" | i18n: date(entry.expires) }}
+              </span>
+            </button>
+          </bit-item>
+        }
+      </bit-item-group>
+      @if (expiring().length > preview && !showAll()["expiring"]) {
+        <button type="button" bitButton buttonType="secondary" block (click)="expand('expiring')">
+          {{ "multiwardenShowAll" | i18n: expiring().length }}
+        </button>
+      }
+    }
+  </bit-section>
+
+  <!-- Old passwords -->
+  <bit-section>
+    <bit-section-header>
+      <h2 bitTypography="h6">{{ "multiwardenOldPasswords" | i18n }}</h2>
+      <span slot="end" bitTypography="body2" class="tw-text-muted">{{
+        oldPasswords().length
+      }}</span>
+    </bit-section-header>
+    @if (oldPasswords().length === 0) {
+      <p bitTypography="body2" class="tw-text-muted">{{ "multiwardenNoOldPasswords" | i18n }}</p>
+    } @else {
+      <p bitTypography="helper" class="tw-text-muted">{{ "multiwardenOldPasswordsHint" | i18n }}</p>
+      <bit-item-group>
+        @for (item of shown("old", oldPasswords()); track item.cipher.id) {
+          <bit-item>
+            <button bit-item-content type="button" (click)="open(item)">
+              <app-vault-icon slot="start" [cipher]="item.cipher"></app-vault-icon>
+              {{ item.cipher.name }}
+              <span slot="secondary" class="tw-text-muted">
+                @if (multipleAccounts()) {
+                  {{ accountLabel(item.userId) }} ·
+                }
+                {{ "multiwardenPasswordSince" | i18n: passwordDate(item) }}
+              </span>
+            </button>
+          </bit-item>
+        }
+      </bit-item-group>
+      @if (oldPasswords().length > preview && !showAll()["old"]) {
+        <button type="button" bitButton buttonType="secondary" block (click)="expand('old')">
+          {{ "multiwardenShowAll" | i18n: oldPasswords().length }}
+        </button>
+      }
+    }
+  </bit-section>
+</popup-page>

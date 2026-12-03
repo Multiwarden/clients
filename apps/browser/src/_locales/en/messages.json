@@ -9577,5 +9577,114 @@
   },
   "multiwardenSortLastUsed": {
     "message": "Recently used"
+  },
+  "multiwardenVaultSection": {
+    "message": "Vault"
+  },
+  "multiwardenTidyButton": {
+    "message": "Tidy up vault"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Find duplicates, old passwords and items that are about to expire."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Tidy up vault"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplicates, old passwords and items that are about to expire."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplicates, old passwords and items that are about to expire, across all unlocked accounts."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplicates"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "No duplicate logins found."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Logins for the same website and username. Merge keeps the newest copy, adds the other copies' websites to it and moves the other copies in the same account to the trash."
+  },
+  "multiwardenMerge": {
+    "message": "Merge"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Merge duplicates?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" is kept, with every website. $COUNT$ other copies move to the trash, where you can restore them for 30 days.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Merged. $COUNT$ copies moved to the trash.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Changed $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Newest"
+  },
+  "multiwardenShowAll": {
+    "message": "Show all ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Expiring"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Add a custom field named \"Expires\" with a date, such as 2027-01-31, to be reminded here 30 days before."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Expires $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Old passwords"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Every password has changed in the last 12 months."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Passwords that haven't changed in more than 12 months."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Unchanged since $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }
