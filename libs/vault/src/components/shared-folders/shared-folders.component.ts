@@ -60,6 +60,7 @@ import { I18nPipe } from "@bitwarden/ui-common";
 
 import { TableRowNameDirective } from "../../directives/table-row-name.directive";
 import { vaultScopeCommands, VaultScopeType } from "../../models/vault-scope";
+import { vaultTableRowHeight } from "../../multiwarden/compact-rows";
 import { PinnedSharedFoldersService } from "../../services/pinned-shared-folders.service";
 import { BULK_DELETE_DIALOG, BulkDeleteDialogRef } from "../../tokens/bulk-delete-dialog.token";
 import {
@@ -73,11 +74,7 @@ import {
 } from "../../tokens/shared-folder-decoration.token";
 import { isRowActivationClick } from "../../utils/row-activation";
 import { CollectionOptionsMenuComponent } from "../collection-options-menu";
-import {
-  BULK_BAR_CLEARANCE,
-  VAULT_TABLE_MIN_HEIGHT,
-  VAULT_TABLE_ROW_HEIGHT,
-} from "../vault-table-sizing";
+import { BULK_BAR_CLEARANCE, VAULT_TABLE_MIN_HEIGHT } from "../vault-table-sizing";
 
 import { injectVaultOrganizationId } from "./inject-vault-organization";
 import {
@@ -284,7 +281,8 @@ export class SharedFoldersComponent {
 
   protected readonly trackById: TrackByFunction<SharedFolderRow> = (_index, row) => row.id;
 
-  protected readonly rowHeight = VAULT_TABLE_ROW_HEIGHT;
+  // Multiwarden: shorter rows in compact mode.
+  protected readonly rowHeight = vaultTableRowHeight();
   protected readonly minTableHeight = VAULT_TABLE_MIN_HEIGHT;
 
   /**

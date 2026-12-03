@@ -79,6 +79,7 @@ import {
   VaultScopeType,
   vaultScopeCommands,
 } from "../../models/vault-scope";
+import { vaultTableRowHeight } from "../../multiwarden/compact-rows";
 import { VAULT_BASE_ROUTE } from "../../routing/vault-base-route";
 import { VaultBatchBarService } from "../../services/vault-batch-bar.service";
 import {
@@ -110,11 +111,7 @@ import { CoachmarkComponent } from "../coachmark/coachmark.component";
 import { CoachmarkService } from "../coachmark/coachmark.service";
 import { EmptyVaultComponent } from "../empty-vault/empty-vault.component";
 import { VaultItem } from "../vault-item";
-import {
-  BULK_BAR_CLEARANCE,
-  VAULT_TABLE_MIN_HEIGHT,
-  VAULT_TABLE_ROW_HEIGHT,
-} from "../vault-table-sizing";
+import { BULK_BAR_CLEARANCE, VAULT_TABLE_MIN_HEIGHT } from "../vault-table-sizing";
 
 import { VaultItemsTableActionsColumnComponent } from "./vault-items-table-actions-column.component";
 import {
@@ -338,7 +335,8 @@ export class VaultItemsTableComponent<C extends CipherViewLike> {
 
   protected readonly filterNamespace = VAULT_FILTER_NAMESPACE;
   protected readonly filterKeys = VAULT_FILTER_KEYS;
-  protected readonly rowHeight = VAULT_TABLE_ROW_HEIGHT;
+  // Multiwarden: shorter rows in compact mode.
+  protected readonly rowHeight = vaultTableRowHeight();
   protected readonly minTableHeight = VAULT_TABLE_MIN_HEIGHT;
 
   /** Bottom margin held while the bulk-actions bar is up. */
