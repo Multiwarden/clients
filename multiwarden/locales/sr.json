@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Само активни налог"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Пречице фасцикли"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Прикажи пречице фасцикли и сортирање изнад листе"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Ваше фасцикле као чипови на један клик и дугме за сортирање Свих ставки по имену или датуму."
+  },
+  "multiwardenSortItems": {
+    "message": "Сортирај ставке"
+  },
+  "multiwardenSortName": {
+    "message": "Име"
+  },
+  "multiwardenSortModified": {
+    "message": "Недавно измењено"
+  },
+  "multiwardenSortCreated": {
+    "message": "Недавно додато"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Недавно коришћено"
+  },
+  "multiwardenVaultSection": {
+    "message": "Сеф"
+  },
+  "multiwardenTidyButton": {
+    "message": "Среди сеф"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Пронађите дупликате, старе лозинке и ставке којима ускоро истиче важење."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Среди сеф"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Дупликати, старе лозинке и ставке којима ускоро истиче важење."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Дупликати, старе лозинке и ставке којима ускоро истиче важење, у свим откључаним налозима."
+  },
+  "multiwardenDuplicates": {
+    "message": "Дупликати"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Нису пронађене дуплиране пријаве."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Пријаве за исти веб-сајт и корисничко име. Спајање задржава најновију копију, додаје јој веб-сајтове осталих копија и премешта остале копије у истом налогу у отпад."
+  },
+  "multiwardenMerge": {
+    "message": "Спој"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Спојити дупликате?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$” се задржава, са свим веб-сајтовима. Остале копије ($COUNT$) иду у отпад, где их можете вратити 30 дана.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Спојено. Копије премештене у отпад: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Измењено $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Најновија"
+  },
+  "multiwardenShowAll": {
+    "message": "Прикажи све ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Ускоро истиче"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Додајте прилагођено поље под именом „Expires” са датумом, нпр. 2027-01-31, да вас овде подсетимо 30 дана раније."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Истиче $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Старе лозинке"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Све лозинке су промењене у последњих 12 месеци."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Лозинке које нису промењене више од 12 месеци."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Непромењено од $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

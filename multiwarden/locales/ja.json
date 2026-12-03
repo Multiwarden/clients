@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "アクティブなアカウントのみ"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "フォルダーのショートカット"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "リストの上にフォルダーのショートカットと並べ替えを表示"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "フォルダーをワンクリックのチップとして表示し、すべてのアイテムを名前または日付で並べ替えるボタンを追加します。"
+  },
+  "multiwardenSortItems": {
+    "message": "アイテムを並べ替え"
+  },
+  "multiwardenSortName": {
+    "message": "名前"
+  },
+  "multiwardenSortModified": {
+    "message": "最近変更"
+  },
+  "multiwardenSortCreated": {
+    "message": "最近追加"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "最近使用"
+  },
+  "multiwardenVaultSection": {
+    "message": "保管庫"
+  },
+  "multiwardenTidyButton": {
+    "message": "保管庫を整理"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "重複、古いパスワード、まもなく期限切れになるアイテムを見つけます。"
+  },
+  "multiwardenTidyTitle": {
+    "message": "保管庫を整理"
+  },
+  "multiwardenTidyIntro": {
+    "message": "重複、古いパスワード、まもなく期限切れになるアイテム。"
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "ロック解除されたすべてのアカウントの重複、古いパスワード、まもなく期限切れになるアイテム。"
+  },
+  "multiwardenDuplicates": {
+    "message": "重複"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "重複したログインは見つかりませんでした。"
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "同じウェブサイトとユーザー名のログインです。統合すると最新のコピーが残り、他のコピーのウェブサイトがそこに追加され、同じアカウント内の他のコピーはごみ箱に移動します。"
+  },
+  "multiwardenMerge": {
+    "message": "統合"
+  },
+  "multiwardenMergeTitle": {
+    "message": "重複を統合しますか？"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "「$NAME$」はすべてのウェブサイトとともに残ります。他の $COUNT$ 件のコピーはごみ箱に移動し、30 日間は復元できます。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "統合しました。$COUNT$ 件のコピーをごみ箱に移動しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ に変更",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "最新"
+  },
+  "multiwardenShowAll": {
+    "message": "すべて表示 ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "期限切れ間近"
+  },
+  "multiwardenExpiringHint": {
+    "message": "「Expires」という名前のカスタムフィールドに 2027-01-31 のような日付を追加すると、30 日前にここで通知されます。"
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ に期限切れ",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "古いパスワード"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "すべてのパスワードが過去 12 か月以内に変更されています。"
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 か月以上変更されていないパスワード。"
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ から変更なし",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

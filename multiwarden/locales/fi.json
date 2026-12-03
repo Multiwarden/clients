@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Vain aktiivinen tili"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Kansioiden pikavalinnat"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Näytä kansioiden pikavalinnat ja lajittelu luettelon yläpuolella"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Kansiosi yhden napsautuksen siruina ja painike, jolla Kaikki kohteet lajitellaan nimen tai päivämäärän mukaan."
+  },
+  "multiwardenSortItems": {
+    "message": "Lajittele kohteet"
+  },
+  "multiwardenSortName": {
+    "message": "Nimi"
+  },
+  "multiwardenSortModified": {
+    "message": "Viimeksi muokatut"
+  },
+  "multiwardenSortCreated": {
+    "message": "Viimeksi lisätyt"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Viimeksi käytetyt"
+  },
+  "multiwardenVaultSection": {
+    "message": "Holvi"
+  },
+  "multiwardenTidyButton": {
+    "message": "Siivoa holvi"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Etsi kaksoiskappaleet, vanhat salasanat ja pian vanhenevat kohteet."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Siivoa holvi"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Kaksoiskappaleet, vanhat salasanat ja pian vanhenevat kohteet."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Kaksoiskappaleet, vanhat salasanat ja pian vanhenevat kohteet kaikissa avatuissa tileissä."
+  },
+  "multiwardenDuplicates": {
+    "message": "Kaksoiskappaleet"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Kaksoiskirjautumistietoja ei löytynyt."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Saman sivuston ja käyttäjänimen kirjautumistiedot. Yhdistäminen säilyttää uusimman kopion, lisää siihen muiden kopioiden sivustot ja siirtää saman tilin muut kopiot roskakoriin."
+  },
+  "multiwardenMerge": {
+    "message": "Yhdistä"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Yhdistetäänkö kaksoiskappaleet?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" säilytetään kaikkine sivustoineen. $COUNT$ muuta kopiota siirretään roskakoriin, josta voit palauttaa ne 30 päivän ajan.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Yhdistetty. $COUNT$ kopiota siirretty roskakoriin.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Muutettu $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Uusin"
+  },
+  "multiwardenShowAll": {
+    "message": "Näytä kaikki ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Vanhenemassa"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Lisää mukautettu kenttä nimeltä \"Expires\" ja päivämäärä, kuten 2027-01-31, niin saat muistutuksen tähän 30 päivää ennen."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Vanhenee $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Vanhat salasanat"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Jokainen salasana on vaihdettu viimeisen 12 kuukauden aikana."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Salasanat, joita ei ole vaihdettu yli 12 kuukauteen."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Muuttamaton $DATE$ lähtien",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

@@ -33,9 +33,7 @@ function overlapFraction(inner: Required<WindowBounds>, outer: Required<WindowBo
 }
 
 function complete(bounds: WindowBounds): bounds is Required<WindowBounds> {
-  return (
-    bounds.left != null && bounds.top != null && bounds.width != null && bounds.height != null
-  );
+  return bounds.left != null && bounds.top != null && bounds.width != null && bounds.height != null;
 }
 
 /**

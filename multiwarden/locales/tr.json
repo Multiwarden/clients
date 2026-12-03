@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Yalnızca etkin hesap"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Klasör kısayolları"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Klasör kısayollarını ve sıralamayı listenin üstünde göster"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Klasörleriniz tek tıklamalık çipler olarak ve Tüm öğeleri ada veya tarihe göre sıralamak için bir düğme."
+  },
+  "multiwardenSortItems": {
+    "message": "Öğeleri sırala"
+  },
+  "multiwardenSortName": {
+    "message": "Ad"
+  },
+  "multiwardenSortModified": {
+    "message": "Son değiştirilenler"
+  },
+  "multiwardenSortCreated": {
+    "message": "Son eklenenler"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Son kullanılanlar"
+  },
+  "multiwardenVaultSection": {
+    "message": "Kasa"
+  },
+  "multiwardenTidyButton": {
+    "message": "Kasayı düzenle"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Kopyaları, eski parolaları ve süresi dolmak üzere olan öğeleri bulun."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Kasayı düzenle"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Kopyalar, eski parolalar ve süresi dolmak üzere olan öğeler."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Kilidi açık tüm hesaplarda kopyalar, eski parolalar ve süresi dolmak üzere olan öğeler."
+  },
+  "multiwardenDuplicates": {
+    "message": "Kopyalar"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Yinelenen hesap bulunamadı."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Aynı web sitesi ve kullanıcı adına ait hesaplar. Birleştir en yeni kopyayı tutar, diğer kopyaların web sitelerini ona ekler ve aynı hesaptaki diğer kopyaları çöp kutusuna taşır."
+  },
+  "multiwardenMerge": {
+    "message": "Birleştir"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Kopyalar birleştirilsin mi?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" tüm web siteleriyle birlikte tutulur. Diğer $COUNT$ kopya çöp kutusuna taşınır; onları 30 gün boyunca geri yükleyebilirsiniz.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Birleştirildi. $COUNT$ kopya çöp kutusuna taşındı.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Değiştirildi: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "En yeni"
+  },
+  "multiwardenShowAll": {
+    "message": "Tümünü göster ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Süresi doluyor"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Burada 30 gün önceden hatırlatılmak için \"Expires\" adlı özel bir alana 2027-01-31 gibi bir tarih ekleyin."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Son tarih: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Eski parolalar"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Tüm parolalar son 12 ay içinde değiştirildi."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 aydan uzun süredir değiştirilmemiş parolalar."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ tarihinden beri değişmedi",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

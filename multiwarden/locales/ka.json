@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "მხოლოდ აქტიურ ანგარიშს"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "საქაღალდის მალსახმობები"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "საქაღალდის მალსახმობებისა და დალაგების ჩვენება სიის ზემოთ"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "თქვენი საქაღალდეები ერთი დაწკაპუნებით ღილაკებად და ღილაკი ყველა ელემენტის სახელით ან თარიღით დასალაგებლად."
+  },
+  "multiwardenSortItems": {
+    "message": "ელემენტების დალაგება"
+  },
+  "multiwardenSortName": {
+    "message": "სახელი"
+  },
+  "multiwardenSortModified": {
+    "message": "ბოლოს შეცვლილი"
+  },
+  "multiwardenSortCreated": {
+    "message": "ბოლოს დამატებული"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "ბოლოს გამოყენებული"
+  },
+  "multiwardenVaultSection": {
+    "message": "საცავი"
+  },
+  "multiwardenTidyButton": {
+    "message": "საცავის მოწესრიგება"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "იპოვეთ დუბლიკატები, ძველი პაროლები და ელემენტები, რომლებსაც მალე ვადა გასდით."
+  },
+  "multiwardenTidyTitle": {
+    "message": "საცავის მოწესრიგება"
+  },
+  "multiwardenTidyIntro": {
+    "message": "დუბლიკატები, ძველი პაროლები და ელემენტები, რომლებსაც მალე ვადა გასდით."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "დუბლიკატები, ძველი პაროლები და ელემენტები, რომლებსაც მალე ვადა გასდით, ყველა განბლოკილ ანგარიშში."
+  },
+  "multiwardenDuplicates": {
+    "message": "დუბლიკატები"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "დუბლირებული შესვლები ვერ მოიძებნა."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "შესვლები ერთი და იმავე ვებსაიტისა და მომხმარებლის სახელისთვის. გაერთიანება ინახავს უახლეს ასლს, უმატებს მას სხვა ასლების ვებსაიტებს და იმავე ანგარიშის სხვა ასლებს სანაგვეში გადაიტანს."
+  },
+  "multiwardenMerge": {
+    "message": "გაერთიანება"
+  },
+  "multiwardenMergeTitle": {
+    "message": "გაერთიანდეს დუბლიკატები?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$“ შენარჩუნდება ყველა ვებსაიტით. დანარჩენი $COUNT$ ასლი სანაგვეში გადავა, საიდანაც შეგიძლიათ აღადგინოთ 30 დღის განმავლობაში.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "გაერთიანდა. $COUNT$ ასლი გადავიდა სანაგვეში.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "შეიცვალა $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "უახლესი"
+  },
+  "multiwardenShowAll": {
+    "message": "ყველას ჩვენება ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "ვადა გადის"
+  },
+  "multiwardenExpiringHint": {
+    "message": "დაამატეთ მორგებული ველი სახელით „Expires“ და თარიღით, მაგალითად 2027-01-31, რომ აქ 30 დღით ადრე შეგახსენოთ."
+  },
+  "multiwardenExpiresOn": {
+    "message": "ვადა გადის $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "ძველი პაროლები"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "ყველა პაროლი შეიცვალა ბოლო 12 თვის განმავლობაში."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "პაროლები, რომლებიც 12 თვეზე მეტია არ შეცვლილა."
+  },
+  "multiwardenPasswordSince": {
+    "message": "უცვლელია $DATE$-დან",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

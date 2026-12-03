@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "শুধু সক্রিয় অ্যাকাউন্ট"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "ফোল্ডার শর্টকাট"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "তালিকার উপরে ফোল্ডার শর্টকাট ও সাজানো দেখান"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "আপনার ফোল্ডারগুলো এক ক্লিকের চিপ হিসেবে, এবং সব আইটেম নাম বা তারিখ অনুযায়ী সাজানোর একটি বোতাম।"
+  },
+  "multiwardenSortItems": {
+    "message": "আইটেম সাজান"
+  },
+  "multiwardenSortName": {
+    "message": "নাম"
+  },
+  "multiwardenSortModified": {
+    "message": "সম্প্রতি পরিবর্তিত"
+  },
+  "multiwardenSortCreated": {
+    "message": "সম্প্রতি যোগ করা"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "সম্প্রতি ব্যবহৃত"
+  },
+  "multiwardenVaultSection": {
+    "message": "ভল্ট"
+  },
+  "multiwardenTidyButton": {
+    "message": "ভল্ট গুছিয়ে নিন"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "ডুপ্লিকেট, পুরোনো পাসওয়ার্ড এবং শীঘ্রই মেয়াদ শেষ হতে চলা আইটেম খুঁজুন।"
+  },
+  "multiwardenTidyTitle": {
+    "message": "ভল্ট গুছিয়ে নিন"
+  },
+  "multiwardenTidyIntro": {
+    "message": "ডুপ্লিকেট, পুরোনো পাসওয়ার্ড এবং শীঘ্রই মেয়াদ শেষ হতে চলা আইটেম।"
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "সব আনলক করা অ্যাকাউন্টে ডুপ্লিকেট, পুরোনো পাসওয়ার্ড এবং শীঘ্রই মেয়াদ শেষ হতে চলা আইটেম।"
+  },
+  "multiwardenDuplicates": {
+    "message": "ডুপ্লিকেট"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "কোনো ডুপ্লিকেট লগইন পাওয়া যায়নি।"
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "একই ওয়েবসাইট ও ব্যবহারকারীর নামের লগইন। একত্র করলে সবচেয়ে নতুন কপি রাখা হয়, অন্য কপিগুলোর ওয়েবসাইট তাতে যোগ হয় এবং একই অ্যাকাউন্টের অন্য কপিগুলো ট্র্যাশে যায়।"
+  },
+  "multiwardenMerge": {
+    "message": "একত্র করুন"
+  },
+  "multiwardenMergeTitle": {
+    "message": "ডুপ্লিকেট একত্র করবেন?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" সব ওয়েবসাইটসহ রাখা হবে। অন্য $COUNT$টি কপি ট্র্যাশে যাবে, যেখান থেকে আপনি ৩০ দিন পর্যন্ত সেগুলো ফেরাতে পারবেন।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "একত্র করা হয়েছে। $COUNT$টি কপি ট্র্যাশে সরানো হয়েছে।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ তারিখে পরিবর্তিত",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "সবচেয়ে নতুন"
+  },
+  "multiwardenShowAll": {
+    "message": "সব দেখান ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "মেয়াদ শেষ হচ্ছে"
+  },
+  "multiwardenExpiringHint": {
+    "message": "\"Expires\" নামে একটি কাস্টম ফিল্ড তারিখসহ যোগ করুন, যেমন 2027-01-31, যাতে ৩০ দিন আগে এখানে মনে করিয়ে দেওয়া হয়।"
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ তারিখে মেয়াদ শেষ",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "পুরোনো পাসওয়ার্ড"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "গত ১২ মাসে প্রতিটি পাসওয়ার্ড পরিবর্তন করা হয়েছে।"
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "যেসব পাসওয়ার্ড ১২ মাসের বেশি সময় পরিবর্তন হয়নি।"
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ থেকে অপরিবর্তিত",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

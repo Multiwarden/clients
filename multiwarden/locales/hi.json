@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "केवल सक्रिय खाता"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "फ़ोल्डर शॉर्टकट"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "सूची के ऊपर फ़ोल्डर शॉर्टकट और क्रम दिखाएँ"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "आपके फ़ोल्डर एक क्लिक वाले चिप के रूप में, और सभी आइटम को नाम या तारीख के अनुसार क्रमबद्ध करने का एक बटन।"
+  },
+  "multiwardenSortItems": {
+    "message": "आइटम क्रमबद्ध करें"
+  },
+  "multiwardenSortName": {
+    "message": "नाम"
+  },
+  "multiwardenSortModified": {
+    "message": "हाल ही में बदले गए"
+  },
+  "multiwardenSortCreated": {
+    "message": "हाल ही में जोड़े गए"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "हाल ही में उपयोग किए गए"
+  },
+  "multiwardenVaultSection": {
+    "message": "तिजोरी"
+  },
+  "multiwardenTidyButton": {
+    "message": "तिजोरी व्यवस्थित करें"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "डुप्लिकेट, पुराने पासवर्ड और जल्द समाप्त होने वाले आइटम ढूँढें।"
+  },
+  "multiwardenTidyTitle": {
+    "message": "तिजोरी व्यवस्थित करें"
+  },
+  "multiwardenTidyIntro": {
+    "message": "डुप्लिकेट, पुराने पासवर्ड और जल्द समाप्त होने वाले आइटम।"
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "सभी अनलॉक खातों में डुप्लिकेट, पुराने पासवर्ड और जल्द समाप्त होने वाले आइटम।"
+  },
+  "multiwardenDuplicates": {
+    "message": "डुप्लिकेट"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "कोई डुप्लिकेट लॉगिन नहीं मिला।"
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "एक ही वेबसाइट और उपयोगकर्ता नाम के लॉगिन। मर्ज करने पर सबसे नई कॉपी रखी जाती है, उसमें दूसरी कॉपियों की वेबसाइटें जोड़ी जाती हैं और उसी खाते की दूसरी कॉपियाँ ट्रैश में चली जाती हैं।"
+  },
+  "multiwardenMerge": {
+    "message": "मर्ज करें"
+  },
+  "multiwardenMergeTitle": {
+    "message": "डुप्लिकेट मर्ज करें?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" सभी वेबसाइटों के साथ रखा जाता है। $COUNT$ अन्य कॉपियाँ ट्रैश में जाती हैं, जहाँ से आप उन्हें 30 दिनों तक वापस ला सकते हैं।",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "मर्ज हो गया। $COUNT$ कॉपियाँ ट्रैश में भेजी गईं।",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ को बदला गया",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "सबसे नया"
+  },
+  "multiwardenShowAll": {
+    "message": "सभी दिखाएँ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "जल्द समाप्त"
+  },
+  "multiwardenExpiringHint": {
+    "message": "\"Expires\" नाम का एक कस्टम फ़ील्ड तारीख के साथ जोड़ें, जैसे 2027-01-31, ताकि 30 दिन पहले यहाँ याद दिलाया जाए।"
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ को समाप्त",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "पुराने पासवर्ड"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "पिछले 12 महीनों में हर पासवर्ड बदला गया है।"
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "ऐसे पासवर्ड जो 12 महीनों से अधिक समय से नहीं बदले गए।"
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ से अपरिवर्तित",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

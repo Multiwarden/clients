@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Tylko aktywnego konta"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Skróty folderów"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Pokaż skróty folderów i sortowanie nad listą"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Twoje foldery jako chipy dostępne jednym kliknięciem oraz przycisk do sortowania Wszystkich elementów według nazwy lub daty."
+  },
+  "multiwardenSortItems": {
+    "message": "Sortuj elementy"
+  },
+  "multiwardenSortName": {
+    "message": "Nazwa"
+  },
+  "multiwardenSortModified": {
+    "message": "Ostatnio zmienione"
+  },
+  "multiwardenSortCreated": {
+    "message": "Ostatnio dodane"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Ostatnio używane"
+  },
+  "multiwardenVaultSection": {
+    "message": "Sejf"
+  },
+  "multiwardenTidyButton": {
+    "message": "Uporządkuj sejf"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Znajdź duplikaty, stare hasła i elementy, które wkrótce wygasną."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Uporządkuj sejf"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Duplikaty, stare hasła i elementy, które wkrótce wygasną."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Duplikaty, stare hasła i elementy, które wkrótce wygasną, we wszystkich odblokowanych kontach."
+  },
+  "multiwardenDuplicates": {
+    "message": "Duplikaty"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Nie znaleziono zduplikowanych danych logowania."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Dane logowania do tej samej strony i z tą samą nazwą użytkownika. Scal zachowuje najnowszą kopię, dodaje do niej strony z pozostałych kopii i przenosi pozostałe kopie z tego samego konta do kosza."
+  },
+  "multiwardenMerge": {
+    "message": "Scal"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Scalić duplikaty?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$” zostaje zachowany, ze wszystkimi stronami. Pozostałe kopie ($COUNT$) trafiają do kosza, skąd możesz je przywrócić przez 30 dni.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Scalono. Przeniesiono kopie do kosza: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Zmieniono $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Najnowszy"
+  },
+  "multiwardenShowAll": {
+    "message": "Pokaż wszystkie ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Wygasające"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Dodaj pole niestandardowe o nazwie „Expires” z datą, np. 2027-01-31, aby otrzymać tu przypomnienie 30 dni wcześniej."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Wygasa $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Stare hasła"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Każde hasło zostało zmienione w ciągu ostatnich 12 miesięcy."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Hasła, które nie były zmieniane od ponad 12 miesięcy."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Bez zmian od $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

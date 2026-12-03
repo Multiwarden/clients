@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "செயலில் உள்ள கணக்கு மட்டும்"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "கோப்புறை குறுக்குவழிகள்"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "பட்டியலுக்கு மேலே கோப்புறை குறுக்குவழிகளையும் வரிசைப்படுத்தலையும் காட்டு"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "உங்கள் கோப்புறைகள் ஒரே கிளிக் சில்லுகளாக, மேலும் எல்லா உருப்படிகளையும் பெயர் அல்லது தேதியின்படி வரிசைப்படுத்த ஒரு பொத்தான்."
+  },
+  "multiwardenSortItems": {
+    "message": "உருப்படிகளை வரிசைப்படுத்து"
+  },
+  "multiwardenSortName": {
+    "message": "பெயர்"
+  },
+  "multiwardenSortModified": {
+    "message": "சமீபத்தில் மாற்றப்பட்டவை"
+  },
+  "multiwardenSortCreated": {
+    "message": "சமீபத்தில் சேர்க்கப்பட்டவை"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "சமீபத்தில் பயன்படுத்தப்பட்டவை"
+  },
+  "multiwardenVaultSection": {
+    "message": "பெட்டகம்"
+  },
+  "multiwardenTidyButton": {
+    "message": "பெட்டகத்தை ஒழுங்குபடுத்து"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "நகல்கள், பழைய கடவுச்சொற்கள் மற்றும் விரைவில் காலாவதியாகும் உருப்படிகளைக் கண்டறியவும்."
+  },
+  "multiwardenTidyTitle": {
+    "message": "பெட்டகத்தை ஒழுங்குபடுத்து"
+  },
+  "multiwardenTidyIntro": {
+    "message": "நகல்கள், பழைய கடவுச்சொற்கள் மற்றும் விரைவில் காலாவதியாகும் உருப்படிகள்."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "திறக்கப்பட்ட எல்லா கணக்குகளிலும் உள்ள நகல்கள், பழைய கடவுச்சொற்கள் மற்றும் விரைவில் காலாவதியாகும் உருப்படிகள்."
+  },
+  "multiwardenDuplicates": {
+    "message": "நகல்கள்"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "நகல் உள்நுழைவுகள் எதுவும் இல்லை."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "ஒரே இணையதளம் மற்றும் பயனர்பெயருக்கான உள்நுழைவுகள். இணைத்தல் புதிய நகலை வைத்து, மற்ற நகல்களின் இணையதளங்களை அதில் சேர்த்து, அதே கணக்கிலுள்ள மற்ற நகல்களைக் குப்பைக்கு நகர்த்தும்."
+  },
+  "multiwardenMerge": {
+    "message": "இணை"
+  },
+  "multiwardenMergeTitle": {
+    "message": "நகல்களை இணைக்கவா?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" எல்லா இணையதளங்களுடனும் வைக்கப்படும். மற்ற $COUNT$ நகல்கள் குப்பைக்குச் செல்லும், அங்கிருந்து 30 நாட்கள் வரை மீட்டெடுக்கலாம்.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "இணைக்கப்பட்டது. $COUNT$ நகல்கள் குப்பைக்கு நகர்த்தப்பட்டன.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ அன்று மாற்றப்பட்டது",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "புதியது"
+  },
+  "multiwardenShowAll": {
+    "message": "அனைத்தையும் காட்டு ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "காலாவதியாகிறது"
+  },
+  "multiwardenExpiringHint": {
+    "message": "30 நாட்களுக்கு முன்பே இங்கு நினைவூட்ட, \"Expires\" என்ற தனிப்பயன் புலத்தை 2027-01-31 போன்ற தேதியுடன் சேர்க்கவும்."
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ அன்று காலாவதி",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "பழைய கடவுச்சொற்கள்"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "ஒவ்வொரு கடவுச்சொல்லும் கடந்த 12 மாதங்களில் மாற்றப்பட்டுள்ளது."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 மாதங்களுக்கு மேல் மாற்றப்படாத கடவுச்சொற்கள்."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ முதல் மாற்றமில்லை",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "仅限活动账户"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "文件夹快捷方式"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "在列表上方显示文件夹快捷方式和排序"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "将文件夹显示为一键切换的标签，并提供按名称或日期对所有项目排序的按钮。"
+  },
+  "multiwardenSortItems": {
+    "message": "排序项目"
+  },
+  "multiwardenSortName": {
+    "message": "名称"
+  },
+  "multiwardenSortModified": {
+    "message": "最近修改"
+  },
+  "multiwardenSortCreated": {
+    "message": "最近添加"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "最近使用"
+  },
+  "multiwardenVaultSection": {
+    "message": "密码库"
+  },
+  "multiwardenTidyButton": {
+    "message": "整理密码库"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "查找重复项、旧密码和即将过期的项目。"
+  },
+  "multiwardenTidyTitle": {
+    "message": "整理密码库"
+  },
+  "multiwardenTidyIntro": {
+    "message": "重复项、旧密码和即将过期的项目。"
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "所有已解锁账户中的重复项、旧密码和即将过期的项目。"
+  },
+  "multiwardenDuplicates": {
+    "message": "重复项"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "未发现重复的登录。"
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "同一网站和用户名的登录。合并会保留最新的副本，将其他副本的网站添加到其中，并将同一账户中的其他副本移至回收站。"
+  },
+  "multiwardenMerge": {
+    "message": "合并"
+  },
+  "multiwardenMergeTitle": {
+    "message": "合并重复项？"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "将保留“$NAME$”及其所有网站。其他 $COUNT$ 个副本将移至回收站，你可以在 30 天内恢复它们。",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "已合并。$COUNT$ 个副本已移至回收站。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "修改于 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "最新"
+  },
+  "multiwardenShowAll": {
+    "message": "显示全部 ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "即将过期"
+  },
+  "multiwardenExpiringHint": {
+    "message": "添加名为“Expires”的自定义字段并填写日期（例如 2027-01-31），即可提前 30 天在此收到提醒。"
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ 过期",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "旧密码"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "所有密码都在过去 12 个月内更改过。"
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "超过 12 个月未更改的密码。"
+  },
+  "multiwardenPasswordSince": {
+    "message": "自 $DATE$ 起未更改",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

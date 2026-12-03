@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Tik aktyvią paskyrą"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Aplankų nuorodos"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Rodyti aplankų nuorodas ir rikiavimą virš sąrašo"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Jūsų aplankai kaip vieno spustelėjimo mygtukai ir mygtukas Visiems elementams rikiuoti pagal pavadinimą arba datą."
+  },
+  "multiwardenSortItems": {
+    "message": "Rikiuoti elementus"
+  },
+  "multiwardenSortName": {
+    "message": "Pavadinimas"
+  },
+  "multiwardenSortModified": {
+    "message": "Neseniai pakeisti"
+  },
+  "multiwardenSortCreated": {
+    "message": "Neseniai pridėti"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Neseniai naudoti"
+  },
+  "multiwardenVaultSection": {
+    "message": "Saugykla"
+  },
+  "multiwardenTidyButton": {
+    "message": "Sutvarkyti saugyklą"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Raskite dublikatus, senus slaptažodžius ir greitai nebegaliosiančius elementus."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Sutvarkyti saugyklą"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Dublikatai, seni slaptažodžiai ir greitai nebegaliosiantys elementai."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Dublikatai, seni slaptažodžiai ir greitai nebegaliosiantys elementai visose atrakintose paskyrose."
+  },
+  "multiwardenDuplicates": {
+    "message": "Dublikatai"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Pasikartojančių prisijungimų nerasta."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Prisijungimai prie tos pačios svetainės su tuo pačiu naudotojo vardu. Sujungimas palieka naujausią kopiją, prideda prie jos kitų kopijų svetaines ir perkelia kitas tos pačios paskyros kopijas į šiukšlinę."
+  },
+  "multiwardenMerge": {
+    "message": "Sujungti"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Sujungti dublikatus?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "„$NAME$“ paliekamas su visomis svetainėmis. Kitos kopijos ($COUNT$) perkeliamos į šiukšlinę, iš kurios jas galite atkurti 30 dienų.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Sujungta. Į šiukšlinę perkelta kopijų: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Pakeista $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Naujausia"
+  },
+  "multiwardenShowAll": {
+    "message": "Rodyti visus ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Greitai baigsis"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Pridėkite pasirinktinį lauką pavadinimu „Expires“ su data, pvz., 2027-01-31, kad čia gautumėte priminimą prieš 30 dienų."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Baigiasi $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Seni slaptažodžiai"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Visi slaptažodžiai pakeisti per pastaruosius 12 mėnesių."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Slaptažodžiai, kurie nekeisti daugiau nei 12 mėnesių."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Nepakeista nuo $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

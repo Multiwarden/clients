@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Толькі актыўны ўліковы запіс"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Цэтлікі тэчак"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Паказваць цэтлікі тэчак і сартаванне над спісам"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Вашы тэчкі ў выглядзе кнопак у адзін клік і кнопка для сартавання раздзела «Усе элементы» па назве або даце."
+  },
+  "multiwardenSortItems": {
+    "message": "Сартаванне элементаў"
+  },
+  "multiwardenSortName": {
+    "message": "Назва"
+  },
+  "multiwardenSortModified": {
+    "message": "Нядаўна змененыя"
+  },
+  "multiwardenSortCreated": {
+    "message": "Нядаўна дададзеныя"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Нядаўна выкарыстаныя"
+  },
+  "multiwardenVaultSection": {
+    "message": "Сховішча"
+  },
+  "multiwardenTidyButton": {
+    "message": "Навесці парадак у сховішчы"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Знайдзіце дублікаты, старыя паролі і элементы, тэрмін дзеяння якіх хутка скончыцца."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Навесці парадак у сховішчы"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Дублікаты, старыя паролі і элементы, тэрмін дзеяння якіх хутка скончыцца."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Дублікаты, старыя паролі і элементы, тэрмін дзеяння якіх хутка скончыцца, ва ўсіх разблакіраваных уліковых запісах."
+  },
+  "multiwardenDuplicates": {
+    "message": "Дублікаты"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Паўторных уваходаў не знойдзена."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Уваходы для аднаго і таго ж сайта і імя карыстальніка. Аб'яднанне захоўвае найноўшую копію, дадае да яе сайты з іншых копій і перамяшчае іншыя копіі ў тым жа ўліковым запісе ў сметніцу."
+  },
+  "multiwardenMerge": {
+    "message": "Аб'яднаць"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Аб'яднаць дублікаты?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "«$NAME$» захоўваецца з усімі сайтамі. Іншыя копіі ($COUNT$) перамяшчаюцца ў сметніцу, адкуль іх можна аднавіць на працягу 30 дзён.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Аб'яднана. Копій перамешчана ў сметніцу: $COUNT$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Зменена $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Найноўшы"
+  },
+  "multiwardenShowAll": {
+    "message": "Паказаць усё ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Хутка сканчаецца"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Дадайце карыстальніцкае поле з назвай «Expires» і датай, напрыклад 2027-01-31, каб атрымаць тут напамін за 30 дзён."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Сканчаецца $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Старыя паролі"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Усе паролі былі зменены за апошнія 12 месяцаў."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Паролі, якія не змяняліся больш за 12 месяцаў."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Без змен з $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

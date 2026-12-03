@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Активдүү аккаунт гана"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Папка шилтемелери"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Папка шилтемелерин жана иреттөөнү тизменин үстүндө көрсөтүү"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Папкаларыңыз бир чыкылдатуу менен ачылуучу баскычтар катары жана Бардык элементтерди аты же күнү боюнча иреттөө баскычы."
+  },
+  "multiwardenSortItems": {
+    "message": "Элементтерди иреттөө"
+  },
+  "multiwardenSortName": {
+    "message": "Аты"
+  },
+  "multiwardenSortModified": {
+    "message": "Жакында өзгөртүлгөн"
+  },
+  "multiwardenSortCreated": {
+    "message": "Жакында кошулган"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Жакында колдонулган"
+  },
+  "multiwardenVaultSection": {
+    "message": "Сейф"
+  },
+  "multiwardenTidyButton": {
+    "message": "Сейфти тазалоо"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Кайталанмаларды, эски сырсөздөрдү жана мөөнөтү бүтө турган элементтерди табыңыз."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Сейфти тазалоо"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Кайталанмалар, эски сырсөздөр жана мөөнөтү бүтө турган элементтер."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Кулпусу ачылган бардык аккаунттардагы кайталанмалар, эски сырсөздөр жана мөөнөтү бүтө турган элементтер."
+  },
+  "multiwardenDuplicates": {
+    "message": "Кайталанмалар"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Кайталанган кирүүлөр табылган жок."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Бир эле сайт жана колдонуучу аты үчүн кирүүлөр. Бириктирүү эң жаңы көчүрмөнү сактап, ага башка көчүрмөлөрдүн сайттарын кошот жана ошол эле аккаунттагы башка көчүрмөлөрдү таштандыга жылдырат."
+  },
+  "multiwardenMerge": {
+    "message": "Бириктирүү"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Кайталанмаларды бириктиресизби?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "«$NAME$» бардык сайттары менен сакталат. Калган $COUNT$ көчүрмө таштандыга жылдырылат, аларды 30 күн ичинде калыбына келтире аласыз.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Бириктирилди. $COUNT$ көчүрмө таштандыга жылдырылды.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Өзгөртүлгөн: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Эң жаңы"
+  },
+  "multiwardenShowAll": {
+    "message": "Баарын көрсөтүү ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Мөөнөтү бүтүп жатат"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Бул жерде 30 күн мурун эскертүү алуу үчүн «Expires» деген өзгөчө талааны 2027-01-31 сыяктуу күн менен кошуңуз."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Мөөнөтү: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Эски сырсөздөр"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Бардык сырсөздөр акыркы 12 айда өзгөртүлгөн."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 айдан ашык өзгөртүлбөгөн сырсөздөр."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ бери өзгөргөн жок",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "តែគណនីសកម្ម"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "ផ្លូវកាត់ថត"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "បង្ហាញផ្លូវកាត់ថត និងការតម្រៀបនៅខាងលើបញ្ជី"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "ថតរបស់អ្នកជាបន្ទះចុចតែម្តង និងប៊ូតុងសម្រាប់តម្រៀបធាតុទាំងអស់តាមឈ្មោះ ឬកាលបរិច្ឆេទ។"
+  },
+  "multiwardenSortItems": {
+    "message": "តម្រៀបធាតុ"
+  },
+  "multiwardenSortName": {
+    "message": "ឈ្មោះ"
+  },
+  "multiwardenSortModified": {
+    "message": "បានកែថ្មីៗ"
+  },
+  "multiwardenSortCreated": {
+    "message": "បានបន្ថែមថ្មីៗ"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "បានប្រើថ្មីៗ"
+  },
+  "multiwardenVaultSection": {
+    "message": "ឃ្លាំង"
+  },
+  "multiwardenTidyButton": {
+    "message": "រៀបចំឃ្លាំងឱ្យស្អាត"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "ស្វែងរកធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់។"
+  },
+  "multiwardenTidyTitle": {
+    "message": "រៀបចំឃ្លាំងឱ្យស្អាត"
+  },
+  "multiwardenTidyIntro": {
+    "message": "ធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់។"
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "ធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់ នៅក្នុងគណនីដែលបានដោះសោទាំងអស់។"
+  },
+  "multiwardenDuplicates": {
+    "message": "ធាតុស្ទួន"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "រកមិនឃើញការចូលស្ទួនទេ។"
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "ការចូលសម្រាប់គេហទំព័រ និងឈ្មោះអ្នកប្រើដូចគ្នា។ ការបញ្ចូលគ្នារក្សាច្បាប់ចម្លងថ្មីបំផុត បន្ថែមគេហទំព័ររបស់ច្បាប់ចម្លងផ្សេងទៀតទៅវា ហើយផ្លាស់ទីច្បាប់ចម្លងផ្សេងទៀតក្នុងគណនីដូចគ្នាទៅធុងសំរាម។"
+  },
+  "multiwardenMerge": {
+    "message": "បញ្ចូលគ្នា"
+  },
+  "multiwardenMergeTitle": {
+    "message": "បញ្ចូលធាតុស្ទួនគ្នាឬ?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" ត្រូវបានរក្សាទុក ជាមួយគេហទំព័រទាំងអស់។ ច្បាប់ចម្លង $COUNT$ ផ្សេងទៀតទៅធុងសំរាម ដែលអ្នកអាចស្ដារវាវិញបានក្នុងរយៈពេល 30 ថ្ងៃ។",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "បានបញ្ចូលគ្នា។ បានផ្លាស់ទីច្បាប់ចម្លង $COUNT$ ទៅធុងសំរាម។",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "បានផ្លាស់ប្តូរ $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "ថ្មីបំផុត"
+  },
+  "multiwardenShowAll": {
+    "message": "បង្ហាញទាំងអស់ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "ជិតផុតកំណត់"
+  },
+  "multiwardenExpiringHint": {
+    "message": "បន្ថែមវាលផ្ទាល់ខ្លួនឈ្មោះ \"Expires\" ជាមួយកាលបរិច្ឆេទ ដូចជា 2027-01-31 ដើម្បីទទួលការរំលឹកនៅទីនេះ 30 ថ្ងៃមុន។"
+  },
+  "multiwardenExpiresOn": {
+    "message": "ផុតកំណត់ $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "ពាក្យសម្ងាត់ចាស់"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "ពាក្យសម្ងាត់ទាំងអស់ត្រូវបានផ្លាស់ប្តូរក្នុងរយៈពេល 12 ខែចុងក្រោយ។"
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "ពាក្យសម្ងាត់ដែលមិនបានផ្លាស់ប្តូរលើសពី 12 ខែ។"
+  },
+  "multiwardenPasswordSince": {
+    "message": "មិនផ្លាស់ប្តូរតាំងពី $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

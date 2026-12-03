@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "Bara det aktiva kontot"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "Mappgenvägar"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "Visa mappgenvägar och sortering ovanför listan"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "Dina mappar som chips med ett klick och en knapp för att sortera Alla objekt efter namn eller datum."
+  },
+  "multiwardenSortItems": {
+    "message": "Sortera objekt"
+  },
+  "multiwardenSortName": {
+    "message": "Namn"
+  },
+  "multiwardenSortModified": {
+    "message": "Senast ändrade"
+  },
+  "multiwardenSortCreated": {
+    "message": "Senast tillagda"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "Senast använda"
+  },
+  "multiwardenVaultSection": {
+    "message": "Valv"
+  },
+  "multiwardenTidyButton": {
+    "message": "Städa valvet"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "Hitta dubbletter, gamla lösenord och objekt som snart går ut."
+  },
+  "multiwardenTidyTitle": {
+    "message": "Städa valvet"
+  },
+  "multiwardenTidyIntro": {
+    "message": "Dubbletter, gamla lösenord och objekt som snart går ut."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "Dubbletter, gamla lösenord och objekt som snart går ut, i alla upplåsta konton."
+  },
+  "multiwardenDuplicates": {
+    "message": "Dubbletter"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "Inga dubblerade inloggningar hittades."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "Inloggningar för samma webbplats och användarnamn. Slå ihop behåller den nyaste kopian, lägger till de andra kopiornas webbplatser i den och flyttar de andra kopiorna i samma konto till papperskorgen."
+  },
+  "multiwardenMerge": {
+    "message": "Slå ihop"
+  },
+  "multiwardenMergeTitle": {
+    "message": "Slå ihop dubbletter?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "”$NAME$” behålls, med alla webbplatser. $COUNT$ andra kopior flyttas till papperskorgen, där du kan återställa dem i 30 dagar.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "Ihopslaget. $COUNT$ kopior flyttade till papperskorgen.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "Ändrad $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "Nyaste"
+  },
+  "multiwardenShowAll": {
+    "message": "Visa alla ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "Går snart ut"
+  },
+  "multiwardenExpiringHint": {
+    "message": "Lägg till ett anpassat fält med namnet ”Expires” och ett datum, till exempel 2027-01-31, för att få en påminnelse här 30 dagar innan."
+  },
+  "multiwardenExpiresOn": {
+    "message": "Går ut $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "Gamla lösenord"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "Alla lösenord har ändrats under de senaste 12 månaderna."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "Lösenord som inte har ändrats på mer än 12 månader."
+  },
+  "multiwardenPasswordSince": {
+    "message": "Oförändrat sedan $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }

@@ -97,5 +97,138 @@
   },
   "multiwardenPageLoadActive": {
     "message": "फक्त सक्रिय खाते"
+  },
+  "multiwardenFolderShortcuts": {
+    "message": "फोल्डर शॉर्टकट"
+  },
+  "multiwardenFolderShortcutsSetting": {
+    "message": "सूचीच्या वर फोल्डर शॉर्टकट आणि क्रमवारी दाखवा"
+  },
+  "multiwardenFolderShortcutsHint": {
+    "message": "तुमचे फोल्डर एका क्लिकच्या चिप म्हणून, आणि सर्व आयटम नाव किंवा तारखेनुसार क्रमवारी लावण्यासाठी एक बटण."
+  },
+  "multiwardenSortItems": {
+    "message": "आयटमची क्रमवारी लावा"
+  },
+  "multiwardenSortName": {
+    "message": "नाव"
+  },
+  "multiwardenSortModified": {
+    "message": "अलीकडे बदललेले"
+  },
+  "multiwardenSortCreated": {
+    "message": "अलीकडे जोडलेले"
+  },
+  "multiwardenSortLastUsed": {
+    "message": "अलीकडे वापरलेले"
+  },
+  "multiwardenVaultSection": {
+    "message": "तिजोरी"
+  },
+  "multiwardenTidyButton": {
+    "message": "तिजोरी नीटनेटकी करा"
+  },
+  "multiwardenTidyButtonHint": {
+    "message": "डुप्लिकेट, जुने पासवर्ड आणि लवकरच कालबाह्य होणारे आयटम शोधा."
+  },
+  "multiwardenTidyTitle": {
+    "message": "तिजोरी नीटनेटकी करा"
+  },
+  "multiwardenTidyIntro": {
+    "message": "डुप्लिकेट, जुने पासवर्ड आणि लवकरच कालबाह्य होणारे आयटम."
+  },
+  "multiwardenTidyIntroAccounts": {
+    "message": "सर्व अनलॉक खात्यांमधील डुप्लिकेट, जुने पासवर्ड आणि लवकरच कालबाह्य होणारे आयटम."
+  },
+  "multiwardenDuplicates": {
+    "message": "डुप्लिकेट"
+  },
+  "multiwardenNoDuplicates": {
+    "message": "कोणतेही डुप्लिकेट लॉगिन सापडले नाहीत."
+  },
+  "multiwardenDuplicatesHint": {
+    "message": "एकाच वेबसाइट आणि वापरकर्ता नावासाठीचे लॉगिन. एकत्र केल्याने सर्वात नवीन प्रत ठेवली जाते, इतर प्रतींच्या वेबसाइट तिच्यात जोडल्या जातात आणि त्याच खात्यातील इतर प्रती कचऱ्यात हलवल्या जातात."
+  },
+  "multiwardenMerge": {
+    "message": "एकत्र करा"
+  },
+  "multiwardenMergeTitle": {
+    "message": "डुप्लिकेट एकत्र करायचे?"
+  },
+  "multiwardenMergeConfirm": {
+    "message": "\"$NAME$\" सर्व वेबसाइटसह ठेवले जाते. इतर $COUNT$ प्रती कचऱ्यात जातात, जिथून तुम्ही त्या 30 दिवस पुनर्संचयित करू शकता.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Example login"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenMerged": {
+    "message": "एकत्र केले. $COUNT$ प्रती कचऱ्यात हलवल्या.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "multiwardenChanged": {
+    "message": "$DATE$ रोजी बदलले",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "multiwardenNewest": {
+    "message": "सर्वात नवीन"
+  },
+  "multiwardenShowAll": {
+    "message": "सर्व दाखवा ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenExpiring": {
+    "message": "लवकरच कालबाह्य"
+  },
+  "multiwardenExpiringHint": {
+    "message": "\"Expires\" नावाचे सानुकूल फील्ड तारखेसह जोडा, उदा. 2027-01-31, म्हणजे 30 दिवस आधी इथे आठवण करून दिली जाईल."
+  },
+  "multiwardenExpiresOn": {
+    "message": "$DATE$ रोजी कालबाह्य",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2027"
+      }
+    }
+  },
+  "multiwardenOldPasswords": {
+    "message": "जुने पासवर्ड"
+  },
+  "multiwardenNoOldPasswords": {
+    "message": "प्रत्येक पासवर्ड गेल्या 12 महिन्यांत बदलला आहे."
+  },
+  "multiwardenOldPasswordsHint": {
+    "message": "12 महिन्यांपेक्षा जास्त काळ न बदललेले पासवर्ड."
+  },
+  "multiwardenPasswordSince": {
+    "message": "$DATE$ पासून बदल नाही",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2024"
+      }
+    }
   }
 }
