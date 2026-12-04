@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Скрывает баннеры, подсказки и значки о переходе на Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Использовать цвета Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Показывает исходные синие цвета Bitwarden вместо темы Multiwarden, в светлом и тёмном режимах."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden — неофициальный форк расширения браузера Bitwarden с открытым исходным кодом. Он не связан с Bitwarden, Inc."
   },

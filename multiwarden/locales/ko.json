@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium 업그레이드 배너, 팁, 배지를 숨깁니다."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden 색상 사용"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "라이트 모드와 다크 모드에서 Multiwarden 테마 대신 Bitwarden의 원래 파란색을 표시합니다."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden은 Bitwarden 브라우저 확장 프로그램의 비공식 오픈 소스 포크이며 Bitwarden, Inc.와 관련이 없습니다."
   },

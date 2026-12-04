@@ -16,6 +16,8 @@ export type MultiwardenSettings = {
   combinedMode: boolean;
   /** Hide Premium upgrade callouts, spotlights and badges. */
   hidePremiumNotices: boolean;
+  /** Use Bitwarden's own colours instead of the Multiwarden palette. */
+  classicColors: boolean;
   /** Pre-select the account last used on a site in the save-password prompt. */
   rememberSaveAccountPerSite: boolean;
   /** Which account autofill on page load may use when several are unlocked. */
@@ -42,6 +44,7 @@ export type PageLoadAutofillAccount =
 export const DEFAULT_MULTIWARDEN_SETTINGS: MultiwardenSettings = Object.freeze({
   combinedMode: false,
   hidePremiumNotices: false,
+  classicColors: false,
   rememberSaveAccountPerSite: true,
   pageLoadAutofillAccount: PageLoadAutofillAccount.Remembered,
   folderShortcuts: true,

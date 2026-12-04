@@ -61,6 +61,19 @@
       <bit-form-control disableMargin class="tw-mt-4">
         <input
           bitCheckbox
+          id="multiwarden-settings_input_classic-colors"
+          type="checkbox"
+          [checked]="settings().classicColors"
+          (change)="toggle('classicColors', $event)"
+        />
+        <bit-label for="multiwarden-settings_input_classic-colors">{{
+          "multiwardenClassicColors" | i18n
+        }}</bit-label>
+        <bit-hint>{{ "multiwardenClassicColorsHint" | i18n }}</bit-hint>
+      </bit-form-control>
+      <bit-form-control disableMargin class="tw-mt-4">
+        <input
+          bitCheckbox
           id="multiwarden-settings_input_folder-shortcuts"
           type="checkbox"
           [checked]="settings().folderShortcuts"

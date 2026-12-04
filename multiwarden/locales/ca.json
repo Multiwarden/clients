@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Amaga els bàners, consells i insígnies per passar a Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Utilitza els colors de Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Mostra els colors blaus originals de Bitwarden en lloc del tema de Multiwarden, en mode clar i fosc."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden és un fork no oficial i de codi obert de l'extensió de navegador de Bitwarden. No està afiliat a Bitwarden, Inc."
   },

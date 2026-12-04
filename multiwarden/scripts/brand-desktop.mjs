@@ -17,7 +17,7 @@
  *    titles.
  * 2. build/index.html, menu strings in build/locales: "Multiwarden" instead of "Bitwarden".
  * 3. build/images: Multiwarden's app and tray icons (multiwarden/branding/desktop); Bitwarden's
- *    blues in the built scripts, styles and SVGs become the Multiwarden indigo (recolor.mjs).
+ *    blues in the built scripts, pages and SVGs become the Multiwarden indigo (recolor.mjs).
  * 4. multiwarden/.build/electron-builder.json: own app ID, name, icons and artifact names; unsigned;
  *    Multiwarden's update feed instead of Bitwarden's; no App Group, provisioning profiles, store
  *    targets or Windows passkey plugin; Multiwarden's Windows installer sidebar and macOS DMG

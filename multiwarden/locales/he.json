@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "מסתיר באנרים, טיפים ותגים של שדרוג ל-Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "שימוש בצבעי Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "מציג את הצבעים הכחולים המקוריים של Bitwarden במקום ערכת הנושא של Multiwarden, במצב בהיר וכהה."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden הוא פיצול לא רשמי בקוד פתוח של תוסף הדפדפן של Bitwarden. אין לו קשר ל-Bitwarden, Inc."
   },

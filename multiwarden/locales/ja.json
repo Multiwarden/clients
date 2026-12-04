@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium へのアップグレードを促すバナー、ヒント、バッジを非表示にします。"
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden の配色を使用"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "ライトモードとダークモードで、Multiwarden テーマの代わりに Bitwarden 本来の青い配色を表示します。"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden は Bitwarden ブラウザ拡張機能の非公式なオープンソースのフォークです。Bitwarden, Inc. とは関係ありません。"
   },

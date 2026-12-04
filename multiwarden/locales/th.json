@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "ซ่อนแบนเนอร์ คำแนะนำ และป้ายสำหรับอัปเกรดเป็น Premium"
   },
+  "multiwardenClassicColors": {
+    "message": "ใช้สีของ Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "แสดงสีน้ำเงินดั้งเดิมของ Bitwarden แทนธีม Multiwarden ทั้งในโหมดสว่างและโหมดมืด"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden เป็นฟอร์กโอเพนซอร์สอย่างไม่เป็นทางการของส่วนขยายเบราว์เซอร์ Bitwarden และไม่มีส่วนเกี่ยวข้องกับ Bitwarden, Inc."
   },

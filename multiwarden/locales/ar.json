@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "يخفي لافتات وتلميحات وشارات الترقية إلى Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "استخدام ألوان Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "يعرض ألوان Bitwarden الزرقاء الأصلية بدلاً من سمة Multiwarden، في الوضعين الفاتح والداكن."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden هو تفرع غير رسمي ومفتوح المصدر من إضافة متصفح Bitwarden. وهو غير تابع لشركة Bitwarden, Inc."
   },

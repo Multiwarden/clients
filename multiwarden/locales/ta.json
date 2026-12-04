@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium மேம்படுத்தல் பதாகைகள், குறிப்புகள் மற்றும் பேட்ஜ்களை மறைக்கும்."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden வண்ணங்களைப் பயன்படுத்து"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "ஒளி மற்றும் இருண்ட பயன்முறையில் Multiwarden தீமுக்குப் பதிலாக Bitwarden இன் அசல் நீல வண்ணங்களைக் காட்டுகிறது."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden என்பது Bitwarden உலாவி நீட்டிப்பின் அதிகாரப்பூர்வமற்ற, திறந்த மூல fork ஆகும். இது Bitwarden, Inc. உடன் தொடர்புடையது அல்ல."
   },

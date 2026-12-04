@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Сакрива банере, савете и ознаке за надоградњу на Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Користи Bitwarden боје"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Приказује оригиналне плаве боје Bitwarden-а уместо Multiwarden теме, у светлом и тамном режиму."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden је незванични fork проширења прегледача Bitwarden отвореног кода. Није повезан са Bitwarden, Inc."
   },

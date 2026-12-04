@@ -9491,6 +9491,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Hides Premium upgrade banners, spotlights and badges."
   },
+  "multiwardenClassicColors": {
+    "message": "Use Bitwarden colours"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Shows Bitwarden's original blue colours instead of the Multiwarden theme, in light and dark mode."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden is an unofficial, open-source fork of the Bitwarden browser extension. It is not affiliated with Bitwarden, Inc."
   },

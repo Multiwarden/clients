@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Skryje bannery, tipy a odznaky pro upgrade na Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Použít barvy Bitwardenu"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Zobrazí původní modré barvy Bitwardenu místo motivu Multiwarden, ve světlém i tmavém režimu."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden je neoficiální fork rozšíření prohlížeče Bitwarden s otevřeným zdrojovým kódem. Není spojen s Bitwarden, Inc."
   },

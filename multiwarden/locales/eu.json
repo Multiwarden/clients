@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premiumera eguneratzeko bannerrak, aholkuak eta txapak ezkutatzen ditu."
   },
+  "multiwardenClassicColors": {
+    "message": "Erabili Bitwardenen koloreak"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Bitwardenen jatorrizko kolore urdinak erakusten ditu Multiwarden gaiaren ordez, modu argian eta ilunean."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden Bitwardenen nabigatzaile-gehigarriaren fork ez-ofizial eta kode irekikoa da. Ez dago Bitwarden, Inc.-ekin lotuta."
   },

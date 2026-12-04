@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Skrije pasice, namige in značke za nadgradnjo na Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Uporabi barve Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Prikaže izvirne modre barve Bitwardna namesto teme Multiwarden, v svetlem in temnem načinu."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden je neuradna odprtokodna različica razširitve brskalnika Bitwarden. Ni povezan z Bitwarden, Inc."
   },

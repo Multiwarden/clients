@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Itinatago ang mga banner, tip at badge para mag-upgrade sa Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Gamitin ang mga kulay ng Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Ipinapakita ang orihinal na asul na kulay ng Bitwarden sa halip na ang tema ng Multiwarden, sa light at dark mode."
+  },
   "multiwardenAbout": {
     "message": "Ang Multiwarden ay hindi opisyal at open-source na fork ng browser extension ng Bitwarden. Hindi ito kaugnay ng Bitwarden, Inc."
   },

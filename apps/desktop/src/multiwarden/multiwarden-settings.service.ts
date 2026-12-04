@@ -20,12 +20,15 @@ export type MultiwardenDesktopSettings = {
   hidePremiumNotices: boolean;
   /** Denser vault tables, navigation and page padding (compact mode). */
   compactLayout: boolean;
+  /** Use Bitwarden's own colours instead of the Multiwarden palette. */
+  classicColors: boolean;
 };
 
 export const DEFAULT_MULTIWARDEN_DESKTOP_SETTINGS: MultiwardenDesktopSettings = Object.freeze({
   combinedMode: false,
   hidePremiumNotices: false,
   compactLayout: false,
+  classicColors: false,
 });
 
 const MULTIWARDEN_SETTINGS = new KeyDefinition<Partial<MultiwardenDesktopSettings>>(
