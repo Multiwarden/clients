@@ -1,0 +1,11 @@
+{
+  "multiwardenAboutDesktop": {
+    "message": "Multiwarden is een onofficiële, open-source fork van de Bitwarden-desktopapp. Het is niet verbonden aan Bitwarden, Inc."
+  },
+  "multiwardenCompactLayout": {
+    "message": "Compacte weergave"
+  },
+  "multiwardenCompactLayoutHint": {
+    "message": "Lagere rijen en minder witruimte, zodat er meer items op het scherm passen."
+  }
+}

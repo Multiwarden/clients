@@ -24,6 +24,24 @@ for (const file of readdirSync(join(root, "multiwarden/locales"))) {
     console.error(`${file}: missing [${missing.join(", ")}] extra [${extra.join(", ")}]`);
   }
 }
+// Desktop-only strings (multiwarden/locales-desktop): only keys the desktop app has and the
+// extension doesn't. Missing ones fall back to English.
+const desktopEnglish = JSON.parse(
+  readFileSync(join(root, "apps/desktop/src/locales/en/messages.json"), "utf8"),
+);
+const desktopOnly = Object.keys(desktopEnglish).filter(
+  (key) => key.startsWith("multiwarden") && !expected.includes(key),
+);
+for (const file of readdirSync(join(root, "multiwarden/locales-desktop"))) {
+  const keys = Object.keys(
+    JSON.parse(readFileSync(join(root, "multiwarden/locales-desktop", file), "utf8")),
+  );
+  const extra = keys.filter((key) => !desktopOnly.includes(key));
+  if (extra.length) {
+    problems++;
+    console.error(`locales-desktop/${file}: not a desktop-only string [${extra.join(", ")}]`);
+  }
+}
 if (problems) {
   process.exit(1);
 }
