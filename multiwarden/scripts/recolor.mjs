@@ -4,7 +4,8 @@
  * editing upstream files. Used by brand-build.mjs (extension) and brand-desktop.mjs (desktop).
  *
  * The theme itself comes from libs/components/src/multiwarden/multiwarden-theme.css; this only
- * catches colours written straight into Bitwarden's artwork and markup.
+ * catches colours written straight into Bitwarden's artwork and markup. Stylesheets are left
+ * alone: they hold Bitwarden's own palette, which the "Bitwarden colours" setting brings back.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
@@ -35,7 +36,7 @@ export const RECOLOR = {
 
 // Also matches #rrggbbaa; the alpha is kept.
 const pattern = new RegExp(`#(${Object.keys(RECOLOR).join("|")})([0-9a-f]{2})?(?![0-9a-f])`, "gi");
-const EXTENSIONS = new Set([".js", ".mjs", ".css", ".html", ".svg"]);
+const EXTENSIONS = new Set([".js", ".mjs", ".html", ".svg"]);
 
 /** Recolours one string. */
 export function recolor(text) {
@@ -45,7 +46,7 @@ export function recolor(text) {
   });
 }
 
-/** Recolours every script, stylesheet, page and SVG under `dir`. Returns the files changed. */
+/** Recolours every script, page and SVG under `dir`. Returns the files changed. */
 export function recolorDir(dir) {
   let changed = 0;
   for (const name of readdirSync(dir)) {

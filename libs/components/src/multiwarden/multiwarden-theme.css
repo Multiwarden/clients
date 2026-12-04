@@ -10,9 +10,13 @@
  * Imported (with a `Multiwarden:` hook) directly after tw-theme.css or tw-theme-preflight.css so these rules come
  * later in the cascade and win over the defaults at equal specificity. Keeping the palette in its
  * own file keeps upstream merges of tw-theme.css conflict-free.
+ *
+ * Multiwarden is the default. The "Bitwarden colours" setting puts `multiwarden-classic` on <html>,
+ * which switches these rules off so Bitwarden's own palette shows. `:where()` keeps the
+ * specificity the same as upstream's `:root` and `.theme_dark`.
  */
 
-:root {
+:root:where(:not(.multiwarden-classic)) {
   /* ========================================
    * BRAND: Multiwarden indigo
    * The step that buttons and links use (700) is the site's #4c46dd, so white text keeps a 6.5:1
@@ -87,7 +91,7 @@
   --color-illustration-logo: 76 70 221;
 }
 
-.theme_dark {
+.theme_dark:where(:not(.multiwarden-classic)) {
   /* ========================================
    * LEGACY RGB TOKENS (Dark Mode)
    * Zinc surfaces like the site's dark mode, with the lighter indigo for accents.

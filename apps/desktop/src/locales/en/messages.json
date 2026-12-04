@@ -7897,6 +7897,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Hides Premium upgrade banners, spotlights and badges."
   },
+  "multiwardenClassicColors": {
+    "message": "Use Bitwarden colours"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Shows Bitwarden's original blue colours instead of the Multiwarden theme, in light and dark mode."
+  },
   "multiwardenAboutSection": {
     "message": "About Multiwarden"
   },

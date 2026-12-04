@@ -61,6 +61,10 @@ export class MultiwardenSettingsTabComponent {
     await this.settingsService.update({ compactLayout: compact });
   }
 
+  protected async setClassicColors(classic: boolean) {
+    await this.settingsService.update({ classicColors: classic });
+  }
+
   protected open(url: string) {
     this.platformUtilsService.launchUri(url);
   }
