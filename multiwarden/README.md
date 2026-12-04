@@ -100,6 +100,7 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `apps/desktop/src/auth/components/account-switcher/account-switcher-v2.component.*`                                                                                                             | "Combined" entry; choosing a single account leaves combined mode.                                                                                                      |
 | `apps/desktop/src/app/accounts/settings-dialog.component.*`                                                                                                                                     | Multiwarden tab.                                                                                                                                                       |
 | `apps/desktop/src/locales/en/messages.json`                                                                                                                                                     | `multiwarden*` strings (appended at the end).                                                                                                                          |
+| `apps/desktop/webpack.base.js`                                                                                                                                                                  | Copies the locale files through `multiwarden/scripts/desktop-locales.js`, which adds the translations of `multiwarden*` strings.                                       |
 | `apps/desktop/src/main.ts`, `main/native-messaging.main.ts`, `main/updater.main.ts`                                                                                                             | Use `multiwarden-main.ts`: `bitwarden://` only when Bitwarden doesn't handle it, own native messaging host, Multiwarden's update feed (`multiwarden-updates.ts`).      |
 | `apps/desktop/desktop_native/core/src/ipc/mod.rs`                                                                                                                                               | Socket names through `multiwarden::ipc_name`.                                                                                                                          |
 | `apps/desktop/desktop_native/ssh_agent/src/server/listener/unix.rs`                                                                                                                             | SSH agent socket `~/.multiwarden-ssh-agent.sock`.                                                                                                                      |
@@ -324,6 +325,13 @@ Every `multiwarden*` string is added to all of the extension's languages at buil
 (`multiwarden/scripts/brand-build.mjs`): the English text first, then `multiwarden/locales/<locale>.json`
 if it exists. Edit the English text in `apps/browser/src/_locales/en/messages.json` and the
 translations in `multiwarden/locales/`.
+
+The desktop app gets the same translations as webpack copies its locale files
+(`multiwarden/scripts/desktop-locales.js`, hooked in `apps/desktop/webpack.base.js`): every
+string it shares with the extension from `multiwarden/locales/`, and desktop-only strings from
+`multiwarden/locales-desktop/`. Keep a shared string's key and English text the same in both apps.
+The Android app imports the shared translations too (multiwarden/android
+`multiwarden/scripts/import-translations.mjs`).
 
 ## How "the active account" is handled
 

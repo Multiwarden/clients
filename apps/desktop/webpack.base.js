@@ -10,6 +10,10 @@ const TerserPlugin = require("terser-webpack-plugin");
 const TsconfigPathsPlugin = require("tsconfig-paths-webpack-plugin");
 const { EnvironmentPlugin, DefinePlugin } = require("webpack");
 const configurator = require(path.resolve(__dirname, "config/config"));
+// Multiwarden: translations of Multiwarden's strings (see the locales copy below).
+const multiwardenDesktopLocales = require(
+  path.resolve(__dirname, "../../multiwarden/scripts/desktop-locales.js"),
+);
 
 module.exports.getEnv = function getEnv() {
   const NODE_ENV = process.env.NODE_ENV == null ? "development" : process.env.NODE_ENV;
@@ -185,7 +189,12 @@ module.exports.buildConfig = function buildConfig(params) {
             from: path.resolve(__dirname, "../../libs/angular/src/billing/images/premium"),
             to: "images/premium",
           },
-          { from: path.resolve(__dirname, "src/locales"), to: "locales" },
+          {
+            from: path.resolve(__dirname, "src/locales"),
+            to: "locales",
+            // Multiwarden: adds the translations of Multiwarden's strings.
+            transform: multiwardenDesktopLocales.withMultiwardenTranslations,
+          },
         ],
       }),
       new DefinePlugin({

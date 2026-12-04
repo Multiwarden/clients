@@ -359,6 +359,10 @@
     "markers": 7,
     "references": 26
   },
+  "apps/desktop/webpack.base.js": {
+    "markers": 2,
+    "references": 8
+  },
   "apps/web/src/css/tailwind.css": {
     "markers": 1,
     "references": 4
