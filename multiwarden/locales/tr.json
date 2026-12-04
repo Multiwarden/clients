@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium yükseltme afişlerini, ipuçlarını ve rozetlerini gizler."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden renklerini kullan"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Açık ve koyu modda Multiwarden teması yerine Bitwarden'ın orijinal mavi renklerini gösterir."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden, Bitwarden tarayıcı uzantısının resmi olmayan, açık kaynaklı bir çatalıdır. Bitwarden, Inc. ile bağlantılı değildir."
   },

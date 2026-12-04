@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Ẩn các biểu ngữ, gợi ý và huy hiệu nâng cấp Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Dùng màu của Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Hiển thị màu xanh gốc của Bitwarden thay cho giao diện Multiwarden, ở chế độ sáng và tối."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden là một bản fork mã nguồn mở không chính thức của tiện ích trình duyệt Bitwarden. Nó không liên kết với Bitwarden, Inc."
   },

@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Elrejti a Premium frissítési szalagcímeket, tippeket és jelvényeket."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden színek használata"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "A Multiwarden téma helyett a Bitwarden eredeti kék színeit mutatja, világos és sötét módban."
+  },
   "multiwardenAbout": {
     "message": "A Multiwarden a Bitwarden böngészőbővítmény nem hivatalos, nyílt forráskódú forkja. Nem áll kapcsolatban a Bitwarden, Inc.-vel."
   },

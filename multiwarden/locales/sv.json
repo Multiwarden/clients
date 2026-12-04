@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Döljer banners, tips och märken för uppgradering till Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Använd Bitwardens färger"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Visar Bitwardens ursprungliga blå färger i stället för Multiwarden-temat, i ljust och mörkt läge."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden är en inofficiell fork med öppen källkod av Bitwardens webbläsartillägg. Den är inte ansluten till Bitwarden, Inc."
   },

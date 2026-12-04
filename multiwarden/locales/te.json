@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium అప్‌గ్రేడ్ బ్యానర్‌లు, సూచనలు మరియు బ్యాడ్జ్‌లను దాచుతుంది."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden రంగులను ఉపయోగించు"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "లైట్ మరియు డార్క్ మోడ్‌లో Multiwarden థీమ్‌కు బదులుగా Bitwarden యొక్క అసలు నీలి రంగులను చూపుతుంది."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden అనేది Bitwarden బ్రౌజర్ ఎక్స్‌టెన్షన్ యొక్క అనధికారిక, ఓపెన్ సోర్స్ fork. దీనికి Bitwarden, Inc. తో సంబంధం లేదు."
   },

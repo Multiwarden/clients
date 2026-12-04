@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "隐藏 Premium 升级横幅、提示和徽章。"
   },
+  "multiwardenClassicColors": {
+    "message": "使用 Bitwarden 配色"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "在浅色和深色模式下显示 Bitwarden 原本的蓝色配色，而不是 Multiwarden 主题。"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden 是 Bitwarden 浏览器扩展的非官方开源分支，与 Bitwarden, Inc. 无关。"
   },

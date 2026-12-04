@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Ascunde bannerele, sfaturile și insignele de upgrade la Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Folosește culorile Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Afișează culorile albastre originale ale Bitwarden în locul temei Multiwarden, în modul luminos și întunecat."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden este un fork neoficial, open source, al extensiei de browser Bitwarden. Nu este afiliat cu Bitwarden, Inc."
   },

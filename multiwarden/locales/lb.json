@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Verstoppt Premium-Upgrade-Banneren, -Tipps an -Badges."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden-Faarwen benotzen"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Weist déi ursprénglech blo Faarwe vu Bitwarden amplaz vum Multiwarden-Design, am hellen an donkele Modus."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden ass en inoffizielle Open-Source-Fork vun der Bitwarden-Browserextensioun an ass net mat Bitwarden, Inc. verbonnen."
   },

@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Blendet Premium-Upgrade-Banner, -Hinweise und -Abzeichen aus."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden-Farben verwenden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Zeigt die ursprünglichen blauen Farben von Bitwarden statt des Multiwarden-Designs, im hellen und dunklen Modus."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden ist ein inoffizieller Open-Source-Fork der Bitwarden-Browsererweiterung und nicht mit Bitwarden, Inc. verbunden."
   },

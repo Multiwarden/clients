@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "بنرها، نکته‌ها و نشان‌های ارتقا به Premium را پنهان می‌کند."
   },
+  "multiwardenClassicColors": {
+    "message": "استفاده از رنگ‌های Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "رنگ‌های آبی اصلی Bitwarden را به‌جای پوستهٔ Multiwarden، در حالت روشن و تیره نشان می‌دهد."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden یک انشعاب غیررسمی و متن‌باز از افزونه مرورگر Bitwarden است و وابسته به Bitwarden, Inc. نیست."
   },

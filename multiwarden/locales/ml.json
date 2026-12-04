@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium അപ്‌ഗ്രേഡ് ബാനറുകൾ, നുറുങ്ങുകൾ, ബാഡ്‌ജുകൾ എന്നിവ മറയ്ക്കുന്നു."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden നിറങ്ങൾ ഉപയോഗിക്കുക"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "ലൈറ്റ്, ഡാർക്ക് മോഡുകളിൽ Multiwarden തീമിന് പകരം Bitwarden-ന്റെ യഥാർത്ഥ നീല നിറങ്ങൾ കാണിക്കുന്നു."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden, Bitwarden ബ്രൗസർ എക്സ്റ്റൻഷന്റെ അനൗദ്യോഗിക, ഓപ്പൺ സോഴ്സ് fork ആണ്. ഇതിന് Bitwarden, Inc. മായി ബന്ധമില്ല."
   },

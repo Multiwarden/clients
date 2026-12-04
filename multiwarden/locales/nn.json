@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Gøymer bannerar, tips og merke om oppgradering til Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Bruk Bitwarden-fargar"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Viser dei opphavlege blå fargane til Bitwarden i staden for Multiwarden-temaet, i lys og mørk modus."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden er ein uoffisiell fork med open kjeldekode av nettlesartillegget til Bitwarden. Han er ikkje tilknytt Bitwarden, Inc."
   },

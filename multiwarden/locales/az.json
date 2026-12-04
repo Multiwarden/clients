@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium-a yüksəltmə bannerlərini, ipuclarını və nişanlarını gizlədir."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden rənglərini istifadə et"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Açıq və qaranlıq rejimdə Multiwarden teması əvəzinə Bitwarden-in orijinal mavi rənglərini göstərir."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden, Bitwarden brauzer genişləndirməsinin qeyri-rəsmi, açıq mənbəli fork-udur. Bitwarden, Inc. ilə əlaqəsi yoxdur."
   },

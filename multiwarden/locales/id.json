@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Menyembunyikan banner, tips, dan lencana peningkatan ke Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Gunakan warna Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Menampilkan warna biru asli Bitwarden alih-alih tema Multiwarden, dalam mode terang dan gelap."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden adalah fork tidak resmi dan sumber terbuka dari ekstensi browser Bitwarden. Tidak berafiliasi dengan Bitwarden, Inc."
   },

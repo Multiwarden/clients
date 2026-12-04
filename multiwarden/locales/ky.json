@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium'га өтүү баннерлерин, кеңештерин жана белгилерин жашырат."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden түстөрүн колдонуу"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Жарык жана караңгы режимде Multiwarden темасынын ордуна Bitwarden'дин баштапкы көк түстөрүн көрсөтөт."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden — Bitwarden браузер кеңейтүүсүнүн расмий эмес, ачык булактуу форку. Ал Bitwarden, Inc. менен байланышпайт."
   },

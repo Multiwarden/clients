@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium ଅପଗ୍ରେଡ୍ ବ୍ୟାନର୍, ପରାମର୍ଶ ଓ ବ୍ୟାଜ୍ ଲୁଚାଏ।"
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden ରଙ୍ଗ ବ୍ୟବହାର କରନ୍ତୁ"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "ଲାଇଟ୍ ଓ ଡାର୍କ ମୋଡରେ Multiwarden ଥିମ୍ ବଦଳରେ Bitwardenର ମୂଳ ନୀଳ ରଙ୍ଗ ଦେଖାଏ।"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden ହେଉଛି Bitwarden ବ୍ରାଉଜର୍ ଏକ୍ସଟେନସନ୍‌ର ଏକ ଅନଧିକାରିକ, ଓପନ୍ ସୋର୍ସ fork। ଏହା Bitwarden, Inc. ସହ ସମ୍ପର୍କିତ ନୁହେଁ।"
   },

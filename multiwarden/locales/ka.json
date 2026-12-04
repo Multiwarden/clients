@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "მალავს Premium-ზე გადასვლის ბანერებს, რჩევებსა და ნიშნებს."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden-ის ფერების გამოყენება"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Multiwarden-ის თემის ნაცვლად აჩვენებს Bitwarden-ის ორიგინალ ლურჯ ფერებს, ღია და მუქ რეჟიმში."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden არის Bitwarden-ის ბრაუზერის გაფართოების არაოფიციალური, ღია კოდის fork. ის არ არის დაკავშირებული Bitwarden, Inc.-თან."
   },

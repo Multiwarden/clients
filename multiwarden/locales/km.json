@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "លាក់បដា គន្លឹះ និងស្លាកសម្រាប់ដំឡើងទៅ Premium។"
   },
+  "multiwardenClassicColors": {
+    "message": "ប្រើពណ៌ Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "បង្ហាញពណ៌ខៀវដើមរបស់ Bitwarden ជំនួសឱ្យរចនាប័ទ្ម Multiwarden ក្នុងរបៀបភ្លឺ និងងងឹត។"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden គឺជា fork កូដចំហមិនផ្លូវការនៃកម្មវិធីបន្ថែមកម្មវិធីរុករក Bitwarden ហើយមិនពាក់ព័ន្ធនឹង Bitwarden, Inc. ទេ។"
   },
