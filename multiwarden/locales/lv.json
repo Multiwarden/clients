@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Paslēpj Premium jaunināšanas reklāmkarogus, padomus un nozīmītes."
   },
+  "multiwardenClassicColors": {
+    "message": "Izmantot Bitwarden krāsas"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Rāda Bitwarden sākotnējās zilās krāsas Multiwarden motīva vietā, gaišajā un tumšajā režīmā."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden ir neoficiāls atvērtā pirmkoda Bitwarden pārlūka paplašinājuma atzars. Tas nav saistīts ar Bitwarden, Inc."
   },

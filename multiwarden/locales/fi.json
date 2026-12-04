@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Piilottaa Premium-päivityksen bannerit, vinkit ja merkit."
   },
+  "multiwardenClassicColors": {
+    "message": "Käytä Bitwardenin värejä"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Näyttää Bitwardenin alkuperäiset siniset värit Multiwarden-teeman sijaan, vaaleassa ja tummassa tilassa."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden on epävirallinen avoimen lähdekoodin haara Bitwardenin selainlaajennuksesta. Se ei liity Bitwarden, Inc.:iin."
   },

@@ -24,6 +24,17 @@
     <bit-label>{{ "multiwardenCompactLayout" | i18n }}</bit-label>
     <bit-hint>{{ "multiwardenCompactLayoutHint" | i18n }}</bit-hint>
   </bit-form-control>
+  <bit-form-control>
+    <input
+      id="multiwarden-settings_checkbox_classic-colors"
+      type="checkbox"
+      bitCheckbox
+      [ngModel]="settings()?.classicColors ?? false"
+      (ngModelChange)="setClassicColors($event)"
+    />
+    <bit-label>{{ "multiwardenClassicColors" | i18n }}</bit-label>
+    <bit-hint>{{ "multiwardenClassicColorsHint" | i18n }}</bit-hint>
+  </bit-form-control>
 </bit-section>
 
 <bit-section disableMargin>

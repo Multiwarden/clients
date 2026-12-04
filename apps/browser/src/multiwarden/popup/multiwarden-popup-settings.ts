@@ -1,6 +1,9 @@
 import { Observable } from "rxjs";
 
-import { applyMultiwardenHidePremium } from "@bitwarden/angular/multiwarden";
+import {
+  applyMultiwardenClassicColors,
+  applyMultiwardenHidePremium,
+} from "@bitwarden/angular/multiwarden";
 
 import { multiwardenSetting$ } from "../multiwarden-settings";
 
@@ -10,4 +13,5 @@ export function applyMultiwardenPopupSettings(
   doc: Document = document,
 ): void {
   applyMultiwardenHidePremium(multiwardenSetting$("hidePremiumNotices"), destroy$, doc);
+  applyMultiwardenClassicColors(multiwardenSetting$("classicColors"), destroy$, doc);
 }

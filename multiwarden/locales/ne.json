@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium मा अपग्रेड गर्ने ब्यानर, सुझाव र ब्याजहरू लुकाउँछ।"
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden का रङहरू प्रयोग गर्नुहोस्"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "लाइट र डार्क मोडमा Multiwarden थिमको सट्टा Bitwarden का मूल निला रङहरू देखाउँछ।"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden, Bitwarden ब्राउजर एक्सटेन्सनको अनौपचारिक, खुला स्रोत fork हो। यो Bitwarden, Inc. सँग सम्बद्ध छैन।"
   },

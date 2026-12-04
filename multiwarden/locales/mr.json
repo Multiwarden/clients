@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium मध्ये अपग्रेड करण्याचे बॅनर, टिपा आणि बॅज लपवते."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden चे रंग वापरा"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "लाइट आणि डार्क मोडमध्ये Multiwarden थीमऐवजी Bitwarden चे मूळ निळे रंग दाखवते."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden हा Bitwarden ब्राउझर विस्ताराचा अनधिकृत, ओपन-सोर्स फोर्क आहे. त्याचा Bitwarden, Inc. शी संबंध नाही."
   },

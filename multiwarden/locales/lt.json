@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Slepia Premium naujinimo reklamjuostes, patarimus ir ženklelius."
   },
+  "multiwardenClassicColors": {
+    "message": "Naudoti Bitwarden spalvas"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Rodo originalias mėlynas Bitwarden spalvas vietoj Multiwarden temos, šviesiuoju ir tamsiuoju režimu."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden – neoficiali atvirojo kodo Bitwarden naršyklės plėtinio atšaka. Ji nesusijusi su Bitwarden, Inc."
   },

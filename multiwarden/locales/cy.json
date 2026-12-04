@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Yn cuddio baneri, awgrymiadau a bathodynnau uwchraddio i Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Defnyddio lliwiau Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Yn dangos lliwiau glas gwreiddiol Bitwarden yn lle thema Multiwarden, yn y modd golau a thywyll."
+  },
   "multiwardenAbout": {
     "message": "Mae Multiwarden yn fforc answyddogol, cod agored o estyniad porwr Bitwarden. Nid yw'n gysylltiedig â Bitwarden, Inc."
   },

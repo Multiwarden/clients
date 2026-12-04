@@ -1,7 +1,11 @@
 import { APP_INITIALIZER } from "@angular/core";
 import { NEVER } from "rxjs";
 
-import { applyMultiwardenHidePremium, MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
+import {
+  applyMultiwardenClassicColors,
+  applyMultiwardenHidePremium,
+  MultiwardenPlatform,
+} from "@bitwarden/angular/multiwarden";
 import { SafeProvider, safeProvider } from "@bitwarden/angular/platform/utils/safe-provider";
 import { SafeInjectionToken } from "@bitwarden/angular/services/injection-tokens";
 import { CompactModeService } from "@bitwarden/components";
@@ -21,6 +25,13 @@ export const MULTIWARDEN_DESKTOP_PROVIDERS: SafeProvider[] = [
     provide: APP_INITIALIZER as SafeInjectionToken<() => void>,
     useFactory: (settings: MultiwardenSettingsService) => () =>
       applyMultiwardenHidePremium(settings.setting$("hidePremiumNotices"), NEVER),
+    deps: [MultiwardenSettingsService],
+    multi: true,
+  }),
+  safeProvider({
+    provide: APP_INITIALIZER as SafeInjectionToken<() => void>,
+    useFactory: (settings: MultiwardenSettingsService) => () =>
+      applyMultiwardenClassicColors(settings.setting$("classicColors"), NEVER),
     deps: [MultiwardenSettingsService],
     multi: true,
   }),

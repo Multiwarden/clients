@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Verbergt Premium-upgradebanners, -tips en -labels."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden-kleuren gebruiken"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Toont de oorspronkelijke blauwe kleuren van Bitwarden in plaats van het Multiwarden-thema, in lichte en donkere modus."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden is een onofficiële, open-source fork van de Bitwarden-browserextensie. Het is niet verbonden aan Bitwarden, Inc."
   },

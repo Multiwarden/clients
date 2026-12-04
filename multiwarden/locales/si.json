@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium උත්ශ්‍රේණි බැනර, ඉඟි සහ ලාංඡන සඟවයි."
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden වර්ණ භාවිත කරන්න"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "ආලෝක සහ අඳුරු ප්‍රකාරවල Multiwarden තේමාව වෙනුවට Bitwarden හි මුල් නිල් වර්ණ පෙන්වයි."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden යනු Bitwarden බ්‍රව්සර් දිගුවේ නිල නොවන, විවෘත මූලාශ්‍ර fork එකකි. එය Bitwarden, Inc. සමඟ සම්බන්ධ නැත."
   },

@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Nasconde banner, suggerimenti e badge di upgrade a Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Usa i colori di Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Mostra i colori blu originali di Bitwarden al posto del tema Multiwarden, in modalità chiara e scura."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden è un fork non ufficiale e open source dell'estensione del browser di Bitwarden. Non è affiliato a Bitwarden, Inc."
   },

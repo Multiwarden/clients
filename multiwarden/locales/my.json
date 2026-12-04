@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Premium အဆင့်မြှင့်ရန် ဘန်နာ၊ အကြံပြုချက်နှင့် တံဆိပ်များကို ဝှက်သည်။"
   },
+  "multiwardenClassicColors": {
+    "message": "Bitwarden အရောင်များ သုံးရန်"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "အလင်းနှင့် အမှောင်မုဒ်တွင် Multiwarden အပြင်အဆင်အစား Bitwarden ၏ မူလအပြာရောင်များကို ပြသည်။"
+  },
   "multiwardenAbout": {
     "message": "Multiwarden သည် Bitwarden ဘရောက်ဇာ တိုးချဲ့မှု၏ တရားဝင်မဟုတ်သော open source fork ဖြစ်ပြီး Bitwarden, Inc. နှင့် မသက်ဆိုင်ပါ။"
   },

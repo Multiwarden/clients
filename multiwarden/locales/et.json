@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Peidab Premiumile üleminekut pakkuvad bännerid, nõuanded ja märgid."
   },
+  "multiwardenClassicColors": {
+    "message": "Kasuta Bitwardeni värve"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Näitab Multiwardeni teema asemel Bitwardeni algseid siniseid värve, nii heledas kui tumedas režiimis."
+  },
   "multiwardenAbout": {
     "message": "Multiwarden on Bitwardeni brauserilaienduse mitteametlik avatud lähtekoodiga fork. See ei ole seotud ettevõttega Bitwarden, Inc."
   },

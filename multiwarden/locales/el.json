@@ -35,6 +35,12 @@
   "multiwardenHidePremiumNoticesHint": {
     "message": "Αποκρύπτει πανό, συμβουλές και σήματα αναβάθμισης σε Premium."
   },
+  "multiwardenClassicColors": {
+    "message": "Χρήση χρωμάτων Bitwarden"
+  },
+  "multiwardenClassicColorsHint": {
+    "message": "Εμφανίζει τα αρχικά μπλε χρώματα του Bitwarden αντί για το θέμα Multiwarden, σε φωτεινή και σκοτεινή λειτουργία."
+  },
   "multiwardenAbout": {
     "message": "Το Multiwarden είναι ένα ανεπίσημο fork ανοιχτού κώδικα της επέκτασης περιηγητή του Bitwarden. Δεν συνδέεται με την Bitwarden, Inc."
   },
