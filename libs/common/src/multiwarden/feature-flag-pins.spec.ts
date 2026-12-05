@@ -8,6 +8,10 @@ describe("Multiwarden feature flag pins", () => {
     expect(multiwardenPinnedFlag(FeatureFlag.ContentScriptIpcChannelFramework)).toBe(false);
   });
 
+  it("keeps the same layout for every account", () => {
+    expect(multiwardenPinnedFlag(FeatureFlag.VFO1Foundation)).toBe(false);
+  });
+
   it("leaves other flags to the server", () => {
     expect(multiwardenPinnedFlag(FeatureFlag.PM32009NewItemTypes)).toBeUndefined();
   });
