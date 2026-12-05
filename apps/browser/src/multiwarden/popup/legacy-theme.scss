@@ -11,20 +11,30 @@ $themes: map-merge(
     "light:not(.multiwarden-classic)": map-merge(
         map-get($themes, light),
         (
+          textColor: #18181b,
+          borderColor: #d4d4d8,
+          backgroundColor: #f4f4f5,
+          inputBorderColor: #d4d4d8,
           buttonPrimaryColor: darken(#4c46dd, 8%),
           primaryColor: #4c46dd,
+          successColor: #0c8018,
+          passwordNumberColor: #4c46dd,
+          passwordSpecialColor: #cb263a,
         )
       ),
     "dark:not(.multiwarden-classic)": map-merge(
         map-get($themes, dark),
         (
-          borderColor: #09090b,
-          backgroundColor: #09090b,
+          textColor: #f4f4f5,
+          borderColor: #18181b,
+          backgroundColor: #18181b,
           inputBorderColor: #52525b,
           inputBackgroundColor: #27272a,
           buttonPrimaryColor: #8a86f2,
           primaryColor: #8a86f2,
+          successColor: #6bf178,
           passwordNumberColor: #8a86f2,
+          passwordSpecialColor: #ff4e63,
         )
       ),
   )
