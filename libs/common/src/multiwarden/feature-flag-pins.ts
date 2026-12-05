@@ -26,6 +26,11 @@ export const MULTIWARDEN_PINNED_FLAGS: Partial<Record<FeatureFlag, AllowedFeatur
   // The extension's vault health reports. Multiwarden shows them to every account (see
   // apps/browser/src/multiwarden/health-for-everyone.ts), so they don't wait for the server.
   [FeatureFlag.BrowserExtensionHealthReport]: true,
+  // Bitwarden's new layout (the extension's two-bar header with the logo, the desktop app's and
+  // web vault's new navigation). Bitwarden's server turns it on for some accounts and not others,
+  // so the layout changed when you switched accounts. Off for every account until Multiwarden has
+  // tested the new desktop and web pages it brings.
+  [FeatureFlag.VFO1Foundation]: false,
 };
 
 /** The pinned value of `key`, or `undefined` when Multiwarden leaves it to the server. */
