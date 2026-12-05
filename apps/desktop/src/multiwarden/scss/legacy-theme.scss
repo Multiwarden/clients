@@ -3,7 +3,8 @@
 // "light:not(.multiwarden-classic)" and "dark:not(...)" theme, so `themify` emits Multiwarden rules
 // that win over upstream's unless the "Bitwarden colours" setting puts `multiwarden-classic` on
 // <html>. The Tailwind-based parts of the app get the same palette from
-// libs/components/src/multiwarden/multiwarden-theme.css.
+// libs/components/src/multiwarden/multiwarden-theme.css; the greys, text, danger and success
+// colours below are the same steps of that palette, so both kinds of page look the same.
 
 $multiwarden-brand: #4c46dd;
 $multiwarden-brand-accent: #3f38c2;
@@ -15,6 +16,35 @@ $themes: map-merge(
     "light:not(.multiwarden-classic)": map-merge(
         map-get($themes, light),
         (
+          textColor: #18181b,
+          borderColor: #d4d4d8,
+          borderColorAlt: #d4d4d8,
+          backgroundColorAlt: #fafafa,
+          // Keep in step with the light background in apps/desktop/src/main/window.main.ts.
+          backgroundColorAlt2: #f4f4f5,
+          boxBackgroundHoverColor: #fafafa,
+          boxBorderColor: #f4f4f5,
+          listItemBackgroundHoverColor: #fafafa,
+          listItemBorderColor: #f4f4f5,
+          disabledIconColor: #d4d4d8,
+          headingColor: #71717a,
+          headingButtonColor: #d4d4d8,
+          headingButtonHoverColor: #71717a,
+          labelColor: #71717a,
+          mutedColor: #71717a,
+          inputBorderColor: #d4d4d8,
+          inputPlaceholderColor: #a1a1aa,
+          buttonBorderColor: #d4d4d8,
+          buttonColor: #52525b,
+          buttonDangerColor: #cb263a,
+          dangerColor: #cb263a,
+          successColor: #0c8018,
+          infoColor: #52525b,
+          passwordNumberColor: $multiwarden-brand,
+          passwordSpecialColor: #cb263a,
+          passwordCountText: #18181b,
+          calloutBorderColor: #d4d4d8,
+          hrColor: #d4d4d8,
           headerInputBackgroundColor: darken($multiwarden-brand, 20%),
           headerInputBackgroundFocusColor: darken($multiwarden-brand, 25%),
           headerInputPlaceholderColor: lighten($multiwarden-brand, 35%),
@@ -29,6 +59,7 @@ $themes: map-merge(
     "dark:not(.multiwarden-classic)": map-merge(
         map-get($themes, dark),
         (
+          textColor: #f4f4f5,
           borderColor: #09090b,
           backgroundColor: #18181b,
           borderColorAlt: #71717a,
@@ -47,10 +78,12 @@ $themes: map-merge(
           disabledIconColor: #71717a,
           headingColor: #a1a1aa,
           headingButtonColor: #a1a1aa,
+          headingButtonHoverColor: #f4f4f5,
           labelColor: #a1a1aa,
           mutedColor: #a1a1aa,
           totpStrokeColor: #52525b,
           boxRowButtonColor: #a1a1aa,
+          boxRowButtonHoverColor: #f4f4f5,
           inputBorderColor: #52525b,
           inputBackgroundColor: #27272a,
           inputPlaceholderColor: #a1a1aa,
@@ -58,15 +91,21 @@ $themes: map-merge(
           buttonBorderColor: #52525b,
           buttonColor: #a1a1aa,
           buttonPrimaryColor: $multiwarden-brand-dark,
+          buttonDangerColor: #ff4e63,
+          dangerColor: #ff4e63,
+          successColor: #6bf178,
           primaryColor: $multiwarden-brand-dark,
           primaryAccentColor: $multiwarden-brand-dark,
           infoColor: #a1a1aa,
           passwordNumberColor: $multiwarden-brand-dark,
+          passwordSpecialColor: #ff4e63,
+          passwordCountText: #f4f4f5,
           calloutBorderColor: #52525b,
           calloutBackgroundColor: #3f3f46,
           toastTextColor: #18181b,
           accountSwitcherBackgroundColor: #27272a,
-          hrColor: #a1a1aa,
+          accountSwitcherTextColor: #f4f4f5,
+          hrColor: #52525b,
         )
       ),
   )

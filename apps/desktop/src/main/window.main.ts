@@ -651,7 +651,7 @@ export class WindowMain {
 
     switch (theme) {
       case "light":
-        return "#ededed";
+        return "#f4f4f5"; // Multiwarden: zinc (upstream #ededed).
       case "dark":
         return "#09090b"; // Multiwarden: zinc (upstream #15181e).
     }

@@ -140,3 +140,8 @@
   --color-nav-border-primary: var(--color-gray-800);
   --color-nav-border-secondary: var(--color-gray-800);
 }
+
+/* Dividers in dark mode: zinc like the rest of the page (tw-theme-preflight.css uses slate #4c525f). */
+html.theme_dark:where(:not(.multiwarden-classic)) hr {
+  border-color: var(--color-gray-600);
+}

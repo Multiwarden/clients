@@ -7,15 +7,25 @@ $themes: map-merge(
     light: map-merge(
         map-get($themes, light),
         (
+          textColor: #18181b,
+          mutedTextColor: #71717a,
+          backgroundOffsetColor: #f4f4f5,
           primaryColor: #4c46dd,
           buttonPrimaryColor: #4c46dd,
+          inputBorderColor: #d4d4d8,
+          borderColor: #d4d4d8,
           focusOutlineColor: #3f38c2,
+          successColor: #0c8018,
+          errorColor: #cb263a,
           passkeysAuthenticating: #71717a,
+          passwordSpecialColor: #cb263a,
+          passwordNumberColor: #4c46dd,
         )
       ),
     dark: map-merge(
         map-get($themes, dark),
         (
+          textColor: #f4f4f5,
           mutedTextColor: #a1a1aa,
           backgroundColor: #27272a,
           backgroundOffsetColor: darken(#27272a, 2.75%),
@@ -27,6 +37,9 @@ $themes: map-merge(
           borderColor: #52525b,
           focusOutlineColor: lighten(#3f38c2, 25%),
           passkeysAuthenticating: #a1a1aa,
+          successColor: #6bf178,
+          errorColor: #ff4e63,
+          passwordSpecialColor: #ff4e63,
           passwordNumberColor: #8a86f2,
         )
       ),

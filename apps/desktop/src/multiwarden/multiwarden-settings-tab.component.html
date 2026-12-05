@@ -15,17 +15,6 @@
   </bit-form-control>
   <bit-form-control>
     <input
-      id="multiwarden-settings_checkbox_compact-layout"
-      type="checkbox"
-      bitCheckbox
-      [ngModel]="settings()?.compactLayout ?? false"
-      (ngModelChange)="setCompactLayout($event)"
-    />
-    <bit-label>{{ "multiwardenCompactLayout" | i18n }}</bit-label>
-    <bit-hint>{{ "multiwardenCompactLayoutHint" | i18n }}</bit-hint>
-  </bit-form-control>
-  <bit-form-control>
-    <input
       id="multiwarden-settings_checkbox_classic-colors"
       type="checkbox"
       bitCheckbox
@@ -34,6 +23,17 @@
     />
     <bit-label>{{ "multiwardenClassicColors" | i18n }}</bit-label>
     <bit-hint>{{ "multiwardenClassicColorsHint" | i18n }}</bit-hint>
+  </bit-form-control>
+  <bit-form-control>
+    <input
+      id="multiwarden-settings_checkbox_compact-layout"
+      type="checkbox"
+      bitCheckbox
+      [ngModel]="settings()?.compactLayout ?? false"
+      (ngModelChange)="setCompactLayout($event)"
+    />
+    <bit-label>{{ "multiwardenCompactLayout" | i18n }}</bit-label>
+    <bit-hint>{{ "multiwardenCompactLayoutHint" | i18n }}</bit-hint>
   </bit-form-control>
 </bit-section>
 
@@ -51,11 +51,11 @@
     </dl>
   }
   <div class="tw-mt-3 tw-flex tw-flex-wrap tw-gap-4">
-    <button type="button" bitLink (click)="open(links.releases)">
-      {{ "multiwardenReleaseNotes" | i18n }}
-    </button>
     <button type="button" bitLink (click)="open(links.source)">
       {{ "multiwardenViewOnGithub" | i18n }}
+    </button>
+    <button type="button" bitLink (click)="open(links.releases)">
+      {{ "multiwardenReleaseNotes" | i18n }}
     </button>
     <button type="button" bitLink (click)="open(links.issues)">
       {{ "multiwardenReportIssue" | i18n }}

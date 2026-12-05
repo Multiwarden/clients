@@ -5,13 +5,11 @@ import { RouterModule } from "@angular/router";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import {
-  ButtonModule,
   CardComponent,
   CheckboxModule,
   FormFieldModule,
   IconModule,
   ItemModule,
-  LinkModule,
   SectionComponent,
   SectionHeaderComponent,
   TypographyModule,
@@ -48,10 +46,8 @@ const REPOSITORY = "https://github.com/multiwarden/clients";
     PopupPageComponent,
     PopupHeaderComponent,
     PopOutComponent,
-    ButtonModule,
     ItemModule,
     IconModule,
-    LinkModule,
     CardComponent,
     SectionComponent,
     SectionHeaderComponent,
