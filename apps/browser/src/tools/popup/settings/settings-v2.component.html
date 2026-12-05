@@ -24,20 +24,6 @@
   <app-multiwarden-account-chip label="multiwardenSettingsFor"></app-multiwarden-account-chip>
 
   <bit-item-group>
-    <!-- Multiwarden: Multiwarden's own settings -->
-    <bit-item>
-      <a
-        id="settings_link_multiwarden"
-        bit-item-content
-        routerLink="/multiwarden-settings"
-        [truncate]="false"
-      >
-        <!-- Same markup as the neighbouring upstream entries -->
-        <i slot="start" class="bwi bwi-users" aria-hidden="true"></i>
-        Multiwarden
-        <i slot="end" class="bwi bwi-angle-right" aria-hidden="true"></i>
-      </a>
-    </bit-item>
     <bit-item>
       <a bit-item-content routerLink="/account-security" [truncate]="false">
         <i slot="start" class="bwi bwi-lock" aria-hidden="true"></i>
@@ -125,6 +111,20 @@
       <a bit-item-content routerLink="/about" [truncate]="false">
         <i slot="start" class="bwi bwi-info-circle" aria-hidden="true"></i>
         {{ "about" | i18n }}
+        <i slot="end" class="bwi bwi-angle-right" aria-hidden="true"></i>
+      </a>
+    </bit-item>
+    <!-- Multiwarden: Multiwarden's own settings, below About as on desktop and Android -->
+    <bit-item>
+      <a
+        id="settings_link_multiwarden"
+        bit-item-content
+        routerLink="/multiwarden-settings"
+        [truncate]="false"
+      >
+        <!-- Same markup as the neighbouring upstream entries -->
+        <i slot="start" class="bwi bwi-cog" aria-hidden="true"></i>
+        Multiwarden
         <i slot="end" class="bwi bwi-angle-right" aria-hidden="true"></i>
       </a>
     </bit-item>
