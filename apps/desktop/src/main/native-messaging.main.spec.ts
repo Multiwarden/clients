@@ -281,6 +281,16 @@ describe("NativeMessagingMain", () => {
         );
       });
 
+      it("allows the Chrome Web Store build, not only the GitHub one", async () => {
+        mkdirSync(chrome, { recursive: true });
+
+        await sut.generateManifests();
+
+        expect(manifestIn(chrome).allowed_origins).toContain(
+          "chrome-extension://cdigmfigoadangkckfadcmhabplleakc/",
+        );
+      });
+
       it("still installs the other browsers when the Mozilla directory cannot be created", async () => {
         mkdirSync(firefoxProfiles, { recursive: true });
         mkdirSync(chrome, { recursive: true });
