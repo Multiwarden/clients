@@ -112,8 +112,8 @@
     "references": 4
   },
   "apps/browser/src/background/main.background.ts": {
-    "markers": 2,
-    "references": 3
+    "markers": 3,
+    "references": 5
   },
   "apps/browser/src/background/nativeMessaging.background.ts": {
     "markers": 1,
