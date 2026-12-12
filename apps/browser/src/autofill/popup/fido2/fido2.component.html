@@ -1,26 +1,32 @@
-@if (data$ | async; as data) {
-  <popup-page>
-    <popup-header
-      slot="header"
-      pageTitle="{{
-        (passkeyAction === PasskeyActions.Register ? 'savePasskey' : 'logInWithPasskeyQuestion')
-          | i18n
-      }}"
-    >
-      @if (showNewPasskeyButton) {
-        <button
-          bitButton
-          buttonType="primary"
-          type="button"
-          (click)="addCipher()"
-          slot="end"
-          startIcon="bwi-plus"
-        >
-          {{ "new" | i18n }}
-        </button>
-      }
-    </popup-header>
+<!-- Multiwarden: show the themed page with a spinner while the passkey request loads, instead of an empty window -->
+@let data = data$ | async;
+<popup-page [loading]="!data">
+  <popup-header
+    slot="header"
+    pageTitle="{{
+      (!data
+        ? 'passkeys'
+        : passkeyAction === PasskeyActions.Register
+          ? 'savePasskey'
+          : 'logInWithPasskeyQuestion'
+      ) | i18n
+    }}"
+  >
+    @if (showNewPasskeyButton) {
+      <button
+        bitButton
+        buttonType="primary"
+        type="button"
+        (click)="addCipher()"
+        slot="end"
+        startIcon="bwi-plus"
+      >
+        {{ "new" | i18n }}
+      </button>
+    }
+  </popup-header>
 
+  @if (data) {
     <div class="tw-p-2">
       @if (passkeyAction === PasskeyActions.Register) {
         <bit-section>
@@ -180,5 +186,5 @@
       }
       <app-fido2-use-browser-link></app-fido2-use-browser-link>
     </div>
-  </popup-page>
-}
+  }
+</popup-page>
