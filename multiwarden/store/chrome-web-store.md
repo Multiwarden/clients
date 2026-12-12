@@ -62,7 +62,14 @@ summary says when a submission went in; Google's review usually takes a few days
 
 The GitHub builds (zips on the releases page, loaded unpacked) always have the ID
 `geefkjbbjaipgadampajlkghfamlljll`, set by the public key in
-`multiwarden/branding/extension-key.txt`. The store listing gets its own ID from Google.
+`multiwarden/branding/extension-key.txt`. The store listing has its own ID from Google,
+`cdigmfigoadangkckfadcmhabplleakc`.
+
+Both IDs belong in `MULTIWARDEN_CHROME_ORIGINS`
+(`apps/desktop/src/multiwarden/main/multiwarden-main.ts`): the desktop app writes them into the
+native messaging manifests, and a browser only lets the extension reach the desktop app when its
+own ID is there. An ID left out means no browser integration, so no biometric unlock, for that
+install. A listing on another store (Edge Add-ons) gets its own ID and needs the same treatment.
 
 To give GitHub builds the store's ID instead, so both kinds of install are the same extension,
 copy the public key from the dashboard (the item → **Package** → **View public key**, without
