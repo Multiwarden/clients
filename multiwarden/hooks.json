@@ -312,8 +312,8 @@
     "references": 5
   },
   "apps/desktop/src/main/native-messaging.main.spec.ts": {
-    "markers": 1,
-    "references": 7
+    "markers": 2,
+    "references": 10
   },
   "apps/desktop/src/main/native-messaging.main.ts": {
     "markers": 1,
@@ -352,8 +352,8 @@
     "references": 3
   },
   "apps/desktop/src/vault/app/vault-v3/vault.component.ts": {
-    "markers": 7,
-    "references": 26
+    "markers": 8,
+    "references": 32
   },
   "apps/desktop/webpack.base.js": {
     "markers": 2,
