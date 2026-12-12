@@ -85,7 +85,7 @@ jobs:
             src/popup \
             src/autofill/background/notification.background.spec.ts \
             src/autofill/background/overlay.background.spec.ts \
-            src/autofill/background/autofill-orchestrator.spec.ts \
+            src/autofill/orchestration \
             src/autofill/services/autofill.service.spec.ts \
             src/autofill/notification \
             src/autofill/content/components/notification \

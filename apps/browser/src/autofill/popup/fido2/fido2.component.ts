@@ -214,7 +214,7 @@ export class Fido2Component implements OnInit, OnDestroy {
             await this.loadAccounts(message.rpId);
             this.ciphers = (
               await this.collectLabeled((userId) =>
-                this.fillCipherPolicy.ciphers(userId, CipherUse.Passkey),
+                this.fillCipherPolicy.ciphers(userId, CipherUse.PasskeyRegistration),
               )
             ).filter((cipher) => cipher.type === CipherType.Login && !cipher.isDeleted);
 
@@ -234,7 +234,7 @@ export class Fido2Component implements OnInit, OnDestroy {
 
           case BrowserFido2MessageTypes.PickCredentialRequest: {
             await this.loadAccounts();
-            this.ciphers = await this.decryptFromOwners(message.cipherIds);
+            this.ciphers = await this.decryptFromOwners(message.cipherIds, CipherUse.PasskeySignIn);
 
             this.displayedCiphers = [...this.ciphers];
 
@@ -541,8 +541,11 @@ export class Fido2Component implements OnInit, OnDestroy {
     return results.map((r) => r.item);
   }
 
-  /** Multiwarden: decrypts each cipher with the account that owns it. */
-  private async decryptFromOwners(cipherIds: string[]): Promise<CipherView[]> {
+  /**
+   * Multiwarden: decrypts each cipher with the account that owns it. With `use`, the owner's
+   * fill cipher policy loads it (as upstream does for the active account).
+   */
+  private async decryptFromOwners(cipherIds: string[], use?: CipherUse): Promise<CipherView[]> {
     const ciphers = await Promise.all(
       cipherIds.map(async (cipherId) => {
         const owner = await this.multiAccountScope.resolveOwner(
@@ -551,6 +554,16 @@ export class Fido2Component implements OnInit, OnDestroy {
         );
         if (owner == null) {
           return null;
+        }
+        if (use != null) {
+          const [view] = await this.fillCipherPolicy.ciphersForIds(owner, [cipherId], use);
+          if (view != null) {
+            const ownerEmail = this.accounts.find((a) => a.userId === owner)?.email;
+            if (ownerEmail) {
+              this.accountLabels.set(cipherId, ownerEmail);
+            }
+          }
+          return view ?? null;
         }
         const cipher = await this.cipherService.get(cipherId, owner);
         if (cipher == null) {
