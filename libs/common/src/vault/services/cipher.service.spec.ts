@@ -1035,6 +1035,28 @@ describe("Cipher Service", () => {
         cipherService.shareWithServer(cipherView, orgId, collectionIds, userId),
       ).rejects.toThrow("Cipher is already associated with an organization.");
     });
+
+    it("returns the stored cipher without encrypting when the result is restricted", async () => {
+      const cipherView = new CipherView(new Cipher(cipherData));
+      cipherView.organizationId = null;
+      const restrictedView = new CipherView(new Cipher(cipherData));
+      restrictedView.partial = true;
+      const storedCipher = new Cipher(cipherData);
+
+      jest.spyOn(cipherSdkService, "shareWithServer").mockResolvedValue(restrictedView);
+      const getSpy = jest.spyOn(cipherService, "get").mockResolvedValue(storedCipher);
+
+      const result = await cipherService.shareWithServer(
+        cipherView,
+        orgId,
+        ["collection1"] as CollectionId[],
+        userId,
+      );
+
+      expect(getSpy).toHaveBeenCalledWith(cipherView.id, userId);
+      expect(cipherEncryptionService.encrypt).not.toHaveBeenCalled();
+      expect(result).toBe(storedCipher);
+    });
   });
 
   describe("shareManyWithServer()", () => {
@@ -2059,6 +2081,20 @@ describe("Cipher Service", () => {
       expect(cipherEncryptionService.encrypt).toHaveBeenCalledWith(sdkCipherView, mockUserId);
       expect(result).toBe(encryptedCipher);
     });
+
+    it("returns the input cipher without encrypting when the result is restricted", async () => {
+      const restrictedView = new CipherView(cipher);
+      restrictedView.partial = true;
+
+      jest
+        .spyOn(cipherSdkService, "saveCollectionsWithServerAdmin")
+        .mockResolvedValue(restrictedView);
+
+      const result = await cipherService.saveCollectionsWithServerAdmin(cipher);
+
+      expect(cipherEncryptionService.encrypt).not.toHaveBeenCalled();
+      expect(result).toBe(cipher);
+    });
   });
 
   describe("saveCollectionsWithServer()", () => {
@@ -2102,6 +2138,21 @@ describe("Cipher Service", () => {
       expect(deleteSpy).toHaveBeenCalledWith(cipher.id, mockUserId);
       expect(cipherEncryptionService.encrypt).not.toHaveBeenCalled();
       expect(result).toBeUndefined();
+    });
+
+    it("returns the stored cipher without encrypting when the result is restricted", async () => {
+      const restrictedView = new CipherView(cipher);
+      restrictedView.partial = true;
+      const storedCipher = new Cipher(cipherData);
+
+      jest.spyOn(cipherSdkService, "saveCollectionsWithServer").mockResolvedValue(restrictedView);
+      const getSpy = jest.spyOn(cipherService, "get").mockResolvedValue(storedCipher);
+
+      const result = await cipherService.saveCollectionsWithServer(cipher, mockUserId);
+
+      expect(getSpy).toHaveBeenCalledWith(cipher.id, mockUserId);
+      expect(cipherEncryptionService.encrypt).not.toHaveBeenCalled();
+      expect(result).toBe(storedCipher);
     });
   });
 });
