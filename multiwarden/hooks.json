@@ -80,8 +80,8 @@
     "references": 1
   },
   "apps/browser/src/autofill/popup/fido2/fido2.component.html": {
-    "markers": 1,
-    "references": 6
+    "markers": 2,
+    "references": 7
   },
   "apps/browser/src/autofill/popup/fido2/fido2.component.ts": {
     "markers": 7,
@@ -150,6 +150,10 @@
   "apps/browser/src/platform/popup/layout/popup-header.component.ts": {
     "markers": 1,
     "references": 3
+  },
+  "apps/browser/src/platform/popup/layout/popup-size.service.ts": {
+    "markers": 1,
+    "references": 2
   },
   "apps/browser/src/platform/services/browser-initial-install.service.spec.ts": {
     "markers": 1,
