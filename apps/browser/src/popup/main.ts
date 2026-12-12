@@ -12,7 +12,13 @@ styleShell();
 
 window.addEventListener(
   "load",
-  () => void import(/* webpackChunkName: "popup/app" */ "./bootstrap"),
+  () => {
+    // Multiwarden: lay the page out once so Chrome shows the popup at its full width. Chrome
+    // shows it when `load` completes, at the size last reported from layout, and nothing lays out
+    // a popup that is not shown yet, so it opened at its 25px minimum and widened a frame later.
+    void document.body?.offsetWidth;
+    void import(/* webpackChunkName: "popup/app" */ "./bootstrap");
+  },
   {
     once: true,
   },
