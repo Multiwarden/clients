@@ -37,6 +37,25 @@
   </bit-form-control>
 </bit-section>
 
+<bit-section>
+  <bit-section-header>
+    <h2 bitTypography="h6">{{ "multiwardenVaultSection" | i18n }}</h2>
+  </bit-section-header>
+  <p bitTypography="body2" class="tw-text-fg-body-subtle">
+    {{ "multiwardenTidyButtonHint" | i18n }}
+  </p>
+  <button
+    type="button"
+    bitButton
+    buttonType="secondary"
+    id="multiwarden-settings_button_tidy"
+    data-testid="multiwarden-tidy-button"
+    (click)="openTidy()"
+  >
+    {{ "multiwardenTidyButton" | i18n }}
+  </button>
+</bit-section>
+
 <bit-section disableMargin>
   <bit-section-header>
     <h2 bitTypography="h6">{{ "multiwardenAboutSection" | i18n }}</h2>
