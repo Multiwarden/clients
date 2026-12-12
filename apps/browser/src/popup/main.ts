@@ -1,4 +1,4 @@
-import { styleShell } from "../platform/popup/shell/popup-shell";
+import { layOutShell, styleShell } from "../platform/popup/shell/popup-shell";
 
 import "./scss";
 
@@ -12,7 +12,10 @@ styleShell();
 
 window.addEventListener(
   "load",
-  () => void import(/* webpackChunkName: "popup/app" */ "./bootstrap"),
+  () => {
+    layOutShell();
+    void import(/* webpackChunkName: "popup/app" */ "./bootstrap");
+  },
   {
     once: true,
   },

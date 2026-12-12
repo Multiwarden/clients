@@ -46,3 +46,17 @@ export function styleShell() {
     // Leave the shell unstyled rather than block the app from loading.
   }
 }
+
+/**
+ * Lays the shell out once, for the entry's `load` handler to call before it loads the app.
+ *
+ * Chrome shows the popup when `load` completes, at whatever size the page last reported. A
+ * popup reports its size from layout, and nothing lays the page out before `load`: the renderer
+ * produces no frames for a popup that is not shown yet. Without this, Chrome shows the popup at
+ * its 25px minimum and only widens it after the first frame. Reading a layout value here forces
+ * that layout, with the stylesheet loaded and the width from `styleShell` applied, so Chrome
+ * gets the real size first.
+ */
+export function layOutShell() {
+  void document.body?.offsetWidth;
+}
