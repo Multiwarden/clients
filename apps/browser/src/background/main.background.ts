@@ -392,6 +392,7 @@ import { ExtensionLockService } from "../key-management/lock/services/extension-
 import { BrowserSessionTimeoutTypeService } from "../key-management/session-timeout/services/browser-session-timeout-type.service";
 import { BackgroundUnlockService } from "../key-management/unlock/background-unlock.service";
 import VaultTimeoutService from "../key-management/vault-timeout/vault-timeout.service";
+import { keepServiceWorkerAlive } from "../multiwarden/keep-alive";
 import { BrowserActionsService } from "../platform/actions/browser-actions.service";
 import { DefaultBadgeBrowserApi } from "../platform/badge/badge-browser-api";
 import { BadgeService } from "../platform/badge/badge.service";
@@ -1960,6 +1961,13 @@ export default class MainBackground {
       await BrowserApi.setSidePanelOptions({ enabled: false });
     }
     this.idleBackground.init();
+    // Multiwarden: keep the service worker running while an account is unlocked, so the popup
+    // opens without waiting for the background to start again.
+    if (BrowserApi.isManifestVersion(3)) {
+      keepServiceWorkerAlive(
+        this.multiAccountScope.unlockedAccounts$.pipe(map((accounts) => accounts.length > 0)),
+      );
+    }
     this.webRequestBackground?.startListening();
     this.syncServiceListener?.listener$().subscribe();
     await this.autoSubmitLoginBackground.init();
