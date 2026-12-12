@@ -7,6 +7,7 @@ import {
   POPUP_STYLE_DISK,
 } from "@bitwarden/common/platform/state";
 
+import { fitOnScreen } from "../../../multiwarden/popout-placement";
 import { BrowserApi } from "../../browser/browser-api";
 import BrowserPopupUtils, {
   POPUP_WIDTH_STORAGE_KEY,
@@ -87,6 +88,11 @@ export class PopupSizeService {
       const currentWindow = await BrowserApi.getCurrentWindow();
       if (currentWindow.id != null) {
         await BrowserApi.updateWindowProperties(currentWindow.id, { width: pxWidth });
+        // Multiwarden: pull the pop-out fully onto its screen if it sticks out past an edge.
+        const onScreen = fitOnScreen({ ...currentWindow, width: pxWidth }, window.screen);
+        if (onScreen) {
+          await BrowserApi.updateWindowProperties(currentWindow.id, onScreen);
+        }
       }
       return;
     }
