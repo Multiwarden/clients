@@ -494,7 +494,10 @@ export class NativeMessagingMain {
         "HKCU",
         `SOFTWARE\\Microsoft\\Edge\\NativeMessagingHosts\\${MULTIWARDEN_NATIVE_HOST}`,
       ],
-      Chrome: ["HKCU", `SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\${MULTIWARDEN_NATIVE_HOST}`],
+      Chrome: [
+        "HKCU",
+        `SOFTWARE\\Google\\Chrome\\NativeMessagingHosts\\${MULTIWARDEN_NATIVE_HOST}`,
+      ],
       Firefox: ["HKCU", `SOFTWARE\\Mozilla\\NativeMessagingHosts\\${MULTIWARDEN_NATIVE_HOST}`],
       Brave: [
         "HKCU",

@@ -382,10 +382,11 @@ describe("NativeMessagingMain", () => {
 
         expect(manifestIn(ddg)).toEqual(
           expect.objectContaining({
-            name: "com.8bit.bitwarden",
+            // Multiwarden: the Multiwarden host and extension IDs.
+            name: "com.multiwarden.desktop",
             path: binary,
             allowed_origins: expect.arrayContaining([
-              "chrome-extension://nngceckbapebfimnlniiiahkandclblb/",
+              "chrome-extension://geefkjbbjaipgadampajlkghfamlljll/",
             ]),
           }),
         );
