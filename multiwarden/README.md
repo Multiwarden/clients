@@ -59,7 +59,7 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `apps/browser/src/background/runtime.background.ts`                                                                                                                                             | `multiwardenActivateAccount` message: makes an unlocked account active without a full switch.                                                                          |
 | `apps/browser/src/autofill/background/overlay.background.ts`                                                                                                                                    | Inline menu loads ciphers from every unlocked account and labels them; works while any account is unlocked.                                                            |
 | `apps/browser/src/autofill/services/autofill.service.ts`                                                                                                                                        | Fill uses the owning account for premium (TOTP) checks and the last-used date.                                                                                         |
-| `apps/browser/src/autofill/background/autofill-orchestrator.ts`                                                                                                                                 | Keyboard shortcut falls back to other accounts; page-load autofill picks its account with `choosePageLoadAccount` (`autofill/multiwarden/page-load-account.ts`).       |
+| `apps/browser/src/autofill/orchestration/default-orchestrator.ts`                                                                                                                               | Keyboard shortcut falls back to other accounts; page-load autofill picks its account with `choosePageLoadAccount` (`autofill/multiwarden/page-load-account.ts`).       |
 | `apps/browser/src/autofill/services/autofill-badge-updater.service.ts`                                                                                                                          | Badge counts matching logins in every unlocked account.                                                                                                                |
 | `apps/browser/src/autofill/browser/cipher-context-menu-handler.ts`, `context-menu-clicked-handler.ts`                                                                                           | Context menu lists every account's items (labelled) and fills from the owning account.                                                                                 |
 | `apps/browser/src/vault/popup/services/vault-popup-list-filters.service.ts`                                                                                                                     | In combined view, folders, organizations and collections of every unlocked account.                                                                                    |
@@ -88,7 +88,7 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `apps/browser/src/vault/popup/components/vault/vault.component.html`                                                                                                                            | `data-multiwarden-premium` on the Premium spotlight.                                                                                                                   |
 | `apps/browser/src/platform/services/browser-initial-install.service.ts` (and its spec)                                                                                                          | Opens multiwarden.com/welcome/ after install instead of bitwarden.com/browser-start/.                                                                                  |
 | `apps/browser/src/_locales/en/messages.json`                                                                                                                                                    | `multiwarden*` strings (appended at the end). Translations live in `multiwarden/locales/` and are merged in at build time.                                             |
-| `apps/browser/src/background/nativeMessaging.background.ts`, `platform/ipc/transports/desktop-ipc.transport.ts`                                                                                 | Connect to the Multiwarden desktop app's native messaging host.                                                                                                        |
+| `apps/browser/src/platform/ipc/transports/desktop-ipc.transport.ts`                                                                                                                             | Connect to the Multiwarden desktop app's native messaging host.                                                                                                        |
 | `libs/vault/src/components/vault-items-table/*`                                                                                                                                                 | Account badge on each row (desktop vault list).                                                                                                                        |
 | `libs/vault/src/vault-item-dialog/*`                                                                                                                                                            | Vault banner on the item drawer (desktop).                                                                                                                             |
 | `libs/vault/src/components/vault-manage-nav/vault-manage-nav.component.html`                                                                                                                    | `data-multiwarden-premium` on the Archive "Upgrade" chip.                                                                                                              |
@@ -146,8 +146,12 @@ their `main` branch.
   Actions workflows). The sync leaves them out.
 - `.github/workflows/multiwarden-upstream-sync.yml` runs nightly (or on demand from the Actions
   tab, optionally with a specific version). When Bitwarden has released a newer browser
-  version, it applies upstream's changes from that commit to the release tag with a 3-way merge,
-  resets `release` in `multiwarden/version.json` to 1, and opens a PR on `sync/bitwarden-<version>`.
+  version, it merges upstream's changes from that commit to the release tag with
+  `multiwarden/scripts/upstream-merge.sh` (a 3-way `git merge-tree`, so a single file that does
+  not apply can never drop the whole update), resets `release` in `multiwarden/version.json` to
+  1, and opens a PR on `sync/bitwarden-<version>`. If opening the PR fails, the run fails with
+  the reason, and the next run merges again and retries; a sync is only skipped while its PR is
+  open.
   - Clean: CI builds and tests the branch. When everything passes, the **Merge sync** job merges
     the PR and starts a release, which is then uploaded to the Chrome Web Store. Nothing to do.
   - `[conflicts]` PR: conflict markers are committed on the branch. Fix them with the hook table
@@ -158,11 +162,9 @@ their `main` branch.
 
   ```bash
   git remote add upstream https://github.com/bitwarden/clients.git   # once
-  git fetch upstream tag browser-v2026.12.0
-  excluded=(); while read -r p; do excluded+=(":(exclude)$p"); done \
-    < <(grep -v '^#' multiwarden/upstream-removed-paths | grep -v '^$')
-  git diff --binary "$(cat multiwarden/upstream-commit)" browser-v2026.12.0 -- . "${excluded[@]}" \
-    | git apply --3way --index
+  git fetch upstream main tag browser-v2026.12.0
+  multiwarden/scripts/upstream-merge.sh "$(cat multiwarden/upstream-commit)" browser-v2026.12.0
+  # resolve the files it lists, then:
   git rev-parse "browser-v2026.12.0^{commit}" > multiwarden/upstream-commit
   ```
 
