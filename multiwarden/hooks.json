@@ -175,6 +175,10 @@
     "markers": 1,
     "references": 3
   },
+  "apps/browser/src/popup/main.ts": {
+    "markers": 1,
+    "references": 1
+  },
   "apps/browser/src/popup/scss/tailwind.css": {
     "markers": 1,
     "references": 4
@@ -366,6 +370,10 @@
   "apps/web/src/css/tailwind.css": {
     "markers": 1,
     "references": 4
+  },
+  "bitwarden_license/bit-browser/src/popup/main.ts": {
+    "markers": 1,
+    "references": 1
   },
   "libs/assets/src/svg/svgs/index.ts": {
     "markers": 1,
