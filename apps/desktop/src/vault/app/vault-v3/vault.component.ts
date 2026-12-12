@@ -168,6 +168,7 @@ import {
 
 import { DesktopHeaderComponent } from "../../../app/layout/header/desktop-header.component";
 import { ImportDesktopComponent } from "../../../app/tools/import/import-desktop.component";
+import { multiwardenCanCopyTotp } from "../../../multiwarden/multiwarden-totp";
 import { multiwardenEventItemId } from "../../../multiwarden/multiwarden-vault-events";
 import { AssignCollectionsDesktopComponent } from "../vault/assign-collections";
 
@@ -698,7 +699,16 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
             }
             case "copyTotp": {
               const cipher = this.cipher();
-              if (cipher?.login?.hasTotp && (cipher.organizationUseTotp || this.userHasPremium())) {
+              // Multiwarden: the code and the Premium check come from the item's own account.
+              if (
+                cipher &&
+                (await multiwardenCanCopyTotp(
+                  cipher,
+                  this.multiwardenCombined,
+                  this.accountService,
+                  this.billingAccountProfileStateService,
+                ))
+              ) {
                 const value = await firstValueFrom(
                   this.totpService.getCode$(cipher.login.totp),
                 ).catch((): any => null);
