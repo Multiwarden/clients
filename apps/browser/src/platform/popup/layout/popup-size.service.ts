@@ -7,7 +7,7 @@ import {
   POPUP_STYLE_DISK,
 } from "@bitwarden/common/platform/state";
 
-import { fitOnScreen } from "../../../multiwarden/popout-placement";
+import { fitOnScreen, takeBrowserUiExtraHeight } from "../../../multiwarden/popout-placement";
 import { BrowserApi } from "../../browser/browser-api";
 import BrowserPopupUtils, {
   POPUP_WIDTH_STORAGE_KEY,
@@ -87,9 +87,11 @@ export class PopupSizeService {
     if (BrowserPopupUtils.inPopout(window)) {
       const currentWindow = await BrowserApi.getCurrentWindow();
       if (currentWindow.id != null) {
-        await BrowserApi.updateWindowProperties(currentWindow.id, { width: pxWidth });
+        // Multiwarden: make room for browser UI that some browsers (Vivaldi) show in pop-outs.
+        const height = currentWindow.height + takeBrowserUiExtraHeight(window);
+        await BrowserApi.updateWindowProperties(currentWindow.id, { width: pxWidth, height });
         // Multiwarden: pull the pop-out fully onto its screen if it sticks out past an edge.
-        const onScreen = fitOnScreen({ ...currentWindow, width: pxWidth }, window.screen);
+        const onScreen = fitOnScreen({ ...currentWindow, width: pxWidth, height }, window.screen);
         if (onScreen) {
           await BrowserApi.updateWindowProperties(currentWindow.id, onScreen);
         }
