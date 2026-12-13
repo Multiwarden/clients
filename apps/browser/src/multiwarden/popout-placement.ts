@@ -107,3 +107,40 @@ export function fitOnScreen(
   }
   return { left, top };
 }
+
+/**
+ * Height of a pop-out's own frame (title bar and borders) in browsers that show pop-outs as bare
+ * windows, as Chrome and Edge do.
+ */
+const BARE_FRAME_HEIGHT = 40;
+/** Frames taller than this include browser UI such as an address bar or toolbar. */
+const BROWSER_UI_THRESHOLD = 70;
+
+/**
+ * How much taller to make a pop-out so its page gets the room it would have in a bare pop-out
+ * window, or 0 when no growth is needed.
+ *
+ * Vivaldi ignores the `popup` window type and gives pop-outs its full window UI: an address bar
+ * and the extension toolbar. That UI takes its height from the page, which then gets cut off.
+ */
+export function browserUiExtraHeight(outerHeight: number, innerHeight: number): number {
+  if (!(outerHeight > 0) || !(innerHeight > 0)) {
+    return 0;
+  }
+  const frame = outerHeight - innerHeight;
+  return frame > BROWSER_UI_THRESHOLD ? frame - BARE_FRAME_HEIGHT : 0;
+}
+
+let grownForBrowserUi = false;
+
+/**
+ * `browserUiExtraHeight` for this pop-out page, once: the first call returns the growth and later
+ * calls return 0, so a pop-out that re-applies its size doesn't keep growing.
+ */
+export function takeBrowserUiExtraHeight(win: Pick<Window, "outerHeight" | "innerHeight">): number {
+  if (grownForBrowserUi) {
+    return 0;
+  }
+  grownForBrowserUi = true;
+  return browserUiExtraHeight(win.outerHeight, win.innerHeight);
+}
