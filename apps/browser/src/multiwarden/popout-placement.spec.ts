@@ -1,4 +1,4 @@
-import { fitOnScreen, popoutCorrection } from "./popout-placement";
+import { browserUiExtraHeight, fitOnScreen, popoutCorrection } from "./popout-placement";
 
 describe("Multiwarden pop-out placement", () => {
   const browser = { left: 1920, top: 0, width: 1600, height: 1000 };
@@ -67,5 +67,19 @@ describe("Multiwarden pop-out fit on screen", () => {
     expect(
       fitOnScreen({ left: 0, top: 0, width: 480, height: 570 }, { ...screen, availWidth: 0 }),
     ).toBeNull();
+  });
+});
+
+describe("Multiwarden pop-out room for browser UI", () => {
+  it("adds nothing for a bare pop-out window", () => {
+    expect(browserUiExtraHeight(570, 535)).toBe(0);
+  });
+
+  it("adds the height of an address bar and toolbar, as Vivaldi shows", () => {
+    expect(browserUiExtraHeight(570, 488)).toBe(570 - 488 - 40);
+  });
+
+  it("adds nothing when sizes are unknown", () => {
+    expect(browserUiExtraHeight(0, 0)).toBe(0);
   });
 });
