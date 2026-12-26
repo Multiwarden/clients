@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Hanya akun aktif"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Pintasan folder"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Tampilkan pintasan folder dan pengurutan di atas daftar"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Folder Anda sebagai chip sekali klik, dan tombol untuk mengurutkan Semua item berdasarkan nama atau tanggal."
-  },
   "multiwardenSortItems": {
     "message": "Urutkan item"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Rapikan brankas"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Temukan duplikat, kata sandi lama, dan item yang akan kedaluwarsa."
-  },
   "multiwardenTidyTitle": {
     "message": "Rapikan brankas"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikat, kata sandi lama, dan item yang akan kedaluwarsa."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikat, kata sandi lama, dan item yang akan kedaluwarsa, di semua akun yang tidak terkunci."
   },
   "multiwardenDuplicates": {
     "message": "Duplikat"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Akan kedaluwarsa"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Tambahkan bidang khusus bernama \"Expires\" dengan tanggal, seperti 2027-01-31, untuk diingatkan di sini 30 hari sebelumnya."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Kedaluwarsa $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Kata sandi lama"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Semua kata sandi telah diubah dalam 12 bulan terakhir."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Kata sandi yang belum diubah selama lebih dari 12 bulan."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Tidak berubah sejak $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Ainult aktiivset kontot"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Kaustade otseteed"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Näita kaustade otseteid ja sortimist loendi kohal"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Sinu kaustad ühe klõpsuga kiipidena ja nupp, millega sortida Kõik kirjed nime või kuupäeva järgi."
-  },
   "multiwardenSortItems": {
     "message": "Sordi kirjed"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Korrasta hoidla"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Leia duplikaadid, vanad paroolid ja peagi aeguvad kirjed."
-  },
   "multiwardenTidyTitle": {
     "message": "Korrasta hoidla"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikaadid, vanad paroolid ja peagi aeguvad kirjed."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikaadid, vanad paroolid ja peagi aeguvad kirjed kõigis lukustamata kontodes."
   },
   "multiwardenDuplicates": {
     "message": "Duplikaadid"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Aegumas"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Lisa kohandatud väli nimega „Expires\" ja kuupäev, näiteks 2027-01-31, et saada siin meeldetuletus 30 päeva varem."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Aegub $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Vanad paroolid"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Kõiki paroole on viimase 12 kuu jooksul muudetud."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Paroolid, mida pole muudetud üle 12 kuu."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Muutmata alates $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

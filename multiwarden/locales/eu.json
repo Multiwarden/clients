@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Kontu aktiboa soilik"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Karpeta-lasterbideak"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Erakutsi karpeta-lasterbideak eta ordenatzea zerrendaren gainean"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Zure karpetak klik bakarreko txip gisa, eta botoi bat Elementu guztiak izenaren edo dataren arabera ordenatzeko."
-  },
   "multiwardenSortItems": {
     "message": "Ordenatu elementuak"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Txukundu kutxa gotorra"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Aurkitu bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak."
-  },
   "multiwardenTidyTitle": {
     "message": "Txukundu kutxa gotorra"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak, desblokeatutako kontu guztietan."
   },
   "multiwardenDuplicates": {
     "message": "Bikoiztuak"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Iraungitzear"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Gehitu \"Expires\" izeneko eremu pertsonalizatua data batekin, adibidez 2027-01-31, hemen 30 egun lehenago gogorarazteko."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Iraungitze-data: $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Pasahitz zaharrak"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Pasahitz guztiak azken 12 hilabeteetan aldatu dira."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 hilabete baino gehiagoan aldatu ez diren pasahitzak."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Aldatu gabe $DATE$ geroztik",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

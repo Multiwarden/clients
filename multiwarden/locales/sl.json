@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Samo aktivni račun"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Bližnjice map"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Prikaži bližnjice map in razvrščanje nad seznamom"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Vaše mape kot čipi z enim klikom in gumb za razvrščanje Vseh elementov po imenu ali datumu."
-  },
   "multiwardenSortItems": {
     "message": "Razvrsti elemente"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Pospravi trezor"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Poiščite dvojnike, stara gesla in elemente, ki bodo kmalu potekli."
-  },
   "multiwardenTidyTitle": {
     "message": "Pospravi trezor"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Dvojniki, stara gesla in elementi, ki bodo kmalu potekli."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Dvojniki, stara gesla in elementi, ki bodo kmalu potekli, v vseh odklenjenih računih."
   },
   "multiwardenDuplicates": {
     "message": "Dvojniki"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Kmalu poteče"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Dodajte polje po meri z imenom »Expires« in datumom, npr. 2027-01-31, da vas tukaj opomnimo 30 dni prej."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Poteče $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Stara gesla"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Vsa gesla so bila spremenjena v zadnjih 12 mesecih."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Gesla, ki niso bila spremenjena več kot 12 mesecev."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Nespremenjeno od $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "តែគណនីសកម្ម"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "ផ្លូវកាត់ថត"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "បង្ហាញផ្លូវកាត់ថត និងការតម្រៀបនៅខាងលើបញ្ជី"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "ថតរបស់អ្នកជាបន្ទះចុចតែម្តង និងប៊ូតុងសម្រាប់តម្រៀបធាតុទាំងអស់តាមឈ្មោះ ឬកាលបរិច្ឆេទ។"
-  },
   "multiwardenSortItems": {
     "message": "តម្រៀបធាតុ"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "រៀបចំឃ្លាំងឱ្យស្អាត"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "ស្វែងរកធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់។"
-  },
   "multiwardenTidyTitle": {
     "message": "រៀបចំឃ្លាំងឱ្យស្អាត"
-  },
-  "multiwardenTidyIntro": {
-    "message": "ធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់។"
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "ធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់ នៅក្នុងគណនីដែលបានដោះសោទាំងអស់។"
   },
   "multiwardenDuplicates": {
     "message": "ធាតុស្ទួន"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "ជិតផុតកំណត់"
-  },
-  "multiwardenExpiringHint": {
-    "message": "បន្ថែមវាលផ្ទាល់ខ្លួនឈ្មោះ \"Expires\" ជាមួយកាលបរិច្ឆេទ ដូចជា 2027-01-31 ដើម្បីទទួលការរំលឹកនៅទីនេះ 30 ថ្ងៃមុន។"
-  },
-  "multiwardenExpiresOn": {
-    "message": "ផុតកំណត់ $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "ពាក្យសម្ងាត់ចាស់"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "ពាក្យសម្ងាត់ទាំងអស់ត្រូវបានផ្លាស់ប្តូរក្នុងរយៈពេល 12 ខែចុងក្រោយ។"
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "ពាក្យសម្ងាត់ដែលមិនបានផ្លាស់ប្តូរលើសពី 12 ខែ។"
-  },
-  "multiwardenPasswordSince": {
-    "message": "មិនផ្លាស់ប្តូរតាំងពី $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

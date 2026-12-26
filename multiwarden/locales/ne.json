@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "सक्रिय खाता मात्र"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "फोल्डर सर्टकटहरू"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "सूचीमाथि फोल्डर सर्टकट र क्रमबद्धता देखाउनुहोस्"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "तपाईंका फोल्डरहरू एक क्लिकका चिपका रूपमा, र सबै वस्तुहरू नाम वा मितिअनुसार क्रमबद्ध गर्ने बटन।"
-  },
   "multiwardenSortItems": {
     "message": "वस्तुहरू क्रमबद्ध गर्नुहोस्"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "भल्ट मिलाउनुहोस्"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू खोज्नुहोस्।"
-  },
   "multiwardenTidyTitle": {
     "message": "भल्ट मिलाउनुहोस्"
-  },
-  "multiwardenTidyIntro": {
-    "message": "दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू।"
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "अनलक गरिएका सबै खाताहरूमा दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू।"
   },
   "multiwardenDuplicates": {
     "message": "दोहोरिएका"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "म्याद सकिँदै"
-  },
-  "multiwardenExpiringHint": {
-    "message": "\"Expires\" नामको अनुकूल फिल्ड मितिसहित थप्नुहोस्, जस्तै 2027-01-31, ताकि 30 दिनअघि यहाँ सम्झाइयोस्।"
-  },
-  "multiwardenExpiresOn": {
-    "message": "$DATE$ मा म्याद सकिन्छ",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "पुराना पासवर्ड"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "हरेक पासवर्ड पछिल्लो 12 महिनामा परिवर्तन भएको छ।"
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 महिनाभन्दा बढी समयदेखि परिवर्तन नभएका पासवर्डहरू।"
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ देखि अपरिवर्तित",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

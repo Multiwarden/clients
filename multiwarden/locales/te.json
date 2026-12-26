@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "యాక్టివ్ ఖాతా మాత్రమే"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "ఫోల్డర్ షార్ట్‌కట్‌లు"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "జాబితా పైన ఫోల్డర్ షార్ట్‌కట్‌లు మరియు క్రమీకరణను చూపించు"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "మీ ఫోల్డర్‌లు ఒక్క క్లిక్ చిప్‌లుగా, మరియు అన్ని అంశాలను పేరు లేదా తేదీ ప్రకారం క్రమీకరించే బటన్."
-  },
   "multiwardenSortItems": {
     "message": "అంశాలను క్రమీకరించు"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "వాల్ట్‌ను చక్కదిద్దు"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "నకిలీలు, పాత పాస్‌వర్డ్‌లు మరియు త్వరలో గడువు ముగిసే అంశాలను కనుగొనండి."
-  },
   "multiwardenTidyTitle": {
     "message": "వాల్ట్‌ను చక్కదిద్దు"
-  },
-  "multiwardenTidyIntro": {
-    "message": "నకిలీలు, పాత పాస్‌వర్డ్‌లు మరియు త్వరలో గడువు ముగిసే అంశాలు."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "అన్‌లాక్ చేసిన అన్ని ఖాతాల్లో నకిలీలు, పాత పాస్‌వర్డ్‌లు మరియు త్వరలో గడువు ముగిసే అంశాలు."
   },
   "multiwardenDuplicates": {
     "message": "నకిలీలు"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "గడువు ముగుస్తోంది"
-  },
-  "multiwardenExpiringHint": {
-    "message": "30 రోజుల ముందే ఇక్కడ గుర్తు చేయడానికి, \"Expires\" అనే అనుకూల ఫీల్డ్‌ను 2027-01-31 వంటి తేదీతో జోడించండి."
-  },
-  "multiwardenExpiresOn": {
-    "message": "$DATE$న గడువు ముగుస్తుంది",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "పాత పాస్‌వర్డ్‌లు"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "గత 12 నెలల్లో ప్రతి పాస్‌వర్డ్ మార్చబడింది."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 నెలలకు పైగా మార్చని పాస్‌వర్డ్‌లు."
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ నుండి మార్పు లేదు",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }
