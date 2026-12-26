@@ -13,6 +13,7 @@ import {
   switchMap,
 } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { CollectionView, Unassigned } from "@bitwarden/common/admin-console/models/collections";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
@@ -21,7 +22,7 @@ import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { uuidAsString } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
-import { CipherId, CollectionId, OrganizationId } from "@bitwarden/common/types/guid";
+import { CipherId, CollectionId, OrganizationId, UserId } from "@bitwarden/common/types/guid";
 import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
 import { CipherRepromptType } from "@bitwarden/common/vault/enums/cipher-reprompt-type";
@@ -124,6 +125,8 @@ export class VaultBatchBarService<C extends CipherViewLike> {
   private readonly routedVaultFilterService = inject(RoutedVaultFilterService, { optional: true });
   private readonly i18nService = inject(I18nService);
   private readonly logService = inject(LogService);
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
   private readonly assignCollectionsDialog =
     inject<AssignCollectionsDialogRef>(ASSIGN_COLLECTIONS_DIALOG);
   private readonly bulkDeleteDialog = inject<BulkDeleteDialogRef>(BULK_DELETE_DIALOG);
@@ -157,9 +160,9 @@ export class VaultBatchBarService<C extends CipherViewLike> {
   );
 
   private readonly allOrganizations = toSignal(
-    this.accountService.activeAccount$.pipe(
-      getUserId,
-      switchMap((userId) => this.organizationService.organizations$(userId)),
+    // Multiwarden: in combined mode, the organizations of every unlocked account.
+    this.multiwardenCombined.mergeForUsers((userId) =>
+      this.organizationService.organizations$(userId),
     ),
     { initialValue: [] as Organization[] },
   );
@@ -259,11 +262,17 @@ export class VaultBatchBarService<C extends CipherViewLike> {
       .map((i) => i.collection as CollectionView),
   );
 
+  /** Multiwarden: folders and collections belong to one account, so the items have to as well. */
+  private readonly multiwardenOneAccount = computed(() =>
+    this.multiwardenCombined.haveOneOwner(this.selectedCiphers().map((c) => String(c.id))),
+  );
+
   /** True when bulk add-to-folder is allowed. */
   readonly canAddToFolder = computed(() => {
     const selected = this.selected();
     return (
       this.showBulkAddToFolder() &&
+      this.multiwardenOneAccount() &&
       selected.length !== 0 &&
       selected.filter((item) => item.collection).length === 0
     );
@@ -378,7 +387,7 @@ export class VaultBatchBarService<C extends CipherViewLike> {
     // Archived ciphers cannot be reassigned; block the action entirely if any are present.
     const bulkAssignAllowed = config.hasCiphers && !anyArchived;
 
-    if (!bulkAssignAllowed) {
+    if (!bulkAssignAllowed || !this.multiwardenOneAccount()) {
       return false;
     }
 
@@ -484,10 +493,11 @@ export class VaultBatchBarService<C extends CipherViewLike> {
       return;
     }
 
-    const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
-    const cipherIds = ciphers.map((c) => c.id as unknown as CipherId);
+    const cipherIds = ciphers.map((c) => uuidAsString(c.id as unknown as CipherId));
     try {
-      await this.cipherArchiveService.archiveWithServer(cipherIds, userId);
+      await this.multiwardenPerAccount(cipherIds, (ids, userId) =>
+        this.cipherArchiveService.archiveWithServer(ids as CipherId[], userId),
+      );
       this.toastService.showToast({
         variant: "success",
         message: this.i18nService.t(successKey),
@@ -511,10 +521,11 @@ export class VaultBatchBarService<C extends CipherViewLike> {
       return;
     }
 
-    const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
-    const cipherIds = ciphers.map((c) => c.id as unknown as CipherId);
+    const cipherIds = ciphers.map((c) => uuidAsString(c.id as unknown as CipherId));
     try {
-      await this.cipherArchiveService.unarchiveWithServer(cipherIds, userId);
+      await this.multiwardenPerAccount(cipherIds, (ids, userId) =>
+        this.cipherArchiveService.unarchiveWithServer(ids as CipherId[], userId),
+      );
       this.toastService.showToast({
         variant: "success",
         message: this.i18nService.t(
@@ -603,7 +614,9 @@ export class VaultBatchBarService<C extends CipherViewLike> {
           });
           return;
         }
-        await this.cipherService.restoreManyWithServer(selectedCipherIds, userId);
+        await this.multiwardenPerAccount(selectedCipherIds, (ids, owner) =>
+          this.cipherService.restoreManyWithServer(ids, owner),
+        );
       }
 
       this.toastService.showToast({ variant: "success", message: toastMessage });
@@ -722,6 +735,9 @@ export class VaultBatchBarService<C extends CipherViewLike> {
       return;
     }
 
+    // Multiwarden: the dialog lists the folders of the items' own account.
+    await this.multiwardenCombined.prepareFor(selectedCipherIds[0]);
+
     const dialog = openBulkMoveDialog(this.dialogService, {
       data: { cipherIds: selectedCipherIds },
     });
@@ -752,6 +768,9 @@ export class VaultBatchBarService<C extends CipherViewLike> {
       });
       return;
     }
+
+    // Multiwarden: assign the items in their own account.
+    await this.multiwardenCombined.prepareFor(String(ciphers[0].id));
 
     const config = this.config();
     const filter = this.routedVaultFilterBridgeService
@@ -845,6 +864,17 @@ export class VaultBatchBarService<C extends CipherViewLike> {
       this.clearSelection();
       this._completed$.next();
     }
+  }
+
+  /** Multiwarden: runs `act` once for each account the items are in, with that account active. */
+  private async multiwardenPerAccount(
+    ids: string[],
+    act: (ids: string[], userId: UserId) => Promise<unknown>,
+  ): Promise<void> {
+    await this.multiwardenCombined.forEachOwner(ids, async (group) => {
+      await act(group, await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId)));
+      return true;
+    });
   }
 
   private async reprompt(ciphers: CipherViewLike[]): Promise<boolean> {

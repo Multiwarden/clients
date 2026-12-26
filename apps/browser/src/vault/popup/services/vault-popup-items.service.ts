@@ -26,6 +26,7 @@ import { Organization } from "@bitwarden/common/admin-console/models/domain/orga
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
+import { restrictionsOf$ } from "@bitwarden/common/multiwarden/restricted-items";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { SyncService } from "@bitwarden/common/platform/sync";
 import { CipherId, CollectionId, OrganizationId, UserId } from "@bitwarden/common/types/guid";
@@ -147,7 +148,7 @@ export class VaultPopupItemsService {
           combineLatest([
             of(ciphers),
             this.cipherService.failedToDecryptCiphers$(userId).pipe(startWith([])),
-            this.restrictedItemTypesService.restricted$,
+            restrictionsOf$(this.restrictedItemTypesService, userId),
           ]),
         ),
         map(([ciphers, failedToDecryptCiphers, restrictions]) => {

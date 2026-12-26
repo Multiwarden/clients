@@ -93,6 +93,10 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `libs/vault/src/vault-item-dialog/*`                                                                                                                                                            | Vault banner on the item drawer (desktop).                                                                                                                                                                                                              |
 | `libs/vault/src/components/vault-manage-nav/vault-manage-nav.component.html`                                                                                                                    | `data-multiwarden-premium` on the Archive "Upgrade" chip.                                                                                                                                                                                               |
 | `apps/desktop/src/vault/app/vault-v3/vault-list.component.html`, `vault-list-table/vault-list-table.component.html`                                                                             | `data-multiwarden-premium` on the "Premium subscription ended" callout.                                                                                                                                                                                 |
+| `libs/common/src/vault/services/restricted-item-types.service.ts`                                                                                                                               | `restrictedFor$`: which item types one account's organizations hide. The combined vault applies it per account (`libs/common/src/multiwarden/restricted-items.ts`).                                                                                     |
+| `libs/vault/src/services/vault-batch-bar.service.ts`, `bulk-delete.service.ts`                                                                                                                  | In combined view, bulk actions run once per account, on that account's items; folders and collections need items of one account.                                                                                                                        |
+| `libs/vault/src/services/default-vault-nav.service.ts`, `libs/vault/src/components/shared-folders/*`                                                                                            | In combined view, the organizations and shared folders of every unlocked account (`libs/vault/src/multiwarden/combined-vaults.ts`).                                                                                                                     |
+| `apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts`                                                                                                                    | Editing a folder from the filters happens in the folder's own account. The filters themselves come from `multiwarden-vault-filter.service.ts`, provided in `services.module.ts`.                                                                        |
 | `libs/vault/src/components/my-folders/*`, `libs/vault/src/services/my-folder-actions.service.ts`                                                                                                | In combined view, My folders lists every unlocked account's folders; editing and deleting act on the folder's own account; a new folder asks which vault.                                                                                               |
 | `apps/desktop/src/app/app.component.ts`                                                                                                                                                         | "New folder" asks which vault in combined view.                                                                                                                                                                                                         |
 | `apps/desktop/src/app/services/services.module.ts`                                                                                                                                              | Adds `MULTIWARDEN_DESKTOP_PROVIDERS` (platform, Premium hiding).                                                                                                                                                                                        |
@@ -174,8 +178,9 @@ their `main` branch.
   and approve pull requests" (the sync opens PRs, Merge sync merges them).
 - **Settings → Branches**: a rule for `main` that requires the Multiwarden CI checks
   (`Lint and test`, `Build chrome`, `Build edge`, `Build opera`, `Build firefox`,
-  `Build safari (unsigned)`, `Build desktop linux`, `Build desktop windows`,
-  `Build desktop macos`) before merging, so changes go through pull requests.
+  `Build desktop linux`, `Build desktop windows`) before merging, so changes go through pull
+  requests. Don't require the macOS and Safari builds: they don't run on pull requests, because
+  GitHub often has no Mac free. They run on `main`, for syncs and for releases.
 - **Settings → Secrets and variables → Actions**: the Chrome Web Store secrets, see
   [store/chrome-web-store.md](store/chrome-web-store.md).
 
@@ -301,9 +306,8 @@ Bitwarden's own services, and the main-process differences are listed in
 
 ### Known limits (desktop)
 
-- Folder, organization and collection filters still list the active account's only; the list
-  itself, search and the item drawer cover every unlocked account.
-- Bulk actions on items from several accounts at once act on the first item's account.
+- Bulk "Add to folder" and "Assign to collections" need items of one account, because folders and
+  collections belong to one. The other bulk actions run in each item's own account.
 - Builds are unsigned: Windows SmartScreen and macOS Gatekeeper ask for confirmation.
 - No macOS autofill/passkey provider extension (it is built with Bitwarden's Apple identity).
 
