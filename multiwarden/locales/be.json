@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Аб'яднаць усё ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Найноўшая копія кожнага лагіна захоўваецца з усімі сайтамі. Іншыя копіі ($COUNT$) перамяшчаюцца ў сметніцу, адкуль іх можна аднавіць на працягу 30 дзён.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Аб'яднана. Копій перамешчана ў сметніцу: $COUNT$.",
     "placeholders": {

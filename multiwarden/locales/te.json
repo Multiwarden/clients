@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "అన్నీ విలీనం చేయి ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "ప్రతి లాగిన్ యొక్క సరికొత్త కాపీ అన్ని వెబ్‌సైట్‌లతో ఉంచబడుతుంది. ఇతర $COUNT$ కాపీలు ట్రాష్‌కు వెళ్తాయి, అక్కడ నుండి 30 రోజుల వరకు పునరుద్ధరించవచ్చు.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "విలీనం అయింది. $COUNT$ కాపీలు ట్రాష్‌కు తరలించబడ్డాయి.",
     "placeholders": {

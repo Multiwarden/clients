@@ -11,6 +11,7 @@ import {
   findDuplicateGroups,
   findExpiring,
   findOldPasswords,
+  MergePlan,
   OwnedCipher,
   passwordChangedAt,
   planMerge,
@@ -38,6 +39,8 @@ const OLD_PASSWORD_MONTHS = 12;
 const EXPIRING_DAYS = 30;
 /** How many entries a section shows before "Show all". */
 const PREVIEW = 5;
+/** What `merging` holds while every group is being merged. */
+const MERGE_ALL = "*";
 
 /**
  * Multiwarden: Settings → Multiwarden → Tidy up vault, the desktop counterpart of the extension's
@@ -100,6 +103,12 @@ export class MultiwardenTidyDialogComponent {
   );
 
   protected readonly duplicates = computed(() => findDuplicateGroups(this.items() ?? []));
+  /** The merge of every group that can be merged. */
+  protected readonly plans = computed(() =>
+    this.duplicates()
+      .map(planMerge)
+      .filter((plan) => plan != null),
+  );
   protected readonly oldPasswords = computed(() =>
     findOldPasswords(this.items() ?? [], OLD_PASSWORD_MONTHS),
   );
@@ -107,6 +116,7 @@ export class MultiwardenTidyDialogComponent {
 
   protected readonly showAll = signal<Record<string, boolean>>({});
   protected readonly preview = PREVIEW;
+  protected readonly mergeAllKey = MERGE_ALL;
   protected readonly merging = signal<string | null>(null);
 
   protected shown<T>(section: string, list: readonly T[]): readonly T[] {
@@ -149,13 +159,31 @@ export class MultiwardenTidyDialogComponent {
     if (plan == null) {
       return;
     }
-    const confirmed = await this.dialogService.openSimpleDialog({
-      title: { key: "multiwardenMergeTitle" },
-      content: this.i18nService.t(
+    await this.confirmAndMerge(
+      [plan],
+      this.groupKey(group),
+      this.i18nService.t(
         "multiwardenMergeConfirm",
         plan.keep.cipher.name,
         String(plan.remove.length),
       ),
+    );
+  }
+
+  protected async mergeAll() {
+    const plans = this.plans();
+    await this.confirmAndMerge(
+      plans,
+      MERGE_ALL,
+      this.i18nService.t("multiwardenMergeAllConfirm", String(copiesToRemove(plans))),
+    );
+  }
+
+  /** Asks once and then merges each group in turn. Stops at the first one that fails. */
+  private async confirmAndMerge(plans: MergePlan[], key: string, content: string) {
+    const confirmed = await this.dialogService.openSimpleDialog({
+      title: { key: "multiwardenMergeTitle" },
+      content,
       acceptButtonText: { key: "multiwardenMerge" },
       type: "warning",
     });
@@ -163,20 +191,15 @@ export class MultiwardenTidyDialogComponent {
       return;
     }
 
-    this.merging.set(this.groupKey(group));
+    this.merging.set(key);
     try {
-      const original = plan.keep.cipher;
-      const edited = CipherView.fromJSON(JSON.parse(JSON.stringify(original)));
-      applyMergeUris(edited, plan.uris);
-      await this.cipherService.updateWithServer(edited, plan.keep.userId, original);
-      await this.cipherService.softDeleteManyWithServer(
-        plan.remove.map((item) => item.cipher.id),
-        plan.keep.userId,
-      );
+      for (const plan of plans) {
+        await this.carryOut(plan);
+      }
       this.toastService.showToast({
         variant: "success",
         title: "",
-        message: this.i18nService.t("multiwardenMerged", String(plan.remove.length)),
+        message: this.i18nService.t("multiwardenMerged", String(copiesToRemove(plans))),
       });
     } catch {
       this.toastService.showToast({
@@ -188,4 +211,19 @@ export class MultiwardenTidyDialogComponent {
       this.merging.set(null);
     }
   }
+
+  private async carryOut(plan: MergePlan) {
+    const original = plan.keep.cipher;
+    const edited = CipherView.fromJSON(JSON.parse(JSON.stringify(original)));
+    applyMergeUris(edited, plan.uris);
+    await this.cipherService.updateWithServer(edited, plan.keep.userId, original);
+    await this.cipherService.softDeleteManyWithServer(
+      plan.remove.map((item) => item.cipher.id),
+      plan.keep.userId,
+    );
+  }
+}
+
+function copiesToRemove(plans: readonly MergePlan[]): number {
+  return plans.reduce((count, plan) => count + plan.remove.length, 0);
 }

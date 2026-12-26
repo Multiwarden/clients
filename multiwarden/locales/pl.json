@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Scal wszystkie ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Najnowsza kopia każdych danych logowania zostaje zachowana, ze wszystkimi stronami. Pozostałe kopie ($COUNT$) trafiają do kosza, skąd możesz je przywrócić przez 30 dni.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Scalono. Przeniesiono kopie do kosza: $COUNT$.",
     "placeholders": {

@@ -8040,6 +8040,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Merge all ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "The newest copy of each login is kept, with every website. $COUNT$ other copies move to the trash, where you can restore them for 30 days.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Merged. $COUNT$ copies moved to the trash.",
     "placeholders": {

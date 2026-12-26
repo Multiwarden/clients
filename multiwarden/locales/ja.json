@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "すべて統合 ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "各ログインの最新のコピーがすべてのウェブサイトとともに残ります。他の $COUNT$ 件のコピーはごみ箱に移動し、30 日間は復元できます。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "統合しました。$COUNT$ 件のコピーをごみ箱に移動しました。",
     "placeholders": {
