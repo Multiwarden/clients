@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Alle zusammenführen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Die neueste Kopie jeder Anmeldung bleibt mit allen Websites erhalten. $COUNT$ andere Kopien kommen in den Papierkorb, wo du sie 30 Tage lang wiederherstellen kannst.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Zusammengeführt. $COUNT$ Kopien in den Papierkorb verschoben.",
     "placeholders": {

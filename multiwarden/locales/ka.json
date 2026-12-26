@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "ყველას გაერთიანება ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "თითოეული ავტორიზაციის უახლესი ასლი შენარჩუნდება ყველა ვებსაიტით. დანარჩენი $COUNT$ ასლი სანაგვეში გადავა, საიდანაც შეგიძლიათ აღადგინოთ 30 დღის განმავლობაში.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "გაერთიანდა. $COUNT$ ასლი გადავიდა სანაგვეში.",
     "placeholders": {

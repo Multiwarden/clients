@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "සියල්ල ඒකාබද්ධ කරන්න ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "සෑම පිවිසුමකම නවතම පිටපත සියලු වෙබ් අඩවි සමඟ තබා ගනී. අනෙක් පිටපත් $COUNT$ කුණු බඳුනට යන අතර, දින 30ක් දක්වා ඒවා ප්‍රතිසාධනය කළ හැක.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "ඒකාබද්ධ කළා. පිටපත් $COUNT$ක් කුණු බඳුනට ගෙන ගියා.",
     "placeholders": {

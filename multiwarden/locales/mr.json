@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "सर्व एकत्र करा ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "प्रत्येक लॉगिनची सर्वात नवीन प्रत सर्व वेबसाइटसह ठेवली जाते. इतर $COUNT$ प्रती कचऱ्यात जातात, जिथून तुम्ही त्या 30 दिवस पुनर्संचयित करू शकता.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "एकत्र केले. $COUNT$ प्रती कचऱ्यात हलवल्या.",
     "placeholders": {
