@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Ang aktibong account lang"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Mga shortcut ng folder"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Ipakita ang mga shortcut ng folder at pag-uuri sa itaas ng listahan"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Ang iyong mga folder bilang mga chip na isang click lang, at isang button para ayusin ang Lahat ng item ayon sa pangalan o petsa."
-  },
   "multiwardenSortItems": {
     "message": "Ayusin ang mga item"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Ayusin ang vault"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Hanapin ang mga duplicate, lumang password at mga item na malapit nang mag-expire."
-  },
   "multiwardenTidyTitle": {
     "message": "Ayusin ang vault"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Mga duplicate, lumang password at mga item na malapit nang mag-expire."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Mga duplicate, lumang password at mga item na malapit nang mag-expire, sa lahat ng naka-unlock na account."
   },
   "multiwardenDuplicates": {
     "message": "Mga duplicate"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Malapit nang mag-expire"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Magdagdag ng custom field na may pangalang \"Expires\" at isang petsa, gaya ng 2027-01-31, para mapaalalahanan dito 30 araw bago."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Mag-e-expire sa $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Mga lumang password"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Nabago ang bawat password sa nakalipas na 12 buwan."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Mga password na hindi nabago nang higit sa 12 buwan."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Hindi nagbago mula $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

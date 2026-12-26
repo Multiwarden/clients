@@ -1,19 +1,10 @@
 import { UserId } from "../types/guid";
 import { CipherType } from "../vault/enums/cipher-type";
 import { CipherView } from "../vault/models/view/cipher.view";
-import { FieldView } from "../vault/models/view/field.view";
 import { LoginUriView } from "../vault/models/view/login-uri.view";
 import { LoginView } from "../vault/models/view/login.view";
 
-import {
-  applyMergeUris,
-  expiryDateOf,
-  findDuplicateGroups,
-  findExpiring,
-  findOldPasswords,
-  OwnedCipher,
-  planMerge,
-} from "./vault-tidy";
+import { applyMergeUris, findDuplicateGroups, OwnedCipher, planMerge } from "./vault-tidy";
 
 const alice = "alice" as UserId;
 const bob = "bob" as UserId;
@@ -25,9 +16,7 @@ function login(
     username?: string;
     password?: string;
     revised?: string;
-    passwordRevised?: string;
     organizationId?: string;
-    expires?: string;
   } = {},
 ): CipherView {
   const cipher = new CipherView();
@@ -45,16 +34,7 @@ function login(
   });
   cipher.revisionDate = new Date(options.revised ?? "2025-01-01");
   cipher.creationDate = new Date("2020-01-01");
-  if (options.passwordRevised) {
-    cipher.login.passwordRevisionDate = new Date(options.passwordRevised);
-  }
   cipher.organizationId = options.organizationId as never;
-  if (options.expires) {
-    const field = new FieldView();
-    field.name = "Expires";
-    field.value = options.expires;
-    cipher.fields = [field];
-  }
   return cipher;
 }
 
@@ -144,45 +124,6 @@ describe("Multiwarden vault tidy", () => {
         "https://example.com/app",
       ]);
       expect(keep.login.uris[0].match).toBe(3);
-    });
-  });
-
-  describe("findOldPasswords", () => {
-    it("lists passwords older than the cutoff, oldest first", () => {
-      const now = new Date("2026-12-01");
-      const result = findOldPasswords(
-        [
-          own(alice, login("recent", { passwordRevised: "2026-06-01" })),
-          own(alice, login("old", { passwordRevised: "2024-01-01" })),
-          own(alice, login("never-changed")),
-        ],
-        12,
-        now,
-      );
-      expect(result.map((i) => i.cipher.id)).toEqual(["never-changed", "old"]);
-    });
-  });
-
-  describe("expiry", () => {
-    it("reads ISO and day-month-year dates from an Expires field", () => {
-      expect(expiryDateOf(login("a", { expires: "2026-12-24" }))).toEqual(new Date(2026, 11, 24));
-      expect(expiryDateOf(login("b", { expires: "24-12-2026" }))).toEqual(new Date(2026, 11, 24));
-      expect(expiryDateOf(login("c", { expires: "soon" }))).toBeNull();
-      expect(expiryDateOf(login("d"))).toBeNull();
-    });
-
-    it("lists items expired or expiring within the window, soonest first", () => {
-      const now = new Date(2026, 11, 1);
-      const result = findExpiring(
-        [
-          own(alice, login("later", { expires: "2027-06-01" })),
-          own(alice, login("soon", { expires: "2026-12-20" })),
-          own(alice, login("past", { expires: "2026-01-01" })),
-        ],
-        30,
-        now,
-      );
-      expect(result.map((r) => r.item.cipher.id)).toEqual(["past", "soon"]);
     });
   });
 });

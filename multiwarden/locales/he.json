@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "רק החשבון הפעיל"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "קיצורי דרך לתיקיות"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "הצג קיצורי דרך לתיקיות ומיון מעל הרשימה"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "התיקיות שלך כשבבים בלחיצה אחת, וכפתור למיון כל הפריטים לפי שם או לפי תאריך."
-  },
   "multiwardenSortItems": {
     "message": "מיון פריטים"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "סידור הכספת"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "מצא כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג."
-  },
   "multiwardenTidyTitle": {
     "message": "סידור הכספת"
-  },
-  "multiwardenTidyIntro": {
-    "message": "כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג, בכל החשבונות שאינם נעולים."
   },
   "multiwardenDuplicates": {
     "message": "כפילויות"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "תוקף עומד לפוג"
-  },
-  "multiwardenExpiringHint": {
-    "message": "הוסף שדה מותאם אישית בשם \"Expires\" עם תאריך, למשל 2027-01-31, כדי לקבל כאן תזכורת 30 יום מראש."
-  },
-  "multiwardenExpiresOn": {
-    "message": "תוקף עד $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "סיסמאות ישנות"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "כל הסיסמאות שונו ב-12 החודשים האחרונים."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "סיסמאות שלא שונו יותר מ-12 חודשים."
-  },
-  "multiwardenPasswordSince": {
-    "message": "ללא שינוי מאז $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "සක්‍රිය ගිණුම පමණි"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "ෆෝල්ඩර කෙටිමං"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "ලැයිස්තුවට ඉහළින් ෆෝල්ඩර කෙටිමං සහ පිළිවෙළ පෙන්වන්න"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "ඔබේ ෆෝල්ඩර එක ක්ලික් චිප ලෙස, සහ සියලු අයිතම නම හෝ දිනය අනුව පිළිවෙළට සැකසීමට බොත්තමක්."
-  },
   "multiwardenSortItems": {
     "message": "අයිතම පිළිවෙළට සකසන්න"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "සුරක්ෂිතාගාරය පිළිවෙළ කරන්න"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම සොයන්න."
-  },
   "multiwardenTidyTitle": {
     "message": "සුරක්ෂිතාගාරය පිළිවෙළ කරන්න"
-  },
-  "multiwardenTidyIntro": {
-    "message": "අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "අගුළු හරින ලද සියලු ගිණුම්වල අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම."
   },
   "multiwardenDuplicates": {
     "message": "අනුපිටපත්"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "කල් ඉකුත් වෙමින්"
-  },
-  "multiwardenExpiringHint": {
-    "message": "දින 30කට පෙර මෙහි මතක් කිරීමට, \"Expires\" නමින් අභිරුචි ක්ෂේත්‍රයක් 2027-01-31 වැනි දිනයක් සමඟ එක් කරන්න."
-  },
-  "multiwardenExpiresOn": {
-    "message": "$DATE$ දින කල් ඉකුත් වේ",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "පැරණි මුරපද"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "පසුගිය මාස 12 තුළ සෑම මුරපදයක්ම වෙනස් කර ඇත."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "මාස 12කට වඩා වෙනස් නොකළ මුරපද."
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ සිට නොවෙනස්ව",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

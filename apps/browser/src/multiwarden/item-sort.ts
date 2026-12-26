@@ -58,6 +58,11 @@ export function compareItems(a: Sortable, b: Sortable, sort: ItemSort): number {
   return (a.name ?? "").localeCompare(b.name ?? "");
 }
 
+/** `items` in the order of `sort`; untouched for the name order, which Bitwarden already uses. */
+export function sortItems<T extends Sortable>(items: T[], sort: ItemSort): T[] {
+  return sort === ItemSort.Name ? items : [...items].sort((a, b) => compareItems(a, b, sort));
+}
+
 /**
  * `rows` with the rows `inSection` reordered by `sort` among themselves; every other row keeps its
  * place. With the name order the rows are returned untouched (Bitwarden already sorts by name).

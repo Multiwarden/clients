@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Активдүү аккаунт гана"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Папка шилтемелери"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Папка шилтемелерин жана иреттөөнү тизменин үстүндө көрсөтүү"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Папкаларыңыз бир чыкылдатуу менен ачылуучу баскычтар катары жана Бардык элементтерди аты же күнү боюнча иреттөө баскычы."
-  },
   "multiwardenSortItems": {
     "message": "Элементтерди иреттөө"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Сейфти тазалоо"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Кайталанмаларды, эски сырсөздөрдү жана мөөнөтү бүтө турган элементтерди табыңыз."
-  },
   "multiwardenTidyTitle": {
     "message": "Сейфти тазалоо"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Кайталанмалар, эски сырсөздөр жана мөөнөтү бүтө турган элементтер."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Кулпусу ачылган бардык аккаунттардагы кайталанмалар, эски сырсөздөр жана мөөнөтү бүтө турган элементтер."
   },
   "multiwardenDuplicates": {
     "message": "Кайталанмалар"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Мөөнөтү бүтүп жатат"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Бул жерде 30 күн мурун эскертүү алуу үчүн «Expires» деген өзгөчө талааны 2027-01-31 сыяктуу күн менен кошуңуз."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Мөөнөтү: $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Эски сырсөздөр"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Бардык сырсөздөр акыркы 12 айда өзгөртүлгөн."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 айдан ашык өзгөртүлбөгөн сырсөздөр."
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ бери өзгөргөн жок",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

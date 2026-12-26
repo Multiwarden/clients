@@ -1,4 +1,4 @@
-import { compareItems, ItemSort, sortSectionRows } from "./item-sort";
+import { compareItems, ItemSort, sortItems, sortSectionRows } from "./item-sort";
 
 describe("Multiwarden item sort", () => {
   const old = { name: "B", revisionDate: "2024-01-01", creationDate: "2020-01-01" };
@@ -21,6 +21,13 @@ describe("Multiwarden item sort", () => {
     const sorted = [old, used, recent].sort((a, b) => compareItems(a, b, ItemSort.LastUsed));
     expect(sorted[0]).toBe(used);
     expect(sorted.slice(1)).toEqual([recent, old]);
+  });
+
+  it("sorts a copy of the items, and leaves them untouched for the name order", () => {
+    const items = [old, recent];
+    expect(sortItems(items, ItemSort.Modified)).toEqual([recent, old]);
+    expect(items).toEqual([old, recent]);
+    expect(sortItems(items, ItemSort.Name)).toBe(items);
   });
 
   it("reorders only the rows of the section", () => {

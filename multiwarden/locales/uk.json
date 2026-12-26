@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Лише активний обліковий запис"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Ярлики папок"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Показувати ярлики папок і сортування над списком"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Ваші папки у вигляді кнопок в один клік і кнопка для сортування розділу «Усі записи» за назвою або датою."
-  },
   "multiwardenSortItems": {
     "message": "Сортування записів"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Навести лад у сховищі"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Знайдіть дублікати, старі паролі та записи, термін дії яких скоро закінчується."
-  },
   "multiwardenTidyTitle": {
     "message": "Навести лад у сховищі"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Дублікати, старі паролі та записи, термін дії яких скоро закінчується."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Дублікати, старі паролі та записи, термін дії яких скоро закінчується, в усіх розблокованих облікових записах."
   },
   "multiwardenDuplicates": {
     "message": "Дублікати"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Скоро закінчується"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Додайте власне поле з назвою «Expires» і датою, наприклад 2027-01-31, щоб отримати тут нагадування за 30 днів."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Закінчується $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Старі паролі"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Усі паролі було змінено протягом останніх 12 місяців."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Паролі, які не змінювалися понад 12 місяців."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Без змін з $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

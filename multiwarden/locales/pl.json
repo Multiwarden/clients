@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Tylko aktywnego konta"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Skróty folderów"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Pokaż skróty folderów i sortowanie nad listą"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Twoje foldery jako chipy dostępne jednym kliknięciem oraz przycisk do sortowania Wszystkich elementów według nazwy lub daty."
-  },
   "multiwardenSortItems": {
     "message": "Sortuj elementy"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Uporządkuj sejf"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Znajdź duplikaty, stare hasła i elementy, które wkrótce wygasną."
-  },
   "multiwardenTidyTitle": {
     "message": "Uporządkuj sejf"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikaty, stare hasła i elementy, które wkrótce wygasną."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikaty, stare hasła i elementy, które wkrótce wygasną, we wszystkich odblokowanych kontach."
   },
   "multiwardenDuplicates": {
     "message": "Duplikaty"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Wygasające"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Dodaj pole niestandardowe o nazwie „Expires” z datą, np. 2027-01-31, aby otrzymać tu przypomnienie 30 dni wcześniej."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Wygasa $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Stare hasła"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Każde hasło zostało zmienione w ciągu ostatnich 12 miesięcy."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Hasła, które nie były zmieniane od ponad 12 miesięcy."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Bez zmian od $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

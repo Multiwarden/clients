@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Samo aktivni račun"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Prečaci mapa"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Prikaži prečace mapa i sortiranje iznad popisa"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Vaše mape kao čipovi na jedan klik i gumb za sortiranje Svih stavki po nazivu ili datumu."
-  },
   "multiwardenSortItems": {
     "message": "Sortiraj stavke"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Pospremi trezor"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Pronađite duplikate, stare lozinke i stavke kojima uskoro istječe valjanost."
-  },
   "multiwardenTidyTitle": {
     "message": "Pospremi trezor"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikati, stare lozinke i stavke kojima uskoro istječe valjanost."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikati, stare lozinke i stavke kojima uskoro istječe valjanost, u svim otključanim računima."
   },
   "multiwardenDuplicates": {
     "message": "Duplikati"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Uskoro istječe"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Dodajte prilagođeno polje naziva „Expires” s datumom, npr. 2027-01-31, da vas ovdje podsjetimo 30 dana ranije."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Istječe $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Stare lozinke"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Sve su lozinke promijenjene u posljednjih 12 mjeseci."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Lozinke koje nisu promijenjene više od 12 mjeseci."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Nepromijenjeno od $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

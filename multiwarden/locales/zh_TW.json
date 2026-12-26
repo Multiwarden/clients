@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "僅限使用中的帳戶"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "資料夾捷徑"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "在清單上方顯示資料夾捷徑與排序"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "將資料夾顯示為一鍵切換的標籤，並提供依名稱或日期排序所有項目的按鈕。"
-  },
   "multiwardenSortItems": {
     "message": "排序項目"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "整理密碼庫"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "找出重複項目、舊密碼和即將到期的項目。"
-  },
   "multiwardenTidyTitle": {
     "message": "整理密碼庫"
-  },
-  "multiwardenTidyIntro": {
-    "message": "重複項目、舊密碼和即將到期的項目。"
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "所有已解鎖帳戶中的重複項目、舊密碼和即將到期的項目。"
   },
   "multiwardenDuplicates": {
     "message": "重複項目"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "即將到期"
-  },
-  "multiwardenExpiringHint": {
-    "message": "新增名為「Expires」的自訂欄位並填入日期（例如 2027-01-31），即可提前 30 天在此收到提醒。"
-  },
-  "multiwardenExpiresOn": {
-    "message": "$DATE$ 到期",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "舊密碼"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "所有密碼都在過去 12 個月內變更過。"
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "超過 12 個月未變更的密碼。"
-  },
-  "multiwardenPasswordSince": {
-    "message": "自 $DATE$ 起未變更",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

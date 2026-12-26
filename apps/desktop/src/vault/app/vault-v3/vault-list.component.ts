@@ -41,6 +41,8 @@ import {
   VaultItem,
 } from "@bitwarden/vault";
 
+import { vaultListRowHeight } from "../../../multiwarden/multiwarden-compact-layout";
+
 import { VaultCipherRowComponent } from "./vault-items/vault-cipher-row.component";
 import { VaultCollectionRowComponent } from "./vault-items/vault-collection-row.component";
 import { VaultItemEvent } from "./vault-items/vault-item-event";
@@ -107,7 +109,8 @@ type EmptyStateItem = {
   ],
 })
 export class VaultListComponent<C extends CipherViewLike> {
-  protected RowHeight = RowHeight;
+  /** Multiwarden: shorter rows in the compact layout. */
+  protected readonly rowHeight = vaultListRowHeight(RowHeight);
 
   protected readonly disabled = input<boolean>();
   protected readonly showOwner = input<boolean>();
