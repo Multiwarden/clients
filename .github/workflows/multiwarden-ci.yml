@@ -153,6 +153,8 @@ jobs:
 
   build-safari:
     name: Build safari (unsigned)
+    # Not on pull requests: see the desktop build's list of systems.
+    if: github.event_name != 'pull_request'
     runs-on: macos-15
     timeout-minutes: 60
     steps:
@@ -194,28 +196,35 @@ jobs:
 
   build-desktop:
     name: Build desktop ${{ matrix.os }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: >-
+      ${{ fromJSON('{"linux":"ubuntu-22.04","windows":"windows-2022","macos":"macos-15"}')[matrix.os] }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: linux
-            runner: ubuntu-22.04
-            native: --target=x86_64-unknown-linux-gnu --release
-            package: --linux --x64
-            files: "Multiwarden-*.AppImage Multiwarden-*.deb latest-linux.yml"
-          - os: windows
-            runner: windows-2022
-            native: --target=x86_64-pc-windows-msvc --release
-            package: --win --x64
-            files: "Multiwarden-*.exe latest.yml"
-          - os: macos
-            runner: macos-15
-            # Both architectures, merged into one universal app.
-            native: cross-platform --release
-            package: --mac --universal
-            files: "Multiwarden-*.dmg Multiwarden-*.zip latest-mac.yml"
+        # No macOS on pull requests: GitHub often has no Mac free, and the job then fails after
+        # waiting. It still builds on main, for syncs and for releases.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["linux", "windows"]' || '["linux", "windows", "macos"]') }}
+    env:
+      # macOS: both architectures, merged into one universal app.
+      NATIVE_ARGS: >-
+        ${{ fromJSON('{
+          "linux": "--target=x86_64-unknown-linux-gnu --release",
+          "windows": "--target=x86_64-pc-windows-msvc --release",
+          "macos": "cross-platform --release"
+        }')[matrix.os] }}
+      PACKAGE_ARGS: >-
+        ${{ fromJSON('{
+          "linux": "--linux --x64",
+          "windows": "--win --x64",
+          "macos": "--mac --universal"
+        }')[matrix.os] }}
+      PACKAGE_FILES: >-
+        ${{ fromJSON('{
+          "linux": "Multiwarden-*.AppImage Multiwarden-*.deb latest-linux.yml",
+          "windows": "Multiwarden-*.exe latest.yml",
+          "macos": "Multiwarden-*.dmg Multiwarden-*.zip latest-mac.yml"
+        }')[matrix.os] }}
     defaults:
       run:
         shell: bash
@@ -247,7 +256,7 @@ jobs:
         env:
           PKG_CONFIG_ALLOW_CROSS: true
           PKG_CONFIG_ALL_STATIC: true
-        run: node build.js ${{ matrix.native }}
+        run: node build.js $NATIVE_ARGS
 
       - name: Build (open-source build only)
         working-directory: apps/desktop
@@ -265,11 +274,11 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
           npx electron-builder --config ../../multiwarden/.build/electron-builder.json \
-            ${{ matrix.package }} -p never
+            $PACKAGE_ARGS -p never
           # The update files the app checks (see multiwarden/scripts/desktop-update-info.mjs).
           node ../../multiwarden/scripts/desktop-update-info.mjs dist
           mkdir -p ../../desktop-dist
-          cd dist && cp ${{ matrix.files }} ../../../desktop-dist/
+          cd dist && cp $PACKAGE_FILES ../../../desktop-dist/
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
