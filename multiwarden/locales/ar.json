@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "دمج الكل ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "يتم الاحتفاظ بأحدث نسخة من كل تسجيل دخول مع كل المواقع. تنتقل النسخ الأخرى ($COUNT$) إلى سلة المهملات، حيث يمكنك استعادتها لمدة 30 يومًا.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "تم الدمج. عدد النسخ المنقولة إلى سلة المهملات: $COUNT$.",
     "placeholders": {

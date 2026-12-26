@@ -19,6 +19,20 @@
       <p bitTypography="body2" class="tw-text-muted">{{ "multiwardenNoDuplicates" | i18n }}</p>
     } @else {
       <p bitTypography="helper" class="tw-text-muted">{{ "multiwardenDuplicatesHint" | i18n }}</p>
+      @if (plans().length > 1) {
+        <button
+          type="button"
+          bitButton
+          buttonType="secondary"
+          block
+          class="tw-mb-3"
+          [loading]="merging() === mergeAllKey"
+          [disabled]="merging() !== null"
+          (click)="mergeAll()"
+        >
+          {{ "multiwardenMergeAll" | i18n: plans().length }}
+        </button>
+      }
       @for (group of shown("duplicates", duplicates()); track groupKey(group)) {
         <bit-item-group class="tw-mb-3">
           <div
@@ -37,6 +51,7 @@
                 size="small"
                 buttonType="secondary"
                 [loading]="merging() === groupKey(group)"
+                [disabled]="merging() !== null"
                 (click)="merge(group)"
               >
                 {{ "multiwardenMerge" | i18n }}
