@@ -16,18 +16,18 @@ import {
 } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { Router, RouterLink } from "@angular/router";
-import { combineLatest, map, switchMap } from "rxjs";
+import { combineLatest, map } from "rxjs";
 
 // eslint-disable-next-line no-restricted-imports
 import { CollectionService } from "@bitwarden/admin-console/common";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { NoFolders, NoResults } from "@bitwarden/assets/svg";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { filterOutNullish } from "@bitwarden/common/vault/utils/observable-utilities";
 import {
   BitCellComponent,
@@ -187,7 +187,6 @@ export type SharedFoldersTableFilters = {
   ],
 })
 export class SharedFoldersComponent {
-  private readonly accountService = inject(AccountService);
   private readonly cipherService = inject(CipherService);
   private readonly collectionService = inject(CollectionService);
   private readonly organizationService = inject(OrganizationService);
@@ -221,21 +220,26 @@ export class SharedFoldersComponent {
     { optional: true },
   );
 
-  private readonly userId$ = this.accountService.activeAccount$.pipe(getUserId);
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
 
   private readonly organizationId = injectVaultOrganizationId();
 
   /** `undefined` until each stream first emits, which is what drives {@link loading}. */
   private readonly loaded = toSignal(
-    this.userId$.pipe(
-      switchMap((userId) =>
-        combineLatest([
-          this.collectionService.decryptedCollections$(userId),
-          // Emits null until the first decrypt completes.
-          this.cipherService.cipherListViewsIncludingRestricted$(userId).pipe(filterOutNullish()),
-          this.organizationService.organizations$(userId),
-        ]),
+    // Multiwarden: in combined mode, the shared folders of every unlocked account.
+    combineLatest([
+      this.multiwardenCombined.mergeForUsers((userId) =>
+        this.collectionService.decryptedCollections$(userId),
       ),
+      this.multiwardenCombined.mergeForUsers<CipherViewLike>((userId) =>
+        // Emits null until the first decrypt completes.
+        this.cipherService.cipherListViewsIncludingRestricted$(userId).pipe(filterOutNullish()),
+      ),
+      this.multiwardenCombined.mergeForUsers((userId) =>
+        this.organizationService.organizations$(userId),
+      ),
+    ]).pipe(
       map(([collections, ciphers, organizations]) => ({ collections, ciphers, organizations })),
     ),
   );

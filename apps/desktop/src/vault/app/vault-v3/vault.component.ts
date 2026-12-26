@@ -61,6 +61,7 @@ import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions/account/billing-account-profile-state.service";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
+import { withoutRestrictedItems } from "@bitwarden/common/multiwarden/restricted-items";
 import { BroadcasterService } from "@bitwarden/common/platform/abstractions/broadcaster.service";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -324,10 +325,9 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
 
   protected readonly vfo1Foundation = toSignal(this.vfo1Foundation$, { initialValue: false });
 
-  private organizations$: Observable<Organization[]> = this.accountService.activeAccount$.pipe(
-    map((a) => a?.id),
-    filterOutNullish(),
-    switchMap((id) => this.organizationService.memberOrganizations$(id)),
+  // Multiwarden: in combined mode, the organizations of every unlocked account.
+  private organizations$: Observable<Organization[]> = this.multiwardenCombined.mergeForUsers(
+    (id) => this.organizationService.memberOrganizations$(id),
   );
 
   /** The account's vaults nav view model — {@link vaultScope$} resolves against this. */
@@ -780,23 +780,18 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
 
     const _ciphers = this.multiwardenCombined
       .mergeForUsers<CipherListView | CipherView>((userId) =>
-        vaultListCiphers$(this.cipherService, userId, this.vfo1Foundation$),
+        vaultListCiphers$(this.cipherService, userId, this.vfo1Foundation$).pipe(
+          filter((ciphers) => ciphers != null),
+          withoutRestrictedItems(this.restrictedItemTypesService, userId),
+        ),
       )
       .pipe(filter((c) => c !== null));
 
     /**
      * This observable filters the ciphers based on the active user ID and the restricted item types.
      */
-    const allowedCiphers$ = combineLatest([
-      _ciphers,
-      this.restrictedItemTypesService.restricted$,
-    ]).pipe(
-      map(([ciphers, restrictedTypes]) =>
-        ciphers.filter(
-          (cipher) => !this.restrictedItemTypesService.isCipherRestricted(cipher, restrictedTypes),
-        ),
-      ),
-    );
+    // Multiwarden: the restrictions are each item's own account's, applied above.
+    const allowedCiphers$ = _ciphers;
 
     const ciphers$ = combineLatest([allowedCiphers$, rowFilter$, this.currentSearchText$]).pipe(
       filter(([ciphers, filterFunction]) => ciphers != undefined && filterFunction != undefined),
