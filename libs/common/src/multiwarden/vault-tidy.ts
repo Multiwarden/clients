@@ -33,7 +33,10 @@ export type MergePlan = {
   uris: string[];
   /** Copies to move to the trash, all in the kept item's account. */
   remove: OwnedCipher[];
-  /** Copies left alone: in another account, or in an organization. */
+  /**
+   * Copies left alone: in another account, in an organization, or with a passkey or authenticator
+   * key that the kept copy doesn't have.
+   */
   skipped: OwnedCipher[];
 };
 
@@ -93,11 +96,21 @@ function mergeable(item: OwnedCipher): boolean {
   return item.cipher.organizationId == null && item.cipher.edit !== false;
 }
 
+/** Whether trashing `cipher` would lose a passkey or authenticator key that `keep` doesn't have. */
+function hasMoreThan(cipher: CipherView, keep: CipherView): boolean {
+  const totp = cipher.login?.totp?.trim();
+  return (
+    (cipher.login?.fido2Credentials?.length ?? 0) > 0 ||
+    (!!totp && totp !== keep.login?.totp?.trim())
+  );
+}
+
 /**
  * How to merge a duplicate group: keep the most recently changed personal copy, add the other
  * copies' websites to it, and trash the other personal copies in the same account. Copies in
- * other accounts or in organizations are skipped (they can only be removed by hand). `null` when
- * there is nothing to merge.
+ * other accounts or in organizations are skipped (they can only be removed by hand), and so are
+ * copies with a passkey or authenticator key that the kept copy doesn't have, because merging would
+ * lose it. `null` when there is nothing to merge.
  */
 export function planMerge(group: DuplicateGroup): MergePlan | null {
   const candidates = group.items.filter(mergeable);
@@ -107,7 +120,10 @@ export function planMerge(group: DuplicateGroup): MergePlan | null {
   const keep = candidates.reduce((best, item) =>
     time(item.cipher.revisionDate) > time(best.cipher.revisionDate) ? item : best,
   );
-  const remove = candidates.filter((item) => item !== keep && item.userId === keep.userId);
+  const remove = candidates.filter(
+    (item) =>
+      item !== keep && item.userId === keep.userId && !hasMoreThan(item.cipher, keep.cipher),
+  );
   if (remove.length === 0) {
     return null;
   }

@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "បញ្ចូលគ្នាទាំងអស់ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "ច្បាប់ចម្លងថ្មីបំផុតនៃការចូលនីមួយៗត្រូវបានរក្សាទុក ជាមួយគេហទំព័រទាំងអស់។ ច្បាប់ចម្លង $COUNT$ ផ្សេងទៀតទៅធុងសំរាម ដែលអ្នកអាចស្ដារវាវិញបានក្នុងរយៈពេល 30 ថ្ងៃ។",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "បានបញ្ចូលគ្នា។ បានផ្លាស់ទីច្បាប់ចម្លង $COUNT$ ទៅធុងសំរាម។",
     "placeholders": {

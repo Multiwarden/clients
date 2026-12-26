@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Pagsamahin lahat ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Pinapanatili ang pinakabagong kopya ng bawat login, kasama ang bawat website. Mapupunta sa basurahan ang $COUNT$ pang kopya, kung saan maibabalik mo sila sa loob ng 30 araw.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Napagsama na. $COUNT$ kopya ang nailipat sa basurahan.",
     "placeholders": {

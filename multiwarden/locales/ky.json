@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Баарын бириктирүү ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Ар бир логиндин эң жаңы көчүрмөсү бардык сайттары менен сакталат. Калган $COUNT$ көчүрмө таштандыга жылдырылат, аларды 30 күн ичинде калыбына келтире аласыз.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Бириктирилди. $COUNT$ көчүрмө таштандыга жылдырылды.",
     "placeholders": {
