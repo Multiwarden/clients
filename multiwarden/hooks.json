@@ -257,7 +257,7 @@
   },
   "apps/browser/src/vault/popup/services/vault-popup-items.service.ts": {
     "markers": 2,
-    "references": 10
+    "references": 11
   },
   "apps/browser/src/vault/popup/services/vault-popup-list-filters.service.ts": {
     "markers": 3,
@@ -372,8 +372,8 @@
     "references": 3
   },
   "apps/desktop/src/vault/app/vault-v3/vault.component.ts": {
-    "markers": 9,
-    "references": 34
+    "markers": 10,
+    "references": 36
   },
   "apps/desktop/webpack.base.js": {
     "markers": 2,
@@ -406,6 +406,10 @@
   "libs/common/src/platform/services/fido2/fido2-client.service.ts": {
     "markers": 4,
     "references": 5
+  },
+  "libs/common/src/vault/services/restricted-item-types.service.ts": {
+    "markers": 1,
+    "references": 1
   },
   "libs/components/src/avatar/avatar.component.ts": {
     "markers": 2,
