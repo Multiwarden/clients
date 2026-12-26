@@ -276,6 +276,14 @@ export class MultiwardenCombinedService {
     return ok;
   }
 
+  /**
+   * Whether the given items are all in one account, so that an action that needs one account, such
+   * as moving items to a folder, can run on them together.
+   */
+  haveOneOwner(ids: readonly string[]): boolean {
+    return new Set(ids.map((id) => this.scope?.ownerOf(id)).filter((id) => id != null)).size <= 1;
+  }
+
   /** The account an item belongs to, as shown on its badge. */
   accountFor$(cipherId: string | null | undefined): Observable<MultiwardenAccount | undefined> {
     return combineLatest([this.enabled$, this.accounts$]).pipe(

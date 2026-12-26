@@ -5,6 +5,7 @@ import { Component, inject, OnInit, output, computed, signal } from "@angular/co
 import { toSignal } from "@angular/core/rxjs-interop";
 import { firstValueFrom, Subject, takeUntil } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { singleOrganizationPolicyApplies$ } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
 import { PolicyType } from "@bitwarden/common/admin-console/enums";
@@ -65,6 +66,8 @@ export class VaultFilterComponent implements OnInit {
   private folderService: FolderService = inject(FolderService);
   private policyService: PolicyService = inject(PolicyService);
   private dialogService: DialogService = inject(DialogService);
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private multiwardenCombined = inject(MultiwardenCombinedService);
   private componentIsDestroyed$ = new Subject<boolean>();
 
   protected readonly activeFilter = signal<VaultFilter | null>(null);
@@ -131,9 +134,10 @@ export class VaultFilterComponent implements OnInit {
     if (!this.activeUserId) {
       return;
     }
-    const folderView = await firstValueFrom(
-      this.folderService.getDecrypted$(folder.id, this.activeUserId),
-    );
+    // Multiwarden: edit the folder in its own account.
+    await this.multiwardenCombined.prepareFor(folder.id);
+    const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
+    const folderView = await firstValueFrom(this.folderService.getDecrypted$(folder.id, userId));
 
     if (!folderView) {
       return;
