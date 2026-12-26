@@ -178,8 +178,9 @@ their `main` branch.
   and approve pull requests" (the sync opens PRs, Merge sync merges them).
 - **Settings → Branches**: a rule for `main` that requires the Multiwarden CI checks
   (`Lint and test`, `Build chrome`, `Build edge`, `Build opera`, `Build firefox`,
-  `Build safari (unsigned)`, `Build desktop linux`, `Build desktop windows`,
-  `Build desktop macos`) before merging, so changes go through pull requests.
+  `Build desktop linux`, `Build desktop windows`) before merging, so changes go through pull
+  requests. Don't require the macOS and Safari builds: they don't run on pull requests, because
+  GitHub often has no Mac free. They run on `main`, for syncs and for releases.
 - **Settings → Secrets and variables → Actions**: the Chrome Web Store secrets, see
   [store/chrome-web-store.md](store/chrome-web-store.md).
 
