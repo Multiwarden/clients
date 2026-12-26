@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Unir tudo ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "A cópia mais recente de cada credencial é mantida, com todos os sites. $COUNT$ outras cópias vão para o lixo, onde as pode restaurar durante 30 dias.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Unido. $COUNT$ cópias movidas para o lixo.",
     "placeholders": {

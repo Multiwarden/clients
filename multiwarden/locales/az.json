@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Hamısını birləşdir ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Hər girişin ən yeni nüsxəsi bütün veb saytlarla saxlanılır. Digər $COUNT$ nüsxə zibil qutusuna köçürülür, onları 30 gün ərzində bərpa edə bilərsiniz.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Birləşdirildi. $COUNT$ nüsxə zibil qutusuna köçürüldü.",
     "placeholders": {

@@ -116,6 +116,25 @@ describe("Multiwarden vault tidy", () => {
       expect(planMerge(group)).toBeNull();
     });
 
+    it("leaves copies alone whose passkey or authenticator key would be lost", () => {
+      const keep = login("new", { revised: "2026-01-01" });
+      keep.login.totp = "shared";
+      const passkey = login("passkey");
+      passkey.login.fido2Credentials = [{} as never];
+      const otherTotp = login("other-totp");
+      otherTotp.login.totp = "other";
+      const sameTotp = login("same-totp");
+      sameTotp.login.totp = "shared";
+      const [group] = findDuplicateGroups(
+        [keep, passkey, otherTotp, sameTotp].map((cipher) => own(alice, cipher)),
+      );
+
+      const plan = planMerge(group)!;
+
+      expect(plan.remove.map((i) => i.cipher.id)).toEqual(["same-totp"]);
+      expect(plan.skipped.map((i) => i.cipher.id).sort()).toEqual(["other-totp", "passkey"]);
+    });
+
     it("applies the website list, keeping existing match settings", () => {
       const keep = login("k", { uris: ["https://example.com"] });
       keep.login.uris[0].match = 3 as never;

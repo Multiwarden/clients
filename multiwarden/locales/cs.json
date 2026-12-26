@@ -174,6 +174,24 @@
       }
     }
   },
+  "multiwardenMergeAll": {
+    "message": "Sloučit vše ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "multiwardenMergeAllConfirm": {
+    "message": "Nejnovější kopie každého přihlášení zůstane zachována se všemi weby. Ostatní kopie ($COUNT$) se přesunou do koše, odkud je můžete 30 dní obnovit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
   "multiwardenMerged": {
     "message": "Sloučeno. Kopie přesunuté do koše: $COUNT$.",
     "placeholders": {
