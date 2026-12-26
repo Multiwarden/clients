@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Accounts beheren"
   },
+  "multiwardenLogOutOf": {
+    "message": "Uitloggen bij $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "In welke kluis opslaan?"
   },

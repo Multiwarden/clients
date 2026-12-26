@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "ანგარიშების მართვა"
   },
+  "multiwardenLogOutOf": {
+    "message": "გსურთ $EMAIL$-დან გასვლა?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "რომელ საცავში შევინახოთ?"
   },

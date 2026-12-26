@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Zarządzaj kontami"
   },
+  "multiwardenLogOutOf": {
+    "message": "Wylogować się z $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "W którym sejfie zapisać?"
   },

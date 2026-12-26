@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "खाताहरू व्यवस्थापन गर्नुहोस्"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ बाट लग आउट गर्ने?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "कुन भल्टमा सुरक्षित गर्ने?"
   },

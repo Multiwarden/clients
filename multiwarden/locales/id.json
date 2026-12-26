@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Kelola akun"
   },
+  "multiwardenLogOutOf": {
+    "message": "Keluar dari $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Simpan ke brankas mana?"
   },

@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "إدارة الحسابات"
   },
+  "multiwardenLogOutOf": {
+    "message": "تسجيل الخروج من $EMAIL$؟",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "في أي خزنة يتم الحفظ؟"
   },

@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Hesabları idarə et"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ hesabından çıxış edilsin?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Hansı anbara saxlanılsın?"
   },
