@@ -7,6 +7,7 @@ import { PolicyType } from "../../admin-console/enums";
 import { AccountService } from "../../auth/abstractions/account.service";
 import { getOptionalUserId } from "../../auth/services/account.service";
 import { uuidAsString } from "../../platform/abstractions/sdk/sdk.service";
+import { UserId } from "../../types/guid";
 import { CipherType } from "../enums";
 import { CipherLike } from "../types/cipher-like";
 import { CipherViewLikeUtils } from "../utils/cipher-view-like-utils";
@@ -71,6 +72,15 @@ export class RestrictedItemTypesService {
     private organizationService: OrganizationService,
     private policyService: PolicyService,
   ) {}
+
+  /** Multiwarden: the restrictions of one account, also when another account is active. */
+  restrictedFor$(userId: UserId): Observable<RestrictedCipherType[]> {
+    return new RestrictedItemTypesService(
+      { activeAccount$: of({ id: userId }) } as AccountService,
+      this.organizationService,
+      this.policyService,
+    ).restricted$;
+  }
 
   /**
    * Determines if a cipher is restricted from being viewed by the user.
