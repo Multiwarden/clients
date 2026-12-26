@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Pamahalaan ang mga account"
   },
+  "multiwardenLogOutOf": {
+    "message": "Mag-log out sa $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Saang vault ise-save?"
   },

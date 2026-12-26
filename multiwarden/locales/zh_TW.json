@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "管理帳戶"
   },
+  "multiwardenLogOutOf": {
+    "message": "要登出 $EMAIL$ 嗎？",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "要儲存至哪個密碼庫？"
   },

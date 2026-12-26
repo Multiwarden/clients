@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Gerenciar contas"
   },
+  "multiwardenLogOutOf": {
+    "message": "Desconectar-se de $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Salvar em qual cofre?"
   },

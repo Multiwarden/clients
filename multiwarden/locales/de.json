@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Konten verwalten"
   },
+  "multiwardenLogOutOf": {
+    "message": "Von $EMAIL$ abmelden?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "In welchem Tresor speichern?"
   },

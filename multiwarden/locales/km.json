@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "គ្រប់គ្រងគណនី"
   },
+  "multiwardenLogOutOf": {
+    "message": "ចាកចេញពី $EMAIL$ ឬ?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "រក្សាទុកក្នុងឃ្លាំងណា?"
   },

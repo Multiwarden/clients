@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Administrer kontoer"
   },
+  "multiwardenLogOutOf": {
+    "message": "Logge ut av $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Lagre i hvilket hvelv?"
   },

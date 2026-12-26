@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Hesapları yönet"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ hesabından çıkış yapılsın mı?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Hangi kasaya kaydedilsin?"
   },

@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Управление аккаунтами"
   },
+  "multiwardenLogOutOf": {
+    "message": "Выйти из $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "В какое хранилище сохранить?"
   },

@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Administrer konti"
   },
+  "multiwardenLogOutOf": {
+    "message": "Log ud af $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Gem i hvilken boks?"
   },

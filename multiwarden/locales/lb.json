@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Konte verwalten"
   },
+  "multiwardenLogOutOf": {
+    "message": "Vun $EMAIL$ ofmellen?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "A wéi engem Tresor späicheren?"
   },

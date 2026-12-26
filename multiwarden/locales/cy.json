@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Rheoli cyfrifon"
   },
+  "multiwardenLogOutOf": {
+    "message": "Allgofnodi o $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Cadw ym mha gell?"
   },

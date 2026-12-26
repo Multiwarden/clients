@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "مدیریت حساب‌ها"
   },
+  "multiwardenLogOutOf": {
+    "message": "خروج از $EMAIL$؟",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "در کدام گاوصندوق ذخیره شود؟"
   },

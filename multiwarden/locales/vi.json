@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Quản lý tài khoản"
   },
+  "multiwardenLogOutOf": {
+    "message": "Đăng xuất khỏi $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Lưu vào kho nào?"
   },
