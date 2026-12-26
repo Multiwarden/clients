@@ -1,4 +1,4 @@
-import { POPUP_THEME_STORAGE_KEY } from "../../browser/popup-view";
+import { POPUP_THEME_STORAGE_KEY, POPUP_WIDTH_STORAGE_KEY } from "../../browser/popup-view";
 
 import { styleShell } from "./popup-shell";
 
@@ -36,5 +36,39 @@ describe("styleShell", () => {
     ["sepia", false, "theme_light"],
   ])("follows the OS for %s (prefersDark=%s)", (stored, prefersDark, expected) => {
     expect(styleWith(stored, prefersDark)).toBe(expected);
+  });
+
+  describe("width", () => {
+    const widthAt = (url: string, tabViews: Window[] = []) => {
+      window.history.replaceState(null, "", url);
+      window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+      jest
+        .mocked(chrome.extension.getViews)
+        .mockImplementation(({ type }: { type?: string } = {}) => (type === "tab" ? tabViews : []));
+
+      styleShell();
+
+      return document.body.style.width;
+    };
+
+    afterEach(() => {
+      document.body.style.width = "";
+      window.history.replaceState(null, "", "/");
+    });
+
+    it("sizes the popup even when the browser doesn't list it as one", () => {
+      expect(widthAt("/popup/index.html")).toBe("480px");
+    });
+
+    it("uses the stored width", () => {
+      localStorage.setItem(POPUP_WIDTH_STORAGE_KEY, "wide");
+      expect(widthAt("/popup/index.html?uilocation=popup")).toBe("600px");
+    });
+
+    it("leaves pop-outs and tabs unsized", () => {
+      expect(widthAt("/popup/index.html?uilocation=popout")).toBe("");
+      expect(widthAt("/popup/index.html?uilocation=tab")).toBe("");
+      expect(widthAt("/popup/index.html", [window])).toBe("");
+    });
   });
 });

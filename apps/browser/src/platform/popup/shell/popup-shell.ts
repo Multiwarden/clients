@@ -14,11 +14,14 @@ import {
 
 /** Whether this document is the action popup, as opposed to the same page opened in a tab. */
 function isActionPopup(): boolean {
-  if (globalThis.chrome?.extension?.getViews == null) {
-    return isPopupLocation(window.location.href);
+  // Multiwarden: go by the URL, as `PopupSizeService` does, and rule out only a page the browser
+  // lists as a tab. Asking whether the browser lists this page as the popup left the shell
+  // unsized wherever it doesn't (Chromium-based browsers that host popups their own way): the
+  // popup opened as a narrow strip around the spinner and widened only once the app had loaded.
+  if (!isPopupLocation(window.location.href)) {
+    return false;
   }
-
-  return chrome.extension.getViews({ type: "popup" }).includes(window);
+  return globalThis.chrome?.extension?.getViews?.({ type: "tab" }).includes(window) !== true;
 }
 
 /**
