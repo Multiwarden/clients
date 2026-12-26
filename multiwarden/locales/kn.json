@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "ಸಕ್ರಿಯ ಖಾತೆ ಮಾತ್ರ"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "ಫೋಲ್ಡರ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "ಪಟ್ಟಿಯ ಮೇಲೆ ಫೋಲ್ಡರ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಮತ್ತು ವಿಂಗಡಣೆಯನ್ನು ತೋರಿಸಿ"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ಗಳು ಒಂದೇ ಕ್ಲಿಕ್‌ನ ಚಿಪ್‌ಗಳಾಗಿ, ಮತ್ತು ಎಲ್ಲಾ ಐಟಂಗಳನ್ನು ಹೆಸರು ಅಥವಾ ದಿನಾಂಕದ ಪ್ರಕಾರ ವಿಂಗಡಿಸುವ ಬಟನ್."
-  },
   "multiwardenSortItems": {
     "message": "ಐಟಂಗಳನ್ನು ವಿಂಗಡಿಸಿ"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "ವಾಲ್ಟ್ ಅಚ್ಚುಕಟ್ಟು ಮಾಡಿ"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "ನಕಲುಗಳು, ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು ಶೀಘ್ರದಲ್ಲೇ ಅವಧಿ ಮುಗಿಯುವ ಐಟಂಗಳನ್ನು ಹುಡುಕಿ."
-  },
   "multiwardenTidyTitle": {
     "message": "ವಾಲ್ಟ್ ಅಚ್ಚುಕಟ್ಟು ಮಾಡಿ"
-  },
-  "multiwardenTidyIntro": {
-    "message": "ನಕಲುಗಳು, ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು ಶೀಘ್ರದಲ್ಲೇ ಅವಧಿ ಮುಗಿಯುವ ಐಟಂಗಳು."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "ಅನ್‌ಲಾಕ್ ಮಾಡಿದ ಎಲ್ಲಾ ಖಾತೆಗಳಲ್ಲಿನ ನಕಲುಗಳು, ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು ಶೀಘ್ರದಲ್ಲೇ ಅವಧಿ ಮುಗಿಯುವ ಐಟಂಗಳು."
   },
   "multiwardenDuplicates": {
     "message": "ನಕಲುಗಳು"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "ಅವಧಿ ಮುಗಿಯುತ್ತಿದೆ"
-  },
-  "multiwardenExpiringHint": {
-    "message": "30 ದಿನಗಳ ಮೊದಲು ಇಲ್ಲಿ ನೆನಪಿಸಲು, \"Expires\" ಹೆಸರಿನ ಕಸ್ಟಮ್ ಫೀಲ್ಡ್ ಅನ್ನು 2027-01-31 ನಂತಹ ದಿನಾಂಕದೊಂದಿಗೆ ಸೇರಿಸಿ."
-  },
-  "multiwardenExpiresOn": {
-    "message": "$DATE$ ರಂದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "ಕಳೆದ 12 ತಿಂಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 ತಿಂಗಳಿಗಿಂತ ಹೆಚ್ಚು ಕಾಲ ಬದಲಾಗದ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು."
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ ರಿಂದ ಬದಲಾಗಿಲ್ಲ",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

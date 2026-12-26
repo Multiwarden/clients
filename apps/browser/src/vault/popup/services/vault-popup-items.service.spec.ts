@@ -32,6 +32,7 @@ import {
 import { CipherViewLikeUtils } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 
 import { InlineMenuFieldQualificationService } from "../../../autofill/services/inline-menu-field-qualification.service";
+import { ItemSort } from "../../../multiwarden/item-sort";
 import { BrowserApi } from "../../../platform/browser/browser-api";
 import { PopupViewCacheService } from "../../../platform/popup/view-cache/popup-view-cache.service";
 
@@ -43,6 +44,12 @@ import {
   VaultPopupListFiltersService,
 } from "./vault-popup-list-filters.service";
 import { VaultPopupListTableFiltersService } from "./vault-popup-list-table-filters.service";
+
+const mockItemSort$ = new BehaviorSubject<ItemSort>(ItemSort.Name);
+jest.mock("../../../multiwarden/multiwarden-settings", () => ({
+  ...jest.requireActual("../../../multiwarden/multiwarden-settings"),
+  multiwardenSetting$: () => mockItemSort$,
+}));
 
 describe("VaultPopupItemsService", () => {
   let testBed: TestBed;
@@ -344,6 +351,22 @@ describe("VaultPopupItemsService", () => {
         done();
       });
     });
+  });
+
+  // Multiwarden: the order chosen with the sort button.
+  it("lists filteredCiphers$ in the chosen order", async () => {
+    const names = async () => (await firstValueFrom(service.filteredCiphers$)).map((c) => c.name);
+    const ciphers = Object.values(allCiphers).slice(0, 3);
+    ["2024-01-01", "2026-01-01", "2025-01-01"].forEach((date, i) => {
+      ciphers[i].revisionDate = new Date(date);
+    });
+    cipherList$.next(ciphers);
+    const [first, second, third] = ciphers.map((c) => c.name);
+    expect(await names()).toEqual([first, second, third]);
+
+    mockItemSort$.next(ItemSort.Modified);
+    expect(await names()).toEqual([second, third, first]);
+    mockItemSort$.next(ItemSort.Name);
   });
 
   describe("restricted ciphers", () => {

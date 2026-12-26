@@ -9,11 +9,8 @@ import {
   applyMergeUris,
   DuplicateGroup,
   findDuplicateGroups,
-  findExpiring,
-  findOldPasswords,
   MergePlan,
   OwnedCipher,
-  passwordChangedAt,
   planMerge,
 } from "@bitwarden/common/multiwarden/vault-tidy";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -37,19 +34,14 @@ import { PopOutComponent } from "../../platform/popup/components/pop-out.compone
 import { PopupHeaderComponent } from "../../platform/popup/layout/popup-header.component";
 import { PopupPageComponent } from "../../platform/popup/layout/popup-page.component";
 
-/** Passwords older than this many months are listed as old. */
-const OLD_PASSWORD_MONTHS = 12;
-/** Items whose "Expires" date falls within this many days are listed. */
-const EXPIRING_DAYS = 30;
 /** How many entries a section shows before "Show all". */
 const PREVIEW = 5;
 /** What `merging` holds while every group is being merged. */
 const MERGE_ALL = "*";
 
 /**
- * Multiwarden: Settings → Tidy up vault. Duplicates across every unlocked account (with a merge
- * for copies in the same account), passwords that haven't changed in a year, and items whose
- * "Expires" field says they are due.
+ * Multiwarden: Settings → Multiwarden → Tidy up vault. Duplicates across every unlocked account,
+ * with a merge for copies in the same account.
  */
 @Component({
   templateUrl: "multiwarden-tidy.component.html",
@@ -109,10 +101,6 @@ export class MultiwardenTidyComponent {
       .map(planMerge)
       .filter((plan) => plan != null),
   );
-  protected readonly oldPasswords = computed(() =>
-    findOldPasswords(this.items() ?? [], OLD_PASSWORD_MONTHS),
-  );
-  protected readonly expiring = computed(() => findExpiring(this.items() ?? [], EXPIRING_DAYS));
 
   protected readonly showAll = signal<Record<string, boolean>>({});
   protected readonly preview = PREVIEW;
@@ -141,10 +129,6 @@ export class MultiwardenTidyComponent {
 
   protected date(value: Date | null | undefined): string {
     return value ? new Date(value).toLocaleDateString() : "";
-  }
-
-  protected passwordDate(item: OwnedCipher): string {
-    return this.date(passwordChangedAt(item.cipher));
   }
 
   protected async open(item: OwnedCipher) {

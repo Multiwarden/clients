@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Yalnız aktiv hesab"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Qovluq qısayolları"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Qovluq qısayollarını və sıralamanı siyahının üstündə göstər"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Qovluqlarınız bir kliklik düymələr kimi və Bütün elementləri ada və ya tarixə görə sıralamaq üçün bir düymə."
-  },
   "multiwardenSortItems": {
     "message": "Elementləri sırala"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Anbarı səliqəyə sal"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Təkrarları, köhnə parolları və müddəti bitmək üzrə olan elementləri tapın."
-  },
   "multiwardenTidyTitle": {
     "message": "Anbarı səliqəyə sal"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Təkrarlar, köhnə parollar və müddəti bitmək üzrə olan elementlər."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Kilidi açılmış bütün hesablarda təkrarlar, köhnə parollar və müddəti bitmək üzrə olan elementlər."
   },
   "multiwardenDuplicates": {
     "message": "Təkrarlar"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Müddəti bitir"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Burada 30 gün əvvəl xatırladılmaq üçün \"Expires\" adlı fərdi sahəyə 2027-01-31 kimi bir tarix əlavə edin."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Bitmə tarixi: $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Köhnə parollar"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Bütün parollar son 12 ayda dəyişdirilib."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 aydan çoxdur dəyişdirilməmiş parollar."
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ tarixindən bəri dəyişməyib",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

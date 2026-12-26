@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Só a conta activa"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Atallos de cartafoles"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Amosar atallos de cartafoles e ordenación enriba da lista"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Os teus cartafoles como chips dun clic e un botón para ordenar Todos os elementos por nome ou por data."
-  },
   "multiwardenSortItems": {
     "message": "Ordenar elementos"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Ordenar a caixa forte"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Atopa duplicados, contrasinais antigos e elementos a piques de caducar."
-  },
   "multiwardenTidyTitle": {
     "message": "Ordenar a caixa forte"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplicados, contrasinais antigos e elementos a piques de caducar."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplicados, contrasinais antigos e elementos a piques de caducar, en todas as contas desbloqueadas."
   },
   "multiwardenDuplicates": {
     "message": "Duplicados"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "A piques de caducar"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Engade un campo personalizado chamado «Expires» cunha data, como 2027-01-31, para recibir un aviso aquí 30 días antes."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Caduca o $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Contrasinais antigos"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Todos os contrasinais cambiaron nos últimos 12 meses."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Contrasinais que non cambiaron en máis de 12 meses."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Sen cambios desde o $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

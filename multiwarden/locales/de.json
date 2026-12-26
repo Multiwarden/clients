@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Nur das aktive Konto"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Ordnerkürzel"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Ordnerkürzel und Sortierung über der Liste anzeigen"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Deine Ordner als Chips mit einem Klick und eine Schaltfläche, um Alle Einträge nach Name oder Datum zu sortieren."
-  },
   "multiwardenSortItems": {
     "message": "Einträge sortieren"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Tresor aufräumen"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Duplikate, alte Passwörter und bald ablaufende Einträge finden."
-  },
   "multiwardenTidyTitle": {
     "message": "Tresor aufräumen"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikate, alte Passwörter und bald ablaufende Einträge."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikate, alte Passwörter und bald ablaufende Einträge in allen entsperrten Konten."
   },
   "multiwardenDuplicates": {
     "message": "Duplikate"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Läuft bald ab"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Füge ein benutzerdefiniertes Feld namens „Expires\" mit einem Datum wie 2027-01-31 hinzu, um hier 30 Tage vorher erinnert zu werden."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Läuft ab am $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Alte Passwörter"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Jedes Passwort wurde in den letzten 12 Monaten geändert."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Passwörter, die seit mehr als 12 Monaten nicht geändert wurden."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Unverändert seit $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

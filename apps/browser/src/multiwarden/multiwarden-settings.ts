@@ -22,8 +22,6 @@ export type MultiwardenSettings = {
   rememberSaveAccountPerSite: boolean;
   /** Which account autofill on page load may use when several are unlocked. */
   pageLoadAutofillAccount: PageLoadAutofillAccount;
-  /** One-click folder chips and the sort button above the popup's item list. */
-  folderShortcuts: boolean;
   /** The order of "All items" in the popup. */
   itemSort: ItemSort;
 };
@@ -47,7 +45,6 @@ export const DEFAULT_MULTIWARDEN_SETTINGS: MultiwardenSettings = Object.freeze({
   classicColors: false,
   rememberSaveAccountPerSite: true,
   pageLoadAutofillAccount: PageLoadAutofillAccount.Remembered,
-  folderShortcuts: true,
   itemSort: ItemSort.Name,
 });
 

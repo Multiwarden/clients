@@ -43,6 +43,8 @@ import {
 } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { RestrictedCipherPolicy } from "@bitwarden/common/vault/utils/restricted-cipher-policy";
 
+import { ItemSort, sortItems } from "../../../multiwarden/item-sort";
+import { multiwardenSetting$ } from "../../../multiwarden/multiwarden-settings";
 import { runInsideAngular } from "../../../platform/browser/run-inside-angular.operator";
 import { PopupViewCacheService } from "../../../platform/popup/view-cache/popup-view-cache.service";
 import { waitUntil } from "../../util";
@@ -237,7 +239,15 @@ export class VaultPopupItemsService {
    * Includes favorite ciphers and ciphers currently suggested for autofill.
    * Ciphers are sorted by name.
    */
-  filteredCiphers$: Observable<PopupCipherViewLike[]> = this._filteredCipherList$.pipe(
+  // Multiwarden: in the order chosen with the sort button.
+  filteredCiphers$: Observable<PopupCipherViewLike[]> = combineLatest([
+    this._filteredCipherList$,
+    multiwardenSetting$("itemSort").pipe(
+      startWith(ItemSort.Name as ItemSort),
+      distinctUntilChanged(),
+    ),
+  ]).pipe(
+    map(([ciphers, sort]) => sortItems(ciphers, sort)),
     shareReplay({ refCount: false, bufferSize: 1 }),
   );
 

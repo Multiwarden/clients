@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Y cyfrif gweithredol yn unig"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Llwybrau byr ffolderi"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Dangos llwybrau byr ffolderi a threfnu uwchben y rhestr"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Eich ffolderi fel sglodion un clic, a botwm i drefnu Pob eitem yn ôl enw neu ddyddiad."
-  },
   "multiwardenSortItems": {
     "message": "Trefnu eitemau"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Tacluso'r gell"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Dod o hyd i ddyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben."
-  },
   "multiwardenTidyTitle": {
     "message": "Tacluso'r gell"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Dyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Dyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben, ar draws pob cyfrif sydd wedi'i ddatgloi."
   },
   "multiwardenDuplicates": {
     "message": "Dyblygion"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Yn dod i ben"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Ychwanegwch faes personol o'r enw \"Expires\" gyda dyddiad, fel 2027-01-31, i gael eich atgoffa yma 30 diwrnod ymlaen llaw."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Yn dod i ben $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Hen gyfrineiriau"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Mae pob cyfrinair wedi newid yn ystod y 12 mis diwethaf."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Cyfrineiriau sydd heb newid ers dros 12 mis."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Heb newid ers $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

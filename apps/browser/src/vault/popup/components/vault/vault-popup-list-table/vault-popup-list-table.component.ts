@@ -85,7 +85,7 @@ import {
 
 import { ItemSort, sortSectionRows } from "../../../../../multiwarden/item-sort";
 import { multiwardenSetting$ } from "../../../../../multiwarden/multiwarden-settings";
-import { MultiwardenVaultBarComponent } from "../../../../../multiwarden/popup/multiwarden-vault-bar.component";
+import { MultiwardenSortButtonComponent } from "../../../../../multiwarden/popup/multiwarden-sort-button.component";
 import BrowserPopupUtils from "../../../../../platform/browser/browser-popup-utils";
 import { ImportUpgradeNavigationService } from "../../../../../tools/popup/settings/import/import-upgrade-navigation.service";
 import { VaultPopupAutofillService } from "../../../services/vault-popup-autofill.service";
@@ -149,7 +149,7 @@ function contributedFilter(filter: VaultItemFilter | null): VaultItemFilter | nu
   },
   imports: [
     MultiwardenAccountBadgeComponent,
-    MultiwardenVaultBarComponent,
+    MultiwardenSortButtonComponent,
     CommonModule,
     FormsModule,
     JslibModule,
@@ -796,19 +796,6 @@ export class VaultPopupListTableComponent {
   clearSearch() {
     this.searchText = "";
     this.onSearchTextChanged();
-  }
-
-  /** Multiwarden: the folder chip's value, for the one-click folder row. */
-  protected readonly selectedFolders = computed(
-    () => (this.tableEl()?.filterValues() as { folder?: string[] } | undefined)?.folder,
-  );
-
-  /** Multiwarden: sets the folder chip from the one-click folder row. */
-  protected setFolderFilter(folders: string[] | undefined) {
-    this.tableEl()
-      ?.filterControls()
-      .find((control) => control.key() === "folder")
-      ?.setValue(folders);
   }
 
   /** Clears every chip filters — the empty slot's "Clear all". */

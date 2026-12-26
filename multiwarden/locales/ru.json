@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Только активный аккаунт"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Ярлыки папок"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Показывать ярлыки папок и сортировку над списком"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Ваши папки в виде кнопок в один клик и кнопка для сортировки раздела «Все элементы» по имени или дате."
-  },
   "multiwardenSortItems": {
     "message": "Сортировка элементов"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Навести порядок в хранилище"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Найдите дубликаты, старые пароли и элементы, срок действия которых скоро истекает."
-  },
   "multiwardenTidyTitle": {
     "message": "Навести порядок в хранилище"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Дубликаты, старые пароли и элементы, срок действия которых скоро истекает."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Дубликаты, старые пароли и элементы, срок действия которых скоро истекает, во всех разблокированных аккаунтах."
   },
   "multiwardenDuplicates": {
     "message": "Дубликаты"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Скоро истекает"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Добавьте пользовательское поле с именем «Expires» и датой, например 2027-01-31, чтобы получить здесь напоминание за 30 дней."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Истекает $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Старые пароли"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Все пароли были изменены за последние 12 месяцев."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Пароли, которые не менялись более 12 месяцев."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Без изменений с $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

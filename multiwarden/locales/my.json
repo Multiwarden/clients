@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "လက်ရှိအကောင့်သာ"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "ဖိုင်တွဲ ဖြတ်လမ်းများ"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "စာရင်းအပေါ်တွင် ဖိုင်တွဲ ဖြတ်လမ်းများနှင့် စီစဉ်မှုကို ပြရန်"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "သင့်ဖိုင်တွဲများကို တစ်ချက်နှိပ် ချစ်ပ်များအဖြစ်၊ ပစ္စည်းအားလုံးကို အမည် သို့မဟုတ် ရက်စွဲဖြင့် စီရန် ခလုတ်တစ်ခု။"
-  },
   "multiwardenSortItems": {
     "message": "ပစ္စည်းများကို စီရန်"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "မှတ်တမ်းတိုက်ကို သပ်ရပ်အောင်လုပ်ရန်"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "ထပ်နေသည်များ၊ စကားဝှက်ဟောင်းများနှင့် မကြာမီ သက်တမ်းကုန်မည့် ပစ္စည်းများကို ရှာပါ။"
-  },
   "multiwardenTidyTitle": {
     "message": "မှတ်တမ်းတိုက်ကို သပ်ရပ်အောင်လုပ်ရန်"
-  },
-  "multiwardenTidyIntro": {
-    "message": "ထပ်နေသည်များ၊ စကားဝှက်ဟောင်းများနှင့် မကြာမီ သက်တမ်းကုန်မည့် ပစ္စည်းများ။"
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "လော့ခ်ဖွင့်ထားသော အကောင့်အားလုံးရှိ ထပ်နေသည်များ၊ စကားဝှက်ဟောင်းများနှင့် မကြာမီ သက်တမ်းကုန်မည့် ပစ္စည်းများ။"
   },
   "multiwardenDuplicates": {
     "message": "ထပ်နေသည်များ"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "သက်တမ်းကုန်တော့မည်"
-  },
-  "multiwardenExpiringHint": {
-    "message": "ရက် 30 ကြိုတင်၍ ဤနေရာတွင် သတိပေးရန် \"Expires\" အမည်ရှိ စိတ်ကြိုက်အကွက်ကို 2027-01-31 ကဲ့သို့ ရက်စွဲဖြင့် ထည့်ပါ။"
-  },
-  "multiwardenExpiresOn": {
-    "message": "$DATE$ တွင် သက်တမ်းကုန်မည်",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "စကားဝှက်ဟောင်းများ"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "စကားဝှက်တိုင်းကို လွန်ခဲ့သော 12 လအတွင်း ပြောင်းထားပြီးဖြစ်သည်။"
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "12 လကျော် မပြောင်းရသေးသော စကားဝှက်များ။"
-  },
-  "multiwardenPasswordSince": {
-    "message": "$DATE$ မှစ၍ မပြောင်းလဲပါ",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }
