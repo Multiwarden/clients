@@ -14,7 +14,7 @@
   </div>
 }
 <cdk-virtual-scroll-viewport
-  [itemSize]="RowHeight"
+  [itemSize]="rowHeight()"
   bitScrollLayout
   class="tw-transition-[padding-bottom] tw-duration-300 tw-ease-in-out"
   [ngClass]="barVisible() ? 'tw-pb-[9rem]' : 'tw-pb-0'"

@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Somente a conta ativa"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Atalhos de pastas"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Mostrar atalhos de pastas e ordenação acima da lista"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Suas pastas como chips de um clique e um botão para ordenar Todos os itens por nome ou por data."
-  },
   "multiwardenSortItems": {
     "message": "Ordenar itens"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Organizar o cofre"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Encontre duplicados, senhas antigas e itens prestes a expirar."
-  },
   "multiwardenTidyTitle": {
     "message": "Organizar o cofre"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplicados, senhas antigas e itens prestes a expirar."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplicados, senhas antigas e itens prestes a expirar, em todas as contas desbloqueadas."
   },
   "multiwardenDuplicates": {
     "message": "Duplicados"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Expirando"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Adicione um campo personalizado chamado \"Expires\" com uma data, como 2027-01-31, para ser lembrado aqui 30 dias antes."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Expira em $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Senhas antigas"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Todas as senhas foram alteradas nos últimos 12 meses."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Senhas que não são alteradas há mais de 12 meses."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Sem alterações desde $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

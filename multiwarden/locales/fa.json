@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "فقط حساب فعال"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "میان‌برهای پوشه"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "نمایش میان‌برهای پوشه و مرتب‌سازی بالای فهرست"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "پوشه‌های شما به‌صورت تراشه‌های یک‌کلیکی، و دکمه‌ای برای مرتب‌سازی همه موارد بر اساس نام یا تاریخ."
-  },
   "multiwardenSortItems": {
     "message": "مرتب‌سازی موارد"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "مرتب کردن گاوصندوق"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند را پیدا کنید."
-  },
   "multiwardenTidyTitle": {
     "message": "مرتب کردن گاوصندوق"
-  },
-  "multiwardenTidyIntro": {
-    "message": "موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند، در همه حساب‌های باز."
   },
   "multiwardenDuplicates": {
     "message": "موارد تکراری"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "در حال انقضا"
-  },
-  "multiwardenExpiringHint": {
-    "message": "یک فیلد سفارشی به نام «Expires» با تاریخی مانند 2027-01-31 بیفزایید تا ۳۰ روز پیش از آن اینجا یادآوری شود."
-  },
-  "multiwardenExpiresOn": {
-    "message": "انقضا در $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "گذرواژه‌های قدیمی"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "همه گذرواژه‌ها در ۱۲ ماه گذشته تغییر کرده‌اند."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "گذرواژه‌هایی که بیش از ۱۲ ماه تغییر نکرده‌اند."
-  },
-  "multiwardenPasswordSince": {
-    "message": "بدون تغییر از $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

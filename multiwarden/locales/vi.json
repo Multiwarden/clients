@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Chỉ tài khoản đang hoạt động"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Lối tắt thư mục"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Hiện lối tắt thư mục và sắp xếp phía trên danh sách"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Các thư mục của bạn dưới dạng nút một lần nhấp, cùng một nút để sắp xếp Tất cả mục theo tên hoặc theo ngày."
-  },
   "multiwardenSortItems": {
     "message": "Sắp xếp mục"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Dọn dẹp kho"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Tìm mục trùng lặp, mật khẩu cũ và mục sắp hết hạn."
-  },
   "multiwardenTidyTitle": {
     "message": "Dọn dẹp kho"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Mục trùng lặp, mật khẩu cũ và mục sắp hết hạn."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Mục trùng lặp, mật khẩu cũ và mục sắp hết hạn, trên tất cả tài khoản đã mở khóa."
   },
   "multiwardenDuplicates": {
     "message": "Trùng lặp"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Sắp hết hạn"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Thêm trường tùy chỉnh tên \"Expires\" với một ngày, chẳng hạn 2027-01-31, để được nhắc ở đây trước 30 ngày."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Hết hạn $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Mật khẩu cũ"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Mọi mật khẩu đều đã được đổi trong 12 tháng qua."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Mật khẩu chưa được đổi trong hơn 12 tháng."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Không đổi từ $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

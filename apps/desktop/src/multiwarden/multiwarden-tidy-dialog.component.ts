@@ -9,11 +9,8 @@ import {
   applyMergeUris,
   DuplicateGroup,
   findDuplicateGroups,
-  findExpiring,
-  findOldPasswords,
   MergePlan,
   OwnedCipher,
-  passwordChangedAt,
   planMerge,
 } from "@bitwarden/common/multiwarden/vault-tidy";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -33,10 +30,6 @@ import {
 } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
-/** Passwords older than this many months are listed as old. */
-const OLD_PASSWORD_MONTHS = 12;
-/** Items whose "Expires" date falls within this many days are listed. */
-const EXPIRING_DAYS = 30;
 /** How many entries a section shows before "Show all". */
 const PREVIEW = 5;
 /** What `merging` holds while every group is being merged. */
@@ -45,9 +38,8 @@ const MERGE_ALL = "*";
 /**
  * Multiwarden: Settings → Multiwarden → Tidy up vault, the desktop counterpart of the extension's
  * page (`apps/browser/src/multiwarden/popup/multiwarden-tidy.component.ts`). Same rules, from
- * `libs/common/src/multiwarden/vault-tidy.ts`: duplicates across every unlocked account (with a
- * merge for copies in the same account), passwords that haven't changed in a year, and items whose
- * "Expires" field says they are due.
+ * `libs/common/src/multiwarden/vault-tidy.ts`: duplicates across every unlocked account, with a
+ * merge for copies in the same account.
  */
 @Component({
   selector: "app-multiwarden-tidy-dialog",
@@ -109,10 +101,6 @@ export class MultiwardenTidyDialogComponent {
       .map(planMerge)
       .filter((plan) => plan != null),
   );
-  protected readonly oldPasswords = computed(() =>
-    findOldPasswords(this.items() ?? [], OLD_PASSWORD_MONTHS),
-  );
-  protected readonly expiring = computed(() => findExpiring(this.items() ?? [], EXPIRING_DAYS));
 
   protected readonly showAll = signal<Record<string, boolean>>({});
   protected readonly preview = PREVIEW;
@@ -141,10 +129,6 @@ export class MultiwardenTidyDialogComponent {
 
   protected date(value: Date | null | undefined): string {
     return value ? new Date(value).toLocaleDateString() : "";
-  }
-
-  protected passwordDate(item: OwnedCipher): string {
-    return this.date(passwordChangedAt(item.cipher));
   }
 
   /** Shows the item in the vault list: its account becomes active and the list searches for it. */

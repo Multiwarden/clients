@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Pouze aktivní účet"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Zkratky složek"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Zobrazit zkratky složek a řazení nad seznamem"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Vaše složky jako čipy na jedno kliknutí a tlačítko pro řazení Všech položek podle názvu nebo data."
-  },
   "multiwardenSortItems": {
     "message": "Seřadit položky"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Uklidit trezor"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Najděte duplikáty, staré hesla a položky, kterým brzy vyprší platnost."
-  },
   "multiwardenTidyTitle": {
     "message": "Uklidit trezor"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikáty, stará hesla a položky, kterým brzy vyprší platnost."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikáty, stará hesla a položky, kterým brzy vyprší platnost, ve všech odemčených účtech."
   },
   "multiwardenDuplicates": {
     "message": "Duplikáty"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Brzy vyprší"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Přidejte vlastní pole s názvem „Expires“ a datem, například 2027-01-31, a 30 dní předem vám to zde připomeneme."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Vyprší $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Stará hesla"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Všechna hesla byla změněna během posledních 12 měsíců."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Hesla, která nebyla změněna déle než 12 měsíců."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Beze změny od $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

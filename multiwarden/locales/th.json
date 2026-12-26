@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "เฉพาะบัญชีที่ใช้งานอยู่"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "ทางลัดโฟลเดอร์"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "แสดงทางลัดโฟลเดอร์และการเรียงลำดับเหนือรายการ"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "แสดงโฟลเดอร์ของคุณเป็นชิปแบบคลิกเดียว และปุ่มสำหรับเรียงรายการทั้งหมดตามชื่อหรือวันที่"
-  },
   "multiwardenSortItems": {
     "message": "เรียงรายการ"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "จัดระเบียบตู้นิรภัย"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "ค้นหารายการซ้ำ รหัสผ่านเก่า และรายการที่ใกล้หมดอายุ"
-  },
   "multiwardenTidyTitle": {
     "message": "จัดระเบียบตู้นิรภัย"
-  },
-  "multiwardenTidyIntro": {
-    "message": "รายการซ้ำ รหัสผ่านเก่า และรายการที่ใกล้หมดอายุ"
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "รายการซ้ำ รหัสผ่านเก่า และรายการที่ใกล้หมดอายุ ในทุกบัญชีที่ปลดล็อกอยู่"
   },
   "multiwardenDuplicates": {
     "message": "รายการซ้ำ"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "ใกล้หมดอายุ"
-  },
-  "multiwardenExpiringHint": {
-    "message": "เพิ่มฟิลด์กำหนดเองชื่อ \"Expires\" พร้อมวันที่ เช่น 2027-01-31 เพื่อรับการเตือนที่นี่ล่วงหน้า 30 วัน"
-  },
-  "multiwardenExpiresOn": {
-    "message": "หมดอายุ $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "รหัสผ่านเก่า"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "รหัสผ่านทุกรายการเปลี่ยนแล้วภายใน 12 เดือนที่ผ่านมา"
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "รหัสผ่านที่ไม่ได้เปลี่ยนมานานกว่า 12 เดือน"
-  },
-  "multiwardenPasswordSince": {
-    "message": "ไม่เปลี่ยนตั้งแต่ $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Nëmmen den aktive Kont"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Dossier-Ofkierzungen"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Dossier-Ofkierzungen a Sortéierung iwwer der Lëscht weisen"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Deng Dossiere als Chips mat engem Klick, an e Knäppchen, fir All Elementer no Numm oder Datum ze sortéieren."
-  },
   "multiwardenSortItems": {
     "message": "Elementer sortéieren"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Tresor opraumen"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Duplikater, al Passwierder an Elementer, déi geschwë oflafen, fannen."
-  },
   "multiwardenTidyTitle": {
     "message": "Tresor opraumen"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplikater, al Passwierder an Elementer, déi geschwë oflafen."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplikater, al Passwierder an Elementer, déi geschwë oflafen, an alle entspaarte Konten."
   },
   "multiwardenDuplicates": {
     "message": "Duplikater"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Leeft geschwë of"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Setz e personaliséiert Feld mam Numm „Expires\" an engem Datum, z. B. 2027-01-31, derbäi, fir hei 30 Deeg virdru erënnert ze ginn."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Leeft of de(n) $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Al Passwierder"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "All Passwuert gouf an de leschten 12 Méint geännert."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Passwierder, déi zënter méi wéi 12 Méint net geännert goufen."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Onverännert zënter $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

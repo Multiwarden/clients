@@ -235,6 +235,10 @@
     "markers": 1,
     "references": 3
   },
+  "apps/browser/src/vault/popup/components/vault/vault-header/vault-header.component.html": {
+    "markers": 1,
+    "references": 3
+  },
   "apps/browser/src/vault/popup/components/vault/vault-list-items-container/vault-list-items-container.component.html": {
     "markers": 1,
     "references": 3
@@ -244,8 +248,8 @@
     "references": 6
   },
   "apps/browser/src/vault/popup/components/vault/vault-popup-list-table/vault-popup-list-table.component.ts": {
-    "markers": 4,
-    "references": 17
+    "markers": 2,
+    "references": 15
   },
   "apps/browser/src/vault/popup/components/vault/view/view.component.html": {
     "markers": 1,
@@ -255,9 +259,13 @@
     "markers": 1,
     "references": 3
   },
+  "apps/browser/src/vault/popup/services/vault-popup-items.service.spec.ts": {
+    "markers": 1,
+    "references": 7
+  },
   "apps/browser/src/vault/popup/services/vault-popup-items.service.ts": {
-    "markers": 2,
-    "references": 11
+    "markers": 3,
+    "references": 17
   },
   "apps/browser/src/vault/popup/services/vault-popup-list-filters.service.ts": {
     "markers": 3,
@@ -368,6 +376,10 @@
     "references": 3
   },
   "apps/desktop/src/vault/app/vault-v3/vault-list.component.html": {
+    "markers": 1,
+    "references": 3
+  },
+  "apps/desktop/src/vault/app/vault-v3/vault-list.component.ts": {
     "markers": 1,
     "references": 3
   },

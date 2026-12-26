@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Solo l'account attivo"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Scorciatoie cartelle"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Mostra scorciatoie cartelle e ordinamento sopra l'elenco"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Le tue cartelle come chip a un clic e un pulsante per ordinare Tutti gli elementi per nome o per data."
-  },
   "multiwardenSortItems": {
     "message": "Ordina elementi"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Riordina la cassaforte"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Trova duplicati, password vecchie ed elementi in scadenza."
-  },
   "multiwardenTidyTitle": {
     "message": "Riordina la cassaforte"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplicati, password vecchie ed elementi in scadenza."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplicati, password vecchie ed elementi in scadenza, in tutti gli account sbloccati."
   },
   "multiwardenDuplicates": {
     "message": "Duplicati"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "In scadenza"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Aggiungi un campo personalizzato chiamato \"Expires\" con una data, ad esempio 2027-01-31, per ricevere un promemoria qui 30 giorni prima."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Scade il $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Password vecchie"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Ogni password è stata cambiata negli ultimi 12 mesi."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Password che non sono state cambiate da più di 12 mesi."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Invariata dal $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }

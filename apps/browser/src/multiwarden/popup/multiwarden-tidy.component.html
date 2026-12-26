@@ -5,10 +5,6 @@
     </ng-container>
   </popup-header>
 
-  <p bitTypography="body2" class="tw-text-muted">
-    {{ (multipleAccounts() ? "multiwardenTidyIntroAccounts" : "multiwardenTidyIntro") | i18n }}
-  </p>
-
   <!-- Duplicates -->
   <bit-section>
     <bit-section-header>
@@ -82,72 +78,6 @@
       @if (duplicates().length > preview && !showAll()["duplicates"]) {
         <button type="button" bitButton buttonType="secondary" block (click)="expand('duplicates')">
           {{ "multiwardenShowAll" | i18n: duplicates().length }}
-        </button>
-      }
-    }
-  </bit-section>
-
-  <!-- Expiring -->
-  <bit-section>
-    <bit-section-header>
-      <h2 bitTypography="h6">{{ "multiwardenExpiring" | i18n }}</h2>
-      <span slot="end" bitTypography="body2" class="tw-text-muted">{{ expiring().length }}</span>
-    </bit-section-header>
-    @if (expiring().length === 0) {
-      <p bitTypography="body2" class="tw-text-muted">{{ "multiwardenExpiringHint" | i18n }}</p>
-    } @else {
-      <bit-item-group>
-        @for (entry of shown("expiring", expiring()); track entry.item.cipher.id) {
-          <bit-item>
-            <button bit-item-content type="button" (click)="open(entry.item)">
-              <app-vault-icon slot="start" [cipher]="entry.item.cipher"></app-vault-icon>
-              {{ entry.item.cipher.name }}
-              <span slot="secondary" class="tw-text-muted">
-                {{ "multiwardenExpiresOn" | i18n: date(entry.expires) }}
-              </span>
-            </button>
-          </bit-item>
-        }
-      </bit-item-group>
-      @if (expiring().length > preview && !showAll()["expiring"]) {
-        <button type="button" bitButton buttonType="secondary" block (click)="expand('expiring')">
-          {{ "multiwardenShowAll" | i18n: expiring().length }}
-        </button>
-      }
-    }
-  </bit-section>
-
-  <!-- Old passwords -->
-  <bit-section>
-    <bit-section-header>
-      <h2 bitTypography="h6">{{ "multiwardenOldPasswords" | i18n }}</h2>
-      <span slot="end" bitTypography="body2" class="tw-text-muted">{{
-        oldPasswords().length
-      }}</span>
-    </bit-section-header>
-    @if (oldPasswords().length === 0) {
-      <p bitTypography="body2" class="tw-text-muted">{{ "multiwardenNoOldPasswords" | i18n }}</p>
-    } @else {
-      <p bitTypography="helper" class="tw-text-muted">{{ "multiwardenOldPasswordsHint" | i18n }}</p>
-      <bit-item-group>
-        @for (item of shown("old", oldPasswords()); track item.cipher.id) {
-          <bit-item>
-            <button bit-item-content type="button" (click)="open(item)">
-              <app-vault-icon slot="start" [cipher]="item.cipher"></app-vault-icon>
-              {{ item.cipher.name }}
-              <span slot="secondary" class="tw-text-muted">
-                @if (multipleAccounts()) {
-                  {{ accountLabel(item.userId) }} ·
-                }
-                {{ "multiwardenPasswordSince" | i18n: passwordDate(item) }}
-              </span>
-            </button>
-          </bit-item>
-        }
-      </bit-item-group>
-      @if (oldPasswords().length > preview && !showAll()["old"]) {
-        <button type="button" bitButton buttonType="secondary" block (click)="expand('old')">
-          {{ "multiwardenShowAll" | i18n: oldPasswords().length }}
         </button>
       }
     }

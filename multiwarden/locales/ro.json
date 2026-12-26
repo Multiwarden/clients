@@ -104,15 +104,6 @@
   "multiwardenPageLoadActive": {
     "message": "Doar contul activ"
   },
-  "multiwardenFolderShortcuts": {
-    "message": "Comenzi rapide pentru foldere"
-  },
-  "multiwardenFolderShortcutsSetting": {
-    "message": "Afișează comenzi rapide pentru foldere și sortarea deasupra listei"
-  },
-  "multiwardenFolderShortcutsHint": {
-    "message": "Folderele tale ca butoane cu un singur clic și un buton pentru a sorta Toate elementele după nume sau după dată."
-  },
   "multiwardenSortItems": {
     "message": "Sortează elementele"
   },
@@ -134,17 +125,8 @@
   "multiwardenTidyButton": {
     "message": "Pune ordine în seif"
   },
-  "multiwardenTidyButtonHint": {
-    "message": "Găsește duplicate, parole vechi și elemente care expiră în curând."
-  },
   "multiwardenTidyTitle": {
     "message": "Pune ordine în seif"
-  },
-  "multiwardenTidyIntro": {
-    "message": "Duplicate, parole vechi și elemente care expiră în curând."
-  },
-  "multiwardenTidyIntroAccounts": {
-    "message": "Duplicate, parole vechi și elemente care expiră în curând, în toate conturile deblocate."
   },
   "multiwardenDuplicates": {
     "message": "Duplicate"
@@ -219,39 +201,6 @@
       "count": {
         "content": "$1",
         "example": "12"
-      }
-    }
-  },
-  "multiwardenExpiring": {
-    "message": "Expiră curând"
-  },
-  "multiwardenExpiringHint": {
-    "message": "Adaugă un câmp personalizat numit „Expires” cu o dată, de exemplu 2027-01-31, pentru a primi aici un memento cu 30 de zile înainte."
-  },
-  "multiwardenExpiresOn": {
-    "message": "Expiră pe $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2027"
-      }
-    }
-  },
-  "multiwardenOldPasswords": {
-    "message": "Parole vechi"
-  },
-  "multiwardenNoOldPasswords": {
-    "message": "Toate parolele au fost schimbate în ultimele 12 luni."
-  },
-  "multiwardenOldPasswordsHint": {
-    "message": "Parole care nu au fost schimbate de peste 12 luni."
-  },
-  "multiwardenPasswordSince": {
-    "message": "Neschimbată din $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1",
-        "example": "1/31/2024"
       }
     }
   }
