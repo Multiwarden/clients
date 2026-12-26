@@ -155,6 +155,10 @@
     "markers": 2,
     "references": 3
   },
+  "apps/browser/src/platform/popup/shell/popup-shell.ts": {
+    "markers": 1,
+    "references": 1
+  },
   "apps/browser/src/platform/services/browser-initial-install.service.spec.ts": {
     "markers": 1,
     "references": 3
