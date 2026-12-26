@@ -3,6 +3,7 @@ import { firstValueFrom } from "rxjs";
 
 // eslint-disable-next-line no-restricted-imports
 import { CollectionService } from "@bitwarden/admin-console/common";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { ApiService } from "@bitwarden/common/abstractions/api.service";
 import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
@@ -36,6 +37,8 @@ export class BulkDeleteService {
   private readonly collectionService = inject(CollectionService);
   private readonly syncService = inject(SyncService);
   private readonly accountService = inject(AccountService);
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
 
   /**
    * Deletes the given ciphers, routing through the admin endpoint where required: unassigned ciphers
@@ -47,6 +50,18 @@ export class BulkDeleteService {
     permanent,
     organization,
   }: BulkDeleteCiphersParams): Promise<void> {
+    // Multiwarden: in combined mode, delete each item in its own account.
+    if (!organization) {
+      await this.multiwardenCombined.forEachOwner(cipherIds, async (ids) => {
+        const owner = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
+        if (ids.length) {
+          await this.deleteCiphersWithServer(ids, owner, permanent, undefined);
+        }
+        return true;
+      });
+      return;
+    }
+
     const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
     const deletePromises: Promise<void>[] = [];
 
@@ -82,6 +97,17 @@ export class BulkDeleteService {
    * it contained, and local state is cleared so the change is reflected before the next sync settles.
    */
   async deleteCollections(collections: CollectionView[]): Promise<void> {
+    // Multiwarden: in combined mode, delete each collection in its own account.
+    await this.multiwardenCombined.forEachOwner(
+      collections.map((c) => String(c.id)),
+      async (ids) => {
+        await this.deleteAccountCollections(collections.filter((c) => ids.includes(String(c.id))));
+        return true;
+      },
+    );
+  }
+
+  private async deleteAccountCollections(collections: CollectionView[]): Promise<void> {
     const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
 
     const collectionIdsByOrg = new Map<string, string[]>();

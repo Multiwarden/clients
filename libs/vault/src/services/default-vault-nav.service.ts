@@ -3,6 +3,7 @@ import { combineLatest, map, Observable, of, shareReplay, switchMap } from "rxjs
 
 // eslint-disable-next-line no-restricted-imports
 import { CollectionService } from "@bitwarden/admin-console/common";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { PolicyService } from "@bitwarden/common/admin-console/abstractions/policy/policy.service.abstraction";
 import { PolicyType } from "@bitwarden/common/admin-console/enums";
@@ -20,6 +21,7 @@ import {
   VaultNavItemViewModel,
   VaultsNavViewModel,
 } from "../models/vault-nav-view-model";
+import { multiwardenVaults$ } from "../multiwarden/combined-vaults";
 
 import { VaultNavService } from "./vault-nav.service";
 
@@ -30,6 +32,9 @@ export class DefaultVaultNavService extends VaultNavService {
   private readonly avatarService = inject(AvatarService);
   private readonly collectionService = inject(CollectionService);
   private readonly i18nService = inject(I18nService);
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
+  private readonly multiwardenVaults = new Map<UserId, Observable<VaultsNavViewModel>>();
 
   /**
    * Built once per user and shared, the way the sibling per-user vault services cache theirs: the
@@ -39,6 +44,18 @@ export class DefaultVaultNavService extends VaultNavService {
   private readonly viewModelCache = new Map<UserId, Observable<VaultsNavViewModel>>();
 
   viewModel$(userId: UserId): Observable<VaultsNavViewModel> {
+    // Multiwarden: in combined mode, the vaults of every unlocked account.
+    let vaults$ = this.multiwardenVaults.get(userId);
+    if (vaults$ == null) {
+      vaults$ = multiwardenVaults$(this.multiwardenCombined, userId, (id) =>
+        this.accountViewModel$(id),
+      );
+      this.multiwardenVaults.set(userId, vaults$);
+    }
+    return vaults$;
+  }
+
+  private accountViewModel$(userId: UserId): Observable<VaultsNavViewModel> {
     const cached = this.viewModelCache.get(userId);
     if (cached != null) {
       return cached;

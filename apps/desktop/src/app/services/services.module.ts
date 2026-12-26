@@ -171,7 +171,6 @@ import {
   SshImportPromptService,
   VaultNavService,
   VaultFilterServiceAbstraction,
-  VaultFilterService,
   RoutedVaultFilterService,
   RoutedVaultFilterBridgeService,
   VAULT_FILTER_BASE_ROUTE,
@@ -203,6 +202,7 @@ import { RendererBiometricsService } from "../../key-management/biometrics/rende
 import { DesktopLockComponentService } from "../../key-management/lock/services/desktop-lock-component.service";
 import { DesktopSessionTimeoutTypeService } from "../../key-management/session-timeout/services/desktop-session-timeout-type.service";
 import { MULTIWARDEN_DESKTOP_PROVIDERS } from "../../multiwarden/multiwarden-providers";
+import { MultiwardenVaultFilterService } from "../../multiwarden/multiwarden-vault-filter.service";
 import { flagEnabled } from "../../platform/flags";
 import { DesktopSettingsService } from "../../platform/services/desktop-settings.service";
 import { ElectronLogRendererService } from "../../platform/services/electron-log.renderer.service";
@@ -747,7 +747,8 @@ const safeProviders: SafeProvider[] = [
   }),
   safeProvider({
     provide: VaultFilterServiceAbstraction,
-    useClass: VaultFilterService,
+    // Multiwarden: the filters of every unlocked account in combined mode.
+    useClass: MultiwardenVaultFilterService,
     deps: [
       OrganizationService,
       FolderService,

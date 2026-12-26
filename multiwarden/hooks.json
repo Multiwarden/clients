@@ -308,8 +308,8 @@
     "references": 3
   },
   "apps/desktop/src/app/services/services.module.ts": {
-    "markers": 1,
-    "references": 6
+    "markers": 2,
+    "references": 11
   },
   "apps/desktop/src/auth/components/account-switcher/account-switcher-v2.component.html": {
     "markers": 1,
@@ -351,6 +351,10 @@
     "markers": 1,
     "references": 3
   },
+  "apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts": {
+    "markers": 2,
+    "references": 8
+  },
   "apps/desktop/src/vault/app/vault-v3/vault-items/vault-cipher-row.component.html": {
     "markers": 1,
     "references": 2
@@ -368,8 +372,8 @@
     "references": 3
   },
   "apps/desktop/src/vault/app/vault-v3/vault.component.ts": {
-    "markers": 8,
-    "references": 32
+    "markers": 9,
+    "references": 34
   },
   "apps/desktop/webpack.base.js": {
     "markers": 2,
@@ -435,9 +439,13 @@
     "markers": 4,
     "references": 15
   },
-  "libs/vault/src/components/shared-folders/shared-folders.component.ts": {
+  "libs/vault/src/components/shared-folders/inject-vault-organization.ts": {
     "markers": 1,
-    "references": 2
+    "references": 6
+  },
+  "libs/vault/src/components/shared-folders/shared-folders.component.ts": {
+    "markers": 3,
+    "references": 12
   },
   "libs/vault/src/components/vault-items-table/vault-items-table.component.html": {
     "markers": 1,
@@ -451,9 +459,21 @@
     "markers": 1,
     "references": 3
   },
+  "libs/vault/src/services/bulk-delete.service.ts": {
+    "markers": 3,
+    "references": 10
+  },
+  "libs/vault/src/services/default-vault-nav.service.ts": {
+    "markers": 2,
+    "references": 14
+  },
   "libs/vault/src/services/my-folder-actions.service.ts": {
     "markers": 3,
     "references": 10
+  },
+  "libs/vault/src/services/vault-batch-bar.service.ts": {
+    "markers": 6,
+    "references": 23
   },
   "libs/vault/src/vault-item-dialog/vault-item-dialog.component.html": {
     "markers": 1,

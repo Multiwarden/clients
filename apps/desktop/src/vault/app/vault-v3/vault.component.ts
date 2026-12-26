@@ -324,10 +324,9 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
 
   protected readonly vfo1Foundation = toSignal(this.vfo1Foundation$, { initialValue: false });
 
-  private organizations$: Observable<Organization[]> = this.accountService.activeAccount$.pipe(
-    map((a) => a?.id),
-    filterOutNullish(),
-    switchMap((id) => this.organizationService.memberOrganizations$(id)),
+  // Multiwarden: in combined mode, the organizations of every unlocked account.
+  private organizations$: Observable<Organization[]> = this.multiwardenCombined.mergeForUsers(
+    (id) => this.organizationService.memberOrganizations$(id),
   );
 
   /** The account's vaults nav view model — {@link vaultScope$} resolves against this. */

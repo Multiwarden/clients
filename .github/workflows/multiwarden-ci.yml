@@ -63,7 +63,8 @@ jobs:
           (cd libs/common && npx jest src/multiwarden src/platform/services/fido2)
           (cd libs/angular && npx jest src/multiwarden)
           (cd libs/tools/send/send-ui && npx jest)
-          (cd libs/vault && npx jest src/components/vault-items-table src/vault-item-dialog)
+          (cd libs/vault && npx jest src/multiwarden src/services \
+            src/components/shared-folders src/components/vault-items-table src/vault-item-dialog)
           (cd apps/desktop && npx jest --runInBand \
             src/multiwarden \
             src/vault/app/vault-v3 \
