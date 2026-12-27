@@ -19,7 +19,11 @@ import { LoginView } from "@bitwarden/common/vault/models/view/login.view";
 import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { LogService } from "@bitwarden/logging";
 import { ShareLinkService } from "@bitwarden/tools-share";
-import { CopyCipherFieldService, VaultCopyButtonsService } from "@bitwarden/vault";
+import {
+  CopyCipherFieldService,
+  VAULT_ROW_ACTIONS,
+  VaultCopyButtonsService,
+} from "@bitwarden/vault";
 
 import { VaultCipherRowComponent } from "./vault-cipher-row.component";
 
@@ -42,6 +46,13 @@ describe("VaultCipherRowComponent", () => {
   let fixture: ComponentFixture<VaultCipherRowComponent<CipherViewLike>>;
   let overlayContainer: OverlayContainer;
   let showQuickCopyActions$: BehaviorSubject<boolean>;
+  const rowAction = {
+    id: "extra",
+    label: "Extra action",
+    icon: "bwi-vault",
+    run: jest.fn(),
+    show: jest.fn(),
+  };
 
   beforeEach(async () => {
     showQuickCopyActions$ = new BehaviorSubject<boolean>(false);
@@ -49,6 +60,7 @@ describe("VaultCipherRowComponent", () => {
     await TestBed.configureTestingModule({
       imports: [VaultCipherRowComponent],
       providers: [
+        { provide: VAULT_ROW_ACTIONS, useValue: [rowAction] },
         { provide: LogService, useValue: mock<LogService>() },
         { provide: I18nService, useValue: { t: (key: string) => key } },
         { provide: PlatformUtilsService, useValue: mock<PlatformUtilsService>() },
@@ -140,6 +152,19 @@ describe("VaultCipherRowComponent", () => {
     it("does not render copy field items", () => {
       const content = openOptionsMenuAndGetContent();
       expect(content).not.toContain("appcopyfield");
+    });
+
+    it.each([true, false])("shows a contributed action only when it applies (%s)", (applies) => {
+      rowAction.show.mockReturnValue(applies);
+      openOptionsMenuAndGetContent();
+      const item = Array.from(
+        overlayContainer.getContainerElement().querySelectorAll("button"),
+      ).find((button) => button.textContent?.includes("Extra action"));
+
+      expect(item != null).toBe(applies);
+      item?.click();
+      expect(rowAction.run).toHaveBeenCalledTimes(applies ? 1 : 0);
+      rowAction.run.mockClear();
     });
 
     it("does not render the quick-action divider", () => {
