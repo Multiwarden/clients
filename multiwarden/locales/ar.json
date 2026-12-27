@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "المستخدمة مؤخرًا"
   },
-  "multiwardenVaultSection": {
-    "message": "الخزنة"
-  },
-  "multiwardenTidyButton": {
-    "message": "ترتيب الخزنة"
-  },
-  "multiwardenTidyTitle": {
-    "message": "ترتيب الخزنة"
-  },
   "multiwardenDuplicates": {
     "message": "المكررات"
   },
   "multiwardenNoDuplicates": {
-    "message": "لم يتم العثور على تسجيلات دخول مكررة."
+    "message": "لم يتم العثور على تسجيلات دخول مكررة"
   },
   "multiwardenDuplicatesHint": {
     "message": "تسجيلات دخول للموقع نفسه واسم المستخدم نفسه. يحتفظ الدمج بأحدث نسخة، ويضيف إليها مواقع النسخ الأخرى، وينقل النسخ الأخرى في الحساب نفسه إلى سلة المهملات."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "الأحدث"
-  },
   "multiwardenShowAll": {
     "message": "عرض الكل ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "الحسابات غير المقفلة: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "التنظيف"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "تسجيلات الدخول المكررة: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "تسجيلات الدخول المكررة: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "الموقع نفسه واسم المستخدم نفسه"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "كل تسجيل دخول محفوظ مرة واحدة"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "جاهز للدمج"
+  },
+  "multiwardenCheckByHand": {
+    "message": "تحقق يدويًا"
+  },
+  "multiwardenCopies": {
+    "message": "النسخ: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "الاحتفاظ"
+  },
+  "multiwardenToTrash": {
+    "message": "إلى سلة المهملات"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "محفوظ في حسابات مختلفة"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "إحدى النسخ تابعة لمؤسسة"
+  },
+  "multiwardenReasonPassword": {
+    "message": "كلمات المرور مختلفة بين النسخ"
+  },
+  "multiwardenReasonDetails": {
+    "message": "إحدى النسخ تحتوي على تفاصيل لا توجد في غيرها"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "تم تغيير كلمة المرور $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

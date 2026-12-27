@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Наскоро използвани"
   },
-  "multiwardenVaultSection": {
-    "message": "Трезор"
-  },
-  "multiwardenTidyButton": {
-    "message": "Подреждане на трезора"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Подреждане на трезора"
-  },
   "multiwardenDuplicates": {
     "message": "Дубликати"
   },
   "multiwardenNoDuplicates": {
-    "message": "Не са намерени дублирани данни за вход."
+    "message": "Не са намерени дублирани данни за вход"
   },
   "multiwardenDuplicatesHint": {
     "message": "Данни за вход за един и същ уебсайт и потребителско име. Обединяването запазва най-новото копие, добавя към него уебсайтовете на другите копия и премества другите копия в същия акаунт в кошчето."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Най-ново"
-  },
   "multiwardenShowAll": {
     "message": "Показване на всички ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Отключени профили: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Почистване"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 дублиран запис за вход"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ дублирани записа за вход",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Един и същ уебсайт и потребителско име"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Всеки запис за вход е запазен веднъж"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Готови за обединяване"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Проверете ръчно"
+  },
+  "multiwardenCopies": {
+    "message": "Копия: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Остава"
+  },
+  "multiwardenToTrash": {
+    "message": "В кошчето"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Запазено в различни профили"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Едно от копията принадлежи на организация"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Копията имат различни пароли"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Едно от копията има данни, които другите нямат"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Паролата е променена: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

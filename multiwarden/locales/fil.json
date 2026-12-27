@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Kamakailang ginamit"
   },
-  "multiwardenVaultSection": {
-    "message": "Vault"
-  },
-  "multiwardenTidyButton": {
-    "message": "Ayusin ang vault"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Ayusin ang vault"
-  },
   "multiwardenDuplicates": {
     "message": "Mga duplicate"
   },
   "multiwardenNoDuplicates": {
-    "message": "Walang nakitang duplicate na login."
+    "message": "Walang nakitang duplicate na login"
   },
   "multiwardenDuplicatesHint": {
     "message": "Mga login para sa parehong website at username. Pinapanatili ng Pagsamahin ang pinakabagong kopya, idinadagdag dito ang mga website ng ibang kopya at inililipat sa basurahan ang ibang kopya sa parehong account."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Pinakabago"
-  },
   "multiwardenShowAll": {
     "message": "Ipakita lahat ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Sa $COUNT$ naka-unlock mong account",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Paglilinis"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 dobleng login"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ dobleng login",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Parehong website at username"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Isang beses lang naka-save ang bawat login"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Handa nang pagsamahin"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Suriin nang mano-mano"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopya",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Itatago"
+  },
+  "multiwardenToTrash": {
+    "message": "Sa basurahan"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Naka-save sa magkaibang account"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Pag-aari ng organisasyon ang isang kopya"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Magkakaiba ang password ng mga kopya"
+  },
+  "multiwardenReasonDetails": {
+    "message": "May mga detalye ang isang kopya na wala sa iba"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Binago ang password: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

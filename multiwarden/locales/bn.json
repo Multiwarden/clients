@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "সম্প্রতি ব্যবহৃত"
   },
-  "multiwardenVaultSection": {
-    "message": "ভল্ট"
-  },
-  "multiwardenTidyButton": {
-    "message": "ভল্ট গুছিয়ে নিন"
-  },
-  "multiwardenTidyTitle": {
-    "message": "ভল্ট গুছিয়ে নিন"
-  },
   "multiwardenDuplicates": {
     "message": "ডুপ্লিকেট"
   },
   "multiwardenNoDuplicates": {
-    "message": "কোনো ডুপ্লিকেট লগইন পাওয়া যায়নি।"
+    "message": "কোনো ডুপ্লিকেট লগইন পাওয়া যায়নি"
   },
   "multiwardenDuplicatesHint": {
     "message": "একই ওয়েবসাইট ও ব্যবহারকারীর নামের লগইন। একত্র করলে সবচেয়ে নতুন কপি রাখা হয়, অন্য কপিগুলোর ওয়েবসাইট তাতে যোগ হয় এবং একই অ্যাকাউন্টের অন্য কপিগুলো ট্র্যাশে যায়।"
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "সবচেয়ে নতুন"
-  },
   "multiwardenShowAll": {
     "message": "সব দেখান ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "আপনার $COUNT$টি আনলক করা অ্যাকাউন্ট জুড়ে",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "পরিষ্কার"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1টি সদৃশ লগইন"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$টি সদৃশ লগইন",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "একই ওয়েবসাইট ও ব্যবহারকারীর নাম"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "প্রতিটি লগইন একবার সংরক্ষিত"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "একত্রিত করার জন্য প্রস্তুত"
+  },
+  "multiwardenCheckByHand": {
+    "message": "নিজে যাচাই করুন"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$টি কপি",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "থাকবে"
+  },
+  "multiwardenToTrash": {
+    "message": "ট্র্যাশে"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "ভিন্ন অ্যাকাউন্টে সংরক্ষিত"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "একটি কপি কোনো প্রতিষ্ঠানের"
+  },
+  "multiwardenReasonPassword": {
+    "message": "কপিগুলোর পাসওয়ার্ড ভিন্ন"
+  },
+  "multiwardenReasonDetails": {
+    "message": "একটি কপিতে এমন তথ্য আছে যা অন্যগুলোতে নেই"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "পাসওয়ার্ড পরিবর্তিত: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

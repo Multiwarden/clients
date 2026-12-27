@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Azkenaldian erabiliak"
   },
-  "multiwardenVaultSection": {
-    "message": "Kutxa gotorra"
-  },
-  "multiwardenTidyButton": {
-    "message": "Txukundu kutxa gotorra"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Txukundu kutxa gotorra"
-  },
   "multiwardenDuplicates": {
     "message": "Bikoiztuak"
   },
   "multiwardenNoDuplicates": {
-    "message": "Ez da saio-hasiera bikoizturik aurkitu."
+    "message": "Ez da saio-hasiera bikoizturik aurkitu"
   },
   "multiwardenDuplicatesHint": {
     "message": "Webgune eta erabiltzaile-izen bereko saio-hasierak. Bateratu aukerak kopia berriena gordetzen du, beste kopien webguneak gehitzen dizkio eta kontu bereko beste kopiak zakarrontzira eramaten ditu."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Berriena"
-  },
   "multiwardenShowAll": {
     "message": "Erakutsi guztiak ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Desblokeatutako $COUNT$ kontuetan",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Garbiketa"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Saio-hasiera bikoiztu 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ saio-hasiera bikoiztu",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Webgune eta erabiltzaile-izen berdina"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Saio-hasiera bakoitza behin gordeta dago"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Bateratzeko prest"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Egiaztatu eskuz"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopia",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Mantendu"
+  },
+  "multiwardenToTrash": {
+    "message": "Zakarrontzira"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Kontu desberdinetan gordeta"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Kopia bat erakunde batena da"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopiek pasahitz desberdinak dituzte"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Kopia batek besteek ez dituzten xehetasunak ditu"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Pasahitza aldatuta: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

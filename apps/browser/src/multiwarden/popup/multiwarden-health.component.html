@@ -1,0 +1,91 @@
+<popup-page>
+  <popup-header slot="header" [pageTitle]="'health' | i18n">
+    <ng-container slot="end">
+      <app-pop-out />
+      <app-current-account />
+    </ng-container>
+  </popup-header>
+
+  @if (introduced() === false) {
+    <health-intro (onTriggerHealthScan)="start()" />
+  } @else if (introduced()) {
+    @if (passwords(); as state) {
+      @if (state.report; as report) {
+        <bit-card class="tw-mb-4 tw-flex tw-items-center tw-gap-4" data-testid="multiwarden-health">
+          <dirt-at-risk-gauge
+            class="tw-shrink-0"
+            [value]="report.atRiskCount"
+            [total]="report.totalCount"
+          />
+          <div class="tw-min-w-0">
+            <h2 bitTypography="h5" class="tw-mb-1">
+              @if (report.atRiskCount > 0) {
+                {{ "passwordsNeedFixing" | i18n: report.atRiskCount : report.totalCount }}
+              } @else {
+                {{ "yourVaultIsHealthy" | i18n }}
+              }
+            </h2>
+            @if (accountCount() > 1) {
+              <p bitTypography="body2" class="tw-mb-0 tw-text-fg-body-subtle">
+                {{ "multiwardenHealthAccounts" | i18n: accountCount() }}
+              </p>
+            }
+          </div>
+        </bit-card>
+
+        <bit-section>
+          <bit-section-header>
+            <h2 bitTypography="h6">{{ "passwords" | i18n }}</h2>
+          </bit-section-header>
+          <bit-item-group>
+            @for (row of rows; track row.category) {
+              <bit-item>
+                <dirt-risk-category-nav-item
+                  [labelKeyNone]="row.none"
+                  [labelKeySingular]="row.one"
+                  [labelKeyPlural]="row.many"
+                  [descriptionKey]="row.description"
+                  [descriptionKeyNone]="row.descriptionNone"
+                  [count]="report.categories[row.category].length"
+                  [icon]="row.icon"
+                  [variant]="row.variant"
+                  [route]="'/health/' + row.category"
+                />
+              </bit-item>
+            }
+          </bit-item-group>
+        </bit-section>
+      } @else if (state.status === "error") {
+        <div class="tw-mb-6">
+          <dirt-health-scan-error (retry)="retry()" />
+        </div>
+      } @else {
+        <div class="tw-my-12">
+          <dirt-health-scanning />
+        </div>
+      }
+    }
+
+    @if (duplicateCount(); as duplicates) {
+      <bit-section>
+        <bit-section-header>
+          <h2 bitTypography="h6">{{ "multiwardenCleanUp" | i18n }}</h2>
+        </bit-section-header>
+        <bit-item>
+          <dirt-risk-category-nav-item
+            data-testid="multiwarden-health-duplicates"
+            labelKeyNone="multiwardenNoDuplicates"
+            labelKeySingular="multiwardenDuplicateOne"
+            labelKeyPlural="multiwardenDuplicateMany"
+            descriptionKey="multiwardenDuplicatesDesc"
+            descriptionKeyNone="multiwardenNoDuplicatesDesc"
+            [count]="duplicates.count"
+            icon="bwi-clone"
+            variant="primary"
+            route="/health/duplicates"
+          />
+        </bit-item>
+      </bit-section>
+    }
+  }
+</popup-page>

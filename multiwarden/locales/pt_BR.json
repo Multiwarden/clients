@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Usados recentemente"
   },
-  "multiwardenVaultSection": {
-    "message": "Cofre"
-  },
-  "multiwardenTidyButton": {
-    "message": "Organizar o cofre"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Organizar o cofre"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicados"
   },
   "multiwardenNoDuplicates": {
-    "message": "Nenhum login duplicado encontrado."
+    "message": "Nenhum login duplicado encontrado"
   },
   "multiwardenDuplicatesHint": {
     "message": "Logins para o mesmo site e nome de usuário. Mesclar mantém a cópia mais recente, adiciona a ela os sites das outras cópias e move as outras cópias da mesma conta para a lixeira."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Mais recente"
-  },
   "multiwardenShowAll": {
     "message": "Mostrar tudo ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Nas suas $COUNT$ contas desbloqueadas",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Limpeza"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 credencial duplicada"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ credenciais duplicadas",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Mesmo site e nome de usuário"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Cada credencial está salva uma só vez"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Prontas para mesclar"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Verificar manualmente"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ cópias",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Manter"
+  },
+  "multiwardenToTrash": {
+    "message": "Para a lixeira"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Salva em contas diferentes"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Uma cópia pertence a uma organização"
+  },
+  "multiwardenReasonPassword": {
+    "message": "As cópias têm senhas diferentes"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Uma cópia tem dados que as outras não têm"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Senha alterada: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

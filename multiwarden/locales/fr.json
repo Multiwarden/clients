@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Utilisés récemment"
   },
-  "multiwardenVaultSection": {
-    "message": "Coffre"
-  },
-  "multiwardenTidyButton": {
-    "message": "Ranger le coffre"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Ranger le coffre"
-  },
   "multiwardenDuplicates": {
     "message": "Doublons"
   },
   "multiwardenNoDuplicates": {
-    "message": "Aucun identifiant en double trouvé."
+    "message": "Aucun identifiant en double trouvé"
   },
   "multiwardenDuplicatesHint": {
     "message": "Identifiants pour le même site web et le même nom d'utilisateur. Fusionner conserve la copie la plus récente, y ajoute les sites web des autres copies et met les autres copies du même compte à la corbeille."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Le plus récent"
-  },
   "multiwardenShowAll": {
     "message": "Tout afficher ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Sur vos $COUNT$ comptes déverrouillés",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Nettoyage"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 identifiant en double"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ identifiants en double",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Même site web et même nom d'utilisateur"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Chaque identifiant est enregistré une seule fois"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Prêts à fusionner"
+  },
+  "multiwardenCheckByHand": {
+    "message": "À vérifier vous-même"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ copies",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Conserver"
+  },
+  "multiwardenToTrash": {
+    "message": "À la corbeille"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Enregistré dans des comptes différents"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Une copie appartient à une organisation"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Les copies ont des mots de passe différents"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Une copie contient des informations absentes des autres"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Mot de passe modifié : $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

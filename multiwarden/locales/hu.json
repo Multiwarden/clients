@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Nemrég használt"
   },
-  "multiwardenVaultSection": {
-    "message": "Széf"
-  },
-  "multiwardenTidyButton": {
-    "message": "Széf rendbetétele"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Széf rendbetétele"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikátumok"
   },
   "multiwardenNoDuplicates": {
-    "message": "Nem található ismétlődő bejelentkezés."
+    "message": "Nem található ismétlődő bejelentkezés"
   },
   "multiwardenDuplicatesHint": {
     "message": "Ugyanahhoz a webhelyhez és felhasználónévhez tartozó bejelentkezések. Az egyesítés megtartja a legújabb példányt, hozzáadja a többi példány webhelyeit, és az ugyanabban a fiókban lévő többi példányt a lomtárba helyezi."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Legújabb"
-  },
   "multiwardenShowAll": {
     "message": "Összes megjelenítése ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "$COUNT$ feloldott fiókban",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Rendrakás"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 ismétlődő bejelentkezés"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ ismétlődő bejelentkezés",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Azonos webhely és felhasználónév"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Minden bejelentkezés egyszer van mentve"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Egyesítésre kész"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Ellenőrizd kézzel"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ példány",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Marad"
+  },
+  "multiwardenToTrash": {
+    "message": "A lomtárba"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Különböző fiókokban mentve"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Az egyik példány egy szervezeté"
+  },
+  "multiwardenReasonPassword": {
+    "message": "A példányok jelszava eltér"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Az egyik példányban olyan adatok vannak, amelyek a többiben nincsenek"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Jelszó módosítva: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

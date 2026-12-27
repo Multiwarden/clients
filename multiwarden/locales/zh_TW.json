@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "最近使用"
   },
-  "multiwardenVaultSection": {
-    "message": "密碼庫"
-  },
-  "multiwardenTidyButton": {
-    "message": "整理密碼庫"
-  },
-  "multiwardenTidyTitle": {
-    "message": "整理密碼庫"
-  },
   "multiwardenDuplicates": {
     "message": "重複項目"
   },
   "multiwardenNoDuplicates": {
-    "message": "沒有找到重複的登入資料。"
+    "message": "沒有找到重複的登入資料"
   },
   "multiwardenDuplicatesHint": {
     "message": "同一網站與使用者名稱的登入資料。合併會保留最新的副本，將其他副本的網站加入其中，並將同一帳戶中的其他副本移至垃圾桶。"
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "最新"
-  },
   "multiwardenShowAll": {
     "message": "顯示全部 ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "涵蓋您的 $COUNT$ 個已解鎖帳戶",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "清理"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 個重複登入"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ 個重複登入",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "網站和使用者名稱相同"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "每個登入只儲存了一次"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "可以合併"
+  },
+  "multiwardenCheckByHand": {
+    "message": "手動檢查"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ 個副本",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "保留"
+  },
+  "multiwardenToTrash": {
+    "message": "移至垃圾桶"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "儲存在不同的帳戶中"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "有一個副本屬於組織"
+  },
+  "multiwardenReasonPassword": {
+    "message": "各副本的密碼不同"
+  },
+  "multiwardenReasonDetails": {
+    "message": "有一個副本包含其他副本沒有的資訊"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "密碼變更於 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

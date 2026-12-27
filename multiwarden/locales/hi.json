@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "हाल ही में उपयोग किए गए"
   },
-  "multiwardenVaultSection": {
-    "message": "तिजोरी"
-  },
-  "multiwardenTidyButton": {
-    "message": "तिजोरी व्यवस्थित करें"
-  },
-  "multiwardenTidyTitle": {
-    "message": "तिजोरी व्यवस्थित करें"
-  },
   "multiwardenDuplicates": {
     "message": "डुप्लिकेट"
   },
   "multiwardenNoDuplicates": {
-    "message": "कोई डुप्लिकेट लॉगिन नहीं मिला।"
+    "message": "कोई डुप्लिकेट लॉगिन नहीं मिला"
   },
   "multiwardenDuplicatesHint": {
     "message": "एक ही वेबसाइट और उपयोगकर्ता नाम के लॉगिन। मर्ज करने पर सबसे नई कॉपी रखी जाती है, उसमें दूसरी कॉपियों की वेबसाइटें जोड़ी जाती हैं और उसी खाते की दूसरी कॉपियाँ ट्रैश में चली जाती हैं।"
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "सबसे नया"
-  },
   "multiwardenShowAll": {
     "message": "सभी दिखाएँ ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "आपके $COUNT$ अनलॉक किए गए खातों में",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "सफ़ाई"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 डुप्लिकेट लॉगिन"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ डुप्लिकेट लॉगिन",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "वही वेबसाइट और उपयोगकर्ता नाम"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "हर लॉगिन एक बार सहेजा गया है"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "मर्ज के लिए तैयार"
+  },
+  "multiwardenCheckByHand": {
+    "message": "खुद जाँचें"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ प्रतियाँ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "रखें"
+  },
+  "multiwardenToTrash": {
+    "message": "ट्रैश में"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "अलग-अलग खातों में सहेजा गया"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "एक प्रति किसी संगठन की है"
+  },
+  "multiwardenReasonPassword": {
+    "message": "प्रतियों के पासवर्ड अलग-अलग हैं"
+  },
+  "multiwardenReasonDetails": {
+    "message": "एक प्रति में ऐसी जानकारी है जो दूसरों में नहीं है"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "पासवर्ड बदला गया: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

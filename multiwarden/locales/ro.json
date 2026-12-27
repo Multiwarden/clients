@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Folosite recent"
   },
-  "multiwardenVaultSection": {
-    "message": "Seif"
-  },
-  "multiwardenTidyButton": {
-    "message": "Pune ordine în seif"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Pune ordine în seif"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicate"
   },
   "multiwardenNoDuplicates": {
-    "message": "Nu s-au găsit autentificări duplicate."
+    "message": "Nu s-au găsit autentificări duplicate"
   },
   "multiwardenDuplicatesHint": {
     "message": "Autentificări pentru același site și același nume de utilizator. Combinarea păstrează cea mai nouă copie, îi adaugă site-urile celorlalte copii și mută celelalte copii din același cont în coșul de gunoi."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Cel mai nou"
-  },
   "multiwardenShowAll": {
     "message": "Afișează tot ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Conturi deblocate: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Curățare"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 autentificare duplicată"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Autentificări duplicate: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Același site web și nume de utilizator"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Fiecare autentificare este salvată o singură dată"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Gata de îmbinat"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Verificați manual"
+  },
+  "multiwardenCopies": {
+    "message": "Copii: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Se păstrează"
+  },
+  "multiwardenToTrash": {
+    "message": "La coșul de gunoi"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Salvat în conturi diferite"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "O copie aparține unei organizații"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Copiile au parole diferite"
+  },
+  "multiwardenReasonDetails": {
+    "message": "O copie are detalii pe care celelalte nu le au"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Parolă schimbată: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }
