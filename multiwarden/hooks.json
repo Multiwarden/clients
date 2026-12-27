@@ -128,8 +128,8 @@
     "references": 4
   },
   "apps/browser/src/background/main.background.ts": {
-    "markers": 4,
-    "references": 10
+    "markers": 5,
+    "references": 11
   },
   "apps/browser/src/background/runtime.background.ts": {
     "markers": 1,
@@ -253,11 +253,11 @@
   },
   "apps/browser/src/vault/popup/components/vault/add-edit/add-edit.component.html": {
     "markers": 1,
-    "references": 3
+    "references": 4
   },
   "apps/browser/src/vault/popup/components/vault/add-edit/add-edit.component.ts": {
-    "markers": 1,
-    "references": 10
+    "markers": 3,
+    "references": 15
   },
   "apps/browser/src/vault/popup/components/vault/vault-header/vault-header.component.html": {
     "markers": 1,
@@ -523,6 +523,10 @@
     "markers": 1,
     "references": 4
   },
+  "libs/common/src/services/api.service.ts": {
+    "markers": 1,
+    "references": 1
+  },
   "libs/common/src/tools/send/services/send-api.service.abstraction.ts": {
     "markers": 1,
     "references": 3
@@ -673,7 +677,7 @@
   },
   "libs/vault/src/vault-item-dialog/vault-item-dialog.component.html": {
     "markers": 1,
-    "references": 2
+    "references": 3
   },
   "libs/vault/src/vault-item-dialog/vault-item-dialog.component.ts": {
     "markers": 1,

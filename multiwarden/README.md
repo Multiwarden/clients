@@ -166,6 +166,11 @@ The item's own account instead of the active one, also hooks:
   optional account in `send-api.service.ts`, `send.service.ts` and `send-state.provider.ts`.
 - A passkey that isn't found is looked for again after syncing every unlocked account:
   `fido2-authenticator.service.ts`, and the optional account in `default-sync.service.ts`.
+- An expired session logs out the account the request was for: the optional account in
+  `api.service.ts`. The extension keeps the active account then: `main.background.ts`.
+- An item form names and deletes from the account it was opened for (`add-edit.component.*`,
+  `vault-item-dialog.component.html`). When autofill reuses an open form for another account, the
+  form is rebuilt for that account.
 
 Branding is **not** done in upstream files: `multiwarden/scripts/brand-build.mjs` rewrites the
 built extension's name, description, manifest fields and icons (including Safari's) after the

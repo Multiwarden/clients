@@ -2137,12 +2137,14 @@ export default class MainBackground {
     const newActiveUser =
       userBeingLoggedOut === activeUserId
         ? await firstValueFrom(this.accountService.nextUpAccount$.pipe(map((a) => a?.id)))
-        : // Multiwarden: logging out of another account (combined mode) keeps the active one.
-          logoutReason === "userInitiated"
-          ? activeUserId
-          : null;
+        : activeUserId;
 
-    await this.switchAccount(newActiveUser);
+    // Multiwarden: logging out of another account keeps the active one, whatever the reason. Without
+    // the user asking for it, for example after a timeout, what they are doing isn't interrupted.
+    const isOtherAccount = userBeingLoggedOut !== activeUserId;
+    if (!isOtherAccount || logoutReason === "userInitiated") {
+      await this.switchAccount(newActiveUser);
+    }
 
     // HACK: We shouldn't wait for the authentication status to change but instead subscribe to the
     // authentication status to do various actions.
@@ -2199,7 +2201,13 @@ export default class MainBackground {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
       BrowserApi.sendMessage("updateBadge");
     }
-    await this.mainContextMenuHandler?.noAccess();
+    // Multiwarden: the active account can still be used, so only the other account's items go.
+    if (isOtherAccount) {
+      await this.refreshMenu();
+      await this.updateOverlayCiphers();
+    } else {
+      await this.mainContextMenuHandler?.noAccess();
+    }
     await this.systemService.clearPendingClipboard();
     await this.processReloadService.reloadProcess();
   }
