@@ -135,6 +135,9 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `apps/browser/src/autofill/content/components/icons/shield.ts`, `apps/browser/src/autofill/utils/svg-icons.ts`                                                                                  | Multiwarden mark instead of the Bitwarden shield (save-password bar, icon in login fields).                                                                                                                                                                                                                                                                  |
 | `apps/browser/src/vault/popup/components/vault/welcome-page/*`, `tools/popup/settings/import/*`, `autofill/popup/default-password-manager/*`, `tools/popup/settings/about-dialog/*`             | Multiwarden logo and icon instead of Bitwarden's.                                                                                                                                                                                                                                                                                                            |
 
+The extension's Trash page (`trash-list-items-container.component.*`) shows whose item each row is,
+and opens, restores and deletes it in its own account.
+
 Premium in combined mode, also hooks:
 
 - `libs/vault/src/services/vault-batch-bar.service.ts` (`canArchive`): archiving several items needs
