@@ -105,7 +105,7 @@ export async function multiwardenChooseAccountToDelete(
   }
   const userId = await askForAccount(combined, dialogService, { accounts, purpose: "delete" });
   // Never go on with another account, should activating the chosen one have failed.
-  return userId != null && (await firstValueFrom(combined.activeAccount$))?.userId === userId;
+  return userId != null && (await combined.isActive(userId));
 }
 
 /** Asks which account, and makes it active. */

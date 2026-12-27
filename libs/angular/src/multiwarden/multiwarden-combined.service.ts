@@ -388,6 +388,13 @@ export class MultiwardenCombinedService {
     }
   }
 
+  /** Whether `userId` is the active account now. {@link accounts$} can be a moment behind. */
+  async isActive(userId: UserId): Promise<boolean> {
+    return (
+      this.available && (await firstValueFrom(this.accountService!.activeAccount$))?.id === userId
+    );
+  }
+
   /** Quietly makes `userId` the active account, if it isn't already. */
   async activate(userId: UserId | null | undefined): Promise<void> {
     if (userId == null || !this.available) {
