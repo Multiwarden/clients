@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Mga setting para sa"
   },
+  "multiwardenAccountName": {
+    "message": "Ang pangalan mo para sa account na ito"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Ipinapakita sa halip na email address, sa browser na ito lang."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Imungkahi ang mga item ng account na ito sa mga website"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Kapag naka-off, mahahanap mo pa rin ang mga item nito sa vault."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Hindi iminumungkahi sa mga website"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Unahing imungkahi ang huling ginamit na account"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Sa bawat website, nauuna ang mga item ng account na huli mong ginamit doon."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopyahin o ilipat sa account"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Kasama ang mga passkey at attachment, hindi ang mga folder. Kapag inilipat, mapupunta sa basurahan ang orihinal kapag kumpleto na ang kopya."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Pagmamay-ari ng isang organisasyon ang item na ito, kaya makokopya lang ito. Kasama ang mga passkey at attachment."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Panatilihing bukas ang window na ito hanggang matapos."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Nakopya ang item sa $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Nailipat ang item sa $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Nakopya ang item sa $ACCOUNT$, pero nasa account pa rin nito ang orihinal.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Hindi makopya ang item. Hindi nagbago ang orihinal."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Hindi kumpleto ang kopya sa $ACCOUNT$, kaya burahin ito. Hindi nagbago ang orihinal.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Hindi pinapayagan ng mga patakaran ng isang organisasyon ang pagkopya sa item na ito."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Ginagamit ng autofill sa page load"
   },

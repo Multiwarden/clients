@@ -3,10 +3,13 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { RouterModule } from "@angular/router";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import { MultiwardenAccount, MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import {
+  AvatarModule,
   CardComponent,
   CheckboxModule,
+  DialogService,
   FormFieldModule,
   IconModule,
   ItemModule,
@@ -26,6 +29,8 @@ import {
   updateMultiwardenSettings,
 } from "../multiwarden-settings";
 
+import { MultiwardenAccountOptionsDialogComponent } from "./multiwarden-account-options-dialog.component";
+
 /** Written into the build by multiwarden/scripts/brand-build.mjs. */
 type MultiwardenBuildInfo = {
   version: string;
@@ -41,6 +46,7 @@ const REPOSITORY = "https://github.com/multiwarden/clients";
   templateUrl: "multiwarden-settings.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    AvatarModule,
     JslibModule,
     RouterModule,
     PopupPageComponent,
@@ -58,6 +64,11 @@ const REPOSITORY = "https://github.com/multiwarden/clients";
 })
 export class MultiwardenSettingsComponent {
   private readonly platformUtilsService = inject(PlatformUtilsService);
+  private readonly dialogService = inject(DialogService);
+
+  protected readonly accounts = toSignal(inject(MultiwardenCombinedService).accounts$, {
+    initialValue: [],
+  });
 
   protected readonly settings = toSignal(multiwardenSettings$, {
     initialValue: DEFAULT_MULTIWARDEN_SETTINGS,
@@ -93,6 +104,10 @@ export class MultiwardenSettingsComponent {
   protected async toggle(key: keyof MultiwardenSettings, event: Event) {
     const checked = (event.target as HTMLInputElement).checked;
     await updateMultiwardenSettings({ [key]: checked });
+  }
+
+  protected editAccount(account: MultiwardenAccount) {
+    this.dialogService.open(MultiwardenAccountOptionsDialogComponent, { data: account });
   }
 
   protected async setPageLoadAccount(event: Event) {

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Налады для"
   },
+  "multiwardenAccountName": {
+    "message": "Ваша назва для гэтага ўліковага запісу"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Паказваецца замест адраса электроннай пошты толькі ў гэтым браўзеры."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Прапаноўваць элементы гэтага ўліковага запісу на вэб-сайтах"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Калі выключана, яго элементы ўсё роўна можна знайсці ў сховішчы."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Не прапануецца на вэб-сайтах"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Спачатку прапаноўваць апошні выкарыстаны ўліковы запіс"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "На кожным вэб-сайце спачатку ідуць элементы ўліковага запісу, які вы там выкарыстоўвалі апошнім."
+  },
+  "multiwardenTransfer": {
+    "message": "Скапіяваць або перамясціць ва ўліковы запіс"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Ключы доступу і далучэнні пераносяцца, папкі — не. Пры перамяшчэнні арыгінал трапляе ў сметніцу, калі копія гатовая."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Гэты элемент належыць арганізацыі, таму яго можна толькі скапіяваць. Ключы доступу і далучэнні таксама капіююцца."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Не закрывайце гэта акно да завяршэння."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Элемент скапіяваны ў $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Элемент перамешчаны ў $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Элемент скапіяваны ў $ACCOUNT$, але арыгінал застаўся ў сваім уліковым запісе.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Не ўдалося скапіяваць элемент. Арыгінал не зменены."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Копія ў $ACCOUNT$ няпоўная, таму выдаліце яе. Арыгінал не зменены.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Правілы арганізацыі не дазваляюць капіяваць гэты элемент."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Аўтазапаўненне пры загрузцы выкарыстоўвае"
   },

@@ -6,6 +6,7 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
 import { AvatarService } from "@bitwarden/common/auth/abstractions/avatar.service";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
+import { AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
 import { registerMultiAccountScope } from "@bitwarden/common/multiwarden/multi-account-scope";
 import { UserId } from "@bitwarden/common/types/guid";
 
@@ -13,6 +14,7 @@ import { MultiwardenCombinedService } from "./multiwarden-combined.service";
 import { MultiwardenPlatform } from "./multiwarden-platform";
 
 const combinedMode$ = new BehaviorSubject(true);
+const accountOptions$ = new BehaviorSubject<AccountOptionsMap>({});
 
 const userA = "user-a" as UserId;
 const userB = "user-b" as UserId;
@@ -25,6 +27,7 @@ describe("MultiwardenCombinedService", () => {
   beforeEach(() => {
     registerMultiAccountScope(undefined);
     combinedMode$.next(true);
+    accountOptions$.next({});
     activeAccount$ = new BehaviorSubject<{ id: UserId; email: string } | null>({
       id: userA,
       email: "a@example.com",
@@ -48,6 +51,7 @@ describe("MultiwardenCombinedService", () => {
     );
     const platform: MultiwardenPlatform = {
       combinedMode$,
+      accountOptions$,
       setCombinedMode: async (on: boolean) => combinedMode$.next(on),
       requestActivation,
     };
@@ -100,6 +104,29 @@ describe("MultiwardenCombinedService", () => {
     await service.prepareFor("user-a-item");
 
     expect(requestActivation).not.toHaveBeenCalled();
+  });
+
+  it("shows an account by the user's own name for it, and by its email address without one", async () => {
+    accountOptions$.next({ [userB]: { name: "Work", autofill: false } });
+
+    const accounts = await firstValueFrom(service.accounts$);
+
+    expect(
+      accounts.map(({ label, email, name, autofill }) => [label, email, name, autofill]),
+    ).toEqual([
+      ["a@example.com", "a@example.com", "A", true],
+      ["Work", "b@example.com", "Work", false],
+    ]);
+  });
+
+  it("names folders after the account's own name", async () => {
+    accountOptions$.next({ [userB]: { name: "Work" } });
+
+    const folders = await firstValueFrom(
+      service.folders$(userA, (userId) => of([{ id: `f-${userId}`, name: "Bank" }])),
+    );
+
+    expect(folders.map((folder) => folder.name)).toEqual(["a · Bank", "Work · Bank"]);
   });
 
   describe("folders$", () => {

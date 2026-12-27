@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Nustatymai paskyrai"
   },
+  "multiwardenAccountName": {
+    "message": "Jūsų pavadinimas šiai paskyrai"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Rodomas vietoj el. pašto adreso, tik šioje naršyklėje."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Siūlyti šios paskyros elementus svetainėse"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Išjungus, jos elementus vis tiek rasite saugykloje."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Svetainėse nesiūloma"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Pirmiausia siūlyti paskutinę naudotą paskyrą"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Kiekvienoje svetainėje pirmi rodomi ten paskutinį kartą naudotos paskyros elementai."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopijuoti arba perkelti į paskyrą"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Prieigos raktai ir priedai perkeliami kartu, aplankai – ne. Perkeliant originalas patenka į šiukšlinę, kai kopija baigta."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Šis elementas priklauso organizacijai, todėl jį galima tik kopijuoti. Prieigos raktai ir priedai perkeliami kartu."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Neuždarykite šio lango, kol nebus baigta."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Elementas nukopijuotas į $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Elementas perkeltas į $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Elementas nukopijuotas į $ACCOUNT$, bet originalas tebėra savo paskyroje.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Elemento nukopijuoti nepavyko. Originalas nepakito."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopija paskyroje $ACCOUNT$ yra neišsami, todėl ją ištrinkite. Originalas nepakito.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Organizacijos taisyklės neleidžia kopijuoti šio elemento."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Automatinis pildymas įkeliant naudoja"
   },

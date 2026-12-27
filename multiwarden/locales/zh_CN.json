@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "设置账户"
   },
+  "multiwardenAccountName": {
+    "message": "您为此账户取的名称"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "仅在此浏览器中代替电子邮箱地址显示。"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "在网站上建议此账户的项目"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "关闭后，您仍可在密码库中找到其项目。"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "不在网站上建议"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "优先建议上次使用的账户"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "在每个网站上，您上次在那里使用的账户的项目排在最前。"
+  },
+  "multiwardenTransfer": {
+    "message": "复制或移动到账户"
+  },
+  "multiwardenTransferDesc": {
+    "message": "通行密钥和附件会一并转移，文件夹不会。移动时，副本完成后原项目会移入回收站。"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "此项目属于组织，因此只能复制。通行密钥和附件会一并复制。"
+  },
+  "multiwardenTransferBusy": {
+    "message": "完成之前请保持此窗口打开。"
+  },
+  "multiwardenTransferCopied": {
+    "message": "项目已复制到 $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "项目已移动到 $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "项目已复制到 $ACCOUNT$，但原项目仍在其账户中。",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "无法复制项目。原项目未更改。"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ 中的副本不完整，请将其删除。原项目未更改。",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "组织的规则不允许复制此项目。"
+  },
   "multiwardenPageLoadAccount": {
     "message": "页面加载时自动填充使用"
   },

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "அமைப்புகள் கணக்கு"
   },
+  "multiwardenAccountName": {
+    "message": "இந்தக் கணக்கிற்கான உங்கள் பெயர்"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "இந்த உலாவியில் மட்டும் மின்னஞ்சல் முகவரிக்குப் பதிலாகக் காட்டப்படும்."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "வலைத்தளங்களில் இந்தக் கணக்கின் உருப்படிகளைப் பரிந்துரை"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "முடக்கினாலும், உருப்படிகளைப் பெட்டகத்தில் காணலாம்."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "வலைத்தளங்களில் பரிந்துரைக்கப்படாது"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "கடைசியாகப் பயன்படுத்திய கணக்கை முதலில் பரிந்துரை"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "ஒவ்வொரு வலைத்தளத்திலும், அங்கு கடைசியாகப் பயன்படுத்திய கணக்கின் உருப்படிகள் முதலில் வரும்."
+  },
+  "multiwardenTransfer": {
+    "message": "கணக்கிற்கு நகலெடு அல்லது நகர்த்து"
+  },
+  "multiwardenTransferDesc": {
+    "message": "கடவுச்சாவிகளும் இணைப்புகளும் சேர்ந்து செல்லும், கோப்புறைகள் செல்லாது. நகர்த்தும்போது, நகல் முழுமையான பின் அசல் குப்பைக்குச் செல்லும்."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "இந்த உருப்படி ஒரு நிறுவனத்திற்குச் சொந்தமானது, எனவே நகலெடுக்க மட்டுமே முடியும். கடவுச்சாவிகளும் இணைப்புகளும் சேர்ந்து செல்லும்."
+  },
+  "multiwardenTransferBusy": {
+    "message": "முடியும் வரை இந்தச் சாளரத்தைத் திறந்தே வையுங்கள்."
+  },
+  "multiwardenTransferCopied": {
+    "message": "உருப்படி $ACCOUNT$ க்கு நகலெடுக்கப்பட்டது",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "உருப்படி $ACCOUNT$ க்கு நகர்த்தப்பட்டது",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "உருப்படி $ACCOUNT$ க்கு நகலெடுக்கப்பட்டது, ஆனால் அசல் இன்னும் அதன் கணக்கில் உள்ளது.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "உருப்படியை நகலெடுக்க முடியவில்லை. அசல் மாறவில்லை."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ இல் உள்ள நகல் முழுமையற்றது, எனவே அதை நீக்குங்கள். அசல் மாறவில்லை.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "ஒரு நிறுவனத்தின் விதிகள் இந்த உருப்படியை நகலெடுக்க அனுமதிக்கவில்லை."
+  },
   "multiwardenPageLoadAccount": {
     "message": "பக்கம் ஏற்றும்போது தானியங்கு நிரப்பல் பயன்படுத்துவது"
   },

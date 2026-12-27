@@ -8364,7 +8364,7 @@
       }
     }
   },
-   "openTransferItemsHelpArticle": {
+  "openTransferItemsHelpArticle": {
     "message": "Open help article on transferring items"
   },
   "acceptTransfer": {
@@ -9585,6 +9585,81 @@
   },
   "multiwardenSettingsFor": {
     "message": "Settings for"
+  },
+  "multiwardenAccountName": {
+    "message": "Your name for this account"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Shown instead of the email address, only in this browser."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Suggest this account's items on websites"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "When off, you can still find its items in the vault."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Not suggested on websites"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Suggest the last used account first"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "On each website, items from the account you last used there come first."
+  },
+  "multiwardenTransfer": {
+    "message": "Copy or move to account"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passkeys and attachments go along, folders don't. When you move an item, the original goes to the trash once the copy is complete."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "This item belongs to an organization, so it can only be copied. Passkeys and attachments go along."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Keep this window open until it's done."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Item copied to $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Item moved to $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Item copied to $ACCOUNT$, but the original is still in its account.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "The item could not be copied. The original has not changed."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "The copy in $ACCOUNT$ is incomplete, so delete it. The original has not changed.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "An organization's rules don't allow copying this item."
   },
   "multiwardenPageLoadAccount": {
     "message": "Autofill on page load uses"

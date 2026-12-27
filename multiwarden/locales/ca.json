@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Configuració per a"
   },
+  "multiwardenAccountName": {
+    "message": "El vostre nom per a aquest compte"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Es mostra en lloc de l'adreça electrònica, només en aquest navegador."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Suggereix els elements d'aquest compte als llocs web"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Si es desactiva, encara podeu trobar els seus elements a la caixa forta."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "No se suggereix als llocs web"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Suggereix primer l'últim compte utilitzat"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "A cada lloc web, els elements de l'últim compte que hi heu utilitzat surten primer."
+  },
+  "multiwardenTransfer": {
+    "message": "Copia o mou a un compte"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Les claus d'accés i els adjunts també es copien, les carpetes no. En moure, l'original va a la paperera quan la còpia és completa."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Aquest element pertany a una organització i només es pot copiar. Les claus d'accés i els adjunts també es copien."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Mantingueu aquesta finestra oberta fins que acabi."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Element copiat a $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Element mogut a $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "L'element s'ha copiat a $ACCOUNT$, però l'original encara és al seu compte.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "No s'ha pogut copiar l'element. L'original no ha canviat."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "La còpia a $ACCOUNT$ és incompleta; suprimiu-la. L'original no ha canviat.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Les normes d'una organització no permeten copiar aquest element."
+  },
   "multiwardenPageLoadAccount": {
     "message": "L'emplenament en carregar fa servir"
   },

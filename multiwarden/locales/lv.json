@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Iestatījumi kontam"
   },
+  "multiwardenAccountName": {
+    "message": "Tavs nosaukums šim kontam"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Tiek rādīts e-pasta adreses vietā, tikai šajā pārlūkā."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Ieteikt šī konta vienumus tīmekļvietnēs"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Kad izslēgts, vienumi joprojām ir atrodami glabātavā."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Netiek ieteikts tīmekļvietnēs"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Vispirms ieteikt pēdējo izmantoto kontu"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Katrā tīmekļvietnē vispirms ir tur pēdējoreiz izmantotā konta vienumi."
+  },
+  "multiwardenTransfer": {
+    "message": "Ievietot kopiju kontā vai pārvietot uz to"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Piekļuves atslēgas un pielikumi tiek pārnesti, mapes ne. Pārvietojot sākotnējais vienums nonāk atkritnē, kad kopija ir pilnīga."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Šis vienums pieder apvienībai, tāpēc to var tikai kopēt. Piekļuves atslēgas un pielikumi tiek pārnesti."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Šis logs jāatstāj atvērts, līdz viss ir pabeigts."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Vienums iekopēts kontā $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Vienums pārvietots uz kontu $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Vienums iekopēts kontā $ACCOUNT$, bet sākotnējais joprojām ir savā kontā.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Vienumu neizdevās kopēt. Sākotnējais nav mainīts."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopija kontā $ACCOUNT$ ir nepilnīga, tāpēc tā ir jāizdzēš. Sākotnējais nav mainīts.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Apvienības noteikumi neļauj kopēt šo vienumu."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Automātiskā aizpilde lapas ielādē izmanto"
   },

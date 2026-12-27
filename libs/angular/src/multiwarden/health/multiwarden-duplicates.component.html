@@ -47,7 +47,7 @@
                 aria-hidden="true"
               ></bit-avatar>
               <h3 bitTypography="body2" class="tw-m-0 tw-min-w-0 tw-truncate tw-font-medium">
-                {{ account.email }}
+                {{ account.label }}
               </h3>
             </div>
           }
@@ -165,6 +165,6 @@
     [text]="account.name"
     [color]="account.avatarColor ?? undefined"
     [title]="account.email"
-    [attr.aria-label]="account.email"
+    [attr.aria-label]="account.label"
   ></bit-avatar>
 </ng-template>

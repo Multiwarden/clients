@@ -46,6 +46,7 @@ import {
   ADD_TO_LOCKED_VAULT_PENDING_NOTIFICATIONS,
   RETRY_SENDER,
 } from "../background/abstractions/notification.background";
+import { preferredAccountFor } from "../multiwarden/preferred-account";
 import { AutofillTriageService } from "../services/abstractions/autofill-triage.service";
 import { CipherUse, FillCipherPolicy } from "../services/abstractions/fill-cipher-policy";
 import { WebmapperDraftService } from "../services/webmapper-draft.service";
@@ -205,13 +206,18 @@ export class ContextMenuClickedHandler {
       // we are actually unlocked we will do our best to find a good match of an item to autofill this is useful
       // in scenarios like unlock on autofill
       const url = tab.url;
-      // Multiwarden: the first match in any unlocked account.
+      // Multiwarden: the first match in the account last used on the site, else in any other
+      // account that takes part in autofill.
       const scope = getMultiAccountScope();
       const load = (userId: UserId) =>
         this.fillCipherPolicy.ciphersForUrl(url, userId, CipherUse.UserFill, {
           includeOtherTypes: additionalCiphersToGet,
         });
-      const ciphers = scope ? await scope.collectItems(load) : await load(activeUserId);
+      const ciphers = scope
+        ? (await scope.collectForAutofill(load, await preferredAccountFor(url))).map(
+            ({ item }) => item,
+          )
+        : await load(activeUserId);
 
       cipher = ciphers[0];
     } else {

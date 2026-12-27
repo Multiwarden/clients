@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "सेटिंग्स इसके लिए"
   },
+  "multiwardenAccountName": {
+    "message": "इस खाते के लिए आपका नाम"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "केवल इस ब्राउज़र में ईमेल पते की जगह दिखाया जाता है।"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "वेबसाइटों पर इस खाते के आइटम सुझाएँ"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "बंद होने पर भी इसके आइटम वॉल्ट में मिलेंगे।"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "वेबसाइटों पर नहीं सुझाया जाता"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "पिछली बार उपयोग किया गया खाता पहले सुझाएँ"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "हर वेबसाइट पर, वहाँ पिछली बार उपयोग किए गए खाते के आइटम पहले आते हैं।"
+  },
+  "multiwardenTransfer": {
+    "message": "खाते में कॉपी करें या ले जाएँ"
+  },
+  "multiwardenTransferDesc": {
+    "message": "पासकी और अटैचमेंट साथ जाते हैं, फ़ोल्डर नहीं। ले जाने पर, कॉपी पूरी होने के बाद मूल आइटम ट्रैश में जाता है।"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "यह आइटम एक संगठन का है, इसलिए इसे केवल कॉपी किया जा सकता है। पासकी और अटैचमेंट साथ जाते हैं।"
+  },
+  "multiwardenTransferBusy": {
+    "message": "पूरा होने तक यह विंडो खुली रखें।"
+  },
+  "multiwardenTransferCopied": {
+    "message": "आइटम $ACCOUNT$ में कॉपी किया गया",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "आइटम $ACCOUNT$ में ले जाया गया",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "आइटम $ACCOUNT$ में कॉपी किया गया, लेकिन मूल अब भी अपने खाते में है।",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "आइटम कॉपी नहीं हो सका। मूल आइटम नहीं बदला है।"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ में कॉपी अधूरी है, इसलिए उसे हटा दें। मूल आइटम नहीं बदला है।",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "किसी संगठन के नियम इस आइटम को कॉपी करने की अनुमति नहीं देते।"
+  },
   "multiwardenPageLoadAccount": {
     "message": "पेज लोड पर ऑटोफ़िल उपयोग करता है"
   },

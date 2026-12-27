@@ -34,6 +34,7 @@ import { BrowserApi } from "../../platform/browser/browser-api";
 import { AutofillOutcome } from "../enums/autofill-outcome.enum";
 import { getLastAccountForSite } from "../multiwarden/last-account";
 import { choosePageLoadAccount } from "../multiwarden/page-load-account";
+import { preferredAccountFor } from "../multiwarden/preferred-account";
 import {
   AutofillLifecycleService,
   AutomationWorkflow,
@@ -467,7 +468,11 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     const fromCommand = request.kind !== "pageLoad";
 
     if (request.kind === "cipherType" && request.cipherType !== CipherType.Login) {
-      const selection = await this.selectCipherTypeCipher(activeUserId, request.cipherType);
+      const selection = await this.selectCipherTypeCipherInScope(
+        target.url,
+        activeUserId,
+        request.cipherType,
+      );
       if (selection == null) {
         return undefined;
       }
@@ -490,7 +495,10 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     if (cipher == null) {
       return undefined;
     }
-    getMultiAccountScope()?.remember(cipher.id, activeUserId);
+    // Multiwarden: a command remembered the cipher's own account when it selected it.
+    if (!fromCommand) {
+      getMultiAccountScope()?.remember(cipher.id, activeUserId);
+    }
     return {
       cipher,
       cycleKey: target.url,
@@ -517,13 +525,10 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     reason: FillReason,
   ): Promise<CipherView | undefined> {
     if (reason === FillReason.userCommand) {
-      const fromActive = await this.fillCipherPolicy.nextCipherForUrl(tabUrl, activeUserId);
-      if (fromActive != null) {
-        getMultiAccountScope()?.remember(fromActive.id, activeUserId);
-        return fromActive;
-      }
-      // Multiwarden: the keyboard shortcut falls back to the other unlocked accounts.
-      return this.nextCipherFromOtherAccounts(tabUrl, activeUserId);
+      // Multiwarden: the keyboard shortcut tries each account that takes part in autofill.
+      return this.firstInCommandAccounts(tabUrl, activeUserId, (userId) =>
+        this.fillCipherPolicy.nextCipherForUrl(tabUrl, userId),
+      );
     }
     const isAutomatic = reason === FillReason.automatic;
     const lastLaunchedCipher = await this.fillCipherPolicy.lastLaunchedForUrl(
@@ -548,17 +553,21 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
    */
   private async pageLoadAccount(url: string, activeUserId: UserId): Promise<UserId | undefined> {
     const scope = getMultiAccountScope();
-    if (scope == null || !(await scope.hasMultipleUnlocked())) {
+    if (scope == null) {
       return activeUserId;
+    }
+    const allowed = await scope.autofillUserIds();
+    const active = allowed.includes(activeUserId) ? activeUserId : undefined;
+    if (!(await scope.hasMultipleUnlocked())) {
+      return active;
     }
     const { pageLoadAutofillAccount } = await getMultiwardenSettings();
     if (pageLoadAutofillAccount === PageLoadAutofillAccount.Active) {
-      return activeUserId;
+      return active;
     }
     const lastUsed = await getLastAccountForSite(Utils.getDomain(url));
-    const remembered =
-      lastUsed != null && (await scope.isUnlocked(lastUsed)) ? lastUsed : undefined;
-    const matches = await scope.collect((userId) =>
+    const remembered = lastUsed != null && allowed.includes(lastUsed) ? lastUsed : undefined;
+    const matches = await scope.collectForAutofill((userId) =>
       this.fillCipherPolicy.ciphersForUrl(url, userId, CipherUse.AutomaticFill),
     );
     const logins = matches
@@ -567,26 +576,41 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     return choosePageLoadAccount(pageLoadAutofillAccount, activeUserId, remembered, logins);
   }
 
-  /** Multiwarden: the first fillable login for the URL in another unlocked account. */
-  private async nextCipherFromOtherAccounts(
-    tabUrl: string,
+  /**
+   * Multiwarden: the first item that `next` finds for a command: in the account last used on the
+   * site, then the active account, then the others. Accounts left out of autofill are skipped.
+   */
+  private async firstInCommandAccounts<T extends CipherView>(
+    url: string,
     activeUserId: UserId,
-  ): Promise<CipherView | undefined> {
+    next: (userId: UserId) => Promise<T | undefined>,
+  ): Promise<T | undefined> {
     const scope = getMultiAccountScope();
-    if (scope == null) {
-      return undefined;
-    }
-    for (const userId of await scope.unlockedUserIds()) {
-      if (userId === activeUserId) {
-        continue;
-      }
-      const cipher = await this.fillCipherPolicy.nextCipherForUrl(tabUrl, userId);
+    const userIds = scope
+      ? await scope.autofillUserIds(await preferredAccountFor(url))
+      : [activeUserId];
+    for (const userId of userIds) {
+      const cipher = await next(userId);
       if (cipher != null) {
-        scope.remember(cipher.id, userId);
+        scope?.remember(cipher.id, userId);
         return cipher;
       }
     }
     return undefined;
+  }
+
+  /** Multiwarden: {@link selectCipherTypeCipher} for the first account that has such an item. */
+  private async selectCipherTypeCipherInScope(
+    url: string,
+    activeUserId: UserId,
+    cipherType: CipherType,
+  ): Promise<{ cipher: CipherView; cacheKey: string } | undefined> {
+    let selection: { cipher: CipherView; cacheKey: string } | undefined;
+    await this.firstInCommandAccounts(url, activeUserId, async (userId) => {
+      selection = await this.selectCipherTypeCipher(userId, cipherType);
+      return selection?.cipher;
+    });
+    return selection;
   }
 
   /** Selects the next card or identity cipher and the cache key its rotation index advances under. */

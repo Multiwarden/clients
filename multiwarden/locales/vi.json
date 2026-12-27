@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Cài đặt cho"
   },
+  "multiwardenAccountName": {
+    "message": "Tên bạn đặt cho tài khoản này"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Hiển thị thay cho địa chỉ email, chỉ trên trình duyệt này."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Gợi ý các mục của tài khoản này trên trang web"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Khi tắt, bạn vẫn tìm thấy các mục của tài khoản trong kho."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Không gợi ý trên trang web"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Gợi ý tài khoản dùng gần nhất trước"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Trên mỗi trang web, các mục của tài khoản bạn dùng gần nhất ở đó hiện trước."
+  },
+  "multiwardenTransfer": {
+    "message": "Sao chép hoặc chuyển sang tài khoản"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Mã khóa và tệp đính kèm đi cùng, thư mục thì không. Khi chuyển, bản gốc vào thùng rác sau khi bản sao đầy đủ."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Mục này thuộc về một tổ chức nên chỉ có thể sao chép. Mã khóa và tệp đính kèm đi cùng."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Giữ cửa sổ này mở cho đến khi xong."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Đã sao chép mục sang $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Đã chuyển mục sang $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Đã sao chép mục sang $ACCOUNT$, nhưng bản gốc vẫn ở tài khoản của nó.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Không thể sao chép mục. Bản gốc không thay đổi."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Bản sao trong $ACCOUNT$ chưa đầy đủ, hãy xóa nó. Bản gốc không thay đổi.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Quy định của một tổ chức không cho phép sao chép mục này."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Tự động điền khi tải trang dùng"
   },

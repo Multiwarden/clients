@@ -51,6 +51,7 @@ import {
 } from "@bitwarden/components";
 import { PasswordRepromptService } from "@bitwarden/vault";
 
+import { multiwardenSetting$ } from "../../../multiwarden/multiwarden-settings";
 import { ZonedMessageListenerService } from "../../../platform/browser/zoned-message-listener.service";
 import { PopupHeaderComponent } from "../../../platform/popup/layout/popup-header.component";
 import { PopupPageComponent } from "../../../platform/popup/layout/popup-page.component";
@@ -147,7 +148,11 @@ export class Fido2Component implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.multiAccountScope = new MultiAccountScope(this.accountService, this.authService);
+    this.multiAccountScope = new MultiAccountScope(
+      this.accountService,
+      this.authService,
+      multiwardenSetting$("accounts"),
+    );
     this.searchTypeSearch = !this.platformUtilsService.isSafari();
 
     const queryParams$ = this.activatedRoute.queryParamMap.pipe(
@@ -521,8 +526,8 @@ export class Fido2Component implements OnInit, OnDestroy {
     return this.showAccountPicker ? this.accountLabels.get(cipher.id) : undefined;
   }
 
-  protected selectedAccountEmail(): string {
-    return this.accounts.find((a) => a.userId === this.selectedUserId)?.email ?? "";
+  protected selectedAccountLabel(): string {
+    return this.accounts.find((a) => a.userId === this.selectedUserId)?.label ?? "";
   }
 
   private isActiveAccount(userId: UserId): boolean {
@@ -533,9 +538,9 @@ export class Fido2Component implements OnInit, OnDestroy {
   private async collectLabeled(load: (userId: UserId) => Promise<CipherView[]>) {
     const results = await this.multiAccountScope.collect(load);
     for (const { item, userId } of results) {
-      const email = this.accounts.find((a) => a.userId === userId)?.email;
-      if (email) {
-        this.accountLabels.set(item.id, email);
+      const label = this.accounts.find((a) => a.userId === userId)?.label;
+      if (label) {
+        this.accountLabels.set(item.id, label);
       }
     }
     return results.map((r) => r.item);
@@ -558,9 +563,9 @@ export class Fido2Component implements OnInit, OnDestroy {
         if (use != null) {
           const [view] = await this.fillCipherPolicy.ciphersForIds(owner, [cipherId], use);
           if (view != null) {
-            const ownerEmail = this.accounts.find((a) => a.userId === owner)?.email;
-            if (ownerEmail) {
-              this.accountLabels.set(cipherId, ownerEmail);
+            const ownerLabel = this.accounts.find((a) => a.userId === owner)?.label;
+            if (ownerLabel) {
+              this.accountLabels.set(cipherId, ownerLabel);
             }
           }
           return view ?? null;
@@ -569,9 +574,9 @@ export class Fido2Component implements OnInit, OnDestroy {
         if (cipher == null) {
           return null;
         }
-        const email = this.accounts.find((a) => a.userId === owner)?.email;
-        if (email) {
-          this.accountLabels.set(cipherId, email);
+        const label = this.accounts.find((a) => a.userId === owner)?.label;
+        if (label) {
+          this.accountLabels.set(cipherId, label);
         }
         return this.cipherService.decrypt(cipher, owner);
       }),

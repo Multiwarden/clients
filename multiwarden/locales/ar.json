@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "الإعدادات لـ"
   },
+  "multiwardenAccountName": {
+    "message": "اسمك لهذا الحساب"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "يظهر بدلاً من عنوان البريد الإلكتروني، في هذا المتصفح فقط."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "اقتراح عناصر هذا الحساب على المواقع"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "عند الإيقاف، يمكنك العثور على عناصره في الخزنة."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "غير مقترح على المواقع"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "اقتراح آخر حساب مستخدم أولاً"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "في كل موقع، تظهر أولاً عناصر الحساب الذي استخدمته هناك آخر مرة."
+  },
+  "multiwardenTransfer": {
+    "message": "نسخ أو نقل إلى حساب"
+  },
+  "multiwardenTransferDesc": {
+    "message": "تُنقل مفاتيح المرور والمرفقات أيضاً، لكن ليس المجلدات. عند النقل، يُوضع الأصل في سلة المهملات بعد اكتمال النسخة."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "هذا العنصر تابع لمؤسسة، لذا يمكن نسخه فقط. تُنسخ مفاتيح المرور والمرفقات أيضاً."
+  },
+  "multiwardenTransferBusy": {
+    "message": "أبقِ هذه النافذة مفتوحة حتى الانتهاء."
+  },
+  "multiwardenTransferCopied": {
+    "message": "تم نسخ العنصر إلى $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "تم نقل العنصر إلى $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "تم نسخ العنصر إلى $ACCOUNT$، لكن الأصل لا يزال في حسابه.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "تعذر نسخ العنصر. لم يتغير الأصل."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "النسخة في $ACCOUNT$ غير مكتملة، لذا احذفها. لم يتغير الأصل.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "قواعد إحدى المؤسسات لا تسمح بنسخ هذا العنصر."
+  },
   "multiwardenPageLoadAccount": {
     "message": "الملء التلقائي عند التحميل يستخدم"
   },

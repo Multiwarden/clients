@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Ayarlar hesabı"
   },
+  "multiwardenAccountName": {
+    "message": "Bu hesap için verdiğiniz ad"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "E-posta adresi yerine yalnızca bu tarayıcıda gösterilir."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Bu hesabın kayıtlarını web sitelerinde öner"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Kapalıyken kayıtlarını kasada yine bulabilirsiniz."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Web sitelerinde önerilmiyor"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Önce son kullanılan hesabı öner"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Her web sitesinde, orada en son kullandığınız hesabın kayıtları önce gelir."
+  },
+  "multiwardenTransfer": {
+    "message": "Hesaba kopyala veya taşı"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Geçiş anahtarları ve ekler de gider, klasörler gitmez. Taşıdığınızda, kopya tamamlanınca asıl kayıt çöp kutusuna gider."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Bu kayıt bir kuruluşa ait olduğu için yalnızca kopyalanabilir. Geçiş anahtarları ve ekler de gider."
+  },
+  "multiwardenTransferBusy": {
+    "message": "İşlem bitene kadar bu pencereyi açık tutun."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Kayıt $ACCOUNT$ hesabına kopyalandı",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Kayıt $ACCOUNT$ hesabına taşındı",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Kayıt $ACCOUNT$ hesabına kopyalandı, ancak asıl kayıt hâlâ kendi hesabında.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Kayıt kopyalanamadı. Asıl kayıt değişmedi."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ hesabındaki kopya eksik, bu yüzden onu silin. Asıl kayıt değişmedi.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Bir kuruluşun kuralları bu kaydın kopyalanmasına izin vermiyor."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Sayfa yüklenince otomatik doldurma şunu kullanır"
   },

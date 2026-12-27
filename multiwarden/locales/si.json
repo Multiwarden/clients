@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "සැකසුම් ගිණුම"
   },
+  "multiwardenAccountName": {
+    "message": "මෙම ගිණුමට ඔබේ නම"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "මෙම බ්‍රවුසරයේ පමණක් වි-තැපැල් ලිපිනය වෙනුවට පෙන්වයි."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "වෙබ් අඩවි වල මෙම ගිණුමේ අයිතම යෝජනා කරන්න"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "අක්‍රිය වුවත් එහි අයිතම සුරක්ෂිතාගාරයේ සොයාගත හැක."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "වෙබ් අඩවි වල යෝජනා නොකෙරේ"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "අවසන් වරට භාවිත කළ ගිණුම මුලින් යෝජනා කරන්න"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "සෑම වෙබ් අඩවියකම, ඔබ එහි අවසන් වරට භාවිත කළ ගිණුමේ අයිතම මුලින් පෙන්වයි."
+  },
+  "multiwardenTransfer": {
+    "message": "ගිණුමකට පිටපත් කරන්න හෝ ගෙනයන්න"
+  },
+  "multiwardenTransferDesc": {
+    "message": "මුරයතුරු සහ ඇමුණුම් ද යයි, ෆෝල්ඩර නොයයි. ගෙනයන විට, පිටපත සම්පූර්ණ වූ පසු මුල් අයිතමය කුණු බඳුනට යයි."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "මෙම අයිතමය සංවිධානයකට අයත් බැවින් පිටපත් කිරීම පමණක් කළ හැක. මුරයතුරු සහ ඇමුණුම් ද යයි."
+  },
+  "multiwardenTransferBusy": {
+    "message": "අවසන් වන තුරු මෙම කවුළුව විවෘතව තබන්න."
+  },
+  "multiwardenTransferCopied": {
+    "message": "අයිතමය $ACCOUNT$ වෙත පිටපත් කළා",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "අයිතමය $ACCOUNT$ වෙත ගෙන ගියා",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "අයිතමය $ACCOUNT$ වෙත පිටපත් කළා, නමුත් මුල් අයිතමය තවමත් එහි ගිණුමේ ඇත.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "අයිතමය පිටපත් කිරීමට නොහැකි විය. මුල් අයිතමය වෙනස් වී නැත."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ හි පිටපත අසම්පූර්ණයි, එබැවින් එය මකන්න. මුල් අයිතමය වෙනස් වී නැත.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "සංවිධානයක නීති මෙම අයිතමය පිටපත් කිරීමට ඉඩ නොදේ."
+  },
   "multiwardenPageLoadAccount": {
     "message": "පිටුව පූරණය වන විට ස්වයං පිරවීම භාවිත කරන්නේ"
   },

@@ -10,6 +10,8 @@ function accounts(...unlocked: boolean[]): MultiwardenAccount[] {
     userId: `user-${i}` as UserId,
     email: `${i}@example.com`,
     name: `A${i}`,
+    label: `${i}@example.com`,
+    autofill: true,
     avatarColor: null,
     unlocked: isUnlocked,
     active: i === 0,

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "সেটিংস যার জন্য"
   },
+  "multiwardenAccountName": {
+    "message": "এই অ্যাকাউন্টের জন্য আপনার দেওয়া নাম"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "শুধু এই ব্রাউজারে ইমেইল ঠিকানার বদলে দেখানো হয়।"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "ওয়েবসাইটে এই অ্যাকাউন্টের আইটেম প্রস্তাব করুন"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "বন্ধ থাকলেও ভল্টে এর আইটেম খুঁজে পাবেন।"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "ওয়েবসাইটে প্রস্তাব করা হয় না"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "সর্বশেষ ব্যবহৃত অ্যাকাউন্ট আগে প্রস্তাব করুন"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "প্রতিটি ওয়েবসাইটে, সেখানে সর্বশেষ ব্যবহৃত অ্যাকাউন্টের আইটেম আগে আসে।"
+  },
+  "multiwardenTransfer": {
+    "message": "অ্যাকাউন্টে অনুলিপি বা স্থানান্তর করুন"
+  },
+  "multiwardenTransferDesc": {
+    "message": "পাসকি ও সংযুক্তিও যায়, ফোল্ডার যায় না। স্থানান্তর করলে অনুলিপি সম্পূর্ণ হওয়ার পর মূলটি ট্র্যাশে যায়।"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "এই আইটেমটি একটি সংস্থার, তাই শুধু অনুলিপি করা যাবে। পাসকি ও সংযুক্তিও যায়।"
+  },
+  "multiwardenTransferBusy": {
+    "message": "শেষ না হওয়া পর্যন্ত এই উইন্ডো খোলা রাখুন।"
+  },
+  "multiwardenTransferCopied": {
+    "message": "আইটেমটি $ACCOUNT$-এ অনুলিপি করা হয়েছে",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "আইটেমটি $ACCOUNT$-এ স্থানান্তর করা হয়েছে",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "আইটেমটি $ACCOUNT$-এ অনুলিপি করা হয়েছে, তবে মূলটি এখনও তার অ্যাকাউন্টে আছে।",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "আইটেমটি অনুলিপি করা যায়নি। মূলটি বদলায়নি।"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$-এর অনুলিপিটি অসম্পূর্ণ, তাই এটি মুছে ফেলুন। মূলটি বদলায়নি।",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "একটি সংস্থার নিয়ম এই আইটেম অনুলিপি করতে দেয় না।"
+  },
   "multiwardenPageLoadAccount": {
     "message": "পেজ লোডে অটোফিল ব্যবহার করে"
   },

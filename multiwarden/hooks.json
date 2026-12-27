@@ -36,16 +36,16 @@
     "references": 28
   },
   "apps/browser/src/autofill/background/overlay.background.ts": {
-    "markers": 4,
-    "references": 5
+    "markers": 5,
+    "references": 7
   },
   "apps/browser/src/autofill/browser/cipher-context-menu-handler.ts": {
     "markers": 3,
-    "references": 4
+    "references": 5
   },
   "apps/browser/src/autofill/browser/context-menu-clicked-handler.ts": {
     "markers": 2,
-    "references": 3
+    "references": 4
   },
   "apps/browser/src/autofill/content/components/constants/styles.ts": {
     "markers": 1,
@@ -76,8 +76,8 @@
     "references": 17
   },
   "apps/browser/src/autofill/orchestration/default-orchestrator.ts": {
-    "markers": 4,
-    "references": 12
+    "markers": 6,
+    "references": 15
   },
   "apps/browser/src/autofill/overlay/inline-menu/iframe-content/autofill-inline-menu-iframe.service.ts": {
     "markers": 1,
@@ -97,7 +97,7 @@
   },
   "apps/browser/src/autofill/popup/fido2/fido2.component.ts": {
     "markers": 7,
-    "references": 9
+    "references": 13
   },
   "apps/browser/src/autofill/popup/settings/blocked-domains.component.ts": {
     "markers": 1,
@@ -125,7 +125,7 @@
   },
   "apps/browser/src/background/main.background.ts": {
     "markers": 4,
-    "references": 6
+    "references": 10
   },
   "apps/browser/src/background/runtime.background.ts": {
     "markers": 1,
@@ -208,8 +208,8 @@
     "references": 3
   },
   "apps/browser/src/popup/services/services.module.ts": {
-    "markers": 1,
-    "references": 8
+    "markers": 2,
+    "references": 14
   },
   "apps/browser/src/tools/popup/generator/credential-generator-history.component.html": {
     "markers": 1,
@@ -276,8 +276,8 @@
     "references": 7
   },
   "apps/browser/src/vault/popup/services/vault-popup-items.service.ts": {
-    "markers": 3,
-    "references": 17
+    "markers": 6,
+    "references": 24
   },
   "apps/browser/src/vault/popup/services/vault-popup-list-filters.service.ts": {
     "markers": 3,
@@ -440,12 +440,16 @@
     "references": 5
   },
   "libs/common/src/platform/services/fido2/fido2-authenticator.service.ts": {
-    "markers": 6,
-    "references": 7
+    "markers": 7,
+    "references": 8
   },
   "libs/common/src/platform/services/fido2/fido2-client.service.ts": {
     "markers": 4,
     "references": 5
+  },
+  "libs/common/src/vault/services/file-upload/cipher-file-upload.service.ts": {
+    "markers": 1,
+    "references": 1
   },
   "libs/common/src/vault/services/restricted-item-types.service.ts": {
     "markers": 1,

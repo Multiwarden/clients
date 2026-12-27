@@ -18,6 +18,8 @@ function account(userId: UserId, unlocked: boolean, active = false): Multiwarden
     userId,
     email: `${userId}@example.com`,
     name: userId,
+    label: `${userId}@example.com`,
+    autofill: true,
     avatarColor: null,
     unlocked,
     active,
@@ -65,6 +67,15 @@ describe("MultiwardenAccountsPageService", () => {
     const shown = await firstValueFrom(service.accounts$);
     expect(shown.map((a) => a.id)).toEqual([userA, userB, userC, "addAccount"]);
     expect(shown.some((a) => a.isActive)).toBe(false);
+  });
+
+  it("shows an account's own name, with the email address below it", async () => {
+    accounts$.next([account(userA, true), { ...account(userB, true, true), label: "Work" }]);
+    const shown = await firstValueFrom(service.accounts$);
+    expect(shown.find((a) => a.id === userB)).toMatchObject({
+      email: "Work",
+      server: `${userB}@example.com`,
+    });
   });
 
   it("leaves the list alone outside combined mode", async () => {
