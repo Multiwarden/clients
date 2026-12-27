@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "ଖାତା ପରିଚାଳନା କରନ୍ତୁ"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ ରୁ ଲଗ୍ ଆଉଟ୍ କରିବେ?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "କେଉଁ ଭଲ୍ଟରେ ସେଭ୍ କରିବେ?"
   },

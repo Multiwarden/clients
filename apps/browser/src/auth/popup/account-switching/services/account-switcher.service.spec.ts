@@ -74,7 +74,7 @@ describe("AccountSwitcherService", () => {
   });
 
   describe("availableAccounts$", () => {
-    it("should return all logged in accounts and an add account option when accounts are less than 5", async () => {
+    it("should return all logged in accounts and an add account option", async () => {
       const accountInfo = mockAccountInfoWith({
         name: "Test User 1",
         email: "test1@email.com",
@@ -106,8 +106,9 @@ describe("AccountSwitcherService", () => {
       expect(accounts[2].server).toBe(undefined);
     });
 
-    it.each([5, 6])(
-      "should return only accounts if there are %i accounts",
+    // Multiwarden: no account limit.
+    it.each([5, 6, 20])(
+      "should still return an add account option if there are %i accounts",
       async (numberOfAccounts) => {
         const seedAccounts: Record<UserId, AccountInfo> = {};
         const seedStatuses: Record<UserId, AuthenticationStatus> = {};
@@ -127,10 +128,9 @@ describe("AccountSwitcherService", () => {
 
         const accounts = await firstValueFrom(accountSwitcherService.availableAccounts$);
 
-        expect(accounts).toHaveLength(numberOfAccounts);
-        accounts.forEach((account) => {
-          expect(account.id).not.toBe("addAccount");
-        });
+        expect(accounts).toHaveLength(numberOfAccounts + 1);
+        expect(accounts[0].id).toBe("1");
+        expect(accounts[numberOfAccounts].id).toBe("addAccount");
       },
     );
 

@@ -4,8 +4,12 @@
     "references": 13
   },
   "apps/browser/src/auth/popup/account-switching/account-switcher.component.html": {
-    "markers": 1,
-    "references": 3
+    "markers": 3,
+    "references": 8
+  },
+  "apps/browser/src/auth/popup/account-switching/account-switcher.component.ts": {
+    "markers": 3,
+    "references": 16
   },
   "apps/browser/src/auth/popup/account-switching/account.component.ts": {
     "markers": 1,
@@ -14,6 +18,14 @@
   "apps/browser/src/auth/popup/account-switching/current-account.component.html": {
     "markers": 1,
     "references": 3
+  },
+  "apps/browser/src/auth/popup/account-switching/services/account-switcher.service.spec.ts": {
+    "markers": 1,
+    "references": 1
+  },
+  "apps/browser/src/auth/popup/account-switching/services/account-switcher.service.ts": {
+    "markers": 1,
+    "references": 1
   },
   "apps/browser/src/autofill/background/abstractions/notification.background.ts": {
     "markers": 2,
@@ -112,8 +124,8 @@
     "references": 4
   },
   "apps/browser/src/background/main.background.ts": {
-    "markers": 3,
-    "references": 5
+    "markers": 4,
+    "references": 6
   },
   "apps/browser/src/background/runtime.background.ts": {
     "markers": 1,
@@ -410,6 +422,14 @@
   "libs/assets/src/svg/svgs/index.ts": {
     "markers": 1,
     "references": 6
+  },
+  "libs/common/src/auth/account-switcher/default-account-switcher.service.spec.ts": {
+    "markers": 1,
+    "references": 1
+  },
+  "libs/common/src/auth/account-switcher/default-account-switcher.service.ts": {
+    "markers": 1,
+    "references": 1
   },
   "libs/common/src/autofill/utils/index.ts": {
     "markers": 1,

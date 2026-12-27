@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "ගිණුම් කළමනාකරණය"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ වෙතින් නික්මෙන්නද?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "කුමන සුරක්ෂිතාගාරයට සුරකින්නද?"
   },

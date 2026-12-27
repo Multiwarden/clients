@@ -14,9 +14,16 @@ import { I18nPipe } from "@bitwarden/ui-common";
 
 import { MultiwardenAccount } from "./multiwarden-combined.service";
 
-export type MultiwardenChooseAccountDialogData = { accounts: MultiwardenAccount[] };
+export type MultiwardenChooseAccountDialogData = {
+  accounts: MultiwardenAccount[];
+  /** What the account is chosen for: saving a new item (default) or logging out. */
+  purpose?: "save" | "logOut";
+};
 
-/** Multiwarden: asks which account's vault a new item goes into. Closes with that user id. */
+/**
+ * Multiwarden: asks which account's vault a new item goes into, or which account to log out of.
+ * Closes with that user id.
+ */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
@@ -30,10 +37,16 @@ export type MultiwardenChooseAccountDialogData = { accounts: MultiwardenAccount[
   ],
   template: `
     <bit-simple-dialog>
-      <bit-icon bitDialogIcon name="bwi-vault" class="tw-text-3xl tw-text-primary-600" />
-      <div bitDialogTitle>{{ "multiwardenChooseVault" | i18n }}</div>
+      <bit-icon
+        bitDialogIcon
+        [name]="logOut ? 'bwi-sign-out' : 'bwi-vault'"
+        class="tw-text-3xl tw-text-primary-600"
+      />
+      <div bitDialogTitle>{{ (logOut ? "logOut" : "multiwardenChooseVault") | i18n }}</div>
       <div bitDialogContent class="tw-flex tw-w-full tw-flex-col">
-        <p bitTypography="body1">{{ "multiwardenChooseVaultDesc" | i18n }}</p>
+        @if (!logOut) {
+          <p bitTypography="body1">{{ "multiwardenChooseVaultDesc" | i18n }}</p>
+        }
         <bit-item-group>
           @for (account of data.accounts; track account.userId) {
             <bit-item>
@@ -67,6 +80,7 @@ export type MultiwardenChooseAccountDialogData = { accounts: MultiwardenAccount[
 })
 export class MultiwardenChooseAccountDialogComponent {
   protected readonly data = inject<MultiwardenChooseAccountDialogData>(DIALOG_DATA);
+  protected readonly logOut = this.data.purpose === "logOut";
   private readonly dialogRef = inject<DialogRef<UserId | undefined>>(DialogRef);
 
   protected choose(userId: UserId) {

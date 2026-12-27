@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Διαχείριση λογαριασμών"
   },
+  "multiwardenLogOutOf": {
+    "message": "Αποσύνδεση από $EMAIL$;",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Σε ποιο θησαυροφυλάκιο να αποθηκευτεί;"
   },

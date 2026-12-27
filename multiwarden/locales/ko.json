@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "계정 관리"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$에서 로그아웃할까요?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "어느 보관함에 저장할까요?"
   },

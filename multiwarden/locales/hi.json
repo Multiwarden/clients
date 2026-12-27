@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "खाते प्रबंधित करें"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ से लॉग आउट करें?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "किस वॉल्ट में सहेजें?"
   },

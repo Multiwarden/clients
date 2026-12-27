@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "管理账户"
   },
+  "multiwardenLogOutOf": {
+    "message": "要注销 $EMAIL$ 吗？",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "保存到哪个密码库？"
   },

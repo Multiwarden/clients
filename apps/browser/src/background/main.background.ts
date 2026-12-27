@@ -2137,7 +2137,10 @@ export default class MainBackground {
     const newActiveUser =
       userBeingLoggedOut === activeUserId
         ? await firstValueFrom(this.accountService.nextUpAccount$.pipe(map((a) => a?.id)))
-        : null;
+        : // Multiwarden: logging out of another account (combined mode) keeps the active one.
+          logoutReason === "userInitiated"
+          ? activeUserId
+          : null;
 
     await this.switchAccount(newActiveUser);
 
