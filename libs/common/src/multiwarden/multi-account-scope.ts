@@ -5,6 +5,8 @@ import { AuthService } from "../auth/abstractions/auth.service";
 import { AuthenticationStatus } from "../auth/enums/authentication-status";
 import { UserId } from "../types/guid";
 
+import { accountLabel, AccountOptionsMap } from "./account-options";
+
 /**
  * Multiwarden: a user that is logged in and unlocked, and so can be read and written to
  * without switching the active account.
@@ -13,6 +15,10 @@ export interface UnlockedAccount {
   userId: UserId;
   email: string;
   name?: string;
+  /** What the account is called on screen: the user's own name for it, or its email address. */
+  label: string;
+  /** Whether the account's items may be suggested on websites. */
+  autofill: boolean;
   isActive: boolean;
 }
 
@@ -36,6 +42,8 @@ export class MultiAccountScope {
   constructor(
     private readonly accountService: AccountService,
     private readonly authService: AuthService,
+    /** What the user set per account (own name, left out of autofill). */
+    private readonly accountOptions$: Observable<AccountOptionsMap> = of({}),
   ) {}
 
   /** Every unlocked account, active account first, then in the account switcher's order. */
@@ -43,8 +51,9 @@ export class MultiAccountScope {
     this.accountService.accounts$,
     this.accountService.activeAccount$,
     this.authService.authStatuses$,
+    this.accountOptions$,
   ]).pipe(
-    map(([accounts, active, statuses]) => {
+    map(([accounts, active, statuses, options]) => {
       const result: UnlockedAccount[] = [];
       for (const [id, info] of Object.entries(accounts ?? {})) {
         const userId = id as UserId;
@@ -54,7 +63,9 @@ export class MultiAccountScope {
         result.push({
           userId,
           email: info?.email ?? "",
-          name: info?.name ?? undefined,
+          name: options[userId]?.name ?? info?.name ?? undefined,
+          label: accountLabel(options[userId], info?.email ?? ""),
+          autofill: options[userId]?.autofill !== false,
           isActive: active?.id === userId,
         });
       }
@@ -68,6 +79,17 @@ export class MultiAccountScope {
 
   async unlockedUserIds(): Promise<UserId[]> {
     return (await this.unlockedAccounts()).map((a) => a.userId);
+  }
+
+  /**
+   * The unlocked accounts whose items may be suggested on websites: without the ones the user left
+   * out of autofill, and with `first` (if it is one of them) before the others.
+   */
+  async autofillUserIds(first?: UserId): Promise<UserId[]> {
+    const userIds = (await this.unlockedAccounts()).filter((a) => a.autofill).map((a) => a.userId);
+    return first != null && userIds.includes(first)
+      ? [first, ...userIds.filter((userId) => userId !== first)]
+      : userIds;
   }
 
   async isUnlocked(userId: UserId | null | undefined): Promise<boolean> {
@@ -102,7 +124,21 @@ export class MultiAccountScope {
   async collect<T extends { id?: string | null }>(
     load: (userId: UserId) => Promise<T[]>,
   ): Promise<{ item: T; userId: UserId }[]> {
-    const userIds = await this.unlockedUserIds();
+    return this.collectFrom(await this.unlockedUserIds(), load);
+  }
+
+  /** Like `collect`, for suggestions on websites: see {@link autofillUserIds}. */
+  async collectForAutofill<T extends { id?: string | null }>(
+    load: (userId: UserId) => Promise<T[]>,
+    first?: UserId,
+  ): Promise<{ item: T; userId: UserId }[]> {
+    return this.collectFrom(await this.autofillUserIds(first), load);
+  }
+
+  private async collectFrom<T extends { id?: string | null }>(
+    userIds: UserId[],
+    load: (userId: UserId) => Promise<T[]>,
+  ): Promise<{ item: T; userId: UserId }[]> {
     const perAccount = await Promise.all(
       userIds.map(async (userId) => {
         try {
@@ -155,13 +191,16 @@ export class MultiAccountScope {
     return unlocked[0];
   }
 
-  /** A short label for an account, used next to item names: the email address. */
+  /** A short label for an account, used next to item names: its own name or email address. */
   async labelFor(userId: UserId | null | undefined): Promise<string | undefined> {
     if (userId == null) {
       return undefined;
     }
-    const accounts = await firstValueFrom(this.accountService.accounts$);
-    return accounts?.[userId]?.email ?? undefined;
+    const [accounts, options] = await Promise.all([
+      firstValueFrom(this.accountService.accounts$),
+      firstValueFrom(this.accountOptions$),
+    ]);
+    return accountLabel(options[userId], accounts?.[userId]?.email ?? "") || undefined;
   }
 }
 

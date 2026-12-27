@@ -8,3 +8,4 @@ export * from "./multiwarden-account-chip.component";
 export * from "./multiwarden-premium-notices";
 export * from "./multiwarden-classic-colors";
 export * from "./health";
+export * from "./transfer";

@@ -1,6 +1,12 @@
 import { Observable, distinctUntilChanged, map, shareReplay, startWith, switchMap } from "rxjs";
 
+import {
+  AccountOptions,
+  AccountOptionsMap,
+  withAccountOptions,
+} from "@bitwarden/common/multiwarden/account-options";
 import { ConsoleLogService } from "@bitwarden/common/platform/services/console-log.service";
+import { UserId } from "@bitwarden/common/types/guid";
 
 import { BrowserApi } from "../platform/browser/browser-api";
 import BrowserLocalStorageService from "../platform/services/browser-local-storage.service";
@@ -20,10 +26,14 @@ export type MultiwardenSettings = {
   classicColors: boolean;
   /** Pre-select the account last used on a site in the save-password prompt. */
   rememberSaveAccountPerSite: boolean;
+  /** Suggest the logins of the account last used on a site before those of other accounts. */
+  preferLastUsedAccount: boolean;
   /** Which account autofill on page load may use when several are unlocked. */
   pageLoadAutofillAccount: PageLoadAutofillAccount;
   /** The order of "All items" in the popup. */
   itemSort: ItemSort;
+  /** What the user set per account: its own name, and whether it is left out of autofill. */
+  accounts: AccountOptionsMap;
 };
 
 /**
@@ -44,8 +54,10 @@ export const DEFAULT_MULTIWARDEN_SETTINGS: MultiwardenSettings = Object.freeze({
   hidePremiumNotices: false,
   classicColors: false,
   rememberSaveAccountPerSite: true,
+  preferLastUsedAccount: true,
   pageLoadAutofillAccount: PageLoadAutofillAccount.Remembered,
   itemSort: ItemSort.Name,
+  accounts: {},
 });
 
 const STORAGE_KEY = "multiwarden_settings";
@@ -71,6 +83,12 @@ export async function updateMultiwardenSettings(
   const next = { ...(await getMultiwardenSettings()), ...changes };
   await localStore().save(STORAGE_KEY, next);
   return next;
+}
+
+/** Changes what the user set for one account. */
+export async function updateAccountOptions(userId: UserId, changes: AccountOptions): Promise<void> {
+  const { accounts } = await getMultiwardenSettings();
+  await updateMultiwardenSettings({ accounts: withAccountOptions(accounts, userId, changes) });
 }
 
 /** Emits the current settings, and again whenever they change in any extension context. */

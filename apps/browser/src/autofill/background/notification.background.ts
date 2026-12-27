@@ -522,7 +522,7 @@ export default class NotificationBackground {
     return owner ?? fallback;
   }
 
-  /** Multiwarden: appends the owning account's email to item names when several are unlocked. */
+  /** Multiwarden: appends the owning account's label to item names when several are unlocked. */
   private async withAccountLabels(
     ciphers: NotificationCipherData[],
   ): Promise<NotificationCipherData[]> {
@@ -570,9 +570,10 @@ export default class NotificationBackground {
       return { accounts: [], defaultUserId: null };
     }
     const accounts = await Promise.all(
-      (await scope.unlockedAccounts()).map(async ({ userId, email, name }) => ({
+      (await scope.unlockedAccounts()).map(async ({ userId, email, name, label }) => ({
         userId,
-        email,
+        // The bar shows this as the account's name.
+        email: label,
         avatar: accountAvatar(
           userId,
           name || email,

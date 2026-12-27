@@ -16,6 +16,7 @@ export class BrowserMultiwardenPlatform extends MultiwardenPlatform {
   private readonly messagingService = inject(MessagingService);
 
   readonly combinedMode$ = multiwardenSetting$("combinedMode");
+  override readonly accountOptions$ = multiwardenSetting$("accounts");
 
   async setCombinedMode(on: boolean): Promise<void> {
     await updateMultiwardenSettings({ combinedMode: on });

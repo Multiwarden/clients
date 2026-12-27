@@ -45,6 +45,7 @@ import { RestrictedCipherPolicy } from "@bitwarden/common/vault/utils/restricted
 
 import { ItemSort, sortItems } from "../../../multiwarden/item-sort";
 import { multiwardenSetting$ } from "../../../multiwarden/multiwarden-settings";
+import { sortedSuggestions$ } from "../../../multiwarden/popup/multiwarden-suggestions";
 import { runInsideAngular } from "../../../platform/browser/run-inside-angular.operator";
 import { PopupViewCacheService } from "../../../platform/popup/view-cache/popup-view-cache.service";
 import { waitUntil } from "../../util";
@@ -63,6 +64,9 @@ import { VaultPopupListTableFiltersService } from "./vault-popup-list-table-filt
 export class VaultPopupItemsService {
   private readonly revealedCipherService = inject(RevealedCipherService);
   private readonly multiwardenCombined = inject(MultiwardenCombinedService);
+  private readonly isCombined = toSignal(this.multiwardenCombined.enabled$, {
+    initialValue: false,
+  });
 
   /** The legacy (VFO1 off) search text. It lives in the popup view cache, never on disk. */
   private cachedSearchText = inject(PopupViewCacheService).signal<string>({
@@ -144,7 +148,14 @@ export class VaultPopupItemsService {
         filter((ciphers) => ciphers != null),
         debounceTime(0),
         runInsideAngular(this.ngZone),
-        tap(() => this._ciphersLoading$.next()),
+        // Multiwarden: not for a refresh in combined mode. Using an item there activates its account,
+        // which refreshes the lists, and redrawing them would close the item's menu again.
+        map((ciphers, index) => {
+          if (index === 0 || !this.isCombined()) {
+            this._ciphersLoading$.next();
+          }
+          return ciphers;
+        }),
         waitUntilSync(this.syncService),
         switchMap((ciphers) =>
           combineLatest([
@@ -266,9 +277,14 @@ export class VaultPopupItemsService {
       if (!tab || !tab.url) {
         return of([]);
       }
-      return this.cipherService.filterCiphersForUrl(ciphers, tab.url, otherTypes);
+      // Multiwarden: in combined mode, without the accounts left out of autofill.
+      return sortedSuggestions$(
+        this.multiwardenCombined,
+        tab.url,
+        this.cipherService.filterCiphersForUrl(ciphers, tab.url, otherTypes),
+        this.sortCiphersForAutofill.bind(this),
+      );
     }),
-    map((ciphers) => ciphers.sort(this.sortCiphersForAutofill.bind(this))),
     shareReplay({ refCount: false, bufferSize: 1 }),
   );
 
@@ -413,8 +429,14 @@ export class VaultPopupItemsService {
     // Switching the active account must always clear the legacy search text. This service is
     // `providedIn: "root"` and lives through the switch, so manual clearing is necessary.
     // The VFO1 search text is stored per user, so it needs no clearing.
+    // Multiwarden: not in combined mode, where using an item found by a search switches accounts.
     this.activeUserId$
-      .pipe(distinctUntilChanged(), skip(1), takeUntilDestroyed())
+      .pipe(
+        distinctUntilChanged(),
+        skip(1),
+        filter(() => !this.isCombined()),
+        takeUntilDestroyed(),
+      )
       .subscribe(() => this.cachedSearchText.set(""));
   }
 

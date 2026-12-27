@@ -29,7 +29,7 @@ import { MultiwardenCombinedService } from "./multiwarden-combined.service";
         ></bit-avatar>
         <span bitTypography="body2" class="tw-truncate">
           <span class="tw-text-muted">{{ "multiwardenVault" | i18n }}</span>
-          {{ account.email }}
+          {{ account.label }}
         </span>
       </div>
     }
