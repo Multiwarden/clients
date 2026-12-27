@@ -134,7 +134,10 @@ export class MultiwardenHealthService {
       for (const item of plan.remove) {
         removed.push(await this.fetchUnchanged(item));
       }
-      const edited = applyMerge(CipherView.fromJSON(JSON.parse(JSON.stringify(original))), removed);
+      const edited = applyMerge(
+        CipherView.fromJSON(JSON.parse(JSON.stringify(original)))!,
+        removed,
+      );
       await this.cipherService.updateWithServer(edited, userId, original);
       await this.cipherService.softDeleteManyWithServer(
         removed.map((cipher) => cipher.id),
