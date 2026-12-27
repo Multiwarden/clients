@@ -31,7 +31,7 @@ import { MultiwardenAccount, MultiwardenCombinedService } from "./multiwarden-co
             [color]="account.avatarColor ?? undefined"
             aria-hidden="true"
           ></bit-avatar>
-          <span class="tw-truncate">{{ account.email }}</span>
+          <span class="tw-truncate">{{ account.label }}</span>
           <bit-icon name="bwi-angle-down" class="tw-text-xs" aria-hidden="true"></bit-icon>
         </button>
       </div>
@@ -51,7 +51,7 @@ import { MultiwardenAccount, MultiwardenCombinedService } from "./multiwarden-co
               [color]="option.avatarColor ?? undefined"
               aria-hidden="true"
             ></bit-avatar>
-            {{ option.email }}
+            {{ option.label }}
             @if (option.active) {
               <bit-icon slot="end" name="bwi-check" aria-hidden="true"></bit-icon>
             }

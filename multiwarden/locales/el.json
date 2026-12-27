@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Ρυθμίσεις για"
   },
+  "multiwardenAccountName": {
+    "message": "Το όνομά σας για αυτόν τον λογαριασμό"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Εμφανίζεται αντί για τη διεύθυνση email, μόνο σε αυτό το πρόγραμμα περιήγησης."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Πρόταση των στοιχείων αυτού του λογαριασμού σε ιστοτόπους"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Όταν είναι ανενεργό, βρίσκετε ακόμη τα στοιχεία του στο θησαυροφυλάκιο."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Δεν προτείνεται σε ιστοτόπους"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Πρόταση πρώτα του τελευταίου λογαριασμού"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Σε κάθε ιστότοπο, προηγούνται τα στοιχεία του λογαριασμού που χρησιμοποιήσατε τελευταία εκεί."
+  },
+  "multiwardenTransfer": {
+    "message": "Αντιγραφή ή μετακίνηση σε λογαριασμό"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Μεταφέρονται και τα κλειδιά πρόσβασης και τα συνημμένα, όχι οι φάκελοι. Στη μετακίνηση, το πρωτότυπο πάει στον κάδο όταν ολοκληρωθεί το αντίγραφο."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Αυτό το στοιχείο ανήκει σε οργανισμό, οπότε μπορεί μόνο να αντιγραφεί. Μεταφέρονται και τα κλειδιά πρόσβασης και τα συνημμένα."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Κρατήστε αυτό το παράθυρο ανοιχτό μέχρι να ολοκληρωθεί."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Το στοιχείο αντιγράφηκε στο $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Το στοιχείο μετακινήθηκε στο $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Το στοιχείο αντιγράφηκε στο $ACCOUNT$, αλλά το πρωτότυπο είναι ακόμη στον λογαριασμό του.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Δεν ήταν δυνατή η αντιγραφή του στοιχείου. Το πρωτότυπο δεν άλλαξε."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Το αντίγραφο στο $ACCOUNT$ είναι ελλιπές, γι' αυτό διαγράψτε το. Το πρωτότυπο δεν άλλαξε.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Οι κανόνες ενός οργανισμού δεν επιτρέπουν την αντιγραφή αυτού του στοιχείου."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Η αυτόματη συμπλήρωση κατά τη φόρτωση χρησιμοποιεί"
   },

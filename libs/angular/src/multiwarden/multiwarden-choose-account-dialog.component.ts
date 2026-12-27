@@ -64,7 +64,7 @@ export type MultiwardenChooseAccountDialogData = {
                   [color]="account.avatarColor ?? undefined"
                   aria-hidden="true"
                 ></bit-avatar>
-                <span class="tw-truncate">{{ account.email }}</span>
+                <span class="tw-truncate">{{ account.label }}</span>
               </button>
             </bit-item>
           }

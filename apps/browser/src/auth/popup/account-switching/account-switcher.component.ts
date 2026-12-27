@@ -155,7 +155,7 @@ export class AccountSwitcherComponent implements OnInit, OnDestroy {
 
     this.loading = true;
     const confirmed = await this.dialogService.openSimpleDialog({
-      title: { key: "multiwardenLogOutOf", placeholders: [account.email] },
+      title: { key: "multiwardenLogOutOf", placeholders: [account.label] },
       content: { key: "logOutConfirmation" },
       type: "info",
     });

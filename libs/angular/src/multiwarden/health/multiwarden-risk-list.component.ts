@@ -62,7 +62,7 @@ const CATEGORY_TEXTS: Record<RiskCategory, { description: string; none: string }
                   [text]="account.name"
                   [color]="account.avatarColor ?? undefined"
                   [title]="account.email"
-                  [attr.aria-label]="account.email"
+                  [attr.aria-label]="account.label"
                 ></bit-avatar>
               }
             </button>

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Einstellungen für"
   },
+  "multiwardenAccountName": {
+    "message": "Dein Name für dieses Konto"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Wird statt der E-Mail-Adresse angezeigt, nur in diesem Browser."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Einträge dieses Kontos auf Websites vorschlagen"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Wenn ausgeschaltet, findest du die Einträge weiterhin im Tresor."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Wird auf Websites nicht vorgeschlagen"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Zuletzt verwendetes Konto zuerst vorschlagen"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Auf jeder Website stehen die Einträge des Kontos oben, das du dort zuletzt verwendet hast."
+  },
+  "multiwardenTransfer": {
+    "message": "In Konto kopieren oder verschieben"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passkeys und Anhänge kommen mit, Ordner nicht. Beim Verschieben kommt das Original in den Papierkorb, sobald die Kopie vollständig ist."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Dieser Eintrag gehört einer Organisation und kann daher nur kopiert werden. Passkeys und Anhänge kommen mit."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Lass dieses Fenster geöffnet, bis der Vorgang abgeschlossen ist."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Eintrag nach $ACCOUNT$ kopiert",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Eintrag nach $ACCOUNT$ verschoben",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Eintrag nach $ACCOUNT$ kopiert, aber das Original ist noch in seinem Konto.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Der Eintrag konnte nicht kopiert werden. Das Original ist unverändert."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Die Kopie in $ACCOUNT$ ist unvollständig, bitte lösche sie. Das Original ist unverändert.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Die Regeln einer Organisation erlauben das Kopieren dieses Eintrags nicht."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Auto-Ausfüllen beim Laden verwendet"
   },

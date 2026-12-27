@@ -1,5 +1,6 @@
-import { Observable } from "rxjs";
+import { Observable, of } from "rxjs";
 
+import { AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
 import { UserId } from "@bitwarden/common/types/guid";
 
 /**
@@ -9,6 +10,9 @@ import { UserId } from "@bitwarden/common/types/guid";
 export abstract class MultiwardenPlatform {
   /** Whether the user chose the combined view of every unlocked account. */
   abstract readonly combinedMode$: Observable<boolean>;
+
+  /** What the user set per account, on clients that offer it. */
+  readonly accountOptions$: Observable<AccountOptionsMap> = of({});
 
   /** Stores the combined-view choice. */
   abstract setCombinedMode(on: boolean): Promise<void>;

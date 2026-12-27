@@ -58,7 +58,7 @@
                 [(ngModel)]="selectedUserId"
               >
                 @for (account of accounts; track account.userId) {
-                  <option [ngValue]="account.userId">{{ account.email }}</option>
+                  <option [ngValue]="account.userId">{{ account.label }}</option>
                 }
               </select>
               @if (displayedCiphers.length > 0) {
@@ -71,7 +71,7 @@
                   (click)="saveNewLogin()"
                   [loading]="loading"
                 >
-                  {{ "multiwardenSaveNewLoginInAccount" | i18n: selectedAccountEmail() }}
+                  {{ "multiwardenSaveNewLoginInAccount" | i18n: selectedAccountLabel() }}
                 </button>
               }
             </bit-section>

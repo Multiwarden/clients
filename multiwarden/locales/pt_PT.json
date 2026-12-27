@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Definições para"
   },
+  "multiwardenAccountName": {
+    "message": "O seu nome para esta conta"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Mostrado em vez do endereço de e-mail, apenas neste navegador."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Sugerir os itens desta conta nos sites"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Quando desativado, continua a encontrar os itens no cofre."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Não sugerida nos sites"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Sugerir primeiro a última conta utilizada"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Em cada site, os itens da última conta que lá utilizou aparecem primeiro."
+  },
+  "multiwardenTransfer": {
+    "message": "Copiar ou mover para uma conta"
+  },
+  "multiwardenTransferDesc": {
+    "message": "As chaves de acesso e os anexos também vão, as pastas não. Ao mover, o original vai para o lixo quando a cópia estiver completa."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Este item pertence a uma organização, por isso só pode ser copiado. As chaves de acesso e os anexos também vão."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Mantenha esta janela aberta até terminar."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Item copiado para $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Item movido para $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Item copiado para $ACCOUNT$, mas o original ainda está na respetiva conta.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Não foi possível copiar o item. O original não foi alterado."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "A cópia em $ACCOUNT$ está incompleta, por isso elimine-a. O original não foi alterado.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "As regras de uma organização não permitem copiar este item."
+  },
   "multiwardenPageLoadAccount": {
     "message": "O preenchimento ao carregar utiliza"
   },

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Жөндөөлөр аккаунту"
   },
+  "multiwardenAccountName": {
+    "message": "Бул аккаунт үчүн сиз койгон ат"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Электрондук почта дарегинин ордуна ушул браузерде гана көрсөтүлөт."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Бул аккаунттун элементтерин веб-сайттарда сунуштоо"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Өчүрүлгөндө да элементтерин сейфтен таба аласыз."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Веб-сайттарда сунушталбайт"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Адегенде акыркы колдонулган аккаунтту сунуштоо"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Ар бир веб-сайтта ал жерде акыркы колдонгон аккаунтуңуздун элементтери биринчи чыгат."
+  },
+  "multiwardenTransfer": {
+    "message": "Аккаунтка көчүрүү же жылдыруу"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Кирүү ачкычтары жана тиркемелер кошо кетет, папкалар кетпейт. Жылдырганда, көчүрмө толук болгондо түп нускасы таштандыга түшөт."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Бул элемент уюмга таандык, ошондуктан аны көчүрүүгө гана болот. Кирүү ачкычтары жана тиркемелер кошо кетет."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Бүткөнчө бул терезени ачык калтырыңыз."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Элемент $ACCOUNT$ аккаунтуна көчүрүлдү",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Элемент $ACCOUNT$ аккаунтуна жылдырылды",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Элемент $ACCOUNT$ аккаунтуна көчүрүлдү, бирок түп нускасы дагы эле өз аккаунтунда.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Элементти көчүрүү мүмкүн болгон жок. Түп нускасы өзгөргөн жок."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ аккаунтундагы көчүрмө толук эмес, аны өчүрүңүз. Түп нускасы өзгөргөн жок.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Уюмдун эрежелери бул элементти көчүрүүгө уруксат бербейт."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Барак жүктөлгөндө автотолтуруу колдонот"
   },

@@ -567,7 +567,12 @@ export class Fido2AuthenticatorService<
   }
 
   private async findCredentialsByRp(rpId: string): Promise<CipherView[]> {
-    const ciphers = await this.passkeyCiphersInScope();
+    // Multiwarden: accounts left out of autofill only answer when the site names their passkey.
+    const suggested = await this.multiAccountScope?.autofillUserIds();
+    const ciphers = (await this.passkeyCiphersInScope()).filter(
+      (cipher) =>
+        suggested == null || suggested.includes(this.multiAccountScope!.ownerOf(cipher.id)!),
+    );
     return ciphers.filter(
       (cipher) =>
         cipher.login.fido2Credentials[0].rpId === rpId &&

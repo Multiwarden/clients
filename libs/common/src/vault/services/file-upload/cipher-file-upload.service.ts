@@ -39,8 +39,18 @@ export class CipherFileUploadService implements CipherFileUploadServiceAbstracti
         encFileName,
         encData,
         {
+          // Multiwarden: as the item's own account, which need not be the active one. (Uploads with
+          // a progress bar only start from the active account's attachments page.)
           postDirect: (data: FormData) =>
-            this.apiService.postAttachmentFile(cipherId, attachmentId, data, options),
+            options?.onProgress
+              ? this.apiService.postAttachmentFile(cipherId, attachmentId, data, options)
+              : this.apiService.send(
+                  "POST",
+                  `/ciphers/${cipherId}/attachment/${attachmentId}`,
+                  data,
+                  userId,
+                  false,
+                ),
           renewFileUploadUrl: async () =>
             await this.cipherSdkService.renewAttachmentUploadUrl(
               cipherId as CipherId,

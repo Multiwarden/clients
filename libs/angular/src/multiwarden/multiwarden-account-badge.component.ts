@@ -21,7 +21,7 @@ import { MultiwardenCombinedService } from "./multiwarden-combined.service";
         [text]="account.name"
         [color]="account.avatarColor ?? undefined"
         [title]="account.email"
-        [attr.aria-label]="account.email"
+        [attr.aria-label]="account.label"
         data-testid="multiwarden-account-badge"
       ></bit-avatar>
     }

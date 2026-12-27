@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Ustawienia dla"
   },
+  "multiwardenAccountName": {
+    "message": "Twoja nazwa tego konta"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Pokazywana zamiast adresu e-mail, tylko w tej przeglądarce."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Podpowiadaj elementy tego konta na stronach internetowych"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Po wyłączeniu nadal znajdziesz jego elementy w sejfie."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Nie jest podpowiadane na stronach internetowych"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Najpierw podpowiadaj ostatnio używane konto"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Na każdej stronie najpierw widać elementy konta, którego ostatnio tam użyto."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopiuj lub przenieś na konto"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Klucze dostępu i załączniki też są kopiowane, foldery nie. Przy przenoszeniu oryginał trafia do kosza, gdy kopia jest kompletna."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Ten element należy do organizacji, więc można go tylko skopiować. Klucze dostępu i załączniki też są kopiowane."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Nie zamykaj tego okna, dopóki operacja się nie zakończy."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Element skopiowano na konto $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Element przeniesiono na konto $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Element skopiowano na konto $ACCOUNT$, ale oryginał nadal jest na swoim koncie.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Nie udało się skopiować elementu. Oryginał się nie zmienił."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopia na koncie $ACCOUNT$ jest niekompletna, więc ją usuń. Oryginał się nie zmienił.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Zasady organizacji nie pozwalają skopiować tego elementu."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Autouzupełnianie przy wczytaniu używa"
   },

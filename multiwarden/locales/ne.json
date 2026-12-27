@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "सेटिङ खाता"
   },
+  "multiwardenAccountName": {
+    "message": "यो खाताको लागि तपाईंको नाम"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "यो ब्राउजरमा मात्र इमेल ठेगानाको सट्टा देखाइन्छ।"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "वेबसाइटहरूमा यो खाताका वस्तुहरू सुझाउनुहोस्"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "बन्द हुँदा पनि यसका वस्तुहरू भल्टमा भेट्टाउन सकिन्छ।"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "वेबसाइटहरूमा सुझाइँदैन"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "अन्तिम पटक प्रयोग गरिएको खाता पहिले सुझाउनुहोस्"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "प्रत्येक वेबसाइटमा, त्यहाँ अन्तिम पटक प्रयोग गरेको खाताका वस्तुहरू पहिले आउँछन्।"
+  },
+  "multiwardenTransfer": {
+    "message": "खातामा प्रतिलिपि गर्नुहोस् वा सार्नुहोस्"
+  },
+  "multiwardenTransferDesc": {
+    "message": "पासकी र संलग्नकहरू पनि जान्छन्, फोल्डरहरू जाँदैनन्। सार्दा, प्रतिलिपि पूरा भएपछि मूल वस्तु रद्दीटोकरीमा जान्छ।"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "यो वस्तु एउटा संस्थाको हो, त्यसैले प्रतिलिपि मात्र गर्न सकिन्छ। पासकी र संलग्नकहरू पनि जान्छन्।"
+  },
+  "multiwardenTransferBusy": {
+    "message": "नसकिएसम्म यो विन्डो खुला राख्नुहोस्।"
+  },
+  "multiwardenTransferCopied": {
+    "message": "वस्तु $ACCOUNT$ मा प्रतिलिपि गरियो",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "वस्तु $ACCOUNT$ मा सारियो",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "वस्तु $ACCOUNT$ मा प्रतिलिपि गरियो, तर मूल अझै आफ्नै खातामा छ।",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "वस्तु प्रतिलिपि गर्न सकिएन। मूल परिवर्तन भएको छैन।"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ को प्रतिलिपि अपूर्ण छ, त्यसैले मेटाउनुहोस्। मूल परिवर्तन भएको छैन।",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "संस्थाका नियमहरूले यो वस्तु प्रतिलिपि गर्न दिँदैनन्।"
+  },
   "multiwardenPageLoadAccount": {
     "message": "पेज लोडमा अटोफिलले प्रयोग गर्ने"
   },

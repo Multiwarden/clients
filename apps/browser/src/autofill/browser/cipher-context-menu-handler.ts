@@ -11,13 +11,14 @@ import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.servi
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 
+import { accountFirst, preferredAccountFor } from "../multiwarden/preferred-account";
 import { CipherUse, FillCipherPolicy } from "../services/abstractions/fill-cipher-policy";
 import { AutofillCipherTypeId } from "../types";
 
 import { MainContextMenuHandler } from "./main-context-menu-handler";
 
 export class CipherContextMenuHandler {
-  /** Multiwarden: cipher id to account email, when several accounts are unlocked. */
+  /** Multiwarden: cipher id to account label, when several accounts are unlocked. */
   private accountLabels = new Map<string, string>();
 
   constructor(
@@ -54,14 +55,21 @@ export class CipherContextMenuHandler {
       return;
     }
 
-    // Multiwarden: logins, cards and identities from every unlocked account.
+    // Multiwarden: logins, cards and identities from every account that takes part in autofill,
+    // those of the account last used on the site first.
     const scope = getMultiAccountScope();
     const load = (userId: UserId) =>
       this.fillCipherPolicy.ciphersForUrl(url, userId, CipherUse.UserFill, {
         includeOtherTypes: [CipherType.Card, CipherType.Identity],
       });
-    const ciphers = scope ? await scope.collectItems(load) : await load(activeUserId);
-    ciphers.sort((a, b) => this.cipherService.sortCiphersByLastUsedThenName(a, b));
+    const ciphers = scope
+      ? (await scope.collectForAutofill(load)).map(({ item }) => item)
+      : await load(activeUserId);
+    ciphers.sort(
+      accountFirst(await preferredAccountFor(url), (a: CipherView, b: CipherView) =>
+        this.cipherService.sortCiphersByLastUsedThenName(a, b),
+      ),
+    );
     this.accountLabels = new Map();
     if (scope && (await scope.hasMultipleUnlocked())) {
       for (const cipher of ciphers) {

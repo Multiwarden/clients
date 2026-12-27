@@ -400,6 +400,7 @@ import { BrowserSessionTimeoutTypeService } from "../key-management/session-time
 import { BackgroundUnlockService } from "../key-management/unlock/background-unlock.service";
 import VaultTimeoutService from "../key-management/vault-timeout/vault-timeout.service";
 import { keepServiceWorkerAlive } from "../multiwarden/keep-alive";
+import { multiwardenSetting$ } from "../multiwarden/multiwarden-settings";
 import { BrowserActionsService } from "../platform/actions/browser-actions.service";
 import { DefaultBadgeBrowserApi } from "../platform/badge/badge-browser-api";
 import { BadgeService } from "../platform/badge/badge.service";
@@ -1007,7 +1008,11 @@ export default class MainBackground {
       this.stateService,
       this.tokenService,
     );
-    this.multiAccountScope = new MultiAccountScope(this.accountService, this.authService);
+    this.multiAccountScope = new MultiAccountScope(
+      this.accountService,
+      this.authService,
+      multiwardenSetting$("accounts"),
+    );
     registerMultiAccountScope(this.multiAccountScope);
 
     this.configApiService = new ConfigApiService(this.apiService);

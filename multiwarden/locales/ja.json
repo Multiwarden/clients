@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "設定の対象"
   },
+  "multiwardenAccountName": {
+    "message": "このアカウントの表示名"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "メールアドレスの代わりに、このブラウザーでのみ表示されます。"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "このアカウントのアイテムをウェブサイトで候補に表示する"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "オフにしても、アイテムは保管庫で見つけられます。"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "ウェブサイトで候補に表示されません"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "最後に使ったアカウントを先に表示する"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "各ウェブサイトで、最後に使ったアカウントのアイテムが先頭に表示されます。"
+  },
+  "multiwardenTransfer": {
+    "message": "アカウントにコピーまたは移動"
+  },
+  "multiwardenTransferDesc": {
+    "message": "パスキーと添付ファイルも含まれますが、フォルダーは含まれません。移動すると、コピーの完了後に元のアイテムがゴミ箱に入ります。"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "このアイテムは組織のものなので、コピーのみできます。パスキーと添付ファイルも含まれます。"
+  },
+  "multiwardenTransferBusy": {
+    "message": "完了するまでこのウィンドウを開いたままにしてください。"
+  },
+  "multiwardenTransferCopied": {
+    "message": "アイテムを $ACCOUNT$ にコピーしました",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "アイテムを $ACCOUNT$ に移動しました",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "アイテムを $ACCOUNT$ にコピーしましたが、元のアイテムは元のアカウントに残っています。",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "アイテムをコピーできませんでした。元のアイテムは変更されていません。"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ のコピーは不完全なため、削除してください。元のアイテムは変更されていません。",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "組織のルールにより、このアイテムはコピーできません。"
+  },
   "multiwardenPageLoadAccount": {
     "message": "ページ読み込み時の自動入力で使用"
   },

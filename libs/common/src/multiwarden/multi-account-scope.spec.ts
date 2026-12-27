@@ -1,18 +1,23 @@
 import { mock } from "jest-mock-extended";
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject, of } from "rxjs";
 
 import { AccountService } from "../auth/abstractions/account.service";
 import { AuthService } from "../auth/abstractions/auth.service";
 import { AuthenticationStatus } from "../auth/enums/authentication-status";
 import { UserId } from "../types/guid";
 
+import { AccountOptionsMap } from "./account-options";
 import { MultiAccountScope } from "./multi-account-scope";
 
 const userA = "user-a" as UserId;
 const userB = "user-b" as UserId;
 const userC = "user-c" as UserId;
 
-function setup(activeId: UserId | null, statuses: Record<string, AuthenticationStatus>) {
+function setup(
+  activeId: UserId | null,
+  statuses: Record<string, AuthenticationStatus>,
+  options: AccountOptionsMap = {},
+) {
   const accounts$ = new BehaviorSubject({
     [userA]: { email: "a@example.com", name: "A" },
     [userB]: { email: "b@example.com", name: "B" },
@@ -27,7 +32,7 @@ function setup(activeId: UserId | null, statuses: Record<string, AuthenticationS
   accountService.activeAccount$ = activeAccount$ as unknown as AccountService["activeAccount$"];
   const authService = mock<AuthService>();
   authService.authStatuses$ = authStatuses$ as unknown as AuthService["authStatuses$"];
-  return new MultiAccountScope(accountService, authService);
+  return new MultiAccountScope(accountService, authService, of(options));
 }
 
 describe("MultiAccountScope", () => {
@@ -71,6 +76,37 @@ describe("MultiAccountScope", () => {
     });
 
     expect(items).toEqual([{ id: "cipher-b" }]);
+  });
+
+  describe("with an account left out of autofill", () => {
+    const unlocked = {
+      [userA]: AuthenticationStatus.Unlocked,
+      [userB]: AuthenticationStatus.Unlocked,
+      [userC]: AuthenticationStatus.Unlocked,
+    };
+
+    it("does not offer its items on websites, but keeps it unlocked", async () => {
+      const scope = setup(userA, unlocked, { [userB]: { autofill: false } });
+
+      const matches = await scope.collectForAutofill(async (userId) => [{ id: `${userId}-login` }]);
+
+      expect(matches.map(({ userId }) => userId)).toEqual([userA, userC]);
+      expect(await scope.unlockedUserIds()).toEqual([userA, userB, userC]);
+    });
+
+    it("puts the preferred account first, unless it is left out", async () => {
+      const scope = setup(userA, unlocked, { [userB]: { autofill: false } });
+
+      expect(await scope.autofillUserIds(userC)).toEqual([userC, userA]);
+      expect(await scope.autofillUserIds(userB)).toEqual([userA, userC]);
+    });
+  });
+
+  it("labels an account with the user's own name for it", async () => {
+    const scope = setup(userA, {}, { [userB]: { name: "Work" } });
+
+    expect(await scope.labelFor(userB)).toBe("Work");
+    expect(await scope.labelFor(userA)).toBe("a@example.com");
   });
 
   it("resolves the owner of an unknown cipher by asking each unlocked account", async () => {

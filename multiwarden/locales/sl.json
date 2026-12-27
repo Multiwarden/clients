@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Nastavitve za"
   },
+  "multiwardenAccountName": {
+    "message": "Vaše ime za ta račun"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Prikazano namesto e-poštnega naslova, samo v tem brskalniku."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Predlagaj elemente tega računa na spletnih mestih"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Ko je izklopljeno, njegove elemente še vedno najdete v trezorju."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Ni predlagan na spletnih mestih"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Najprej predlagaj nazadnje uporabljeni račun"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Na vsakem spletnem mestu so prvi elementi računa, ki ste ga tam nazadnje uporabili."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopiraj ali premakni v račun"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Ključi za dostop in priponke se prenesejo, mape ne. Pri premikanju gre izvirnik v koš, ko je kopija popolna."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Ta element pripada organizaciji, zato ga je mogoče samo kopirati. Ključi za dostop in priponke se prenesejo."
+  },
+  "multiwardenTransferBusy": {
+    "message": "To okno naj ostane odprto, dokler se ne konča."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Element kopiran v $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Element premaknjen v $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Element je kopiran v $ACCOUNT$, vendar je izvirnik še v svojem računu.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Elementa ni bilo mogoče kopirati. Izvirnik ni spremenjen."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopija v $ACCOUNT$ ni popolna, zato jo izbrišite. Izvirnik ni spremenjen.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Pravila organizacije ne dovolijo kopiranja tega elementa."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Samodejno izpolnjevanje ob nalaganju uporabi"
   },
