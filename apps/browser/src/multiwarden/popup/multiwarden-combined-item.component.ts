@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { Router } from "@angular/router";
 
-import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
+import {
+  MultiwardenCombinedAvatarsComponent,
+  MultiwardenCombinedService,
+} from "@bitwarden/angular/multiwarden";
 import { IconModule, ItemModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
-
-import { MultiwardenCombinedAvatarsComponent } from "./multiwarden-combined-avatars.component";
 
 /** Multiwarden: the "Combined" choice at the top of the account switcher page. */
 @Component({
