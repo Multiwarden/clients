@@ -33,7 +33,7 @@ describe("ApiService", () => {
   let appIdService: MockProxy<AppIdService>;
   let refreshAccessTokenErrorCallback: jest.Mock<void, []>;
   let logService: MockProxy<LogService>;
-  let logoutCallback: jest.Mock<Promise<void>, [reason: LogoutReason]>;
+  let logoutCallback: jest.Mock<Promise<void>, [reason: LogoutReason, userId?: UserId]>;
   let vaultTimeoutSettingsService: MockProxy<VaultTimeoutSettingsService>;
   let accountService: MockProxy<AccountService>;
   let httpOperations: MockProxy<HttpOperations>;
@@ -888,7 +888,7 @@ describe("ApiService", () => {
       ).rejects.toMatchObject({ message: "Still Unauthorized" });
 
       expect(nativeFetch).toHaveBeenCalledTimes(3);
-      expect(logoutCallback).toHaveBeenCalledWith("invalidAccessToken");
+      expect(logoutCallback).toHaveBeenCalledWith("invalidAccessToken", testActiveUser);
     });
 
     it("handles concurrent requests that both receive 401 and share token refresh", async () => {
@@ -1056,7 +1056,7 @@ describe("ApiService", () => {
         async () => await sut.send("GET", "/something", null, true, true, null, null),
       ).rejects.toMatchObject({ message: "Forbidden" });
 
-      expect(logoutCallback).toHaveBeenCalledWith("invalidAccessToken");
+      expect(logoutCallback).toHaveBeenCalledWith("invalidAccessToken", testActiveUser);
     });
 
     it("does not attempt to log out unauthenticated user", async () => {

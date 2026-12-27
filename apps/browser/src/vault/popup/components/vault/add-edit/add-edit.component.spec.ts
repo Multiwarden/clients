@@ -649,6 +649,38 @@ describe("AddEditComponent", () => {
       expect(cipherServiceMock.setAddEditCipherInfo).toHaveBeenCalledWith(null, "UserId");
     }));
 
+    it("uses the account that the new data is for", fakeAsync(() => {
+      component.config = { ...component.config, multiwardenUserId: "OtherUser" as UserId };
+      buildConfig.mockResolvedValueOnce({
+        ...buildConfigResponse,
+        mode: "add",
+        multiwardenUserId: "UserId" as UserId,
+      } as any);
+      addEditCipherInfo$.next({ cipher: { name: "UpdatedName" } } as AddEditCipherInfo);
+
+      component["messageListener"]({ command: "reloadAddEditCipherData" });
+      tick();
+
+      expect(component.config.multiwardenUserId).toBe("UserId");
+      expect(component.config.initialValues).toEqual({ name: "UpdatedName" });
+    }));
+
+    it("leaves a form that edits another account's item alone", fakeAsync(() => {
+      const config = {
+        ...component.config,
+        mode: "edit" as const,
+        multiwardenUserId: "OtherUser" as UserId,
+      } as CipherFormConfig;
+      component.config = config;
+      addEditCipherInfo$.next({ cipher: { name: "UpdatedName" } } as AddEditCipherInfo);
+
+      component["messageListener"]({ command: "reloadAddEditCipherData" });
+      tick();
+
+      expect(component.config).toBe(config);
+      expect(cipherServiceMock.setAddEditCipherInfo).not.toHaveBeenCalled();
+    }));
+
     it("does not reload data if config is not set", fakeAsync(() => {
       component.config = null as any;
 

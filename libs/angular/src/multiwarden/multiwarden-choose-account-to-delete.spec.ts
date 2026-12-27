@@ -1,4 +1,4 @@
-import { BehaviorSubject, map, of } from "rxjs";
+import { BehaviorSubject, of } from "rxjs";
 
 import { UserId } from "@bitwarden/common/types/guid";
 import { DialogService } from "@bitwarden/components";
@@ -13,6 +13,7 @@ describe("multiwardenChooseAccountToDelete", () => {
   let enabled: boolean;
   let chosen: UserId | undefined;
   let accounts$: BehaviorSubject<MultiwardenAccount[]>;
+  let active: UserId;
   let open: jest.Mock;
   let activate: jest.Mock;
 
@@ -24,7 +25,7 @@ describe("multiwardenChooseAccountToDelete", () => {
       {
         enabled$: of(enabled),
         accounts$,
-        activeAccount$: accounts$.pipe(map((all) => all.find((a) => a.active))),
+        isActive: async (userId: UserId) => userId === active,
         activate,
       } as unknown as MultiwardenCombinedService,
       { open } as unknown as DialogService,
@@ -33,9 +34,11 @@ describe("multiwardenChooseAccountToDelete", () => {
   beforeEach(() => {
     enabled = true;
     chosen = bob;
+    active = alice;
     accounts$ = new BehaviorSubject<MultiwardenAccount[]>(accounts(alice));
     open = jest.fn(() => ({ closed: of(chosen) }));
-    activate = jest.fn(async (userId: UserId) => accounts$.next(accounts(userId)));
+    // The account list follows later, as in the app.
+    activate = jest.fn(async (userId: UserId) => void (active = userId));
   });
 
   it("asks which account and makes it active", async () => {

@@ -310,9 +310,19 @@ export class AddEditComponent implements OnInit, OnDestroy {
       this.cipherService.addEditCipherInfo$(activeUserId),
     );
 
+    // Multiwarden: the new data can be for another account than the one this form was opened for.
+    const isForOtherAccount =
+      this.config.multiwardenUserId != null && this.config.multiwardenUserId !== activeUserId;
+    if (isForOtherAccount && this.config.mode !== "add") {
+      return;
+    }
+
     if (latestCipherInfo != null) {
+      const config = isForOtherAccount
+        ? await this.addEditFormConfigService.buildConfig("add", undefined, this.config.cipherType)
+        : this.config;
       this.config = {
-        ...this.config,
+        ...config,
         initialValues: mapAddEditCipherInfoToInitialValues(latestCipherInfo),
       };
 
@@ -581,8 +591,9 @@ export class AddEditComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const activeUserId = await firstValueFrom(this.userId$);
-      await this.deleteCipher(activeUserId);
+      // Multiwarden: another account can have become active since the form was opened.
+      const userId = this.config.multiwardenUserId ?? (await firstValueFrom(this.userId$));
+      await this.deleteCipher(userId);
     } catch (e) {
       this.logService.error(e);
       return false;
