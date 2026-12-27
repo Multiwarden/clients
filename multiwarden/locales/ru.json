@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Недавно использованные"
   },
-  "multiwardenVaultSection": {
-    "message": "Хранилище"
-  },
-  "multiwardenTidyButton": {
-    "message": "Навести порядок в хранилище"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Навести порядок в хранилище"
-  },
   "multiwardenDuplicates": {
     "message": "Дубликаты"
   },
   "multiwardenNoDuplicates": {
-    "message": "Повторяющиеся логины не найдены."
+    "message": "Повторяющиеся логины не найдены"
   },
   "multiwardenDuplicatesHint": {
     "message": "Логины для одного и того же сайта и имени пользователя. Объединение сохраняет самую новую копию, добавляет к ней сайты из других копий и перемещает остальные копии в том же аккаунте в корзину."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Новейший"
-  },
   "multiwardenShowAll": {
     "message": "Показать все ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Разблокированные аккаунты: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Очистка"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Повторяющиеся логины: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Повторяющиеся логины: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Тот же сайт и имя пользователя"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Каждый логин сохранён один раз"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Готово к объединению"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Проверьте вручную"
+  },
+  "multiwardenCopies": {
+    "message": "Копии: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Оставить"
+  },
+  "multiwardenToTrash": {
+    "message": "В корзину"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Сохранено в разных аккаунтах"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Одна из копий принадлежит организации"
+  },
+  "multiwardenReasonPassword": {
+    "message": "У копий разные пароли"
+  },
+  "multiwardenReasonDetails": {
+    "message": "В одной из копий есть данные, которых нет в других"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Пароль изменён: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

@@ -5,9 +5,7 @@ import { defer, map } from "rxjs";
 
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import {
-  ButtonModule,
   CheckboxModule,
-  DialogService,
   FormFieldModule,
   LinkModule,
   SectionComponent,
@@ -17,7 +15,6 @@ import {
 import { I18nPipe } from "@bitwarden/ui-common";
 
 import { MultiwardenSettingsService } from "./multiwarden-settings.service";
-import { MultiwardenTidyDialogComponent } from "./multiwarden-tidy-dialog.component";
 import { MULTIWARDEN_REPOSITORY, multiwardenVersion } from "./multiwarden-version";
 
 /** Multiwarden: the "Multiwarden" tab of the desktop settings dialog. */
@@ -27,7 +24,6 @@ import { MULTIWARDEN_REPOSITORY, multiwardenVersion } from "./multiwarden-versio
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FormsModule,
-    ButtonModule,
     CheckboxModule,
     FormFieldModule,
     LinkModule,
@@ -40,7 +36,6 @@ import { MULTIWARDEN_REPOSITORY, multiwardenVersion } from "./multiwarden-versio
 export class MultiwardenSettingsTabComponent {
   private readonly settingsService = inject(MultiwardenSettingsService);
   private readonly platformUtilsService = inject(PlatformUtilsService);
-  private readonly dialogService = inject(DialogService);
 
   protected readonly settings = toSignal(this.settingsService.settings$);
 
@@ -68,10 +63,6 @@ export class MultiwardenSettingsTabComponent {
 
   protected async setClassicColors(classic: boolean) {
     await this.settingsService.update({ classicColors: classic });
-  }
-
-  protected openTidy() {
-    MultiwardenTidyDialogComponent.open(this.dialogService);
   }
 
   protected open(url: string) {

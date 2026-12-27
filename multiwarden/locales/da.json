@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Senest brugt"
   },
-  "multiwardenVaultSection": {
-    "message": "Boks"
-  },
-  "multiwardenTidyButton": {
-    "message": "Ryd op i boksen"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Ryd op i boksen"
-  },
   "multiwardenDuplicates": {
     "message": "Dubletter"
   },
   "multiwardenNoDuplicates": {
-    "message": "Ingen dublerede logins fundet."
+    "message": "Ingen dublerede logins fundet"
   },
   "multiwardenDuplicatesHint": {
     "message": "Logins til samme websted og brugernavn. Flet beholder den nyeste kopi, tilføjer de andre kopiers websteder til den og flytter de andre kopier i samme konto til papirkurven."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Nyeste"
-  },
   "multiwardenShowAll": {
     "message": "Vis alle ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "På tværs af dine $COUNT$ oplåste konti",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Oprydning"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 dublet-login"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ dublet-logins",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Samme websted og brugernavn"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Hvert login er gemt én gang"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Klar til fletning"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Tjek manuelt"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopier",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Behold"
+  },
+  "multiwardenToTrash": {
+    "message": "Til papirkurv"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Gemt på forskellige konti"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "En kopi tilhører en organisation"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopierne har forskellige adgangskoder"
+  },
+  "multiwardenReasonDetails": {
+    "message": "En kopi har oplysninger, som de andre ikke har"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Adgangskode ændret $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

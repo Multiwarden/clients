@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Zuletzt verwendet"
   },
-  "multiwardenVaultSection": {
-    "message": "Tresor"
-  },
-  "multiwardenTidyButton": {
-    "message": "Tresor aufräumen"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Tresor aufräumen"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikate"
   },
   "multiwardenNoDuplicates": {
-    "message": "Keine doppelten Zugangsdaten gefunden."
+    "message": "Keine doppelten Zugangsdaten gefunden"
   },
   "multiwardenDuplicatesHint": {
     "message": "Zugangsdaten für dieselbe Website und denselben Benutzernamen. Zusammenführen behält die neueste Kopie, fügt ihr die Websites der anderen Kopien hinzu und verschiebt die anderen Kopien im selben Konto in den Papierkorb."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Neueste"
-  },
   "multiwardenShowAll": {
     "message": "Alle anzeigen ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "In deinen $COUNT$ entsperrten Konten",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Aufräumen"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 doppelter Zugangsdatensatz"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ doppelte Zugangsdaten",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Gleiche Website und gleicher Benutzername"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Alle Zugangsdaten sind nur einmal gespeichert"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Bereit zum Zusammenführen"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Von Hand prüfen"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ Kopien",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Behalten"
+  },
+  "multiwardenToTrash": {
+    "message": "In den Papierkorb"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "In verschiedenen Konten gespeichert"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Eine Kopie gehört einer Organisation"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Die Kopien haben unterschiedliche Passwörter"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Eine Kopie enthält Angaben, die den anderen fehlen"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Passwort geändert: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

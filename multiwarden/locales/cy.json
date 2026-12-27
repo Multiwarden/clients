@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Defnyddiwyd yn ddiweddar"
   },
-  "multiwardenVaultSection": {
-    "message": "Cell"
-  },
-  "multiwardenTidyButton": {
-    "message": "Tacluso'r gell"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Tacluso'r gell"
-  },
   "multiwardenDuplicates": {
     "message": "Dyblygion"
   },
   "multiwardenNoDuplicates": {
-    "message": "Heb ddod o hyd i fewngofnodion dyblyg."
+    "message": "Heb ddod o hyd i fewngofnodion dyblyg"
   },
   "multiwardenDuplicatesHint": {
     "message": "Mewngofnodion ar gyfer yr un wefan a'r un enw defnyddiwr. Mae Uno yn cadw'r copi mwyaf newydd, yn ychwanegu gwefannau'r copïau eraill ato ac yn symud y copïau eraill yn yr un cyfrif i'r sbwriel."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Mwyaf newydd"
-  },
   "multiwardenShowAll": {
     "message": "Dangos y cyfan ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Cyfrifon wedi'u datgloi: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Glanhau"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Manylion mewngofnodi dyblyg: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Manylion mewngofnodi dyblyg: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Yr un wefan ac enw defnyddiwr"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Mae popeth wedi'i gadw unwaith"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Yn barod i'w cyfuno"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Gwirio â llaw"
+  },
+  "multiwardenCopies": {
+    "message": "Copïau: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Cadw"
+  },
+  "multiwardenToTrash": {
+    "message": "I'r bin sbwriel"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Wedi'i gadw mewn cyfrifon gwahanol"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Mae copi yn perthyn i sefydliad"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Mae gan y copïau gyfrineiriau gwahanol"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Mae gan gopi fanylion nad ydynt yn y lleill"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Newidiwyd y cyfrinair: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

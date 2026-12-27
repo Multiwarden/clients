@@ -168,8 +168,8 @@
     "references": 3
   },
   "apps/browser/src/popup/app-routing.module.ts": {
-    "markers": 2,
-    "references": 26
+    "markers": 3,
+    "references": 29
   },
   "apps/browser/src/popup/app.component.ts": {
     "markers": 1,
@@ -307,9 +307,17 @@
     "markers": 1,
     "references": 6
   },
+  "apps/desktop/src/app/app-routing.module.ts": {
+    "markers": 1,
+    "references": 6
+  },
   "apps/desktop/src/app/app.component.ts": {
     "markers": 2,
     "references": 9
+  },
+  "apps/desktop/src/app/layout/desktop-layout.component.html": {
+    "markers": 2,
+    "references": 4
   },
   "apps/desktop/src/app/layout/desktop-layout.component.ts": {
     "markers": 1,

@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "שימשו לאחרונה"
   },
-  "multiwardenVaultSection": {
-    "message": "כספת"
-  },
-  "multiwardenTidyButton": {
-    "message": "סידור הכספת"
-  },
-  "multiwardenTidyTitle": {
-    "message": "סידור הכספת"
-  },
   "multiwardenDuplicates": {
     "message": "כפילויות"
   },
   "multiwardenNoDuplicates": {
-    "message": "לא נמצאו כניסות כפולות."
+    "message": "לא נמצאו כניסות כפולות"
   },
   "multiwardenDuplicatesHint": {
     "message": "כניסות לאותו אתר ולאותו שם משתמש. מיזוג שומר את העותק החדש ביותר, מוסיף לו את האתרים של העותקים האחרים ומעביר את העותקים האחרים באותו חשבון לסל המחזור."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "החדש ביותר"
-  },
   "multiwardenShowAll": {
     "message": "הצג הכול ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "חשבונות לא נעולים: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "ניקוי"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "כניסות כפולות: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "כניסות כפולות: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "אותו אתר ואותו שם משתמש"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "כל כניסה שמורה פעם אחת"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "מוכן למיזוג"
+  },
+  "multiwardenCheckByHand": {
+    "message": "לבדיקה ידנית"
+  },
+  "multiwardenCopies": {
+    "message": "עותקים: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "נשמר"
+  },
+  "multiwardenToTrash": {
+    "message": "לאשפה"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "שמור בחשבונות שונים"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "עותק אחד שייך לארגון"
+  },
+  "multiwardenReasonPassword": {
+    "message": "לעותקים יש סיסמאות שונות"
+  },
+  "multiwardenReasonDetails": {
+    "message": "לעותק אחד יש פרטים שאין לאחרים"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "הסיסמה שונתה: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }
