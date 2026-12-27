@@ -592,7 +592,10 @@ export class Fido2Component implements OnInit, OnDestroy {
     const masterPasswordRepromptRequired = cipher && cipher.reprompt !== 0;
 
     if (masterPasswordRepromptRequired) {
-      return await this.passwordRepromptService.showPasswordPrompt();
+      // Multiwarden: the master password of the account that owns the item.
+      return await this.passwordRepromptService.showPasswordPrompt(
+        this.multiAccountScope.ownerOf(cipher.id),
+      );
     }
 
     return userVerificationRequested;

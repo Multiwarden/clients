@@ -299,6 +299,7 @@ export class Fido2AuthenticatorService<
       ) {
         // If no passkey is found, or any had a non-zero counter, sync to get the latest data
         await this.syncService.fullSync(false);
+        await this.syncOtherAccounts();
         cipherOptions = await this.findCredential(params, cipherOptions);
       }
 
@@ -553,7 +554,42 @@ export class Fido2AuthenticatorService<
       const activeUserId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
       return this.passkeyCiphers(activeUserId);
     }
-    return this.multiAccountScope.collectItems((userId) => this.passkeyCiphers(userId));
+    return this.ownedOnce(
+      await this.multiAccountScope.collect((userId) => this.passkeyCiphers(userId)),
+    );
+  }
+
+  /**
+   * Multiwarden: one copy of each item, owned by the first account that has it. Accounts can share
+   * an organization's item.
+   */
+  private ownedOnce(found: { item: CipherView; userId: UserId }[]): CipherView[] {
+    const ciphers = new Map<string, CipherView>();
+    for (const { item, userId } of found) {
+      if (!ciphers.has(item.id)) {
+        ciphers.set(item.id, item);
+        this.multiAccountScope!.remember(item.id, userId);
+      }
+    }
+    return [...ciphers.values()];
+  }
+
+  /** Multiwarden: a passkey can be new, or used elsewhere, in any unlocked account. */
+  private async syncOtherAccounts(): Promise<void> {
+    if (!this.multiAccountScope) {
+      return;
+    }
+    const others = (await this.multiAccountScope.unlockedAccounts()).filter((a) => !a.isActive);
+    await Promise.all(
+      others.map(async ({ userId }) => {
+        try {
+          await this.syncService.fullSync(false, { multiwardenUserId: userId });
+        } catch (error) {
+          // The other accounts' passkeys still work.
+          this.logService?.error(`[Fido2Authenticator] Could not sync an account: ${error}`);
+        }
+      }),
+    );
   }
 
   /** Multiwarden: the account that owns a cipher, falling back to the active account. */
@@ -568,11 +604,11 @@ export class Fido2AuthenticatorService<
 
   private async findCredentialsByRp(rpId: string): Promise<CipherView[]> {
     // Multiwarden: accounts left out of autofill only answer when the site names their passkey.
-    const suggested = await this.multiAccountScope?.autofillUserIds();
-    const ciphers = (await this.passkeyCiphersInScope()).filter(
-      (cipher) =>
-        suggested == null || suggested.includes(this.multiAccountScope!.ownerOf(cipher.id)!),
-    );
+    const ciphers = this.multiAccountScope
+      ? this.ownedOnce(
+          await this.multiAccountScope.collectForAutofill((userId) => this.passkeyCiphers(userId)),
+        )
+      : await this.passkeyCiphersInScope();
     return ciphers.filter(
       (cipher) =>
         cipher.login.fido2Credentials[0].rpId === rpId &&

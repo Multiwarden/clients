@@ -7,6 +7,8 @@ import { SdkRandomNumberClient } from "@bitwarden/sdk-internal";
 
 import { mockAccountServiceWith, mockAccountInfoWith } from "../../../../spec";
 import { Account } from "../../../auth/abstractions/account.service";
+import { AuthenticationStatus } from "../../../auth/enums/authentication-status";
+import { MultiAccountScope } from "../../../multiwarden/multi-account-scope";
 import { CipherId, UserId } from "../../../types/guid";
 import { CipherService, EncryptionContext } from "../../../vault/abstractions/cipher.service";
 import { RevealedCipherService } from "../../../vault/abstractions/revealed-cipher.service";
@@ -108,6 +110,74 @@ describe("FidoAuthenticatorService", () => {
     jest
       .spyOn(SdkRandomNumberClient.prototype, "gen_uuid")
       .mockImplementation(() => Utils.newGuid());
+  });
+
+  describe("Multiwarden: with several unlocked accounts", () => {
+    const active = "user-a" as UserId;
+    const other = "user-b" as UserId;
+
+    const withScope = (options: Record<string, { autofill: boolean }>) => {
+      const accountService = mockAccountServiceWith(active);
+      accountService.accounts$ = of({ [active]: {}, [other]: {} }) as never;
+      accountService.activeAccount$ = of({ id: active }) as never;
+      const scope = new MultiAccountScope(
+        accountService,
+        {
+          authStatuses$: of({
+            [active]: AuthenticationStatus.Unlocked,
+            [other]: AuthenticationStatus.Unlocked,
+          }),
+        } as never,
+        of(options),
+      );
+      const withAccounts = new Fido2AuthenticatorService(
+        cipherService,
+        userInterface,
+        syncService,
+        accountService,
+        revealedCipherService,
+        configService,
+        undefined,
+        scope,
+      );
+      return { scope, withAccounts };
+    };
+
+    it("offers a shared passkey once, also when one of its accounts is left out of autofill", async () => {
+      const cipher = createCipherView(
+        { type: CipherType.Login },
+        { rpId: RpId, discoverable: true },
+      );
+      serveCiphers([cipher]);
+      const { scope, withAccounts } = withScope({ [other]: { autofill: false } });
+      // As when another feature loaded it from the account that is left out.
+      scope.remember(cipher.id, other);
+
+      expect(await withAccounts.silentCredentialDiscovery(RpId)).toHaveLength(1);
+      expect(scope.ownerOf(cipher.id)).toBe(active);
+    });
+
+    it("syncs every unlocked account when no passkey is found", async () => {
+      serveCiphers([]);
+      const { withAccounts } = withScope({});
+
+      await expect(
+        withAccounts.getAssertion(
+          {
+            rpId: RpId,
+            hash: new Uint8Array(32),
+            allowCredentialDescriptorList: [],
+            extensions: undefined,
+            requireUserVerification: false,
+            fallbackSupported: false,
+          } as Fido2AuthenticatorGetAssertionParams,
+          windowReference,
+        ),
+      ).rejects.toThrow(Fido2AuthenticatorErrorCode.NotAllowed);
+
+      expect(syncService.fullSync).toHaveBeenCalledWith(false);
+      expect(syncService.fullSync).toHaveBeenCalledWith(false, { multiwardenUserId: other });
+    });
   });
 
   describe("makeCredential", () => {

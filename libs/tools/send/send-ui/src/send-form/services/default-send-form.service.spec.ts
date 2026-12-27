@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { FormBuilder } from "@angular/forms";
 import { mock, MockProxy } from "jest-mock-extended";
-import { of } from "rxjs";
+import { BehaviorSubject, of } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -28,8 +28,10 @@ describe("DefaultSendFormService", () => {
   let toastService: MockProxy<ToastService>;
   let sendService: MockProxy<SendService>;
   let i18nService: MockProxy<I18nService>;
+  let activeAccount$: BehaviorSubject<{ id: string }>;
 
   beforeEach(async () => {
+    activeAccount$ = new BehaviorSubject({ id: "user-id" });
     sendApiService = mock<SendApiService>();
     sendDecryptionService = mock<SendDecryptionService>();
     dialogService = mock<DialogService>();
@@ -44,7 +46,7 @@ describe("DefaultSendFormService", () => {
         { provide: FormBuilder, useValue: new FormBuilder() },
         { provide: DialogService, useValue: dialogService },
         { provide: ToastService, useValue: toastService },
-        { provide: AccountService, useValue: { activeAccount$: of({ id: "user-id" }) } },
+        { provide: AccountService, useValue: { activeAccount$ } },
         { provide: SendApiService, useValue: sendApiService },
         { provide: SendService, useValue: sendService },
         { provide: I18nService, useValue: i18nService },
@@ -96,6 +98,17 @@ describe("DefaultSendFormService", () => {
       const signal = sendApiService.saveView.mock.calls[0][3];
       expect(signal?.aborted).toBe(false);
     });
+  });
+
+  it("saves the Send in the account it was started in", async () => {
+    activeAccount$.next({ id: "other-user-id" });
+    sendApiService.saveView.mockResolvedValue(new Send());
+    sendDecryptionService.decryptSend.mockResolvedValue(new SendView());
+
+    await service.submitSendForm();
+
+    expect(sendApiService.saveView.mock.calls[0][4]).toBe("user-id");
+    expect(sendDecryptionService.decryptSend).toHaveBeenCalledWith(expect.anything(), "user-id");
   });
 
   describe("removeSendAuth", () => {

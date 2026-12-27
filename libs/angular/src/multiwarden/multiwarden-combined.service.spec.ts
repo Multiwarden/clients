@@ -98,6 +98,28 @@ describe("MultiwardenCombinedService", () => {
     expect(activeAccount$.value?.id).toBe(userB);
   });
 
+  it("gives a shared item to an account that is still unlocked", async () => {
+    service.scope!.remember("shared", "locked-user" as UserId);
+
+    await firstValueFrom(service.mergeForUsers(() => of([{ id: "shared" }])));
+
+    expect(service.scope?.ownerOf("shared")).toBe(userA);
+  });
+
+  it("activates the account an autofill window names, also when combined mode is off", async () => {
+    combinedMode$.next(false);
+
+    await service.prepareForOwner("b1", userB);
+
+    expect(activeAccount$.value?.id).toBe(userB);
+  });
+
+  it("doesn't activate a locked account an autofill window names", async () => {
+    await service.prepareForOwner("c1", "locked-user" as UserId);
+
+    expect(requestActivation).not.toHaveBeenCalled();
+  });
+
   it("does not switch accounts for an item of the active account", async () => {
     await firstValueFrom(service.mergeForUsers((userId) => of([{ id: `${userId}-item` }])));
 

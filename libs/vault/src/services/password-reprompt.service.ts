@@ -3,6 +3,7 @@ import { firstValueFrom, lastValueFrom } from "rxjs";
 
 import { UserVerificationService } from "@bitwarden/common/auth/abstractions/user-verification/user-verification.service.abstraction";
 import { Utils } from "@bitwarden/common/platform/misc/utils";
+import { UserId } from "@bitwarden/common/types/guid";
 import { CipherRepromptType } from "@bitwarden/common/vault/enums";
 import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { DialogService } from "@bitwarden/components";
@@ -47,13 +48,21 @@ export class PasswordRepromptService {
     return await this.showPasswordPrompt();
   }
 
-  async showPasswordPrompt() {
-    if (!(await this.enabled())) {
+  /**
+   * @param multiwardenUserId Multiwarden: the account that owns the item, for pages that show items
+   *   of several accounts. The active account otherwise.
+   */
+  async showPasswordPrompt(multiwardenUserId?: UserId) {
+    const enabled = multiwardenUserId
+      ? await this.userVerificationService.hasMasterPassword(multiwardenUserId)
+      : await this.enabled();
+    if (!enabled) {
       return true;
     }
 
     const dialog = await this.dialogService.open<boolean>(PasswordRepromptComponent, {
       ariaModal: true,
+      ...(multiwardenUserId ? { data: { multiwardenUserId } } : {}),
     });
 
     const result = await lastValueFrom(dialog.closed);

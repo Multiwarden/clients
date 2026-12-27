@@ -1,5 +1,9 @@
 import { mock } from "jest-mock-extended";
 
+import {
+  MultiAccountScope,
+  registerMultiAccountScope,
+} from "@bitwarden/common/multiwarden/multi-account-scope";
 import { CipherType } from "@bitwarden/common/vault/enums";
 
 import { BrowserApi } from "../../../platform/browser/browser-api";
@@ -59,6 +63,20 @@ describe("VaultPopoutWindow", () => {
         },
       );
     });
+  });
+
+  it("tells the window which account the item is in", async () => {
+    registerMultiAccountScope({ ownerOf: () => "owner" } as unknown as MultiAccountScope);
+
+    await openViewVaultItemPopout({ id: 1, windowId: 1 } as chrome.tabs.Tab, {
+      cipherId: "cipherId",
+      action: "autofill",
+    });
+    registerMultiAccountScope(undefined);
+
+    expect(openPopoutSpy.mock.calls[0][0]).toBe(
+      "popup/index.html#/view-cipher?cipherId=cipherId&senderTabId=1&action=autofill&multiwardenUserId=owner",
+    );
   });
 
   describe("closeViewVaultItemPopout", () => {

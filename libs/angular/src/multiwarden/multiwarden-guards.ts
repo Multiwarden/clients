@@ -20,8 +20,13 @@ import { MultiwardenCombinedService } from "./multiwarden-combined.service";
 export const multiwardenCipherOwnerGuard: CanActivateFn = async (route: ActivatedRouteSnapshot) => {
   // Sends are owned by an account the same way ciphers are.
   const itemId = route.queryParamMap.get("cipherId") ?? route.queryParamMap.get("sendId");
-  if (itemId) {
-    await inject(MultiwardenCombinedService).prepareFor(itemId);
+  // A window that autofill opened says whose item it is.
+  const ownerId = route.queryParamMap.get("multiwardenUserId");
+  const combined = inject(MultiwardenCombinedService);
+  if (itemId && ownerId) {
+    await combined.prepareForOwner(itemId, ownerId as UserId);
+  } else if (itemId) {
+    await combined.prepareFor(itemId);
   }
   return true;
 };

@@ -7,6 +7,7 @@ import { firstValueFrom, lastValueFrom } from "rxjs";
 
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
+import { getMultiAccountScope } from "@bitwarden/common/multiwarden/multi-account-scope";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { WhoCanAccessType } from "@bitwarden/common/tools/models/send-who-can-access-type";
 import { Send } from "@bitwarden/common/tools/send/models/domain/send";
@@ -15,6 +16,7 @@ import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.s
 import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
 import { SendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
 import { AuthType } from "@bitwarden/common/tools/send/types/auth-type";
+import { UserId } from "@bitwarden/common/types/guid";
 import { DialogService, ToastService } from "@bitwarden/components";
 
 import { SendItemDialogResult } from "../../add-edit/send-add-edit-dialog.component";
@@ -54,8 +56,13 @@ export class DefaultSendFormService implements SendFormService {
   private file: File | null = null;
   private abortController: AbortController | null = null;
 
+  /** Multiwarden: the account the form was opened for. The Send is saved there. */
+  private multiwardenUserId: UserId | undefined;
+
   async decryptSend(send: Send): Promise<SendView> {
-    const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
+    const userId =
+      this.multiwardenUserId ??
+      (await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId)));
     return this.sendDecryptionService.decryptSend(send, userId);
   }
 
@@ -76,6 +83,10 @@ export class DefaultSendFormService implements SendFormService {
 
   async initializeSendForm(config: SendFormConfig) {
     this.sendFormConfig = config;
+    // Multiwarden: another account can become active before the Send is saved.
+    this.multiwardenUserId = await firstValueFrom(
+      this.accountService.activeAccount$.pipe(getUserId),
+    );
     (Object.keys(this._sendForm.controls) as (keyof SendForm)[]).forEach((key) => {
       this._sendForm.removeControl(key);
     });
@@ -138,7 +149,10 @@ export class DefaultSendFormService implements SendFormService {
         this.file,
         plaintextPassword,
         abortController.signal,
+        this.multiwardenUserId,
       );
+      // Multiwarden: what opens the Send next has to find its account.
+      getMultiAccountScope()?.remember(newSend.id, this.multiwardenUserId);
       const sendView = await this.decryptSend(newSend);
       this._originalSendView.set(null);
       this._updatedSendView.set(null);

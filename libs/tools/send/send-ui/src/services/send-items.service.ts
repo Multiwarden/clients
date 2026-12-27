@@ -18,7 +18,10 @@ import {
 import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
+import { accountSends$ } from "@bitwarden/common/multiwarden/account-sends";
+import { StateProvider } from "@bitwarden/common/platform/state";
 import { SendView } from "@bitwarden/common/tools/send/models/view/send.view";
+import { SendDecryptionService } from "@bitwarden/common/tools/send/services/send-decryption.service";
 import { SendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
 import { SearchService } from "@bitwarden/common/vault/abstractions/search.service";
 
@@ -42,18 +45,17 @@ export class SendItemsService {
   latestSearchText$: Observable<string> = this._searchText$.asObservable();
   // Multiwarden: optional so the service still works where combined mode doesn't exist.
   private readonly multiwardenCombined = inject(MultiwardenCombinedService, { optional: true });
+  private readonly stateProvider = inject(StateProvider, { optional: true });
+  private readonly sendDecryptionService = inject(SendDecryptionService, { optional: true });
 
   /** Multiwarden: in combined mode, the Sends of every unlocked account. */
   private _sendList$: Observable<SendView[]> = (
     this.multiwardenCombined?.enabled$ ?? of(false)
   ).pipe(
     switchMap((enabled) =>
-      enabled && this.multiwardenCombined
+      enabled && this.multiwardenCombined && this.stateProvider && this.sendDecryptionService
         ? this.multiwardenCombined.mergeForUsers((userId) =>
-            // Re-read every account's Sends whenever the active account's Sends change.
-            this.sendService.sendViews$.pipe(
-              switchMap(() => from(this.sendService.getAllDecryptedFromState(userId))),
-            ),
+            accountSends$(this.stateProvider!, this.sendDecryptionService!, userId),
           )
         : this.sendService.sendViews$,
     ),
