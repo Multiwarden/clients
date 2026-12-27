@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Son istifadə edilənlər"
   },
-  "multiwardenVaultSection": {
-    "message": "Anbar"
-  },
-  "multiwardenTidyButton": {
-    "message": "Anbarı səliqəyə sal"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Anbarı səliqəyə sal"
-  },
   "multiwardenDuplicates": {
     "message": "Təkrarlar"
   },
   "multiwardenNoDuplicates": {
-    "message": "Təkrarlanan giriş tapılmadı."
+    "message": "Təkrarlanan giriş tapılmadı"
   },
   "multiwardenDuplicatesHint": {
     "message": "Eyni veb sayt və istifadəçi adı üçün girişlər. Birləşdir ən yeni nüsxəni saxlayır, digər nüsxələrin veb saytlarını ona əlavə edir və eyni hesabdakı digər nüsxələri zibil qutusuna köçürür."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Ən yeni"
-  },
   "multiwardenShowAll": {
     "message": "Hamısını göstər ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Kilidi açılmış $COUNT$ hesab üzrə",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Təmizləmə"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 təkrar giriş"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ təkrar giriş",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Eyni veb sayt və istifadəçi adı"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Hər giriş bir dəfə saxlanılıb"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Birləşdirməyə hazır"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Əl ilə yoxlayın"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ nüsxə",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Saxlanılır"
+  },
+  "multiwardenToTrash": {
+    "message": "Zibil qutusuna"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Fərqli hesablarda saxlanılıb"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Bir nüsxə təşkilata aiddir"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Nüsxələrin parolları fərqlidir"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Bir nüsxədə digərlərində olmayan məlumatlar var"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Parol dəyişdirilib: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

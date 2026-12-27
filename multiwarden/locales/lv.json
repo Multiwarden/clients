@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Nesen izmantotie"
   },
-  "multiwardenVaultSection": {
-    "message": "Glabātava"
-  },
-  "multiwardenTidyButton": {
-    "message": "Sakārtot glabātavu"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Sakārtot glabātavu"
-  },
   "multiwardenDuplicates": {
     "message": "Dublikāti"
   },
   "multiwardenNoDuplicates": {
-    "message": "Netika atrasti dublēti pieteikšanās vienumi."
+    "message": "Netika atrasti dublēti pieteikšanās vienumi"
   },
   "multiwardenDuplicatesHint": {
     "message": "Pieteikšanās vienumi tai pašai vietnei un lietotājvārdam. Apvienošana saglabā jaunāko kopiju, pievieno tai pārējo kopiju vietnes un pārvieto pārējās tā paša konta kopijas uz atkritni."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Jaunākā"
-  },
   "multiwardenShowAll": {
     "message": "Rādīt visus ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Atslēgtie konti: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Sakopšana"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Pieteikšanās vienumu dublikāti: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Pieteikšanās vienumu dublikāti: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Tā pati tīmekļvietne un lietotājvārds"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Katrs pieteikšanās vienums ir saglabāts vienreiz"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Gatavs apvienošanai"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Pārbaudiet pašrocīgi"
+  },
+  "multiwardenCopies": {
+    "message": "Kopijas: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Paturēt"
+  },
+  "multiwardenToTrash": {
+    "message": "Uz atkritni"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Saglabāts dažādos kontos"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Viena kopija pieder apvienībai"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopijām ir atšķirīgas paroles"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Vienā kopijā ir dati, kuru nav pārējās"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Parole mainīta: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

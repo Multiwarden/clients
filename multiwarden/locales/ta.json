@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "சமீபத்தில் பயன்படுத்தப்பட்டவை"
   },
-  "multiwardenVaultSection": {
-    "message": "பெட்டகம்"
-  },
-  "multiwardenTidyButton": {
-    "message": "பெட்டகத்தை ஒழுங்குபடுத்து"
-  },
-  "multiwardenTidyTitle": {
-    "message": "பெட்டகத்தை ஒழுங்குபடுத்து"
-  },
   "multiwardenDuplicates": {
     "message": "நகல்கள்"
   },
   "multiwardenNoDuplicates": {
-    "message": "நகல் உள்நுழைவுகள் எதுவும் இல்லை."
+    "message": "நகல் உள்நுழைவுகள் எதுவும் இல்லை"
   },
   "multiwardenDuplicatesHint": {
     "message": "ஒரே இணையதளம் மற்றும் பயனர்பெயருக்கான உள்நுழைவுகள். இணைத்தல் புதிய நகலை வைத்து, மற்ற நகல்களின் இணையதளங்களை அதில் சேர்த்து, அதே கணக்கிலுள்ள மற்ற நகல்களைக் குப்பைக்கு நகர்த்தும்."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "புதியது"
-  },
   "multiwardenShowAll": {
     "message": "அனைத்தையும் காட்டு ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "உங்கள் $COUNT$ திறக்கப்பட்ட கணக்குகளில்",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "சுத்தம் செய்தல்"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 நகல் உள்நுழைவு"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ நகல் உள்நுழைவுகள்",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "ஒரே இணையதளம் மற்றும் பயனர்பெயர்"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ஒவ்வொரு உள்நுழைவும் ஒருமுறை சேமிக்கப்பட்டுள்ளது"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "இணைக்கத் தயார்"
+  },
+  "multiwardenCheckByHand": {
+    "message": "நீங்களே சரிபார்க்கவும்"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ நகல்கள்",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "வைத்திரு"
+  },
+  "multiwardenToTrash": {
+    "message": "குப்பைக்கு"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "வெவ்வேறு கணக்குகளில் சேமிக்கப்பட்டுள்ளது"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "ஒரு நகல் நிறுவனத்திற்குச் சொந்தமானது"
+  },
+  "multiwardenReasonPassword": {
+    "message": "நகல்களின் கடவுச்சொற்கள் வேறுபடுகின்றன"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ஒரு நகலில் மற்றவற்றில் இல்லாத விவரங்கள் உள்ளன"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "கடவுச்சொல் மாற்றப்பட்டது: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

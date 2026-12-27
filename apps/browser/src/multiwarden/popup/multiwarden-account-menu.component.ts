@@ -8,6 +8,8 @@ import { I18nPipe } from "@bitwarden/ui-common";
 
 import { AccountSwitcherService } from "../../auth/popup/account-switching/services/account-switcher.service";
 
+import { MultiwardenCombinedAvatarsComponent } from "./multiwarden-combined-avatars.component";
+
 /**
  * Multiwarden: the avatar in the top-right corner, as a dropdown. Switch between "Combined"
  * (every unlocked account at once) and single accounts without leaving the page, or open the
@@ -16,7 +18,7 @@ import { AccountSwitcherService } from "../../auth/popup/account-switching/servi
 @Component({
   selector: "app-multiwarden-account-menu",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AvatarModule, IconModule, MenuModule, I18nPipe],
+  imports: [MultiwardenCombinedAvatarsComponent, AvatarModule, IconModule, MenuModule, I18nPipe],
   templateUrl: "multiwarden-account-menu.component.html",
 })
 export class MultiwardenAccountMenuComponent {
@@ -34,13 +36,6 @@ export class MultiwardenAccountMenuComponent {
 
   protected activeAccount(): MultiwardenAccount | undefined {
     return this.accounts().find((a) => a.active);
-  }
-
-  /** The first two unlocked accounts, drawn overlapping as the "Combined" avatar. */
-  protected combinedAvatars(): MultiwardenAccount[] {
-    return this.accounts()
-      .filter((a) => a.unlocked)
-      .slice(0, 2);
   }
 
   protected async chooseCombined() {

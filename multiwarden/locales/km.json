@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "បានប្រើថ្មីៗ"
   },
-  "multiwardenVaultSection": {
-    "message": "ឃ្លាំង"
-  },
-  "multiwardenTidyButton": {
-    "message": "រៀបចំឃ្លាំងឱ្យស្អាត"
-  },
-  "multiwardenTidyTitle": {
-    "message": "រៀបចំឃ្លាំងឱ្យស្អាត"
-  },
   "multiwardenDuplicates": {
     "message": "ធាតុស្ទួន"
   },
   "multiwardenNoDuplicates": {
-    "message": "រកមិនឃើញការចូលស្ទួនទេ។"
+    "message": "រកមិនឃើញការចូលស្ទួនទេ"
   },
   "multiwardenDuplicatesHint": {
     "message": "ការចូលសម្រាប់គេហទំព័រ និងឈ្មោះអ្នកប្រើដូចគ្នា។ ការបញ្ចូលគ្នារក្សាច្បាប់ចម្លងថ្មីបំផុត បន្ថែមគេហទំព័ររបស់ច្បាប់ចម្លងផ្សេងទៀតទៅវា ហើយផ្លាស់ទីច្បាប់ចម្លងផ្សេងទៀតក្នុងគណនីដូចគ្នាទៅធុងសំរាម។"
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "ថ្មីបំផុត"
-  },
   "multiwardenShowAll": {
     "message": "បង្ហាញទាំងអស់ ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "នៅក្នុងគណនីដែលបានដោះសោ $COUNT$ របស់អ្នក",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "សម្អាត"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "ការចូលស្ទួន 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "ការចូលស្ទួន $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "គេហទំព័រ និងឈ្មោះអ្នកប្រើដូចគ្នា"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ការចូលនីមួយៗត្រូវបានរក្សាទុកម្តង"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "រួចរាល់សម្រាប់បញ្ចូលគ្នា"
+  },
+  "multiwardenCheckByHand": {
+    "message": "ពិនិត្យដោយដៃ"
+  },
+  "multiwardenCopies": {
+    "message": "ច្បាប់ចម្លង $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "រក្សាទុក"
+  },
+  "multiwardenToTrash": {
+    "message": "ទៅធុងសំរាម"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "រក្សាទុកក្នុងគណនីផ្សេងគ្នា"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "ច្បាប់ចម្លងមួយជារបស់អង្គការ"
+  },
+  "multiwardenReasonPassword": {
+    "message": "ច្បាប់ចម្លងមានពាក្យសម្ងាត់ខុសគ្នា"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ច្បាប់ចម្លងមួយមានព័ត៌មានដែលច្បាប់ផ្សេងទៀតគ្មាន"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "បានប្តូរពាក្យសម្ងាត់៖ $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "ନିକଟରେ ବ୍ୟବହୃତ"
   },
-  "multiwardenVaultSection": {
-    "message": "ଭଲ୍ଟ"
-  },
-  "multiwardenTidyButton": {
-    "message": "ଭଲ୍ଟ ସଜାଡ଼ନ୍ତୁ"
-  },
-  "multiwardenTidyTitle": {
-    "message": "ଭଲ୍ଟ ସଜାଡ଼ନ୍ତୁ"
-  },
   "multiwardenDuplicates": {
     "message": "ନକଲ"
   },
   "multiwardenNoDuplicates": {
-    "message": "କୌଣସି ନକଲ ଲଗଇନ୍ ମିଳିଲା ନାହିଁ।"
+    "message": "କୌଣସି ନକଲ ଲଗଇନ୍ ମିଳିଲା ନାହିଁ"
   },
   "multiwardenDuplicatesHint": {
     "message": "ସମାନ ୱେବସାଇଟ୍ ଓ ୟୁଜରନେମ୍ ପାଇଁ ଲଗଇନ୍। ମିଶାଇବା ସବୁଠାରୁ ନୂଆ କପି ରଖେ, ଅନ୍ୟ କପିର ୱେବସାଇଟ୍ ସେଥିରେ ଯୋଡ଼େ ଏବଂ ସେହି ଆକାଉଣ୍ଟର ଅନ୍ୟ କପିଗୁଡ଼ିକୁ ଟ୍ରାସ୍‌କୁ ପଠାଏ।"
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "ସବୁଠାରୁ ନୂଆ"
-  },
   "multiwardenShowAll": {
     "message": "ସମସ୍ତ ଦେଖାନ୍ତୁ ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "ଆପଣଙ୍କ $COUNT$ଟି ଅନଲକ୍ ହୋଇଥିବା ଖାତାରେ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "ସଫା କରିବା"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1ଟି ନକଲ ଲଗଇନ୍"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ଟି ନକଲ ଲଗଇନ୍",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "ସମାନ ୱେବସାଇଟ୍ ଏବଂ ଉପଯୋଗକର୍ତ୍ତା ନାମ"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ପ୍ରତ୍ୟେକ ଲଗଇନ୍ ଥରେ ସଞ୍ଚୟ ହୋଇଛି"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "ମିଶାଇବା ପାଇଁ ପ୍ରସ୍ତୁତ"
+  },
+  "multiwardenCheckByHand": {
+    "message": "ନିଜେ ଯାଞ୍ଚ କରନ୍ତୁ"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ଟି ନକଲ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "ରଖନ୍ତୁ"
+  },
+  "multiwardenToTrash": {
+    "message": "ଟ୍ରାସକୁ"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "ଭିନ୍ନ ଖାତାରେ ସଞ୍ଚିତ"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "ଗୋଟିଏ ନକଲ ଏକ ସଂଗଠନର"
+  },
+  "multiwardenReasonPassword": {
+    "message": "ନକଲଗୁଡ଼ିକର ପାସୱାର୍ଡ ଭିନ୍ନ"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ଗୋଟିଏ ନକଲରେ ଅନ୍ୟଗୁଡ଼ିକରେ ନଥିବା ବିବରଣୀ ଅଛି"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "ପାସୱାର୍ଡ ବଦଳାଯାଇଛି: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

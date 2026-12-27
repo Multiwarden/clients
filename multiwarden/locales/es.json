@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Usados recientemente"
   },
-  "multiwardenVaultSection": {
-    "message": "Caja fuerte"
-  },
-  "multiwardenTidyButton": {
-    "message": "Ordenar la caja fuerte"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Ordenar la caja fuerte"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicados"
   },
   "multiwardenNoDuplicates": {
-    "message": "No se encontraron inicios de sesión duplicados."
+    "message": "No se encontraron inicios de sesión duplicados"
   },
   "multiwardenDuplicatesHint": {
     "message": "Inicios de sesión para el mismo sitio web y nombre de usuario. Combinar conserva la copia más reciente, le añade los sitios web de las otras copias y mueve las otras copias de la misma cuenta a la papelera."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Más reciente"
-  },
   "multiwardenShowAll": {
     "message": "Mostrar todo ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "En tus $COUNT$ cuentas desbloqueadas",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Limpieza"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 inicio de sesión duplicado"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ inicios de sesión duplicados",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Mismo sitio web y nombre de usuario"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Cada inicio de sesión está guardado una sola vez"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Listos para combinar"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Revisar a mano"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ copias",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Conservar"
+  },
+  "multiwardenToTrash": {
+    "message": "A la papelera"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Guardado en cuentas distintas"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Una copia pertenece a una organización"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Las copias tienen contraseñas distintas"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Una copia tiene datos que las demás no tienen"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Contraseña cambiada: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

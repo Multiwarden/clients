@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Usados recentemente"
   },
-  "multiwardenVaultSection": {
-    "message": "Caixa forte"
-  },
-  "multiwardenTidyButton": {
-    "message": "Ordenar a caixa forte"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Ordenar a caixa forte"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicados"
   },
   "multiwardenNoDuplicates": {
-    "message": "Non se atoparon inicios de sesión duplicados."
+    "message": "Non se atoparon inicios de sesión duplicados"
   },
   "multiwardenDuplicatesHint": {
     "message": "Inicios de sesión para o mesmo sitio web e nome de usuario. Combinar conserva a copia máis recente, engádelle os sitios web das outras copias e move as outras copias da mesma conta ao lixo."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Máis recente"
-  },
   "multiwardenShowAll": {
     "message": "Amosar todo ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Nas túas $COUNT$ contas desbloqueadas",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Limpeza"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 inicio de sesión duplicado"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ inicios de sesión duplicados",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Mesmo sitio web e nome de usuario"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Cada inicio de sesión está gardado unha soa vez"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Listos para combinar"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Revisar a man"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ copias",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Conservar"
+  },
+  "multiwardenToTrash": {
+    "message": "Ao lixo"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Gardado en contas distintas"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Unha copia pertence a unha organización"
+  },
+  "multiwardenReasonPassword": {
+    "message": "As copias teñen contrasinais distintos"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Unha copia ten datos que as outras non teñen"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Contrasinal cambiado: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

@@ -79,16 +79,15 @@ import { BlockedDomainsComponent } from "../autofill/popup/settings/blocked-doma
 import { ExcludedDomainsComponent } from "../autofill/popup/settings/excluded-domains.component";
 import { NotificationsSettingsComponent } from "../autofill/popup/settings/notifications.component";
 import { PremiumV2Component } from "../billing/popup/settings/premium-v2.component";
-import { HealthRiskCategoryDetailComponent } from "../dirt/health/popup/health-risk-category-detail.component";
-import { HealthComponent } from "../dirt/health/popup/health.component";
 import {
   canAccessHealth,
   canAccessHealthDetail,
 } from "../dirt/health/popup/services/health-access.service";
 import { PhishingWarningComponent } from "../dirt/phishing-detection/popup/phishing-warning.component";
 import { ProtectedByComponent } from "../dirt/phishing-detection/popup/protected-by-component";
+import { MultiwardenHealthDetailComponent } from "../multiwarden/popup/multiwarden-health-detail.component";
+import { MultiwardenHealthComponent } from "../multiwarden/popup/multiwarden-health.component";
 import { MultiwardenSettingsComponent } from "../multiwarden/popup/multiwarden-settings.component";
-import { MultiwardenTidyComponent } from "../multiwarden/popup/multiwarden-tidy.component";
 import BrowserPopupUtils from "../platform/browser/browser-popup-utils";
 import { popupRouterCacheGuard } from "../platform/popup/view-cache/popup-router-cache.service";
 import { RouteCacheOptions } from "../platform/services/popup-view-cache-background.service";
@@ -406,13 +405,6 @@ const routes: Routes = [
     component: NotificationsSettingsComponent,
     canActivate: [authGuard],
     data: { elevation: 1 } satisfies RouteDataProperties,
-  },
-  {
-    // Multiwarden: Settings → Multiwarden → Tidy up vault.
-    path: "multiwarden-tidy",
-    component: MultiwardenTidyComponent,
-    canActivate: [authGuard],
-    data: { elevation: 2 } satisfies RouteDataProperties,
   },
   {
     // Multiwarden: Multiwarden's own settings page.
@@ -915,7 +907,8 @@ const routes: Routes = [
       },
       {
         path: "health",
-        component: HealthComponent,
+        // Multiwarden: covers every unlocked account and lists duplicates (upstream: HealthComponent).
+        component: MultiwardenHealthComponent,
         canActivate: [authGuard, canAccessHealth],
         data: { elevation: 0 } satisfies RouteDataProperties,
       },
@@ -923,7 +916,8 @@ const routes: Routes = [
   },
   {
     path: "health/:category",
-    component: HealthRiskCategoryDetailComponent,
+    // Multiwarden: upstream uses HealthRiskCategoryDetailComponent.
+    component: MultiwardenHealthDetailComponent,
     canActivate: [authGuard, canAccessHealth, canAccessHealthDetail],
     data: { elevation: 1 } satisfies RouteDataProperties,
   },

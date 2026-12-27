@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Dùng gần đây"
   },
-  "multiwardenVaultSection": {
-    "message": "Kho"
-  },
-  "multiwardenTidyButton": {
-    "message": "Dọn dẹp kho"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Dọn dẹp kho"
-  },
   "multiwardenDuplicates": {
     "message": "Trùng lặp"
   },
   "multiwardenNoDuplicates": {
-    "message": "Không tìm thấy đăng nhập trùng lặp."
+    "message": "Không tìm thấy đăng nhập trùng lặp"
   },
   "multiwardenDuplicatesHint": {
     "message": "Các đăng nhập cho cùng một trang web và tên người dùng. Hợp nhất giữ lại bản mới nhất, thêm các trang web của những bản khác vào đó và chuyển các bản khác trong cùng tài khoản vào thùng rác."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Mới nhất"
-  },
   "multiwardenShowAll": {
     "message": "Hiện tất cả ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Trong $COUNT$ tài khoản đã mở khóa của bạn",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Dọn dẹp"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 thông tin đăng nhập trùng lặp"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ thông tin đăng nhập trùng lặp",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Cùng trang web và tên người dùng"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Mỗi thông tin đăng nhập chỉ được lưu một lần"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Sẵn sàng hợp nhất"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Tự kiểm tra"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ bản sao",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Giữ lại"
+  },
+  "multiwardenToTrash": {
+    "message": "Vào thùng rác"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Được lưu trong các tài khoản khác nhau"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Một bản sao thuộc về tổ chức"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Các bản sao có mật khẩu khác nhau"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Một bản sao có thông tin mà các bản khác không có"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Đổi mật khẩu: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

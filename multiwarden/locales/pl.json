@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Ostatnio używane"
   },
-  "multiwardenVaultSection": {
-    "message": "Sejf"
-  },
-  "multiwardenTidyButton": {
-    "message": "Uporządkuj sejf"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Uporządkuj sejf"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikaty"
   },
   "multiwardenNoDuplicates": {
-    "message": "Nie znaleziono zduplikowanych danych logowania."
+    "message": "Nie znaleziono zduplikowanych danych logowania"
   },
   "multiwardenDuplicatesHint": {
     "message": "Dane logowania do tej samej strony i z tą samą nazwą użytkownika. Scal zachowuje najnowszą kopię, dodaje do niej strony z pozostałych kopii i przenosi pozostałe kopie z tego samego konta do kosza."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Najnowszy"
-  },
   "multiwardenShowAll": {
     "message": "Pokaż wszystkie ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Odblokowane konta: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Porządki"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Zduplikowane dane logowania: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Zduplikowane dane logowania: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Ta sama strona i nazwa użytkownika"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Wszystkie dane logowania są zapisane tylko raz"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Gotowe do scalenia"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Sprawdź ręcznie"
+  },
+  "multiwardenCopies": {
+    "message": "Kopie: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Zachowaj"
+  },
+  "multiwardenToTrash": {
+    "message": "Do kosza"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Zapisane na różnych kontach"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Jedna z kopii należy do organizacji"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopie mają różne hasła"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Jedna z kopii ma dane, których nie mają pozostałe"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Hasło zmienione: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

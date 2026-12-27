@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "ბოლოს გამოყენებული"
   },
-  "multiwardenVaultSection": {
-    "message": "საცავი"
-  },
-  "multiwardenTidyButton": {
-    "message": "საცავის მოწესრიგება"
-  },
-  "multiwardenTidyTitle": {
-    "message": "საცავის მოწესრიგება"
-  },
   "multiwardenDuplicates": {
     "message": "დუბლიკატები"
   },
   "multiwardenNoDuplicates": {
-    "message": "დუბლირებული შესვლები ვერ მოიძებნა."
+    "message": "დუბლირებული შესვლები ვერ მოიძებნა"
   },
   "multiwardenDuplicatesHint": {
     "message": "შესვლები ერთი და იმავე ვებსაიტისა და მომხმარებლის სახელისთვის. გაერთიანება ინახავს უახლეს ასლს, უმატებს მას სხვა ასლების ვებსაიტებს და იმავე ანგარიშის სხვა ასლებს სანაგვეში გადაიტანს."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "უახლესი"
-  },
   "multiwardenShowAll": {
     "message": "ყველას ჩვენება ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "განბლოკილი ანგარიშები: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "დასუფთავება"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 დუბლირებული ავტორიზაცია"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ დუბლირებული ავტორიზაცია",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "იგივე ვებსაიტი და მომხმარებლის სახელი"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ყველა ავტორიზაცია ერთხელაა შენახული"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "მზადაა გასაერთიანებლად"
+  },
+  "multiwardenCheckByHand": {
+    "message": "შეამოწმეთ ხელით"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ ასლი",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "დარჩება"
+  },
+  "multiwardenToTrash": {
+    "message": "ნაგავში"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "შენახულია სხვადასხვა ანგარიშში"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "ერთი ასლი ორგანიზაციას ეკუთვნის"
+  },
+  "multiwardenReasonPassword": {
+    "message": "ასლებს განსხვავებული პაროლები აქვს"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ერთ ასლს აქვს მონაცემები, რომლებიც სხვებს არ აქვს"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "პაროლი შეიცვალა: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

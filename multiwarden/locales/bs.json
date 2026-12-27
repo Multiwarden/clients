@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Nedavno korišteno"
   },
-  "multiwardenVaultSection": {
-    "message": "Trezor"
-  },
-  "multiwardenTidyButton": {
-    "message": "Pospremi trezor"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Pospremi trezor"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikati"
   },
   "multiwardenNoDuplicates": {
-    "message": "Nisu pronađene duplicirane prijave."
+    "message": "Nisu pronađene duplicirane prijave"
   },
   "multiwardenDuplicatesHint": {
     "message": "Prijave za istu web stranicu i korisničko ime. Spajanje zadržava najnoviju kopiju, dodaje joj web stranice ostalih kopija i premješta ostale kopije u istom računu u smeće."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Najnovija"
-  },
   "multiwardenShowAll": {
     "message": "Prikaži sve ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Otključani računi: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Čišćenje"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Duple prijave: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Duple prijave: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Ista web stranica i korisničko ime"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Svaka prijava je sačuvana jednom"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Spremno za spajanje"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Provjerite ručno"
+  },
+  "multiwardenCopies": {
+    "message": "Kopije: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Zadrži"
+  },
+  "multiwardenToTrash": {
+    "message": "U smeće"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Sačuvano u različitim računima"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Jedna kopija pripada organizaciji"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopije imaju različite lozinke"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Jedna kopija ima podatke koje druge nemaju"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Lozinka promijenjena: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

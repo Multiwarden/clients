@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "Hiljuti kasutatud"
   },
-  "multiwardenVaultSection": {
-    "message": "Hoidla"
-  },
-  "multiwardenTidyButton": {
-    "message": "Korrasta hoidla"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Korrasta hoidla"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikaadid"
   },
   "multiwardenNoDuplicates": {
-    "message": "Topelt sisselogimisi ei leitud."
+    "message": "Topelt sisselogimisi ei leitud"
   },
   "multiwardenDuplicatesHint": {
     "message": "Sama veebisaidi ja kasutajanimega sisselogimised. Ühendamine jätab alles uusima koopia, lisab sellele teiste koopiate veebisaidid ja viib sama konto teised koopiad prügikasti."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Uusim"
-  },
   "multiwardenShowAll": {
     "message": "Näita kõiki ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Lahtilukustatud kontod: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Koristamine"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 topeltkirje"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ topeltkirjet",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Sama veebisait ja kasutajanimi"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Iga kirje on salvestatud üks kord"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Valmis liitmiseks"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Kontrolli käsitsi"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ koopiat",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Jääb alles"
+  },
+  "multiwardenToTrash": {
+    "message": "Prügikasti"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Salvestatud erinevatel kontodel"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Üks koopia kuulub organisatsioonile"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Koopiatel on erinevad paroolid"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Ühel koopial on andmeid, mida teistel pole"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Parool muudetud: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

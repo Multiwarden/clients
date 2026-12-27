@@ -128,20 +128,11 @@
   "multiwardenSortLastUsed": {
     "message": "최근 사용"
   },
-  "multiwardenVaultSection": {
-    "message": "보관함"
-  },
-  "multiwardenTidyButton": {
-    "message": "보관함 정리"
-  },
-  "multiwardenTidyTitle": {
-    "message": "보관함 정리"
-  },
   "multiwardenDuplicates": {
     "message": "중복 항목"
   },
   "multiwardenNoDuplicates": {
-    "message": "중복된 로그인이 없습니다."
+    "message": "중복된 로그인이 없습니다"
   },
   "multiwardenDuplicatesHint": {
     "message": "같은 웹사이트와 사용자 이름의 로그인입니다. 병합하면 가장 최신 사본을 남기고, 다른 사본의 웹사이트를 추가한 뒤, 같은 계정의 다른 사본은 휴지통으로 옮깁니다."
@@ -201,15 +192,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "최신"
-  },
   "multiwardenShowAll": {
     "message": "모두 보기 ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "잠금 해제된 계정 $COUNT$개 전체",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "정리"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "중복 로그인 1개"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "중복 로그인 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "같은 웹사이트와 사용자 이름"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "모든 로그인이 한 번만 저장되어 있습니다"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "병합 가능"
+  },
+  "multiwardenCheckByHand": {
+    "message": "직접 확인"
+  },
+  "multiwardenCopies": {
+    "message": "사본 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "유지"
+  },
+  "multiwardenToTrash": {
+    "message": "휴지통으로"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "서로 다른 계정에 저장됨"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "사본 하나가 조직에 속해 있습니다"
+  },
+  "multiwardenReasonPassword": {
+    "message": "사본마다 비밀번호가 다릅니다"
+  },
+  "multiwardenReasonDetails": {
+    "message": "사본 하나에 다른 사본에 없는 정보가 있습니다"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "비밀번호 변경: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }
