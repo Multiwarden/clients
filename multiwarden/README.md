@@ -135,6 +135,20 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `apps/browser/src/autofill/content/components/icons/shield.ts`, `apps/browser/src/autofill/utils/svg-icons.ts`                                                                                  | Multiwarden mark instead of the Bitwarden shield (save-password bar, icon in login fields).                                                                                                                                                                                                                                                                  |
 | `apps/browser/src/vault/popup/components/vault/welcome-page/*`, `tools/popup/settings/import/*`, `autofill/popup/default-password-manager/*`, `tools/popup/settings/about-dialog/*`             | Multiwarden logo and icon instead of Bitwarden's.                                                                                                                                                                                                                                                                                                            |
 
+Premium in combined mode, also hooks:
+
+- `libs/vault/src/services/vault-batch-bar.service.ts` (`canArchive`): archiving several items needs
+  Premium on every item's own account.
+- The archive goes through `MultiwardenArchiveService`. It opens when any account shown has Premium,
+  and the extension's Archive page lists every unlocked account's items. Hooks:
+  `vault-manage-nav.component.ts`, the desktop app's `status-filter.component.ts`,
+  `vault.component.ts` and `vault-list-table.component.ts`, and the extension's
+  `vault-settings.component.ts` and `archive.component.*`.
+- A new file Send can start when any account shown has Premium, and then offers only the accounts
+  that have it. The desktop app asks which account a new Send goes into. Hooks:
+  `new-send-dropdown/`, `new-send-dropdown-v2/`, `send-fab/` and the desktop app's
+  `send.component.ts`.
+
 Branding is **not** done in upstream files: `multiwarden/scripts/brand-build.mjs` rewrites the
 built extension's name, description, manifest fields and icons (including Safari's) after the
 build, and `multiwarden/scripts/brand-desktop.mjs` does the same for the desktop app (plus the

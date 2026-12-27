@@ -167,12 +167,12 @@ export class VaultBatchBarService<C extends CipherViewLike> {
     { initialValue: [] as Organization[] },
   );
 
-  private readonly userCanArchive = toSignal(
-    this.accountService.activeAccount$.pipe(
-      getUserId,
-      switchMap((userId) => this.cipherArchiveService.userCanArchive$(userId)),
+  // Multiwarden: in combined mode, each item's own account decides.
+  private readonly multiwardenOwnersCanArchive = toSignal(
+    this.multiwardenCombined.everyOwner$((userId) =>
+      this.cipherArchiveService.userCanArchive$(userId),
     ),
-    { initialValue: false },
+    { initialValue: () => false },
   );
 
   /**
@@ -284,7 +284,9 @@ export class VaultBatchBarService<C extends CipherViewLike> {
     const hasCollections = selected.some((i) => i.collection);
     if (
       selected.length === 0 ||
-      !this.userCanArchive() ||
+      !this.multiwardenOwnersCanArchive()(
+        selected.filter((i) => i.cipher).map((i) => String(i.cipher?.id)),
+      ) ||
       hasCollections ||
       this.inTrash() ||
       this.config().isOrgVault

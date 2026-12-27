@@ -4,6 +4,11 @@ import { Component, DestroyRef, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { combineLatest, lastValueFrom, map } from "rxjs";
 
+import {
+  MultiwardenCombinedService,
+  multiwardenChooseNewItemAccount,
+} from "@bitwarden/angular/multiwarden";
+import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
@@ -14,7 +19,7 @@ import { SendView } from "@bitwarden/common/tools/send/models/view/send.view";
 import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
 import { SendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
 import { SendType } from "@bitwarden/common/tools/send/types/send-type";
-import { SendId } from "@bitwarden/common/types/guid";
+import { SendId, UserId } from "@bitwarden/common/types/guid";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
 import { ButtonModule, DialogRef, DialogService, ToastService } from "@bitwarden/components";
 import {
@@ -73,6 +78,10 @@ export class SendComponent {
   private configService = inject(ConfigService);
   private sendService = inject(SendService);
 
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private multiwardenCombined = inject(MultiwardenCombinedService);
+  private billingAccountProfileStateService = inject(BillingAccountProfileStateService);
+
   private activeDrawerRef?: DialogRef<SendItemDialogResult>;
 
   protected readonly filteredSends = toSignal(this.sendItemsService.filteredAndSortedSends$, {
@@ -124,6 +133,21 @@ export class SendComponent {
   }
 
   protected async addSend(type: SendType): Promise<void> {
+    // Multiwarden: in combined mode, ask which account the new Send goes into. A file needs Premium.
+    const isAllowed =
+      type === SendType.File
+        ? (userId: UserId) =>
+            this.billingAccountProfileStateService.hasPremiumFromAnySource$(userId)
+        : undefined;
+    if (
+      !(await multiwardenChooseNewItemAccount(
+        this.multiwardenCombined,
+        this.dialogService,
+        isAllowed,
+      ))
+    ) {
+      return;
+    }
     const formConfig = await this.sendFormConfigService.buildConfig("add", undefined, type);
     await this.openSendDialog(formConfig);
   }

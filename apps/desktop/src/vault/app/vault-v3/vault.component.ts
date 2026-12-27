@@ -35,6 +35,7 @@ import { filter, map, shareReplay, concatMap, tap } from "rxjs/operators";
 
 import { CollectionService } from "@bitwarden/admin-console/common";
 import {
+  MultiwardenArchiveService,
   MultiwardenCombinedService,
   multiwardenChooseNewItemAccount,
 } from "@bitwarden/angular/multiwarden";
@@ -286,14 +287,11 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
 
   private activeUserId: UserId | null = null;
   private userId$ = this.accountService.activeAccount$.pipe(getUserId);
-  showPremiumCallout$: Observable<boolean> = this.userId$.pipe(
-    switchMap((userId) =>
-      combineLatest([
-        this.routedVaultFilterBridgeService.activeFilter$,
-        this.cipherArchiveService.showSubscriptionEndedMessaging$(userId),
-      ]).pipe(map(([activeFilter, showMessaging]) => activeFilter.isArchived && showMessaging)),
-    ),
-  );
+  // Multiwarden: in combined mode, not while another account in the list has Premium.
+  showPremiumCallout$: Observable<boolean> = combineLatest([
+    this.routedVaultFilterBridgeService.activeFilter$,
+    inject(MultiwardenArchiveService).subscriptionEnded$,
+  ]).pipe(map(([activeFilter, showMessaging]) => activeFilter.isArchived && showMessaging));
 
   readonly userHasPremium = toSignal(
     this.accountService.activeAccount$.pipe(

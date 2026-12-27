@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { Router } from "@angular/router";
-import { map, of, switchMap } from "rxjs";
+import { map } from "rxjs";
 
 import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/premium-badge";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { SendType } from "@bitwarden/common/tools/send/types/send-type";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
@@ -22,7 +22,7 @@ import { VaultFabComponent } from "@bitwarden/vault";
 export class SendFabComponent {
   private readonly router = inject(Router);
   private readonly premiumUpgradePromptService = inject(PremiumUpgradePromptService);
-  private readonly accountService = inject(AccountService);
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
   private readonly billingAccountProfileStateService = inject(BillingAccountProfileStateService);
   private readonly sendPolicyService = inject(SendPolicyService);
 
@@ -33,16 +33,12 @@ export class SendFabComponent {
   });
 
   protected readonly hasNoPremium = toSignal(
-    this.accountService.activeAccount$.pipe(
-      switchMap((account) => {
-        if (!account) {
-          return of(true);
-        }
-        return this.billingAccountProfileStateService
-          .hasPremiumFromAnySource$(account.id)
-          .pipe(map((hasPremium) => !hasPremium));
-      }),
-    ),
+    // Multiwarden: in combined mode, the new Send can go into any account with Premium.
+    this.multiwardenCombined
+      .anyAccount$((userId) =>
+        this.billingAccountProfileStateService.hasPremiumFromAnySource$(userId),
+      )
+      .pipe(map((hasPremium) => !hasPremium)),
     { initialValue: true },
   );
 
