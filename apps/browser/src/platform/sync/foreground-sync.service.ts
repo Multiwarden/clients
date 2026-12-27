@@ -18,7 +18,7 @@ import { StateProvider } from "@bitwarden/common/platform/state";
 // This import has been flagged as unallowed for this class. It may be involved in a circular dependency loop.
 // eslint-disable-next-line no-restricted-imports
 import { CoreSyncService } from "@bitwarden/common/platform/sync/internal";
-import { SyncOptions } from "@bitwarden/common/platform/sync/sync.service";
+import { MultiwardenSyncOptions } from "@bitwarden/common/platform/sync/sync.service";
 import { SendApiService } from "@bitwarden/common/tools/send/services/send-api.service.abstraction";
 import { InternalSendService } from "@bitwarden/common/tools/send/services/send.service.abstraction";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
@@ -27,7 +27,11 @@ import { InternalFolderService } from "@bitwarden/common/vault/abstractions/fold
 
 import { FULL_SYNC_FINISHED } from "./sync-service.listener";
 
-export type FullSyncMessage = { forceSync: boolean; options: SyncOptions; requestId: string };
+export type FullSyncMessage = {
+  forceSync: boolean;
+  options: MultiwardenSyncOptions;
+  requestId: string;
+};
 
 export const DO_FULL_SYNC = new CommandDefinition<FullSyncMessage>("doFullSync");
 
@@ -71,7 +75,7 @@ export class ForegroundSyncService extends CoreSyncService {
 
   async fullSync(
     forceSync: boolean,
-    allowThrowOnErrorOrOptions?: boolean | SyncOptions,
+    allowThrowOnErrorOrOptions?: boolean | MultiwardenSyncOptions,
   ): Promise<boolean> {
     this.syncInProgress = true;
     try {
@@ -82,6 +86,10 @@ export class ForegroundSyncService extends CoreSyncService {
           : {
               allowThrowOnError: allowThrowOnErrorOrOptions?.allowThrowOnError ?? false,
               skipTokenRefresh: allowThrowOnErrorOrOptions?.skipTokenRefresh ?? false,
+              // Multiwarden: the account to sync, when it isn't the active one.
+              ...(allowThrowOnErrorOrOptions?.multiwardenUserId != null
+                ? { multiwardenUserId: allowThrowOnErrorOrOptions.multiwardenUserId }
+                : {}),
             };
       const requestId = Utils.newGuid();
       const syncCompletedPromise = firstValueFrom(

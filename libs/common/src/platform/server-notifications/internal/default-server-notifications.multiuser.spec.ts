@@ -13,6 +13,10 @@ import { LogoutReason } from "../../../auth/logout";
 import { BillingAccountProfileStateService } from "../../../billing/abstractions/account/billing-account-profile-state.service";
 import { NotificationType } from "../../../enums";
 import { NotificationResponse } from "../../../models/response/notification.response";
+import {
+  MultiAccountScope,
+  registerMultiAccountScope,
+} from "../../../multiwarden/multi-account-scope";
 import { UserId } from "../../../types/guid";
 import { AppIdService } from "../../abstractions/app-id.service";
 import { Environment, EnvironmentService } from "../../abstractions/environment.service";
@@ -308,5 +312,48 @@ describe("DefaultServerNotificationsService (multi-user)", () => {
     expect(syncService.syncUpsertFolder).toHaveBeenCalledTimes(1);
 
     subscription.unsubscribe();
+  });
+
+  describe("Multiwarden: other unlocked accounts", () => {
+    const receive = async (type: NotificationType, isUnlocked: boolean) => {
+      registerMultiAccountScope({
+        isUnlocked: async () => isUnlocked,
+      } as unknown as MultiAccountScope);
+      addUserAccount(mockUserId1);
+      addUserAccount(mockUserId2);
+      setUserUnlocked(mockUserId1);
+      setUserUnlocked(mockUserId2);
+      setActiveUserAccount(mockUserId1);
+      const { notificationSubject } = setWebPushConnectorForUser(mockUserId2);
+      const subscription = defaultServerNotificationsService.startListening();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      syncService.fullSync.mockClear();
+
+      notificationSubject.next(new NotificationResponse({ type }));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      subscription.unsubscribe();
+    };
+
+    afterEach(() => registerMultiAccountScope(undefined));
+
+    it.each([
+      [NotificationType.SyncCipherUpdate, false],
+      [NotificationType.SyncOrgKeys, true],
+    ])("syncs the account that changed (%s)", async (type, forced) => {
+      await receive(type, true);
+
+      expect(syncService.fullSync).toHaveBeenCalledTimes(1);
+      expect(syncService.fullSync).toHaveBeenCalledWith(forced, {
+        multiwardenUserId: mockUserId2,
+      });
+      expect(syncService.syncUpsertCipher).not.toHaveBeenCalled();
+    });
+
+    it("leaves a locked account alone", async () => {
+      await receive(NotificationType.SyncCipherUpdate, false);
+
+      expect(syncService.fullSync).not.toHaveBeenCalled();
+    });
   });
 });

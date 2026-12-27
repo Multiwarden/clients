@@ -35,6 +35,8 @@ import { MultiwardenCombinedService } from "./multiwarden-combined.service";
       </div>
     }
   `,
+  // Lets MultiwardenCombinedService make this account active when the dialog around it is used.
+  host: { "[attr.data-multiwarden-user]": "account()?.userId ?? null" },
 })
 export class MultiwardenVaultBannerComponent {
   private readonly combined = inject(MultiwardenCombinedService);

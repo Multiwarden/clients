@@ -1,11 +1,12 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
 import { CommonModule } from "@angular/common";
-import { Component, computed, Inject, signal, viewChild } from "@angular/core";
+import { Component, computed, inject, Inject, signal, viewChild } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { SendDisabledReason } from "@bitwarden/common/tools/models/send-disabled-reason";
 import { WhoCanAccessType } from "@bitwarden/common/tools/models/send-who-can-access-type";
@@ -83,6 +84,8 @@ export type SendItemDialogResult = {
   ],
 })
 export class SendAddEditDialogComponent {
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
+
   SendDisabledReason = SendDisabledReason;
 
   protected readonly disabledSendConfig = signal<{
@@ -332,6 +335,8 @@ export class SendAddEditDialogComponent {
     }
 
     try {
+      // Multiwarden: another account can have become active since the Send was opened.
+      await this.multiwardenCombined.prepareFor(this.config.originalSend?.id);
       await this.sendApiService.delete(this.config.originalSend?.id);
     } catch (e) {
       this.toastService.showToast({

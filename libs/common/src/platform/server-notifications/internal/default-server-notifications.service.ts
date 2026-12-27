@@ -31,6 +31,7 @@ import {
   SyncFolderNotification,
   SyncSendNotification,
 } from "../../../models/response/notification.response";
+import { getMultiAccountScope } from "../../../multiwarden/multi-account-scope";
 import { UserId } from "../../../types/guid";
 import { SyncService } from "../../../vault/abstractions/sync/sync.service.abstraction";
 import { AppIdService } from "../../abstractions/app-id.service";
@@ -49,6 +50,32 @@ export const DISABLED_NOTIFICATIONS_URL = "http://-";
 export const AllowedMultiUserNotificationTypes = new Set<NotificationType>([
   NotificationType.AuthRequest,
   NotificationType.AutoConfirmMember,
+]);
+
+/** Multiwarden: something in the account's vault changed. */
+const SYNC_NOTIFICATION_TYPES = new Set<NotificationType>([
+  NotificationType.SyncCipherCreate,
+  NotificationType.SyncCipherUpdate,
+  NotificationType.SyncCipherDelete,
+  NotificationType.SyncLoginDelete,
+  NotificationType.SyncFolderCreate,
+  NotificationType.SyncFolderUpdate,
+  NotificationType.SyncFolderDelete,
+  NotificationType.SyncVault,
+  NotificationType.SyncCiphers,
+  NotificationType.SyncSettings,
+  NotificationType.SyncSendCreate,
+  NotificationType.SyncSendUpdate,
+  NotificationType.SyncSendDelete,
+]);
+
+/** Multiwarden: the same, but the account's revision date may not show it (as upstream notes). */
+const FORCED_SYNC_NOTIFICATION_TYPES = new Set<NotificationType>([
+  NotificationType.SyncOrganizations,
+  NotificationType.SyncOrgKeys,
+  NotificationType.SyncOrganizationStatusChanged,
+  NotificationType.SyncOrganizationCollectionSettingChanged,
+  NotificationType.SyncPolicy,
 ]);
 
 export class DefaultServerNotificationsService implements ServerNotificationsService {
@@ -160,6 +187,10 @@ export class DefaultServerNotificationsService implements ServerNotificationsSer
         this.accountService.activeAccount$.pipe(map((a) => a?.id)),
       );
       if (activeAccountId !== userId) {
+        // Multiwarden: the other unlocked accounts catch up as well.
+        if (await getMultiAccountScope()?.isUnlocked(userId)) {
+          await this.syncService.fullSync(false, { multiwardenUserId: userId });
+        }
         return;
       }
       await this.syncService.fullSync(false);
@@ -179,6 +210,19 @@ export class DefaultServerNotificationsService implements ServerNotificationsSer
     );
   }
 
+  /**
+   * Multiwarden: brings an unlocked account that isn't the active one up to date, as its items are
+   * shown and suggested too. Always with a full sync, because fetching a single item uses the
+   * active account's session.
+   */
+  private async syncOtherAccount(type: NotificationType, userId: UserId) {
+    const changed = SYNC_NOTIFICATION_TYPES.has(type);
+    const forced = FORCED_SYNC_NOTIFICATION_TYPES.has(type);
+    if ((changed || forced) && (await getMultiAccountScope()?.isUnlocked(userId))) {
+      await this.syncService.fullSync(forced, { multiwardenUserId: userId });
+    }
+  }
+
   private async processNotification(notification: NotificationResponse, userId: UserId) {
     const appId = await this.appIdService.getAppId();
     if (notification == null || notification.contextId === appId) {
@@ -196,6 +240,7 @@ export class DefaultServerNotificationsService implements ServerNotificationsSer
 
     const notificationIsForActiveUser = activeAccountId === userId;
     if (!notificationIsForActiveUser && !AllowedMultiUserNotificationTypes.has(notification.type)) {
+      await this.syncOtherAccount(notification.type, userId);
       return;
     }
 

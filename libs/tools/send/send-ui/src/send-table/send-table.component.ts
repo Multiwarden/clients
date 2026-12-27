@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import { MultiwardenAccountBadgeComponent } from "@bitwarden/angular/multiwarden";
 import { SendView } from "@bitwarden/common/tools/send/models/view/send.view";
 import { AuthType } from "@bitwarden/common/tools/send/types/auth-type";
 import { SendType } from "@bitwarden/common/tools/send/types/send-type";
@@ -29,6 +30,7 @@ import { getSendItemIcon } from "../send-item-icon";
   selector: "tools-send-table",
   templateUrl: "./send-table.component.html",
   imports: [
+    MultiwardenAccountBadgeComponent,
     CommonModule,
     JslibModule,
     TableModule,

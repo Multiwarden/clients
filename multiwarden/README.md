@@ -171,6 +171,31 @@ The item's own account instead of the active one, also hooks:
 - An item form names and deletes from the account it was opened for (`add-edit.component.*`,
   `vault-item-dialog.component.html`). When autofill reuses an open form for another account, the
   form is rebuilt for that account.
+- An open item drawer (desktop) keeps its account when another one becomes active, and using it makes
+  that account active again: `vault-item-dialog.component.ts`. Bulk actions ask for the master
+  password of each account with protected items: `vault-batch-bar.service.ts`.
+- The generator and its history follow the account chip: `tools/popup/generator/*`. Desktop's Sends
+  show their account and are changed in it: `send.component.ts`, `send-table.component.*`.
+- Icons and change-password pages come from the server of the item's account
+  (`libs/common/src/multiwarden/icons-url.ts`): `icon.component.ts`, `overlay.background.ts`,
+  `notification.background.ts`, `default-change-login-password.service.ts`. Event logs go to that
+  account too: `event-collection.service.ts`.
+- The short-lived list behind the fill shortcuts is kept per account: `cipher.service.ts`.
+
+Every unlocked account instead of only the active one, also hooks:
+
+- Syncing (`libs/common/src/multiwarden/sync-other-accounts.ts`): "Sync now", the regular sync, and
+  changes the server reports, in `vault-settings.component.ts`, `main.background.ts`, desktop's
+  `app.component.ts` and `default-server-notifications.service.ts`.
+- In combined mode, using the app counts as activity for every shown account, so none times out:
+  both `app.component.ts` files. Filling an item counts for its account.
+- When any account locks, the inline menu and context menu drop its items
+  (`apps/browser/src/multiwarden/account-locked.ts`).
+- Browser login pop-ups (`web-request.background.ts`, `http-authentication.component.*`) and, in
+  combined mode, desktop's SSH agent (`ssh-agent.service.ts`).
+
+The portable Windows app keeps its data in `multiwarden-appdata`, and starts with a copy of
+`bitwarden-appdata`, which it used before (`apps/desktop/src/multiwarden/main/portable-data.ts`).
 
 Branding is **not** done in upstream files: `multiwarden/scripts/brand-build.mjs` rewrites the
 built extension's name, description, manifest fields and icons (including Safari's) after the

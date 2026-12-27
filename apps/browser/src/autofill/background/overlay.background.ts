@@ -33,6 +33,7 @@ import { InlineMenuVisibilitySetting } from "@bitwarden/common/autofill/types";
 import { parseYearMonthExpiry } from "@bitwarden/common/autofill/utils";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { NeverDomains } from "@bitwarden/common/models/domain/domain-service";
+import { iconsUrlFor } from "@bitwarden/common/multiwarden/icons-url";
 import { getMultiAccountScope } from "@bitwarden/common/multiwarden/multi-account-scope";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
@@ -894,7 +895,14 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       type: cipher.type,
       reprompt: cipher.reprompt,
       favorite: cipher.favorite,
-      icon: buildCipherIcon(iconsServerUrl, cipher, showFavicons ?? false),
+      icon: buildCipherIcon(
+        // Multiwarden: from the server of the item's own account.
+        getMultiAccountScope()?.ownerOf(cipher.id)
+          ? await iconsUrlFor(this.environmentService, cipher.id)
+          : iconsServerUrl,
+        cipher,
+        showFavicons ?? false,
+      ),
       accountCreationFieldType: this.focusedFieldData?.accountCreationFieldType,
     };
 
@@ -1470,7 +1478,7 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       return;
     }
     const cipher = this.inlineMenuCiphers.get(inlineMenuCipherId);
-    if (!cipher) {
+    if (!cipher || (await this.isInLockedAccount(cipher))) {
       return;
     }
     if (usePasskey && cipher.login?.hasFido2Credentials) {
@@ -2572,6 +2580,13 @@ export class OverlayBackground implements OverlayBackgroundInterface {
     return activeStatus;
   }
 
+  /** Multiwarden: the menu can still show an item for a moment after its account was locked. */
+  private async isInLockedAccount(cipher: CipherView): Promise<boolean> {
+    const scope = getMultiAccountScope();
+    const owner = scope?.ownerOf(cipher.id);
+    return owner != null && !(await scope!.isUnlocked(owner));
+  }
+
   /** Multiwarden: last used first, and before that the account last used on the site. */
   private async suggestionOrder(url: string | undefined) {
     const preferred = await preferredAccountFor(url);
@@ -2687,7 +2702,7 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       return;
     }
     const cipher = this.inlineMenuCiphers.get(inlineMenuCipherId);
-    if (!cipher || !sender?.tab) {
+    if (!cipher || !sender?.tab || (await this.isInLockedAccount(cipher))) {
       return;
     }
 
