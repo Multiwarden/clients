@@ -19,6 +19,8 @@
               <app-vault-icon [cipher]="cipher"></app-vault-icon>
             </div>
             <span data-testid="item-name">{{ cipher.name }}</span>
+            <!-- Multiwarden: whose item it is; using the row makes that account active. -->
+            <app-multiwarden-account-badge slot="default-trailing" [cipherId]="cipher.id" />
             @if (cipher.organization; as organization) {
               <i
                 appOrgIcon

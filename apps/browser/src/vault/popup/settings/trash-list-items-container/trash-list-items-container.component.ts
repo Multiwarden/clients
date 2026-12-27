@@ -8,6 +8,10 @@ import { Router } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import {
+  MultiwardenAccountBadgeComponent,
+  MultiwardenCombinedService,
+} from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -48,6 +52,7 @@ import { PopupCipherViewLike } from "../../views/popup-cipher.view";
     IconButtonModule,
     OrgIconDirective,
     TypographyModule,
+    MultiwardenAccountBadgeComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -66,6 +71,8 @@ export class TrashListItemsContainerComponent {
   headerText: string;
 
   protected readonly cipherAuthorizationService = inject(CipherAuthorizationService);
+  // Multiwarden: combined mode (see multiwarden/README.md).
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
 
   constructor(
     private cipherService: CipherService,
@@ -120,6 +127,8 @@ export class TrashListItemsContainerComponent {
   }
 
   async restore(cipher: PopupCipherViewLike) {
+    // Multiwarden: act on the item in its own account.
+    await this.multiwardenCombined.prepareFor(String(cipher.id));
     let toastMessage;
     try {
       const activeUserId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
@@ -143,6 +152,8 @@ export class TrashListItemsContainerComponent {
   }
 
   async delete(cipher: PopupCipherViewLike) {
+    // Multiwarden: act on the item in its own account.
+    await this.multiwardenCombined.prepareFor(String(cipher.id));
     const repromptPassed = await this.passwordRepromptService.passwordRepromptCheck(cipher);
 
     if (!repromptPassed) {
@@ -183,6 +194,8 @@ export class TrashListItemsContainerComponent {
       return;
     }
 
+    // Multiwarden: the password asked for is the item's own account's.
+    await this.multiwardenCombined.prepareFor(String(cipher.id));
     const repromptPassed = await this.passwordRepromptService.passwordRepromptCheck(cipher);
     if (!repromptPassed) {
       return;
