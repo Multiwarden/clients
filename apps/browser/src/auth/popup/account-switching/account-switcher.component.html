@@ -20,7 +20,15 @@
 
         <ng-container *ngIf="enableAccountSwitching$ | async">
           <bit-section-header *ngIf="isFirst">
-            <h2 bitTypography="h6">{{ "availableAccounts" | i18n }}</h2>
+            <h2 bitTypography="h6">
+              <!-- Multiwarden: in combined mode every account is in this one list -->
+              {{
+                ((multiwarden.combinedOn$ | async)
+                  ? "multiwardenAccountsSection"
+                  : "availableAccounts"
+                ) | i18n
+              }}
+            </h2>
           </bit-section-header>
 
           <div *ngIf="!availableAccount.isActive">
@@ -52,7 +60,8 @@
         <h2 bitTypography="h6">{{ "options" | i18n }}</h2>
       </bit-section-header>
 
-      <bit-item>
+      <!-- Multiwarden: combined mode has no single "current" account to lock; "Lock all" stays -->
+      <bit-item *ngIf="(multiwarden.combinedOn$ | async) === false">
         <button
           type="button"
           bit-item-content

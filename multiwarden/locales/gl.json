@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Xestionar contas"
   },
+  "multiwardenLogOutOf": {
+    "message": "Pechar a sesión de $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "En que caixa forte gardar?"
   },

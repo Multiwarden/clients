@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "アカウントを管理"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ からログアウトしますか？",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "どの保管庫に保存しますか？"
   },

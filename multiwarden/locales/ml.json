@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "അക്കൗണ്ടുകൾ നിയന്ത്രിക്കുക"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ ൽ നിന്ന് ലോഗ് ഔട്ട് ചെയ്യണോ?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "ഏത് വോൾട്ടിൽ സംരക്ഷിക്കണം?"
   },

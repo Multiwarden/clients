@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Hallitse tilejä"
   },
+  "multiwardenLogOutOf": {
+    "message": "Kirjaudutaanko ulos tililtä $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Mihin holviin tallennetaan?"
   },

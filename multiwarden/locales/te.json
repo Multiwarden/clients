@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "ఖాతాలను నిర్వహించండి"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ నుండి లాగ్ అవుట్ చేయాలా?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "ఏ వాల్ట్‌లో సేవ్ చేయాలి?"
   },

@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Pārvaldīt kontus"
   },
+  "multiwardenLogOutOf": {
+    "message": "Atteikties no $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Kurā glabātavā saglabāt?"
   },
