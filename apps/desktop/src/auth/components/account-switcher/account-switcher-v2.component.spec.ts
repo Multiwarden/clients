@@ -4,7 +4,11 @@ import { Router } from "@angular/router";
 import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, of, Subject } from "rxjs";
 
-import { MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
+import {
+  MultiwardenAccount,
+  MultiwardenCombinedService,
+  MultiwardenPlatform,
+} from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import {
   AccountSwitcherEntries,
@@ -26,6 +30,9 @@ describe("AccountSwitcherV2Component", () => {
   let fixture: ComponentFixture<AccountSwitcherV2Component>;
   let entries$: BehaviorSubject<AccountSwitcherEntries>;
   let accountOptions$: BehaviorSubject<AccountOptionsMap>;
+  let combinedAccounts$: BehaviorSubject<MultiwardenAccount[]>;
+  let combinedEnabled$: BehaviorSubject<boolean>;
+  let setCombined: jest.Mock;
   let messagingService: MockProxy<MessagingService>;
   let accountService: MockProxy<AccountService>;
   let biometricsService: MockProxy<DesktopBiometricsService>;
@@ -70,6 +77,9 @@ describe("AccountSwitcherV2Component", () => {
       canAddAccount: true,
     });
     accountOptions$ = new BehaviorSubject<AccountOptionsMap>({});
+    combinedAccounts$ = new BehaviorSubject<MultiwardenAccount[]>([]);
+    combinedEnabled$ = new BehaviorSubject(false);
+    setCombined = jest.fn();
     messagingService = mock<MessagingService>();
     accountService = mock<AccountService>();
     biometricsService = mock<DesktopBiometricsService>();
@@ -87,6 +97,10 @@ describe("AccountSwitcherV2Component", () => {
         {
           provide: MultiwardenPlatform,
           useValue: { combinedMode$: of(false), accountOptions$, setCombinedMode: jest.fn() },
+        },
+        {
+          provide: MultiwardenCombinedService,
+          useValue: { accounts$: combinedAccounts$, enabled$: combinedEnabled$, setCombined },
         },
         { provide: MessageListener, useValue: messageListener },
         { provide: Router, useValue: router },
@@ -114,6 +128,72 @@ describe("AccountSwitcherV2Component", () => {
     expect(menuText()).toContain("Work");
     expect(menuText()).toContain("b@example.com");
     expect(menuText()).toContain("c@example.com");
+  });
+
+  describe("combined mode", () => {
+    const account = (id: string, unlocked = true): MultiwardenAccount => ({
+      userId: id as UserId,
+      email: `${id}@example.com`,
+      name: `name-${id}`,
+      label: `${id}@example.com`,
+      autofill: true,
+      avatarColor: null,
+      unlocked,
+      active: id === "b",
+    });
+    const unlocked = (id: string) => entry(id, AuthenticationStatus.Unlocked);
+    const entries = {
+      active: unlocked("b"),
+      inactive: [entry("c"), unlocked("a")],
+      canAddAccount: true,
+    };
+
+    beforeEach(() => {
+      combinedAccounts$.next([account("a"), account("b"), account("c", false)]);
+      combinedEnabled$.next(true);
+      fixture.componentRef.setInput("expanded", true);
+    });
+
+    it("lists every account in a fixed order with its lock state", () => {
+      render(entries);
+
+      const items = openMenu().map((item) => item.textContent);
+
+      expect(items).toHaveLength(5);
+      expect(items[0]).toContain("multiwardenCurrentView");
+      expect(items[1]).toContain("a@example.com");
+      expect(items[1]).toContain("unlocked");
+      expect(items[2]).toContain("b@example.com");
+      expect(items[2]).toContain("unlocked");
+      expect(items[3]).toContain("c@example.com");
+      expect(items[3]).not.toContain("unlocked");
+    });
+
+    it("shows Combined on the trigger instead of the active account", () => {
+      render(entries);
+
+      expect(fixture.nativeElement.textContent).toContain("multiwardenCombined");
+      expect(fixture.nativeElement.textContent).not.toContain("b@example.com");
+      expect(trigger().queryAll(By.css("bit-avatar"))).toHaveLength(2);
+    });
+
+    it("leaves combined mode when the account used last is picked", async () => {
+      render(entries);
+
+      openMenu()[2].click();
+      await fixture.whenStable();
+
+      expect(setCombined).toHaveBeenCalledWith(false);
+      expect(messagingService.send).toHaveBeenCalledWith("switchAccount", { userId: "b" });
+    });
+
+    it("shows the active account again with only one unlocked account", () => {
+      combinedAccounts$.next([account("a", false), account("b"), account("c", false)]);
+      render({ ...entries, inactive: [entry("c"), entry("a")] });
+
+      expect(fixture.nativeElement.textContent).toContain("name-b");
+      expect(openMenu()).toHaveLength(3);
+    });
   });
 
   it("renders nothing when there are no accounts", () => {
