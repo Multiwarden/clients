@@ -151,19 +151,20 @@ the other apps, and a feature issue there with one sub-issue per platform. The
 
 ## Staying in sync with upstream
 
-Multiwarden follows Bitwarden's **released** browser extension (tags `browser-v<version>`), not
-their `main` branch.
+Multiwarden follows Bitwarden's **released** browser extension and desktop app (tags
+`browser-v<version>` and `desktop-v<version>`), not their `main` branch.
 
 - `multiwarden/upstream-commit` holds the last upstream commit Multiwarden includes.
 - `multiwarden/upstream-removed-paths` lists upstream files Multiwarden does not carry
   (Bitwarden's developer tooling and repository automation, including all of Bitwarden's GitHub
   Actions workflows). The sync leaves them out.
 - `.github/workflows/multiwarden-upstream-sync.yml` runs nightly (or on demand from the Actions
-  tab, optionally with a specific version). When Bitwarden has released a newer browser
-  version, it merges upstream's changes from that commit to the release tag with
+  tab, optionally with a specific version). When Bitwarden has released a newer extension or
+  desktop version, it merges upstream's changes from that commit to the release tag with
   `multiwarden/scripts/upstream-merge.sh` (a 3-way `git merge-tree`, so a single file that does
-  not apply can never drop the whole update), resets `release` in `multiwarden/version.json` to
-  1, and opens a PR on `sync/bitwarden-<version>`. If opening the PR fails, the run fails with
+  not apply can never drop the whole update), sets `release` in `multiwarden/version.json` (back
+  to 1 when both apps get a new Bitwarden version, otherwise one higher, so neither app's version
+  goes down), and opens a PR on `sync/bitwarden-<app>-<version>`. If opening the PR fails, the run fails with
   the reason, and the next run merges again and retries; a sync is only skipped while its PR is
   open.
   - Clean: CI builds and tests the branch. When everything passes, the **Merge sync** job merges
