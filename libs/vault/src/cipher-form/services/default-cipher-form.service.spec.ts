@@ -3,6 +3,11 @@ import { mock } from "jest-mock-extended";
 import { of } from "rxjs";
 
 import { Account, AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
+import {
+  MultiAccountScope,
+  registerMultiAccountScope,
+} from "@bitwarden/common/multiwarden/multi-account-scope";
 import { CipherId, UserId } from "@bitwarden/common/types/guid";
 import {
   CipherService,
@@ -48,6 +53,43 @@ describe("DefaultCipherFormService", () => {
     });
 
     service = testBed.inject(DefaultCipherFormService);
+  });
+
+  describe("Multiwarden: another account became active", () => {
+    const opened = "user-2" as UserId;
+
+    it("creates the item in the account the form was opened for", async () => {
+      const scope = new MultiAccountScope(mock<AccountService>(), mock<AuthService>());
+      registerMultiAccountScope(scope);
+      cipherServiceMock.createWithServer.mockResolvedValue({ id: "created" } as CipherView);
+
+      await service.saveCipher(new CipherView(), {
+        admin: false,
+        multiwardenUserId: opened,
+      } as CipherFormConfig);
+
+      expect(cipherServiceMock.createWithServer).toHaveBeenCalledWith(
+        expect.anything(),
+        opened,
+        false,
+      );
+      expect(scope.ownerOf("created")).toBe(opened);
+      registerMultiAccountScope(undefined);
+    });
+
+    it("updates the item in the account the form was opened for", async () => {
+      const cipher = new CipherView();
+      cipher.id = "cipher-1";
+
+      await service.saveCipher(cipher, {
+        admin: false,
+        multiwardenUserId: opened,
+        originalCipher: new Cipher(),
+      } as CipherFormConfig);
+
+      expect(cipherServiceMock.decrypt).toHaveBeenLastCalledWith(expect.anything(), opened);
+      expect(cipherServiceMock.updateWithServer.mock.lastCall?.[1]).toBe(opened);
+    });
   });
 
   describe("markAssociatedTaskAsComplete", () => {

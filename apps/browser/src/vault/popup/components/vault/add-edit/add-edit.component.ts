@@ -8,7 +8,10 @@ import { ActivatedRoute, Params, Router } from "@angular/router";
 import { firstValueFrom, map, Observable, switchMap } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
-import { MultiwardenVaultBannerComponent } from "@bitwarden/angular/multiwarden";
+import {
+  MultiwardenCombinedService,
+  MultiwardenVaultBannerComponent,
+} from "@bitwarden/angular/multiwarden";
 import { BrowserPremiumUpgradePromptService } from "@bitwarden/browser/billing/popup/services/browser-premium-upgrade-prompt.service";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
@@ -45,6 +48,7 @@ import {
   CipherFormMode,
   CipherFormModule,
   DefaultCipherFormConfigService,
+  multiwardenOwnInitialValues,
   OptionalInitialValues,
   TotpCaptureService,
 } from "@bitwarden/vault";
@@ -223,6 +227,7 @@ export class AddEditComponent implements OnInit, OnDestroy {
 
   protected userId$ = this.accountService.activeAccount$.pipe(getUserId);
   private readonly revealedCipherService = inject(RevealedCipherService);
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
   protected userCanArchive$ = this.userId$.pipe(
     switchMap((userId) => this.archiveService.userCanArchive$(userId)),
   );
@@ -448,7 +453,12 @@ export class AddEditComponent implements OnInit, OnDestroy {
           if (config.mode === "edit" && !config.originalCipher.edit) {
             config.mode = "partial-edit";
           }
-          config.initialValues = await this.setInitialValuesFromParams(params);
+          // Multiwarden: without the folder or organization of an account that wasn't chosen.
+          config.initialValues = await multiwardenOwnInitialValues(
+            this.multiwardenCombined,
+            config,
+            await this.setInitialValuesFromParams(params),
+          );
 
           const activeUserId = await firstValueFrom(this.userId$);
 
