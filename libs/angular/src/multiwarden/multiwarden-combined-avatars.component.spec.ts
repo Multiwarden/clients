@@ -1,9 +1,9 @@
 import { TestBed } from "@angular/core/testing";
 
-import { MultiwardenAccount } from "@bitwarden/angular/multiwarden";
 import { UserId } from "@bitwarden/common/types/guid";
 
 import { MultiwardenCombinedAvatarsComponent } from "./multiwarden-combined-avatars.component";
+import { MultiwardenAccount } from "./multiwarden-combined.service";
 
 function accounts(...unlocked: boolean[]): MultiwardenAccount[] {
   return unlocked.map((isUnlocked, i): MultiwardenAccount => ({
@@ -18,9 +18,10 @@ function accounts(...unlocked: boolean[]): MultiwardenAccount[] {
   }));
 }
 
-function circles(list: MultiwardenAccount[]): (string | undefined)[] {
+function circles(list: MultiwardenAccount[], max = 3): (string | undefined)[] {
   const fixture = TestBed.createComponent(MultiwardenCombinedAvatarsComponent);
   fixture.componentRef.setInput("accounts", list);
+  fixture.componentRef.setInput("max", max);
   fixture.detectChanges();
   const avatars: NodeListOf<Element> = fixture.nativeElement.querySelectorAll("bit-avatar text");
   return Array.from(avatars).map((avatar) => avatar.textContent?.trim());
@@ -34,5 +35,10 @@ describe("MultiwardenCombinedAvatarsComponent", () => {
     ["a locked account", accounts(true, false, true), ["A0", "A2"]],
   ])("draws %s", (_, list, expected) => {
     expect(circles(list)).toEqual(expected);
+  });
+
+  it("draws fewer circles where there is less room", () => {
+    expect(circles(accounts(true, true), 2)).toEqual(["A0", "A1"]);
+    expect(circles(accounts(true, true, true), 2)).toEqual(["A0", "+2"]);
   });
 });

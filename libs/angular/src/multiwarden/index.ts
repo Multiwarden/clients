@@ -10,3 +10,4 @@ export * from "./multiwarden-classic-colors";
 export * from "./accounts";
 export * from "./health";
 export * from "./transfer";
+export * from "./multiwarden-combined-avatars.component";
