@@ -102,7 +102,7 @@
     "message": "O teu nome para esta conta"
   },
   "multiwardenAccountNameHint": {
-    "message": "Móstrase no canto do correo electrónico, só neste navegador."
+    "message": "Móstrase no canto do correo electrónico, só neste dispositivo."
   },
   "multiwardenAccountAutofill": {
     "message": "Suxerir os elementos desta conta nos sitios web"

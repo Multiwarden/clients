@@ -102,7 +102,7 @@
     "message": "您为此账户取的名称"
   },
   "multiwardenAccountNameHint": {
-    "message": "仅在此浏览器中代替电子邮箱地址显示。"
+    "message": "仅在此设备上代替电子邮箱地址显示。"
   },
   "multiwardenAccountAutofill": {
     "message": "在网站上建议此账户的项目"

@@ -1,6 +1,6 @@
 import { Observable, of } from "rxjs";
 
-import { AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
+import { AccountOptions, AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
 import { UserId } from "@bitwarden/common/types/guid";
 
 /**
@@ -14,8 +14,14 @@ export abstract class MultiwardenPlatform {
   /** What the user set per account, on clients that offer it. */
   readonly accountOptions$: Observable<AccountOptionsMap> = of({});
 
+  /** Whether this client suggests items on websites, so an account can be left out of that. */
+  readonly offersAutofill: boolean = false;
+
   /** Stores the combined-view choice. */
   abstract setCombinedMode(on: boolean): Promise<void>;
+
+  /** Changes what the user set for one account. */
+  abstract updateAccountOptions(userId: UserId, changes: AccountOptions): Promise<void>;
 
   /**
    * Asks the client to make an unlocked account the active one, without a full account switch

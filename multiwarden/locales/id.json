@@ -102,7 +102,7 @@
     "message": "Nama Anda untuk akun ini"
   },
   "multiwardenAccountNameHint": {
-    "message": "Ditampilkan sebagai ganti alamat email, hanya di peramban ini."
+    "message": "Ditampilkan sebagai ganti alamat email, hanya di perangkat ini."
   },
   "multiwardenAccountAutofill": {
     "message": "Sarankan item akun ini di situs web"

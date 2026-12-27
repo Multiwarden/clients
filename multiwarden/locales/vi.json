@@ -102,7 +102,7 @@
     "message": "Tên bạn đặt cho tài khoản này"
   },
   "multiwardenAccountNameHint": {
-    "message": "Hiển thị thay cho địa chỉ email, chỉ trên trình duyệt này."
+    "message": "Hiển thị thay cho địa chỉ email, chỉ trên thiết bị này."
   },
   "multiwardenAccountAutofill": {
     "message": "Gợi ý các mục của tài khoản này trên trang web"

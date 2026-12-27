@@ -102,7 +102,7 @@
     "message": "O seu nome para esta conta"
   },
   "multiwardenAccountNameHint": {
-    "message": "Mostrado em vez do endereço de e-mail, apenas neste navegador."
+    "message": "Mostrado em vez do endereço de e-mail, apenas neste dispositivo."
   },
   "multiwardenAccountAutofill": {
     "message": "Sugerir os itens desta conta nos sites"

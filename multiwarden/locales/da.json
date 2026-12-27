@@ -102,7 +102,7 @@
     "message": "Dit navn til denne konto"
   },
   "multiwardenAccountNameHint": {
-    "message": "Vises i stedet for e-mailadressen, kun i denne browser."
+    "message": "Vises i stedet for e-mailadressen, kun på denne enhed."
   },
   "multiwardenAccountAutofill": {
     "message": "Foreslå denne kontos emner på websteder"

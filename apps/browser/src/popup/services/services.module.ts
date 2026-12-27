@@ -203,6 +203,7 @@ import {
   PasswordRepromptService,
   SshImportPromptService,
   VAULT_BASE_ROUTE,
+  MultiwardenTransferAction,
   VAULT_ROW_ACTIONS,
   VaultNavService,
 } from "@bitwarden/vault";
@@ -233,7 +234,6 @@ import { BrowserSessionTimeoutTypeService } from "../../key-management/session-t
 import { ForegroundUnlockService } from "../../key-management/unlock/foreground-unlock.service";
 import { ForegroundVaultTimeoutService } from "../../key-management/vault-timeout/foreground-vault-timeout.service";
 import { BrowserMultiwardenPlatform } from "../../multiwarden/popup/browser-multiwarden-platform";
-import { MultiwardenTransferAction } from "../../multiwarden/popup/multiwarden-transfer-action";
 import { BrowserActionsService } from "../../platform/actions/browser-actions.service";
 import { BrowserApi } from "../../platform/browser/browser-api";
 import { runInsideAngular } from "../../platform/browser/run-inside-angular.operator";
