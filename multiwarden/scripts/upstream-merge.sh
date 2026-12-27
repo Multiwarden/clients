@@ -10,6 +10,8 @@
 #   theirs = upstream at <new>,  without those paths
 #   ours   = HEAD
 # Every upstream change lands; files that both sides changed get conflict markers.
+# The desktop app's version is the exception, because Bitwarden can release a desktop version that
+# is not in the browser release we sync to: ours never conflicts, and never goes down.
 # The result is staged (not committed). Conflicted paths are written to the file named by
 # $CONFLICTS_FILE (default /tmp/conflicts.txt), one per line.
 # Exit code: 0 clean, 1 conflicts, anything else an error.
@@ -31,14 +33,36 @@ while read -r path; do
   patterns+=("$path")
 done < <(grep -v '^#' multiwarden/upstream-removed-paths | grep -v '^[[:space:]]*$')
 
-# A commit with upstream's tree at $1, minus the removed paths.
+desktop_files=(
+  apps/desktop/package.json
+  apps/desktop/src/package.json
+  apps/desktop/src/package-lock.json
+  package-lock.json
+)
+
+# Bitwarden's desktop version in commit $1.
+desktop_version() {
+  git show "$1:apps/desktop/package.json" | sed -n 's/^  "version": "\(.*\)",$/\1/p'
+}
+
+# A commit with upstream's tree at $1, minus the removed paths, with desktop version $2.
 filtered_commit() {
-  local index tree
+  local index tree from file mode blob
   index="$(mktemp)"
   rm -f "$index"
   GIT_INDEX_FILE="$index" git read-tree "$1"
   if [ "${#patterns[@]}" -gt 0 ]; then
     GIT_INDEX_FILE="$index" git rm -r -q -f --cached --ignore-unmatch -- "${patterns[@]}" > /dev/null
+  fi
+  from="$(desktop_version "$1")"
+  if [ "$from" != "$2" ]; then
+    for file in "${desktop_files[@]}"; do
+      mode="$(git ls-tree "$1" -- "$file" | cut -d' ' -f1)"
+      blob="$(git show "$1:$file" \
+        | sed "/\"name\": \"@bitwarden\/desktop\"/,+4 s/\"version\": \"$from\"/\"version\": \"$2\"/" \
+        | git hash-object -w --stdin)"
+      GIT_INDEX_FILE="$index" git update-index --cacheinfo "$mode,$blob,$file"
+    done
   fi
   tree="$(GIT_INDEX_FILE="$index" git write-tree)"
   rm -f "$index"
@@ -46,8 +70,10 @@ filtered_commit() {
     commit-tree "$tree" -m "upstream $1 (filtered)"
 }
 
-base="$(filtered_commit "$last")"
-theirs="$(filtered_commit "$new")"
+our_desktop="$(desktop_version HEAD)"
+new_desktop="$(printf '%s\n%s\n' "$our_desktop" "$(desktop_version "$new")" | sort -V | tail -n 1)"
+base="$(filtered_commit "$last" "$our_desktop")"
+theirs="$(filtered_commit "$new" "$new_desktop")"
 
 set +e
 git merge-tree --write-tree --name-only --no-messages --merge-base="$base" HEAD "$theirs" \
