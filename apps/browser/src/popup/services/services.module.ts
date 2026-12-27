@@ -8,7 +8,7 @@ import { DeviceManagementComponentServiceAbstraction } from "@bitwarden/angular/
 import { LoginViaWebAuthnComponentService } from "@bitwarden/angular/auth/login-via-webauthn/login-via-webauthn-component.service";
 import { ChangePasswordService } from "@bitwarden/angular/auth/password-management/change-password";
 import { ExternalCheckoutPremiumUpgradeNudgeService } from "@bitwarden/angular/billing/services/external-checkout-premium-upgrade-nudge.service";
-import { MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
+import { MultiwardenPlatform, MultiwardenTransferAction } from "@bitwarden/angular/multiwarden";
 import { AngularThemingService } from "@bitwarden/angular/platform/services/theming/angular-theming.service";
 import { SafeProvider, safeProvider } from "@bitwarden/angular/platform/utils/safe-provider";
 import { ViewCacheService } from "@bitwarden/angular/platform/view-cache";
@@ -203,6 +203,7 @@ import {
   PasswordRepromptService,
   SshImportPromptService,
   VAULT_BASE_ROUTE,
+  VAULT_ROW_ACTIONS,
   VaultNavService,
 } from "@bitwarden/vault";
 
@@ -290,6 +291,12 @@ const safeProviders: SafeProvider[] = [
   safeProvider(InitService),
   // Multiwarden: the extension's side of combined mode.
   safeProvider({ provide: MultiwardenPlatform, useClass: BrowserMultiwardenPlatform, deps: [] }),
+  // Multiwarden: "Copy or move to account" in an item's menu.
+  safeProvider({
+    provide: VAULT_ROW_ACTIONS,
+    useFactory: (transfer: MultiwardenTransferAction) => [transfer.rowAction],
+    deps: [MultiwardenTransferAction],
+  }),
   safeProvider({
     provide: CipherService,
     useClass: ForegroundCipherService,

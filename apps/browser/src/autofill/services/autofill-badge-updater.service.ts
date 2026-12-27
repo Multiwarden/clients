@@ -60,14 +60,17 @@ export class AutofillBadgeUpdaterService {
     }
 
     const url = tab.url;
-    // Multiwarden: count matching logins in every unlocked account, each shared login once.
+    // Multiwarden: count matching logins in every account that takes part in autofill, each
+    // shared login once.
     const scope = getMultiAccountScope();
     const ciphers = !url
       ? []
       : scope
-        ? await scope.collectItems((id) =>
-            this.fillCipherPolicy.ciphersForUrl(url, id, CipherUse.Badge),
-          )
+        ? (
+            await scope.collectForAutofill((id) =>
+              this.fillCipherPolicy.ciphersForUrl(url, id, CipherUse.Badge),
+            )
+          ).map(({ item }) => item)
         : await this.fillCipherPolicy.ciphersForUrl(url, userId, CipherUse.Badge);
     const cipherCount = new Set(ciphers.map((c) => c.id)).size;
 

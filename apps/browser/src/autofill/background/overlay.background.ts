@@ -87,6 +87,7 @@ import {
   MAX_SUB_FRAME_DEPTH,
 } from "../enums/autofill-overlay.enum";
 import AutofillField from "../models/autofill-field";
+import { accountFirst, preferredAccountFor } from "../multiwarden/preferred-account";
 import { AutofillOrchestrator, didFillOccur, shouldAutoCopyTotp } from "../orchestration";
 import { AutofillService, PageDetail } from "../services/abstractions/autofill.service";
 import { CipherUse, FillCipherPolicy } from "../services/abstractions/fill-cipher-policy";
@@ -171,7 +172,7 @@ export class OverlayBackground implements OverlayBackgroundInterface {
   private inlineMenuListPort: chrome.runtime.Port | null = null;
   private inlineMenuListMessageConnectorPort: chrome.runtime.Port | null = null;
   private inlineMenuCiphers: Map<string, CipherView> = new Map();
-  /** Multiwarden: cipher id to account email, filled when several accounts are unlocked. */
+  /** Multiwarden: cipher id to account label, filled when several accounts are unlocked. */
   private cipherAccountLabels: Map<string, string> = new Map();
   private inlineMenuFido2Credentials: Set<string> = new Set();
   private inlineMenuPageTranslations: Record<string, string> | null = null;
@@ -582,7 +583,7 @@ export class OverlayBackground implements OverlayBackgroundInterface {
 
     const cipherViews = (
       await this.ciphersForUrlInScope(currentTab.url || "", activeUserId, CipherUse.UserFill)
-    ).sort((a, b) => this.cipherService.sortCiphersByLastUsedThenName(a, b));
+    ).sort(await this.suggestionOrder(currentTab.url));
 
     return this.cardAndIdentityCiphers
       ? cipherViews.concat(...this.cardAndIdentityCiphers)
@@ -608,7 +609,7 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       await this.ciphersForUrlInScope(currentTab.url || "", userId, CipherUse.UserFill, {
         includeOtherTypes: [CipherType.Card, CipherType.Identity, CipherType.SshKey],
       })
-    ).sort((a, b) => this.cipherService.sortCiphersByLastUsedThenName(a, b));
+    ).sort(await this.suggestionOrder(currentTab.url));
 
     if (!this.cardAndIdentityCiphers) {
       return cipherViews;
@@ -2571,9 +2572,18 @@ export class OverlayBackground implements OverlayBackgroundInterface {
     return activeStatus;
   }
 
+  /** Multiwarden: last used first, and before that the account last used on the site. */
+  private async suggestionOrder(url: string | undefined) {
+    const preferred = await preferredAccountFor(url);
+    return accountFirst(preferred, (a: CipherView, b: CipherView) =>
+      this.cipherService.sortCiphersByLastUsedThenName(a, b),
+    );
+  }
+
   /**
-   * Multiwarden: ciphers for a URL from every unlocked account. When more than one account is
-   * unlocked, each cipher's account email is kept so the inline menu can show it.
+   * Multiwarden: ciphers for a URL from every unlocked account that takes part in autofill. When
+   * more than one account is unlocked, each cipher's account label is kept so the inline menu can
+   * show it.
    */
   private async ciphersForUrlInScope(
     url: string,
@@ -2591,12 +2601,12 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       return load(activeUserId);
     }
     const accounts = await scope.unlockedAccounts();
-    const results = await scope.collect(load);
+    const results = await scope.collectForAutofill(load);
     if (accounts.length > 1) {
       for (const { item, userId } of results) {
-        const email = accounts.find((a) => a.userId === userId)?.email;
-        if (email && item.id) {
-          this.cipherAccountLabels.set(item.id, email);
+        const label = accounts.find((a) => a.userId === userId)?.label;
+        if (label && item.id) {
+          this.cipherAccountLabels.set(item.id, label);
         }
       }
     }

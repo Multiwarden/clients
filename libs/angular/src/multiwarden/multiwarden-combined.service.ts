@@ -18,6 +18,7 @@ import { AccountService } from "@bitwarden/common/auth/abstractions/account.serv
 import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
 import { AvatarService } from "@bitwarden/common/auth/abstractions/avatar.service";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
+import { accountLabel, AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
 import {
   getMultiAccountScope,
   MultiAccountScope,
@@ -31,13 +32,19 @@ type AccountsSnapshot = [
   ObservedValueOf<AccountService["accounts$"]>,
   ObservedValueOf<AuthService["authStatuses$"]>,
   ObservedValueOf<AccountService["activeAccount$"]>,
+  AccountOptionsMap,
 ];
 
-/** A signed-in account, as Multiwarden shows it (avatar, email, lock state). */
+/** A signed-in account, as Multiwarden shows it (avatar, name, lock state). */
 export type MultiwardenAccount = {
   userId: UserId;
   email: string;
+  /** For the initials: the user's own name for the account, else the profile's name or email. */
   name: string;
+  /** What the account is called on screen: the user's own name for it, or its email address. */
+  label: string;
+  /** Whether the account's items may be suggested on websites. */
+  autofill: boolean;
   avatarColor: string | null;
   unlocked: boolean;
   active: boolean;
@@ -74,11 +81,12 @@ export class MultiwardenCombinedService {
         this.accountService!.accounts$,
         this.authService!.authStatuses$,
         this.accountService!.activeAccount$,
+        this.platform!.accountOptions$ ?? of({}),
       ])
-    : of<AccountsSnapshot>([{}, {}, null]);
+    : of<AccountsSnapshot>([{}, {}, null, {}]);
 
   readonly accounts$: Observable<MultiwardenAccount[]> = this.snapshot$.pipe(
-    switchMap(async ([accounts, statuses, active]) =>
+    switchMap(async ([accounts, statuses, active, options]) =>
       Promise.all(
         Object.entries(accounts ?? {})
           .filter(([id]) => statuses?.[id as UserId] !== AuthenticationStatus.LoggedOut)
@@ -87,7 +95,9 @@ export class MultiwardenCombinedService {
             return {
               userId,
               email: info?.email ?? "",
-              name: info?.name || info?.email || "",
+              name: options[userId]?.name || info?.name || info?.email || "",
+              label: accountLabel(options[userId], info?.email ?? ""),
+              autofill: options[userId]?.autofill !== false,
               avatarColor: await firstValueFrom(this.avatarService!.getUserAvatarColor$(userId)),
               unlocked: statuses?.[userId] === AuthenticationStatus.Unlocked,
               active: active?.id === userId,
@@ -131,7 +141,12 @@ export class MultiwardenCombinedService {
       return;
     }
     this.scope =
-      getMultiAccountScope() ?? new MultiAccountScope(this.accountService!, this.authService!);
+      getMultiAccountScope() ??
+      new MultiAccountScope(
+        this.accountService!,
+        this.authService!,
+        this.platform!.accountOptions$ ?? of({}),
+      );
     registerMultiAccountScope(this.scope);
     this.trackRowInteractions(inject(DOCUMENT));
   }
@@ -343,9 +358,11 @@ export class MultiwardenCombinedService {
   }
 }
 
-/** How a folder names its account in combined mode: the part of the email before the "@". */
+/** How a folder names its account in combined mode: its own name, or the email up to the "@". */
 function folderLabel(account: MultiwardenAccount | undefined): string {
-  return (account?.email ?? "").split("@")[0];
+  return account == null || account.label !== account.email
+    ? (account?.label ?? "")
+    : account.email.split("@")[0];
 }
 
 function idOf(item: { id?: unknown }): string | undefined {

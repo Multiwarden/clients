@@ -19,7 +19,7 @@
       }
     </span>
   } @else if (activeAccount(); as account) {
-    <span class="tw-sr-only">{{ "bitwardenAccount" | i18n }} {{ account.email }}</span>
+    <span class="tw-sr-only">{{ "bitwardenAccount" | i18n }} {{ account.label }}</span>
     <bit-avatar
       [id]="account.userId"
       [text]="account.name"
@@ -77,7 +77,7 @@
         [color]="account.avatarColor ?? undefined"
         aria-hidden="true"
       ></bit-avatar>
-      {{ account.email }}
+      {{ account.label }}
       @if (!account.unlocked) {
         <bit-icon slot="end" name="bwi-lock" [ariaLabel]="'locked' | i18n"></bit-icon>
       } @else if (account.active && !combinedOn()) {
