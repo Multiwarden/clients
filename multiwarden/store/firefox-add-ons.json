@@ -1,0 +1,18 @@
+{
+  "slug": "multiwarden-vaults",
+  "categories": ["privacy-security"],
+  "default_locale": "en-US",
+  "summary": {
+    "en-US": "All your vaults, working as one. Unofficial fork of the Bitwarden extension: autofill, saving and passkeys across accounts."
+  },
+  "description": {
+    "en-US": "All your vaults, working as one. Multiwarden lets you use your personal vault and your work vault at the same time, from a single extension.\n\nThe official extension can sign in to several accounts, but only uses the one that's active. Multiwarden keeps every unlocked account in play:\n\n- One combined vault with the items of all your unlocked accounts\n- Autofill suggestions from every unlocked account, labelled with the account they come from\n- A save prompt with an account selector that remembers your choice per site\n- No save prompt for logins you already have in any of your accounts\n- Password updates saved to the account that owns the login\n- Items copied or moved from one account to another\n- Passkey sign-in across all accounts, and a choice of account when you create a passkey\n\nIt works with bitwarden.com, bitwarden.eu and self-hosted servers. Your vault syncs only with the server you choose, and Multiwarden has no analytics or tracking of its own.\n\nMultiwarden is open source (GPL-3.0). Report problems on GitHub: https://github.com/multiwarden/clients/issues\n\nMultiwarden is an independent project. It is not affiliated with, endorsed by, or supported by Bitwarden, Inc. \"Bitwarden\" is a registered trademark of Bitwarden Inc., used here only to describe compatibility."
+  },
+  "homepage": {
+    "en-US": "https://multiwarden.com"
+  },
+  "version": {
+    "license": "GPL-3.0-only",
+    "approval_notes": "Multiwarden is a fork of the open-source Bitwarden browser extension (https://github.com/bitwarden/clients, GPL-3.0). It adds the use of several accounts at the same time: a combined vault, and autofill, saving and passkeys across every unlocked account. Our changes are listed in multiwarden/README.md in the source package.\n\nBUILDING: follow AMO-BUILD.md at the root of the source package. It needs Node.js 24.17 or newer; the default reviewer environment has 24.14. All files in the result should be identical to the submitted ones.\n\nTESTING: sign in with any Bitwarden account; a free one can be made at https://vault.bitwarden.com. To see what Multiwarden adds, add a second account from the account menu at the top right of the popup, unlock both, and open a page with a login form.\n\nDATA: vault items are encrypted on the device and sent only to the Bitwarden server the user signs in to. If website icons are on, that server's icon service receives the domains of saved logins. As in Bitwarden's extension, requests to the user's server include the client type and version. Passwords are checked for exposure with Have I Been Pwned only from a page or button the user opens for it, by sending the first five characters of its hash. The phishing blocker downloads a public list as data and compares addresses on the device.\n\nLINTER WARNINGS: the Function constructor and innerHTML warnings come from bundled third-party libraries. The chrome.offscreen and chrome.sidePanel calls are for Chromium browsers and are not used in Firefox."
+  }
+}

@@ -1,6 +1,6 @@
 # Multiwarden privacy policy
 
-_Last updated: 22 November 2026_
+_Last updated: 23 November 2026_
 
 Multiwarden is a browser extension that works as a client for your Bitwarden accounts. It is an
 unofficial fork of the open-source Bitwarden browser extension and is not affiliated with
@@ -17,13 +17,18 @@ Bitwarden, Inc.
 - **Which account you last saved to for a site.** Multiwarden keeps this locally to pre-select
   the account in its save prompt. Sites are stored as one-way SHA-256 hashes, not as readable
   addresses.
+- **Multiwarden's own settings**, such as the combined view and whether Premium notices are
+  hidden, stored in the browser's extension storage.
 
 ## What Multiwarden does not do
 
-- It does not send your data to the Multiwarden developers or to any third party. The only
-  servers it talks to are the Bitwarden servers you choose (bitwarden.com, bitwarden.eu or your
-  own self-hosted server), plus the icon service those servers provide if website icons are
-  turned on.
+- It does not send your data to the Multiwarden developers. Your vault syncs only with the
+  Bitwarden server you choose (bitwarden.com, bitwarden.eu or your own self-hosted server).
+- Like the official extension, it contacts a few other services only when you use the feature that
+  needs them: the website icon service of your Bitwarden server, if icons are turned on; Have I
+  Been Pwned's Pwned Passwords service when you check whether a password has been exposed (only the
+  first five characters of the password's hash are sent); and an email forwarding service, if you
+  set one up in the username generator.
 - It contains no analytics, advertising or tracking code of its own.
 - It does not sell or share data.
 
