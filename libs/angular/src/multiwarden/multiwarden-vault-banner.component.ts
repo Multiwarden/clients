@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, inject, input } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { combineLatest, map } from "rxjs";
 
+import { UserId } from "@bitwarden/common/types/guid";
 import { AvatarModule, TypographyModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
@@ -38,9 +39,18 @@ import { MultiwardenCombinedService } from "./multiwarden-combined.service";
 export class MultiwardenVaultBannerComponent {
   private readonly combined = inject(MultiwardenCombinedService);
 
-  protected readonly account = toSignal(
+  /** The account a form saves to. Without it the page works on the active account. */
+  readonly userId = input<UserId>();
+
+  private readonly accounts = toSignal(
     combineLatest([this.combined.enabled$, this.combined.accounts$]).pipe(
-      map(([enabled, accounts]) => (enabled ? accounts.find((a) => a.active) : undefined)),
+      map(([enabled, accounts]) => (enabled ? accounts : [])),
     ),
+    { initialValue: [] },
   );
+
+  protected readonly account = computed(() => {
+    const userId = this.userId();
+    return this.accounts().find((a) => (userId ? a.userId === userId : a.active));
+  });
 }
