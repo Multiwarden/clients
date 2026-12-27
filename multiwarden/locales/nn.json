@@ -102,7 +102,7 @@
     "message": "Namnet ditt på denne kontoen"
   },
   "multiwardenAccountNameHint": {
-    "message": "Blir vist i staden for e-postadressa, berre i denne nettlesaren."
+    "message": "Blir vist i staden for e-postadressa, berre på denne eininga."
   },
   "multiwardenAccountAutofill": {
     "message": "Føreslå elementa til denne kontoen på nettstader"

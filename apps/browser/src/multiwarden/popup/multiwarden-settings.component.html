@@ -9,39 +9,7 @@
     <bit-section-header>
       <h2 bitTypography="h6">{{ "multiwardenAccountsSection" | i18n }}</h2>
     </bit-section-header>
-    <bit-item-group class="tw-mb-4 tw-block">
-      @for (account of accounts(); track account.userId) {
-        <bit-item>
-          <button
-            bit-item-content
-            type="button"
-            [id]="'multiwarden-settings_button_account-' + $index"
-            (click)="editAccount(account)"
-          >
-            <bit-avatar
-              slot="start"
-              size="sm"
-              [id]="account.userId"
-              [text]="account.name"
-              [color]="account.avatarColor ?? undefined"
-              aria-hidden="true"
-            ></bit-avatar>
-            {{ account.label }}
-            @if (account.label !== account.email || !account.autofill) {
-              <span slot="secondary">
-                @if (account.label !== account.email) {
-                  <span class="tw-block tw-truncate">{{ account.email }}</span>
-                }
-                @if (!account.autofill) {
-                  <span class="tw-block">{{ "multiwardenAccountNotSuggested" | i18n }}</span>
-                }
-              </span>
-            }
-            <i slot="end" class="bwi bwi-pencil-square" aria-hidden="true"></i>
-          </button>
-        </bit-item>
-      }
-    </bit-item-group>
+    <multiwarden-account-list></multiwarden-account-list>
     <bit-card>
       <bit-form-control disableMargin>
         <input

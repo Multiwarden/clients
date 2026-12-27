@@ -3,6 +3,7 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { FormsModule } from "@angular/forms";
 import { defer, map } from "rxjs";
 
+import { MultiwardenAccountListComponent } from "@bitwarden/angular/multiwarden";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import {
   CheckboxModule,
@@ -27,6 +28,7 @@ import { MULTIWARDEN_REPOSITORY, multiwardenVersion } from "./multiwarden-versio
     CheckboxModule,
     FormFieldModule,
     LinkModule,
+    MultiwardenAccountListComponent,
     SectionComponent,
     SectionHeaderComponent,
     TypographyModule,

@@ -15,14 +15,18 @@ describe("DesktopMultiwardenPlatform", () => {
   let accountService: ReturnType<typeof mock<AccountService>>;
   let authService: ReturnType<typeof mock<AuthService>>;
   let combinedMode$: BehaviorSubject<boolean>;
-  let settings: { setting$: jest.Mock; update: jest.Mock };
+  let settings: { setting$: jest.Mock; update: jest.Mock; updateAccountOptions: jest.Mock };
   let platform: DesktopMultiwardenPlatform;
 
   beforeEach(() => {
     accountService = mock<AccountService>();
     authService = mock<AuthService>();
     combinedMode$ = new BehaviorSubject(false);
-    settings = { setting$: jest.fn(() => combinedMode$), update: jest.fn() };
+    settings = {
+      setting$: jest.fn(() => combinedMode$),
+      update: jest.fn(),
+      updateAccountOptions: jest.fn(),
+    };
 
     TestBed.configureTestingModule({
       providers: [
@@ -44,6 +48,12 @@ describe("DesktopMultiwardenPlatform", () => {
   it("stores the combined choice", async () => {
     await platform.setCombinedMode(true);
     expect(settings.update).toHaveBeenCalledWith({ combinedMode: true });
+  });
+
+  it("stores a name for an account and offers no autofill choice", async () => {
+    await platform.updateAccountOptions(userId, { name: "Work" });
+    expect(settings.updateAccountOptions).toHaveBeenCalledWith(userId, { name: "Work" });
+    expect(platform.offersAutofill).toBe(false);
   });
 
   it("makes an unlocked account active", async () => {

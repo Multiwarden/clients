@@ -102,7 +102,7 @@
     "message": "या खात्यासाठी तुमचे नाव"
   },
   "multiwardenAccountNameHint": {
-    "message": "फक्त या ब्राउझरमध्ये ईमेल पत्त्याऐवजी दाखवले जाते."
+    "message": "फक्त या डिव्हाइसवर ईमेल पत्त्याऐवजी दाखवले जाते."
   },
   "multiwardenAccountAutofill": {
     "message": "वेबसाइटवर या खात्यातील आयटम सुचवा"

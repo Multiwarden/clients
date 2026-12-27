@@ -102,7 +102,7 @@
     "message": "Jouw naam voor dit account"
   },
   "multiwardenAccountNameHint": {
-    "message": "Wordt getoond in plaats van het e-mailadres, alleen in deze browser."
+    "message": "Wordt getoond in plaats van het e-mailadres, alleen op dit apparaat."
   },
   "multiwardenAccountAutofill": {
     "message": "Items van dit account voorstellen op websites"
