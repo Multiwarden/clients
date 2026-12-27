@@ -16,7 +16,9 @@ import {
   CipherViewLikeUtils,
 } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { CenterPositionStrategy, DialogService, ToastService } from "@bitwarden/components";
-import { PasswordRepromptService, VaultItemsTableRowAction } from "@bitwarden/vault";
+
+import { VaultItemsTableRowAction } from "../components/vault-items-table/vault-items-table-row-action";
+import { PasswordRepromptService } from "../services/password-reprompt.service";
 
 /** Multiwarden: "Copy or move to account" in an item's menu, when another account is unlocked. */
 @Injectable({ providedIn: "root" })

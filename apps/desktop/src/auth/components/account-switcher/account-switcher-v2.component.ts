@@ -3,15 +3,17 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, input } from "@angular/core";
 import { Router } from "@angular/router";
-import { combineLatest, firstValueFrom, map, Observable } from "rxjs";
+import { combineLatest, firstValueFrom, map, Observable, of } from "rxjs";
 
-import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
+import { MultiwardenCombinedService, MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import {
   AccountSwitcherEntries,
+  AccountSwitcherEntry,
   AccountSwitcherService,
 } from "@bitwarden/common/auth/account-switcher";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
+import { AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
 import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
 import { CommandDefinition, MessageListener } from "@bitwarden/common/platform/messaging";
 import {
@@ -26,7 +28,19 @@ import { I18nPipe } from "@bitwarden/ui-common";
 
 import { DesktopBiometricsService } from "../../../key-management/biometrics/desktop.biometrics.service";
 
-type SwitcherView = AccountSwitcherEntries & { showSwitcher: boolean };
+type SwitcherEntry = AccountSwitcherEntry & { ownName?: string };
+
+type SwitcherView = Omit<AccountSwitcherEntries, "active" | "inactive"> & {
+  active: SwitcherEntry | null;
+  inactive: SwitcherEntry[];
+  showSwitcher: boolean;
+};
+
+/** Multiwarden: the user's own name for the account goes before its Bitwarden name. */
+function withOwnName(entry: AccountSwitcherEntry, options: AccountOptionsMap): SwitcherEntry {
+  const ownName = options[entry.id]?.name;
+  return ownName ? { ...entry, name: ownName, ownName } : entry;
+}
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
@@ -71,9 +85,15 @@ export class AccountSwitcherV2Component {
     private biometricsService: DesktopBiometricsService,
     private accountSwitcherService: AccountSwitcherService,
   ) {
-    this.view$ = this.accountSwitcherService.entries$.pipe(
-      map((entries) => ({
+    // Multiwarden: the user's own names for their accounts (`ownName`).
+    this.view$ = combineLatest([
+      this.accountSwitcherService.entries$,
+      inject(MultiwardenPlatform, { optional: true })?.accountOptions$ ?? of({}),
+    ]).pipe(
+      map(([entries, options]: [AccountSwitcherEntries, AccountOptionsMap]) => ({
         ...entries,
+        active: entries.active && withOwnName(entries.active, options),
+        inactive: entries.inactive.map((entry) => withOwnName(entry, options)),
         showSwitcher: entries.active != null || entries.inactive.length > 0,
       })),
     );

@@ -102,7 +102,7 @@
     "message": "Vaš naziv za ovaj račun"
   },
   "multiwardenAccountNameHint": {
-    "message": "Prikazuje se umjesto adrese e-pošte, samo u ovom pregledniku."
+    "message": "Prikazuje se umjesto adrese e-pošte, samo na ovom uređaju."
   },
   "multiwardenAccountAutofill": {
     "message": "Predloži stavke ovog računa na web stranicama"

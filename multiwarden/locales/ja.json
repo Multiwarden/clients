@@ -102,7 +102,7 @@
     "message": "このアカウントの表示名"
   },
   "multiwardenAccountNameHint": {
-    "message": "メールアドレスの代わりに、このブラウザーでのみ表示されます。"
+    "message": "メールアドレスの代わりに、このデバイスでのみ表示されます。"
   },
   "multiwardenAccountAutofill": {
     "message": "このアカウントのアイテムをウェブサイトで候補に表示する"

@@ -9,6 +9,7 @@ import {
 import { SafeProvider, safeProvider } from "@bitwarden/angular/platform/utils/safe-provider";
 import { SafeInjectionToken } from "@bitwarden/angular/services/injection-tokens";
 import { CompactModeService } from "@bitwarden/components";
+import { MultiwardenTransferAction, VAULT_ROW_ACTIONS } from "@bitwarden/vault";
 
 import { DesktopMultiwardenPlatform } from "./desktop-multiwarden-platform";
 import { applyMultiwardenCompactLayout } from "./multiwarden-compact-layout";
@@ -20,6 +21,12 @@ export const MULTIWARDEN_DESKTOP_PROVIDERS: SafeProvider[] = [
     provide: MultiwardenPlatform,
     useClass: DesktopMultiwardenPlatform,
     deps: [],
+  }),
+  // "Copy or move to account" in an item's menu.
+  safeProvider({
+    provide: VAULT_ROW_ACTIONS,
+    useFactory: (transfer: MultiwardenTransferAction) => [transfer.rowAction],
+    deps: [MultiwardenTransferAction],
   }),
   safeProvider({
     provide: APP_INITIALIZER as SafeInjectionToken<() => void>,

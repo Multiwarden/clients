@@ -102,7 +102,7 @@
     "message": "Saját név ehhez a fiókhoz"
   },
   "multiwardenAccountNameHint": {
-    "message": "Az email cím helyett jelenik meg, csak ebben a böngészőben."
+    "message": "Az email cím helyett jelenik meg, csak ezen az eszközön."
   },
   "multiwardenAccountAutofill": {
     "message": "A fiók elemeinek felajánlása webhelyeken"

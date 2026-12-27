@@ -2,10 +2,16 @@ import { Injectable, inject } from "@angular/core";
 import { Observable, distinctUntilChanged, map, of, shareReplay } from "rxjs";
 
 import {
+  AccountOptions,
+  AccountOptionsMap,
+  withAccountOptions,
+} from "@bitwarden/common/multiwarden/account-options";
+import {
   DESKTOP_SETTINGS_DISK,
   KeyDefinition,
   StateProvider,
 } from "@bitwarden/common/platform/state";
+import { UserId } from "@bitwarden/common/types/guid";
 
 /**
  * Multiwarden: settings that only exist in Multiwarden, the same for every account.
@@ -22,6 +28,8 @@ export type MultiwardenDesktopSettings = {
   compactLayout: boolean;
   /** Use Bitwarden's own colours instead of the Multiwarden palette. */
   classicColors: boolean;
+  /** What the user set per account, such as its own name. Stays on this device. */
+  accounts: AccountOptionsMap;
 };
 
 export const DEFAULT_MULTIWARDEN_DESKTOP_SETTINGS: MultiwardenDesktopSettings = Object.freeze({
@@ -29,6 +37,7 @@ export const DEFAULT_MULTIWARDEN_DESKTOP_SETTINGS: MultiwardenDesktopSettings = 
   hidePremiumNotices: false,
   compactLayout: false,
   classicColors: false,
+  accounts: Object.freeze({}),
 });
 
 const MULTIWARDEN_SETTINGS = new KeyDefinition<Partial<MultiwardenDesktopSettings>>(
@@ -63,5 +72,12 @@ export class MultiwardenSettingsService {
 
   async update(changes: Partial<MultiwardenDesktopSettings>): Promise<void> {
     await this.state?.update((stored) => ({ ...(stored ?? {}), ...changes }));
+  }
+
+  async updateAccountOptions(userId: UserId, changes: AccountOptions): Promise<void> {
+    await this.state?.update((stored) => ({
+      ...(stored ?? {}),
+      accounts: withAccountOptions(stored?.accounts ?? {}, userId, changes),
+    }));
   }
 }

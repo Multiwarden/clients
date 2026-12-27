@@ -102,7 +102,7 @@
     "message": "Sinu nimi sellele kontole"
   },
   "multiwardenAccountNameHint": {
-    "message": "Kuvatakse e-posti aadressi asemel, ainult selles brauseris."
+    "message": "Kuvatakse e-posti aadressi asemel, ainult selles seadmes."
   },
   "multiwardenAccountAutofill": {
     "message": "Paku selle konto kirjeid veebilehtedel"

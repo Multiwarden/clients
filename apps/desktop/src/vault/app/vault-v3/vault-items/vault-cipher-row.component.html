@@ -173,6 +173,15 @@
           {{ "restore" | i18n }}
         </button>
       }
+      <!-- Multiwarden: actions such as "Copy or move to account", as in Bitwarden's newer vault table. -->
+      @for (action of multiwardenRowActions; track action.id) {
+        @if (action.show?.(cipher()) ?? true) {
+          <button bitMenuItem (click)="action.run(cipher())" type="button">
+            <bit-icon fixedWidth [name]="action.icon" slot="start" />
+            {{ action.label }}
+          </button>
+        }
+      }
       @if (canDeleteCipher()) {
         <button bitMenuItem variant="danger" (click)="deleteCipher()" type="button">
           <bit-icon fixedWidth name="bwi-trash" slot="start" />

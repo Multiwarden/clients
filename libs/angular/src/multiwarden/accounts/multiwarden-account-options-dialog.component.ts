@@ -2,7 +2,6 @@ import { DIALOG_DATA, DialogRef } from "@angular/cdk/dialog";
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
-import { MultiwardenAccount } from "@bitwarden/angular/multiwarden";
 import { MAX_ACCOUNT_NAME_LENGTH } from "@bitwarden/common/multiwarden/account-options";
 import {
   ButtonModule,
@@ -13,9 +12,10 @@ import {
 } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
-import { updateAccountOptions } from "../multiwarden-settings";
+import { MultiwardenAccount } from "../multiwarden-combined.service";
+import { MultiwardenPlatform } from "../multiwarden-platform";
 
-/** Multiwarden: the settings of one account: its own name, and whether websites suggest it. */
+/** Multiwarden: the settings of one account: its own name, and whether websites suggest it (on clients with autofill). */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
@@ -43,18 +43,20 @@ import { updateAccountOptions } from "../multiwarden-settings";
           />
           <bit-hint>{{ "multiwardenAccountNameHint" | i18n }}</bit-hint>
         </bit-form-field>
-        <bit-form-control disableMargin>
-          <input
-            bitCheckbox
-            id="multiwarden-account-options_input_autofill"
-            type="checkbox"
-            formControlName="autofill"
-          />
-          <bit-label for="multiwarden-account-options_input_autofill">{{
-            "multiwardenAccountAutofill" | i18n
-          }}</bit-label>
-          <bit-hint>{{ "multiwardenAccountAutofillHint" | i18n }}</bit-hint>
-        </bit-form-control>
+        @if (platform.offersAutofill) {
+          <bit-form-control disableMargin>
+            <input
+              bitCheckbox
+              id="multiwarden-account-options_input_autofill"
+              type="checkbox"
+              formControlName="autofill"
+            />
+            <bit-label for="multiwarden-account-options_input_autofill">{{
+              "multiwardenAccountAutofill" | i18n
+            }}</bit-label>
+            <bit-hint>{{ "multiwardenAccountAutofillHint" | i18n }}</bit-hint>
+          </bit-form-control>
+        }
       </div>
       <ng-container bitDialogFooter>
         <button
@@ -81,6 +83,7 @@ import { updateAccountOptions } from "../multiwarden-settings";
 export class MultiwardenAccountOptionsDialogComponent {
   protected readonly account = inject<MultiwardenAccount>(DIALOG_DATA);
   private readonly dialogRef = inject<DialogRef>(DialogRef);
+  protected readonly platform = inject(MultiwardenPlatform);
   protected readonly maxLength = MAX_ACCOUNT_NAME_LENGTH;
 
   protected readonly form = new FormGroup({
@@ -92,7 +95,7 @@ export class MultiwardenAccountOptionsDialogComponent {
   });
 
   protected async save() {
-    await updateAccountOptions(this.account.userId, this.form.getRawValue());
+    await this.platform.updateAccountOptions(this.account.userId, this.form.getRawValue());
     await this.dialogRef.close();
   }
 }

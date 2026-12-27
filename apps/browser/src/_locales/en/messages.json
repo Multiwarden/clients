@@ -9590,7 +9590,7 @@
     "message": "Your name for this account"
   },
   "multiwardenAccountNameHint": {
-    "message": "Shown instead of the email address, only in this browser."
+    "message": "Shown instead of the email address, only on this device."
   },
   "multiwardenAccountAutofill": {
     "message": "Suggest this account's items on websites"
