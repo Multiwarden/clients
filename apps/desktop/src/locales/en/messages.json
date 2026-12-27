@@ -7886,6 +7886,15 @@
   "multiwardenCombinedDesc": {
     "message": "All unlocked accounts together"
   },
+  "multiwardenLogOutOf": {
+    "message": "Log out of $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenCurrentView": {
     "message": "Current view"
   },

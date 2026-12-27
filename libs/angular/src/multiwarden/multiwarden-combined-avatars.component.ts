@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
 
-import { MultiwardenAccount } from "@bitwarden/angular/multiwarden";
 import { AvatarModule } from "@bitwarden/components";
 
-/** The most circles drawn side by side; with more accounts the last one counts the rest. */
-const MAX_CIRCLES = 3;
+import { MultiwardenAccount } from "./multiwarden-combined.service";
 
 /**
  * Multiwarden: the "Combined" icon, the avatars of the unlocked accounts drawn overlapping. With
- * more than three accounts: the first two and a "+2" for the others.
+ * more than `max` accounts, the last circle counts the rest (such as "+2").
  */
 @Component({
   selector: "app-multiwarden-combined-avatars",
@@ -34,12 +32,14 @@ export class MultiwardenCombinedAvatarsComponent {
   /** Every signed-in account; only the unlocked ones are drawn. */
   readonly accounts = input.required<MultiwardenAccount[]>();
   readonly size = input<"sm" | "base">("base");
+  /** The most circles drawn side by side. */
+  readonly max = input(3);
 
   private readonly unlocked = computed(() => this.accounts().filter((a) => a.unlocked));
 
   protected readonly shown = computed(() =>
-    this.unlocked().length > MAX_CIRCLES
-      ? this.unlocked().slice(0, MAX_CIRCLES - 1)
+    this.unlocked().length > this.max()
+      ? this.unlocked().slice(0, this.max() - 1)
       : this.unlocked(),
   );
   protected readonly more = computed(() => this.unlocked().length - this.shown().length);

@@ -123,7 +123,8 @@ export class FirstMenu {
         click: async () => {
           const result = await dialog.showMessageBox(this._window, {
             title: this.localize("logOut"),
-            message: this.localize("logOut"),
+            // Multiwarden: names the account.
+            message: this._i18nService.t("multiwardenLogOutOf", this._accounts[userId].email),
             detail: this.localize("logOutConfirmation"),
             buttons: [this.localize("logOut"), this.localize("cancel")],
             cancelId: 1,
