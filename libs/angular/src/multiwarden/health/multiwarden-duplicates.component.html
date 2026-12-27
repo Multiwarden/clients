@@ -1,0 +1,170 @@
+@if (duplicates(); as duplicates) {
+  @if (duplicates.ready.length === 0 && duplicates.manual.length === 0) {
+    <p bitTypography="body1" class="tw-text-fg-body-subtle" data-testid="multiwarden-no-duplicates">
+      {{ "multiwardenNoDuplicates" | i18n }}
+    </p>
+  } @else {
+    <p bitTypography="body2" class="tw-text-fg-body-subtle">
+      {{ "multiwardenDuplicatesHint" | i18n }}
+    </p>
+  }
+
+  @if (duplicates.ready.length > 0) {
+    <bit-section>
+      <bit-section-header>
+        <h2 bitTypography="h6">{{ "multiwardenReadyToMerge" | i18n }}</h2>
+        <span slot="end" bitTypography="body2" class="tw-text-fg-body-subtle">{{
+          duplicates.ready.length
+        }}</span>
+      </bit-section-header>
+      @if (duplicates.ready.length > 1) {
+        <button
+          type="button"
+          bitButton
+          buttonType="primary"
+          block
+          class="tw-mb-3 tw-mt-2"
+          data-testid="multiwarden-merge-all"
+          [loading]="merging() === mergeAllKey"
+          [disabled]="merging() !== null"
+          (click)="mergeAll()"
+        >
+          {{ "multiwardenMergeAll" | i18n: duplicates.ready.length }}
+        </button>
+      }
+      @for (section of readyByAccount(); track section.userId) {
+        <div class="tw-mb-4 tw-mt-2">
+          @if (section.account; as account) {
+            <div
+              class="tw-mb-2 tw-flex tw-items-center tw-gap-2"
+              data-testid="multiwarden-duplicates-account"
+            >
+              <bit-avatar
+                size="sm"
+                [id]="account.userId"
+                [text]="account.name"
+                [color]="account.avatarColor ?? undefined"
+                aria-hidden="true"
+              ></bit-avatar>
+              <h3 bitTypography="body2" class="tw-m-0 tw-min-w-0 tw-truncate tw-font-medium">
+                {{ account.email }}
+              </h3>
+            </div>
+          }
+          <bit-item-group>
+            @for (entry of section.entries; track key(entry.group)) {
+              <ng-container
+                [ngTemplateOutlet]="groupRow"
+                [ngTemplateOutletContext]="{ group: entry.group, plan: entry.plan }"
+              ></ng-container>
+            }
+          </bit-item-group>
+        </div>
+      }
+    </bit-section>
+  }
+
+  @if (duplicates.manual.length > 0) {
+    <bit-section>
+      <bit-section-header>
+        <h2 bitTypography="h6">{{ "multiwardenCheckByHand" | i18n }}</h2>
+        <span slot="end" bitTypography="body2" class="tw-text-fg-body-subtle">{{
+          duplicates.manual.length
+        }}</span>
+      </bit-section-header>
+      <bit-item-group>
+        @for (entry of duplicates.manual; track key(entry.group)) {
+          <ng-container
+            [ngTemplateOutlet]="groupRow"
+            [ngTemplateOutletContext]="{ group: entry.group, reason: entry.reason }"
+          ></ng-container>
+        }
+      </bit-item-group>
+    </bit-section>
+  }
+}
+
+<ng-template #groupRow let-group="group" let-plan="plan" let-reason="reason">
+  @let open = isOpen(group);
+  <bit-item data-testid="multiwarden-duplicate">
+    <button bit-item-content type="button" [attr.aria-expanded]="open" (click)="toggle(group)">
+      <app-vault-icon slot="start" [cipher]="group.items[0].cipher"></app-vault-icon>
+      {{ group.site }}
+      <span slot="secondary">
+        @if (reason) {
+          {{ reasonKey(reason) | i18n }}
+        } @else {
+          {{ "multiwardenCopies" | i18n: group.items.length }} · {{ group.username }}
+        }
+      </span>
+      <span slot="end" class="tw-flex tw-items-center tw-gap-1">
+        @if (reason) {
+          @for (account of accountsOf(group); track account.userId) {
+            <ng-container
+              [ngTemplateOutlet]="avatar"
+              [ngTemplateOutletContext]="{ account }"
+            ></ng-container>
+          }
+        }
+        <bit-icon [name]="open ? 'bwi-angle-up' : 'bwi-angle-down'" aria-hidden="true"></bit-icon>
+      </span>
+    </button>
+    @if (plan) {
+      <ng-container slot="end">
+        <bit-item-action>
+          <button
+            type="button"
+            bitButton
+            size="small"
+            buttonType="secondary"
+            data-testid="multiwarden-merge"
+            [loading]="merging() === key(group)"
+            [disabled]="merging() !== null"
+            (click)="merge(group, plan)"
+          >
+            {{ "multiwardenMerge" | i18n }}
+          </button>
+        </bit-item-action>
+      </ng-container>
+    }
+  </bit-item>
+  @if (open) {
+    @for (item of group.items; track item.cipher.id) {
+      <bit-item class="tw-ps-6" data-testid="multiwarden-duplicate-copy">
+        <button bit-item-content type="button" (click)="openItem.emit(item)">
+          {{ item.cipher.name }}
+          <span slot="secondary">
+            @if (reason === "password") {
+              {{ "multiwardenPasswordChanged" | i18n: date(passwordDate(item.cipher)) }}
+            } @else {
+              {{ "multiwardenChanged" | i18n: date(item.cipher.revisionDate) }}
+            }
+          </span>
+          <span slot="end" class="tw-flex tw-items-center tw-gap-2">
+            @if (plan?.keep === item) {
+              <span bitBadge variant="success">{{ "multiwardenKeep" | i18n }}</span>
+            } @else if (plan?.remove.includes(item)) {
+              <span bitBadge variant="secondary">{{ "multiwardenToTrash" | i18n }}</span>
+            } @else if (accountOf(item); as account) {
+              <ng-container
+                [ngTemplateOutlet]="avatar"
+                [ngTemplateOutletContext]="{ account }"
+              ></ng-container>
+            }
+          </span>
+        </button>
+      </bit-item>
+    }
+  }
+</ng-template>
+
+<ng-template #avatar let-account="account">
+  <bit-avatar
+    size="sm"
+    [id]="account.userId"
+    [text]="account.name"
+    [color]="account.avatarColor ?? undefined"
+    [title]="account.email"
+    [attr.aria-label]="account.email"
+  ></bit-avatar>
+</ng-template>

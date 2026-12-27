@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Utilitzats recentment"
   },
-  "multiwardenVaultSection": {
-    "message": "Caixa forta"
-  },
-  "multiwardenTidyButton": {
-    "message": "Endreça la caixa forta"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Endreça la caixa forta"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicats"
   },
   "multiwardenNoDuplicates": {
-    "message": "No s'han trobat inicis de sessió duplicats."
+    "message": "No s'han trobat inicis de sessió duplicats"
   },
   "multiwardenDuplicatesHint": {
     "message": "Inicis de sessió per al mateix lloc web i nom d'usuari. Fusiona conserva la còpia més nova, hi afegeix els llocs web de les altres còpies i mou les altres còpies del mateix compte a la paperera."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Més recent"
-  },
   "multiwardenShowAll": {
     "message": "Mostra-ho tot ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "En els $COUNT$ comptes desbloquejats",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Neteja"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 inici de sessió duplicat"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ inicis de sessió duplicats",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Mateix lloc web i nom d'usuari"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Cada inici de sessió està desat una vegada"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "A punt per combinar"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Reviseu-ho manualment"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ còpies",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Es conserva"
+  },
+  "multiwardenToTrash": {
+    "message": "A la paperera"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Desat en comptes diferents"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Una còpia pertany a una organització"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Les còpies tenen contrasenyes diferents"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Una còpia té dades que les altres no tenen"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Contrasenya canviada: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

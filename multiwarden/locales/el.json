@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Χρησιμοποιήθηκαν πρόσφατα"
   },
-  "multiwardenVaultSection": {
-    "message": "Θυρίδα"
-  },
-  "multiwardenTidyButton": {
-    "message": "Τακτοποίηση θυρίδας"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Τακτοποίηση θυρίδας"
-  },
   "multiwardenDuplicates": {
     "message": "Διπλότυπα"
   },
   "multiwardenNoDuplicates": {
-    "message": "Δεν βρέθηκαν διπλότυπες συνδέσεις."
+    "message": "Δεν βρέθηκαν διπλότυπες συνδέσεις"
   },
   "multiwardenDuplicatesHint": {
     "message": "Συνδέσεις για τον ίδιο ιστότοπο και το ίδιο όνομα χρήστη. Η συγχώνευση κρατά το νεότερο αντίγραφο, του προσθέτει τους ιστότοπους των άλλων αντιγράφων και μεταφέρει τα άλλα αντίγραφα του ίδιου λογαριασμού στον κάδο."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Νεότερο"
-  },
   "multiwardenShowAll": {
     "message": "Εμφάνιση όλων ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Στους $COUNT$ ξεκλείδωτους λογαριασμούς σας",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Εκκαθάριση"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 διπλότυπη σύνδεση"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ διπλότυπες συνδέσεις",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Ίδιος ιστότοπος και όνομα χρήστη"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Κάθε σύνδεση είναι αποθηκευμένη μία φορά"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Έτοιμα για συγχώνευση"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Ελέγξτε χειροκίνητα"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ αντίγραφα",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Διατήρηση"
+  },
+  "multiwardenToTrash": {
+    "message": "Στον κάδο"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Αποθηκευμένο σε διαφορετικούς λογαριασμούς"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Ένα αντίγραφο ανήκει σε οργανισμό"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Τα αντίγραφα έχουν διαφορετικούς κωδικούς πρόσβασης"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Ένα αντίγραφο έχει στοιχεία που δεν έχουν τα άλλα"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Αλλαγή κωδικού πρόσβασης: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

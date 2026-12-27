@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Нядаўна выкарыстаныя"
   },
-  "multiwardenVaultSection": {
-    "message": "Сховішча"
-  },
-  "multiwardenTidyButton": {
-    "message": "Навесці парадак у сховішчы"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Навесці парадак у сховішчы"
-  },
   "multiwardenDuplicates": {
     "message": "Дублікаты"
   },
   "multiwardenNoDuplicates": {
-    "message": "Паўторных уваходаў не знойдзена."
+    "message": "Паўторных уваходаў не знойдзена"
   },
   "multiwardenDuplicatesHint": {
     "message": "Уваходы для аднаго і таго ж сайта і імя карыстальніка. Аб'яднанне захоўвае найноўшую копію, дадае да яе сайты з іншых копій і перамяшчае іншыя копіі ў тым жа ўліковым запісе ў сметніцу."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Найноўшы"
-  },
   "multiwardenShowAll": {
     "message": "Паказаць усё ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Разблакіраваныя ўліковыя запісы: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Ачыстка"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Дублікаты лагінаў: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Дублікаты лагінаў: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Той жа вэб-сайт і імя карыстальніка"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Кожны лагін захаваны адзін раз"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Гатова да аб'яднання"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Праверыць уручную"
+  },
+  "multiwardenCopies": {
+    "message": "Копіі: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Пакінуць"
+  },
+  "multiwardenToTrash": {
+    "message": "У сметніцу"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Захавана ў розных уліковых запісах"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Адна з копій належыць арганізацыі"
+  },
+  "multiwardenReasonPassword": {
+    "message": "У копій розныя паролі"
+  },
+  "multiwardenReasonDetails": {
+    "message": "У адной з копій ёсць звесткі, якіх няма ў іншых"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Пароль зменены: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

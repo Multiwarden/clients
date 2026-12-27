@@ -1,10 +1,17 @@
 import { UserId } from "../types/guid";
 import { CipherType } from "../vault/enums/cipher-type";
 import { CipherView } from "../vault/models/view/cipher.view";
+import { FieldView } from "../vault/models/view/field.view";
 import { LoginUriView } from "../vault/models/view/login-uri.view";
 import { LoginView } from "../vault/models/view/login.view";
 
-import { applyMergeUris, findDuplicateGroups, OwnedCipher, planMerge } from "./vault-tidy";
+import {
+  applyMergeUris,
+  findDuplicateGroups,
+  OwnedCipher,
+  overviewDuplicates,
+  planMerge,
+} from "./vault-tidy";
 
 const alice = "alice" as UserId;
 const bob = "bob" as UserId;
@@ -52,6 +59,24 @@ describe("Multiwarden vault tidy", () => {
       expect(groups).toHaveLength(1);
       expect(groups[0].site).toBe("example.com");
       expect(groups[0].items.map((i) => i.cipher.id).sort()).toEqual(["a", "b"]);
+    });
+
+    it("treats another port as another site", () => {
+      const sites = [
+        "http://10.0.0.5:8080",
+        "https://10.0.0.5:9443/login",
+        "10.0.0.5",
+        "http://localhost:3000",
+        "http://localhost:4000",
+      ];
+      const items = sites.map((uri) => own(alice, login(uri, { uris: [uri] })));
+      expect(findDuplicateGroups(items)).toEqual([]);
+
+      const [group] = findDuplicateGroups([
+        own(alice, login("a", { uris: ["https://10.0.0.5:443/"] })),
+        own(alice, login("b", { uris: ["https://10.0.0.5"] })),
+      ]);
+      expect(group.site).toBe("10.0.0.5");
     });
 
     it("lists the most recently changed copy first", () => {
@@ -115,6 +140,61 @@ describe("Multiwarden vault tidy", () => {
       expect(plan.skipped.map((i) => i.cipher.id).sort()).toEqual(["other-totp", "passkey"]);
     });
 
+    const planFor = (...ciphers: CipherView[]) =>
+      planMerge(findDuplicateGroups(ciphers.map((cipher) => own(alice, cipher)))[0]);
+
+    it("never trashes a copy with another password, whichever was changed last", () => {
+      const current = login("current", { password: "new", revised: "2025-01-01" });
+      const edited = login("edited", { password: "old", revised: "2026-01-01" });
+
+      expect(planFor(current, edited)).toBeNull();
+
+      const copy = login("copy", { password: "old", revised: "2024-01-01" });
+      const plan = planFor(current, edited, copy)!;
+      expect(plan.keep.cipher.id).toBe("edited");
+      expect(plan.remove.map((i) => i.cipher.id)).toEqual(["copy"]);
+      expect(plan.skipped.map((i) => i.cipher.id)).toEqual(["current"]);
+    });
+
+    it("merges two copies in one account when another account has the newest copy", () => {
+      const [group] = findDuplicateGroups([
+        own(bob, login("bobs", { revised: "2026-01-01" })),
+        own(alice, login("a1", { revised: "2025-01-01" })),
+        own(alice, login("a2", { revised: "2024-01-01" })),
+      ]);
+
+      const plan = planMerge(group)!;
+
+      expect(plan.keep.cipher.id).toBe("a1");
+      expect(plan.remove.map((i) => i.cipher.id)).toEqual(["a2"]);
+      expect(plan.skipped.map((i) => i.cipher.id)).toEqual(["bobs"]);
+    });
+
+    it.each<[string, (cipher: CipherView, value: string) => void]>([
+      ["notes", (cipher, value) => (cipher.notes = value)],
+      [
+        "fields",
+        (c, value) => (c.fields = [Object.assign(new FieldView(), { name: "pin", value })]),
+      ],
+      ["attachments", (cipher, value) => (cipher.attachments = [{ id: value } as never])],
+    ])("leaves copies alone when both have their own %s", (_, set) => {
+      const a = login("a");
+      const b = login("b");
+      set(a, "1");
+      set(b, "2");
+      expect(planFor(a, b)).toBeNull();
+    });
+
+    it("trashes copies whose notes and custom fields the kept copy has too", () => {
+      const [a, b] = ["a", "b"].map((id) => {
+        const cipher = login(id);
+        cipher.notes = "same";
+        cipher.fields = [Object.assign(new FieldView(), { name: "pin", value: "1" })];
+        return cipher;
+      });
+      expect(planFor(a, b)?.remove).toHaveLength(1);
+    });
+
     it("applies the website list, keeping existing match settings", () => {
       const keep = login("k", { uris: ["https://example.com"] });
       keep.login.uris[0].match = 3 as never;
@@ -124,6 +204,38 @@ describe("Multiwarden vault tidy", () => {
         "https://example.com/app",
       ]);
       expect(keep.login.uris[0].match).toBe(3);
+    });
+  });
+
+  describe("overviewDuplicates", () => {
+    const site = (name: string) => ({ uris: [`https://${name}.com`] });
+
+    it("separates what can be merged from what the user has to check, with the reason", () => {
+      const passkey = login("key", { ...site("passkey"), revised: "2020-01-01" });
+      passkey.login.fido2Credentials = [{} as never];
+
+      const { ready, manual } = overviewDuplicates(
+        findDuplicateGroups([
+          own(alice, login("m1", site("merge"))),
+          own(alice, login("m2", site("merge"))),
+          own(alice, login("a1", site("accounts"))),
+          own(bob, login("a2", site("accounts"))),
+          own(alice, login("o1", site("org"))),
+          own(alice, login("o2", { ...site("org"), organizationId: "o" })),
+          own(alice, login("k1", site("passkey"))),
+          own(alice, passkey),
+          own(alice, login("p1", { ...site("passwords"), password: "one" })),
+          own(bob, login("p2", { ...site("passwords"), password: "two" })),
+        ]),
+      );
+
+      expect(ready.map((entry) => entry.group.site)).toEqual(["merge.com"]);
+      expect(manual.map((entry) => [entry.group.site, entry.reason])).toEqual([
+        ["accounts.com", "accounts"],
+        ["org.com", "organization"],
+        ["passkey.com", "details"],
+        ["passwords.com", "password"],
+      ]);
     });
   });
 });

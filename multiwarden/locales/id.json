@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Baru digunakan"
   },
-  "multiwardenVaultSection": {
-    "message": "Brankas"
-  },
-  "multiwardenTidyButton": {
-    "message": "Rapikan brankas"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Rapikan brankas"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikat"
   },
   "multiwardenNoDuplicates": {
-    "message": "Tidak ditemukan login duplikat."
+    "message": "Tidak ditemukan login duplikat"
   },
   "multiwardenDuplicatesHint": {
     "message": "Login untuk situs web dan nama pengguna yang sama. Gabungkan menyimpan salinan terbaru, menambahkan situs web dari salinan lain ke dalamnya, dan memindahkan salinan lain di akun yang sama ke tempat sampah."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Terbaru"
-  },
   "multiwardenShowAll": {
     "message": "Tampilkan semua ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Di $COUNT$ akun Anda yang terbuka",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Pembersihan"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 login duplikat"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ login duplikat",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Situs web dan nama pengguna yang sama"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Setiap login disimpan satu kali"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Siap digabungkan"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Periksa sendiri"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ salinan",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Simpan"
+  },
+  "multiwardenToTrash": {
+    "message": "Ke sampah"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Disimpan di akun berbeda"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Satu salinan milik organisasi"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kata sandi tiap salinan berbeda"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Satu salinan memiliki detail yang tidak ada di salinan lain"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Kata sandi diubah: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

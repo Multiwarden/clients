@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Rezent benotzt"
   },
-  "multiwardenVaultSection": {
-    "message": "Tresor"
-  },
-  "multiwardenTidyButton": {
-    "message": "Tresor opraumen"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Tresor opraumen"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikater"
   },
   "multiwardenNoDuplicates": {
-    "message": "Keng duebel Login-Donnéeë fonnt."
+    "message": "Keng duebel Login-Donnéeë fonnt"
   },
   "multiwardenDuplicatesHint": {
     "message": "Login-Donnéeë fir déiselwecht Websäit an dee selwechte Benotzernumm. Zesummeféieren hält déi neist Kopie, setzt d'Websäite vun den anere Kopien derbäi a réckelt déi aner Kopien am selwechte Kont an d'Dreckskëscht."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Neist"
-  },
   "multiwardenShowAll": {
     "message": "All weisen ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "An dengen $COUNT$ entspaarte Konten",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Opraumen"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 duebele Login"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ duebel Loginen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Déi selwecht Websäit an dee selwechte Benotzernumm"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "All Login ass eemol gespäichert"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Prett fir zesummenzeféieren"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Selwer kontrolléieren"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ Kopien",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Behalen"
+  },
+  "multiwardenToTrash": {
+    "message": "An de Pabeierkuerf"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "A verschiddene Konte gespäichert"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Eng Kopie gehéiert enger Organisatioun"
+  },
+  "multiwardenReasonPassword": {
+    "message": "D'Kopien hu verschidde Passwierder"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Eng Kopie huet Detailer, déi déi aner net hunn"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Passwuert geännert: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

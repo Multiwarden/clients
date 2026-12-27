@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "最近使用"
   },
-  "multiwardenVaultSection": {
-    "message": "密码库"
-  },
-  "multiwardenTidyButton": {
-    "message": "整理密码库"
-  },
-  "multiwardenTidyTitle": {
-    "message": "整理密码库"
-  },
   "multiwardenDuplicates": {
     "message": "重复项"
   },
   "multiwardenNoDuplicates": {
-    "message": "未发现重复的登录。"
+    "message": "未发现重复的登录"
   },
   "multiwardenDuplicatesHint": {
     "message": "同一网站和用户名的登录。合并会保留最新的副本，将其他副本的网站添加到其中，并将同一账户中的其他副本移至回收站。"
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "最新"
-  },
   "multiwardenShowAll": {
     "message": "显示全部 ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "涵盖您的 $COUNT$ 个已解锁账户",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "清理"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 个重复登录"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ 个重复登录",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "网站和用户名相同"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "每个登录只保存了一次"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "可以合并"
+  },
+  "multiwardenCheckByHand": {
+    "message": "手动检查"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ 个副本",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "保留"
+  },
+  "multiwardenToTrash": {
+    "message": "移至回收站"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "保存在不同的账户中"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "有一个副本属于组织"
+  },
+  "multiwardenReasonPassword": {
+    "message": "各副本的密码不同"
+  },
+  "multiwardenReasonDetails": {
+    "message": "有一个副本包含其他副本没有的信息"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "密码更改于 $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

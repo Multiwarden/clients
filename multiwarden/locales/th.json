@@ -119,15 +119,6 @@
   "multiwardenSortLastUsed": {
     "message": "ใช้ล่าสุด"
   },
-  "multiwardenVaultSection": {
-    "message": "ตู้นิรภัย"
-  },
-  "multiwardenTidyButton": {
-    "message": "จัดระเบียบตู้นิรภัย"
-  },
-  "multiwardenTidyTitle": {
-    "message": "จัดระเบียบตู้นิรภัย"
-  },
   "multiwardenDuplicates": {
     "message": "รายการซ้ำ"
   },
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "ใหม่ที่สุด"
-  },
   "multiwardenShowAll": {
     "message": "แสดงทั้งหมด ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "ในบัญชีที่ปลดล็อก $COUNT$ บัญชีของคุณ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "จัดระเบียบ"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "ข้อมูลเข้าสู่ระบบซ้ำ 1 รายการ"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "ข้อมูลเข้าสู่ระบบซ้ำ $COUNT$ รายการ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "เว็บไซต์และชื่อผู้ใช้เดียวกัน"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ทุกข้อมูลเข้าสู่ระบบบันทึกไว้ครั้งเดียว"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "พร้อมรวม"
+  },
+  "multiwardenCheckByHand": {
+    "message": "ตรวจสอบด้วยตนเอง"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ สำเนา",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "เก็บไว้"
+  },
+  "multiwardenToTrash": {
+    "message": "ไปถังขยะ"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "บันทึกไว้ในบัญชีต่างกัน"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "สำเนาหนึ่งเป็นขององค์กร"
+  },
+  "multiwardenReasonPassword": {
+    "message": "รหัสผ่านของแต่ละสำเนาต่างกัน"
+  },
+  "multiwardenReasonDetails": {
+    "message": "สำเนาหนึ่งมีรายละเอียดที่สำเนาอื่นไม่มี"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "เปลี่ยนรหัสผ่านเมื่อ $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

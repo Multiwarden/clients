@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Viimeksi käytetyt"
   },
-  "multiwardenVaultSection": {
-    "message": "Holvi"
-  },
-  "multiwardenTidyButton": {
-    "message": "Siivoa holvi"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Siivoa holvi"
-  },
   "multiwardenDuplicates": {
     "message": "Kaksoiskappaleet"
   },
   "multiwardenNoDuplicates": {
-    "message": "Kaksoiskirjautumistietoja ei löytynyt."
+    "message": "Kaksoiskirjautumistietoja ei löytynyt"
   },
   "multiwardenDuplicatesHint": {
     "message": "Saman sivuston ja käyttäjänimen kirjautumistiedot. Yhdistäminen säilyttää uusimman kopion, lisää siihen muiden kopioiden sivustot ja siirtää saman tilin muut kopiot roskakoriin."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Uusin"
-  },
   "multiwardenShowAll": {
     "message": "Näytä kaikki ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "$COUNT$ avatulla tililläsi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Siivous"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 kaksoiskappale"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ kaksoiskappaletta",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Sama verkkosivusto ja käyttäjätunnus"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Jokainen kirjautumistieto on tallennettu kerran"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Valmiina yhdistettäväksi"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Tarkista itse"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopiota",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Säilytetään"
+  },
+  "multiwardenToTrash": {
+    "message": "Roskakoriin"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Tallennettu eri tileille"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Yksi kopio kuuluu organisaatiolle"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopioilla on eri salasanat"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Yhdellä kopiolla on tietoja, joita muilla ei ole"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Salasana vaihdettu: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

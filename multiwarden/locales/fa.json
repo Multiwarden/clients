@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "اخیراً استفاده‌شده"
   },
-  "multiwardenVaultSection": {
-    "message": "گاوصندوق"
-  },
-  "multiwardenTidyButton": {
-    "message": "مرتب کردن گاوصندوق"
-  },
-  "multiwardenTidyTitle": {
-    "message": "مرتب کردن گاوصندوق"
-  },
   "multiwardenDuplicates": {
     "message": "موارد تکراری"
   },
   "multiwardenNoDuplicates": {
-    "message": "ورود تکراری پیدا نشد."
+    "message": "ورود تکراری پیدا نشد"
   },
   "multiwardenDuplicatesHint": {
     "message": "ورودهایی برای یک وب‌سایت و نام کاربری یکسان. ادغام جدیدترین نسخه را نگه می‌دارد، وب‌سایت‌های نسخه‌های دیگر را به آن می‌افزاید و نسخه‌های دیگر در همان حساب را به سطل زباله منتقل می‌کند."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "جدیدترین"
-  },
   "multiwardenShowAll": {
     "message": "نمایش همه ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "در $COUNT$ حساب باز شده شما",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "پاک‌سازی"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 ورود تکراری"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ ورود تکراری",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "وب‌سایت و نام کاربری یکسان"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "هر ورود یک بار ذخیره شده است"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "آماده ادغام"
+  },
+  "multiwardenCheckByHand": {
+    "message": "بررسی دستی"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ نسخه",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "نگه‌داشتن"
+  },
+  "multiwardenToTrash": {
+    "message": "به سطل زباله"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "ذخیره‌شده در حساب‌های مختلف"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "یک نسخه متعلق به سازمان است"
+  },
+  "multiwardenReasonPassword": {
+    "message": "رمزهای عبور نسخه‌ها متفاوت است"
+  },
+  "multiwardenReasonDetails": {
+    "message": "یک نسخه جزئیاتی دارد که بقیه ندارند"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "تغییر رمز عبور: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

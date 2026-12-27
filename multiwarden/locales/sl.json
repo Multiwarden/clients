@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Nedavno uporabljeni"
   },
-  "multiwardenVaultSection": {
-    "message": "Trezor"
-  },
-  "multiwardenTidyButton": {
-    "message": "Pospravi trezor"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Pospravi trezor"
-  },
   "multiwardenDuplicates": {
     "message": "Dvojniki"
   },
   "multiwardenNoDuplicates": {
-    "message": "Ni najdenih podvojenih prijav."
+    "message": "Ni najdenih podvojenih prijav"
   },
   "multiwardenDuplicatesHint": {
     "message": "Prijave za isto spletno mesto in uporabniško ime. Združi obdrži najnovejšo kopijo, ji doda spletna mesta drugih kopij in druge kopije v istem računu premakne v smeti."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Najnovejša"
-  },
   "multiwardenShowAll": {
     "message": "Prikaži vse ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Odklenjeni računi: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Čiščenje"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Podvojene prijave: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Podvojene prijave: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Isto spletno mesto in uporabniško ime"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Vsaka prijava je shranjena enkrat"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Pripravljeno za združitev"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Preverite ročno"
+  },
+  "multiwardenCopies": {
+    "message": "Kopije: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Obdrži"
+  },
+  "multiwardenToTrash": {
+    "message": "V koš"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Shranjeno v različnih računih"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Ena kopija pripada organizaciji"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopije imajo različna gesla"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Ena kopija ima podatke, ki jih druge nimajo"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Geslo spremenjeno: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }
