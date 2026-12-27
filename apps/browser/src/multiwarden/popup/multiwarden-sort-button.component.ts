@@ -17,6 +17,7 @@ import { multiwardenSetting$, updateMultiwardenSettings } from "../multiwarden-s
       type="button"
       id="multiwarden-sort-button_button_sort"
       bitIconButton="bwi-up-down-btn"
+      data-multiwarden-icon="sort"
       buttonType="primaryGhost"
       [label]="'multiwardenSortItems' | i18n"
       [bitMenuTriggerFor]="sortMenu"
