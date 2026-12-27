@@ -2,7 +2,7 @@
 # desktop app for Windows, macOS and Linux. It publishes a GitHub release with one zip per
 # browser, the desktop installers, plus the source package Firefox Add-ons asks for, when started from the Actions tab with "release" ticked (it then creates the
 # tag itself), or when a tag like v2026.11.0.1 is pushed. A release is also uploaded to the
-# Chrome Web Store when its secrets are set (see the "Chrome Web Store" job).
+# Chrome Web Store and Firefox Add-ons when their secrets are set (see the jobs of those names).
 #
 # On an upstream sync branch (sync/bitwarden-*) that passes every check, the "Merge sync" job
 # merges the sync PR and starts a release, so new Bitwarden versions ship without manual steps.
@@ -442,6 +442,60 @@ jobs:
             exit 1
           fi
           echo "::notice::Multiwarden $version is submitted for Chrome Web Store review."
+
+  firefox-add-ons:
+    name: Firefox Add-ons
+    needs: [release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # The secrets are described in multiwarden/store/firefox-add-ons.md. Without them this job
+    # does nothing. The first run with them creates the listing.
+    env:
+      WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+      WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - name: Check for store credentials
+        id: check
+        run: |
+          if [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then
+            echo "::notice::AMO_JWT_ISSUER or AMO_JWT_SECRET is not set, so this release is not submitted to Firefox Add-ons."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.check.outputs.ready == 'true'
+        with:
+          name: store-firefox
+          path: dist
+
+      - name: Submit for review
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --pattern "multiwarden-source-$VERSION.zip" --dir dist
+          unzip -q "dist/store-firefox-$VERSION.zip" -d dist/firefox
+          # Reviews can take days, so don't wait for one (approval timeout 0).
+          npx --yes web-ext@10.10.0 sign --no-config-discovery \
+            --source-dir dist/firefox --artifacts-dir dist/signed --channel listed \
+            --amo-metadata multiwarden/store/firefox-add-ons.json \
+            --upload-source-code "dist/multiwarden-source-$VERSION.zip" \
+            --approval-timeout 0
+          echo "::notice::Multiwarden $VERSION is submitted to Firefox Add-ons."
 
   merge-sync:
     name: Merge sync
