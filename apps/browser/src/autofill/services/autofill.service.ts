@@ -618,7 +618,10 @@ export default class AutofillService implements AutofillServiceInterface {
     tab: chrome.tabs.Tab,
     action?: string,
   ): Promise<boolean> {
-    const userHasMasterPassword = await this.userVerificationService.hasMasterPassword();
+    // Multiwarden: the account that owns the item decides.
+    const userHasMasterPassword = await this.userVerificationService.hasMasterPassword(
+      getMultiAccountScope()?.ownerOf(cipher.id),
+    );
     if (cipher.reprompt === CipherRepromptType.Password && userHasMasterPassword) {
       if (!this.isDebouncingPasswordRepromptPopout()) {
         await this.openVaultItemPasswordRepromptPopout(tab, {

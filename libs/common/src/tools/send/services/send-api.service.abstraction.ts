@@ -2,6 +2,7 @@
 import { EncArrayBuffer } from "@bitwarden/legacy-crypto";
 
 import { SendAccessToken } from "../../../auth/send-access";
+import { UserId } from "../../../types/guid";
 import { Send } from "../models/domain/send";
 import { SendAccessResponse } from "../models/response/send-access.response";
 import { SendFileDownloadDataResponse } from "../models/response/send-file-download-data.response";
@@ -62,6 +63,8 @@ export abstract class SendApiService {
    *   interrupt an in-flight file upload, but for a file send create/edit, if the signal is aborted by
    *   the time the upload finishes, the send is rolled back (deleted) instead of being returned,
    *   and an `AbortError` is thrown.
+   * @param multiwardenUserId Multiwarden: the account to save it in, which may not be the active
+   *   one any more. The active account otherwise.
    * @returns The persisted send in its wire-encrypted form, as stored in local state.
    */
   abstract saveView(
@@ -69,5 +72,6 @@ export abstract class SendApiService {
     file: File | ArrayBuffer | null,
     plaintextPassword?: string,
     signal?: AbortSignal,
+    multiwardenUserId?: UserId,
   ): Promise<Send>;
 }

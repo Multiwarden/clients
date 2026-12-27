@@ -54,7 +54,7 @@ export abstract class SendService implements UserKeyRotationDataProvider<SendWit
   /**
    * @deprecated Only use in CLI
    */
-  abstract getFromState(id: string): Promise<Send>;
+  abstract getFromState(id: string, multiwardenUserId?: UserId): Promise<Send>;
   /**
    * @deprecated Only use in CLI
    */
@@ -62,7 +62,8 @@ export abstract class SendService implements UserKeyRotationDataProvider<SendWit
 }
 
 export abstract class InternalSendService extends SendService {
-  abstract upsert(send: SendData | SendData[]): Promise<any>;
+  /** Multiwarden: `multiwardenUserId` stores it in another account than the active one. */
+  abstract upsert(send: SendData | SendData[], multiwardenUserId?: UserId): Promise<any>;
   abstract replace(sends: { [id: string]: SendData }, userId: UserId): Promise<void>;
   abstract delete(id: string | string[]): Promise<any>;
 }

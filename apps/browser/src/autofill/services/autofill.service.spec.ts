@@ -25,6 +25,10 @@ import {
   UriMatchStrategy,
   UriMatchStrategySetting,
 } from "@bitwarden/common/models/domain/domain-service";
+import {
+  MultiAccountScope,
+  registerMultiAccountScope,
+} from "@bitwarden/common/multiwarden/multi-account-scope";
 import { AnimationControlService } from "@bitwarden/common/platform/abstractions/animation-control.service";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import {
@@ -44,6 +48,7 @@ import {
 import { UserId } from "@bitwarden/common/types/guid";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
 import { FieldType, LinkedIdType, LoginLinkedId, CipherType } from "@bitwarden/common/vault/enums";
+import { CipherRepromptType } from "@bitwarden/common/vault/enums/cipher-reprompt-type";
 import { CardView } from "@bitwarden/common/vault/models/view/card.view";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { FieldView } from "@bitwarden/common/vault/models/view/field.view";
@@ -6350,6 +6355,27 @@ describe("AutofillService", () => {
 
       expect(result).toBe(false);
       expect(autofillService["currentlyOpeningPasswordRepromptPopout"]).toBe(false);
+    });
+  });
+
+  describe("Multiwarden: isPasswordRepromptRequired", () => {
+    afterEach(() => registerMultiAccountScope(undefined));
+
+    it("goes by the account that owns the item, not the active one", async () => {
+      registerMultiAccountScope({ ownerOf: () => "owner" } as unknown as MultiAccountScope);
+      // The active account has no master password.
+      userVerificationService.hasMasterPassword.mockImplementation(
+        async (userId) => userId === "owner",
+      );
+      const openPopout = jest
+        .spyOn(autofillService as any, "openVaultItemPasswordRepromptPopout")
+        .mockImplementation();
+      const cipher = mock<CipherView>({ id: "cipher", reprompt: CipherRepromptType.Password });
+
+      expect(
+        await autofillService.isPasswordRepromptRequired(cipher, mock<chrome.tabs.Tab>()),
+      ).toBe(true);
+      expect(openPopout).toHaveBeenCalled();
     });
   });
 });

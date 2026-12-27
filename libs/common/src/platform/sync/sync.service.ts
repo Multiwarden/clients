@@ -27,6 +27,9 @@ export type SyncOptions = {
   skipTokenRefresh?: boolean;
 };
 
+/** Multiwarden: also says which account to sync. The active account otherwise. */
+export type MultiwardenSyncOptions = SyncOptions & { multiwardenUserId?: UserId };
+
 /**
  * A class encapsulating sync operations and data.
  */
@@ -69,7 +72,7 @@ export abstract class SyncService {
    * revision date. Try to always use `false` if possible.
    * @param syncOptions Options for customizing how the sync call should behave.
    */
-  abstract fullSync(forceSync: boolean, syncOptions?: SyncOptions): Promise<boolean>;
+  abstract fullSync(forceSync: boolean, syncOptions?: MultiwardenSyncOptions): Promise<boolean>;
 
   /**
    * @deprecated Use the overload taking {@link SyncOptions} instead.
