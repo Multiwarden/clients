@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Gestionează conturile"
   },
+  "multiwardenLogOutOf": {
+    "message": "Vă deconectați de la $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "În ce seif salvezi?"
   },

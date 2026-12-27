@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Управљај налозима"
   },
+  "multiwardenLogOutOf": {
+    "message": "Одјавити се са налога $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "У који трезор сачувати?"
   },

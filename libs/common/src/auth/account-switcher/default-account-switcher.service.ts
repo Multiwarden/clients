@@ -20,7 +20,7 @@ import { AccountSwitcherService } from "./account-switcher.service";
 import { ActiveAccountResolution } from "./active-account-resolution.type";
 
 /** The most accounts that can be not logged out at the same time. */
-const MAX_ACCOUNTS = 5;
+const MAX_ACCOUNTS = Infinity; // Multiwarden: no limit (upstream 5).
 
 type UsableAccount = { account: Account; status: AuthenticationStatus; isActive: boolean };
 

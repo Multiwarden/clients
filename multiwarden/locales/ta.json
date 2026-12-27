@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "கணக்குகளை நிர்வகி"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ இலிருந்து வெளியேறவா?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "எந்த பெட்டகத்தில் சேமிக்க வேண்டும்?"
   },

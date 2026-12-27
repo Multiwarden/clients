@@ -9544,6 +9544,15 @@
   "multiwardenManageAccounts": {
     "message": "Manage accounts"
   },
+  "multiwardenLogOutOf": {
+    "message": "Log out of $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Save to which vault?"
   },

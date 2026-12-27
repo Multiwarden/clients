@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "অ্যাকাউন্ট পরিচালনা করুন"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ থেকে লগ আউট করবেন?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "কোন ভল্টে সংরক্ষণ করবেন?"
   },

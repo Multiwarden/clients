@@ -44,7 +44,7 @@ export type AvailableAccount = {
 export class AccountSwitcherService {
   static incompleteAccountSwitchError = "Account switch did not complete.";
 
-  ACCOUNT_LIMIT = 5;
+  ACCOUNT_LIMIT = Infinity; // Multiwarden: no limit (upstream 5).
   SPECIAL_ADD_ACCOUNT_ID = "addAccount";
   availableAccounts$: Observable<AvailableAccount[]>;
 

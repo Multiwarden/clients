@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Kudeatu kontuak"
   },
+  "multiwardenLogOutOf": {
+    "message": "$EMAIL$ kontuko saioa itxi?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Zein kutxa gotorretan gorde?"
   },

@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Tvarkyti paskyras"
   },
+  "multiwardenLogOutOf": {
+    "message": "Atsijungti nuo $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Kurioje saugykloje išsaugoti?"
   },
