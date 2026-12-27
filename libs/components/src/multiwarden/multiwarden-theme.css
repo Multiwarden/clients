@@ -16,6 +16,8 @@
  * specificity the same as upstream's `:root` and `.theme_dark`.
  */
 
+@import "./multiwarden-icons.css";
+
 :root:where(:not(.multiwarden-classic)) {
   /* ========================================
    * BRAND: Multiwarden indigo
