@@ -15,7 +15,12 @@
           (mainContentClicked)="openGenerator()"
         />
         <!-- Multiwarden: the Health page. -->
-        <bit-nav-item icon="bwi-shield" [text]="'health' | i18n" route="multiwarden-health" />
+        <bit-nav-item
+          icon="bwi-shield"
+          data-multiwarden-icon="health"
+          [text]="'health' | i18n"
+          route="multiwarden-health"
+        />
         <bit-nav-item
           icon="bwi-download"
           [text]="'exportNoun' | i18n"
@@ -34,7 +39,12 @@
 
       <bit-nav-item icon="bwi-generate" [text]="'generator' | i18n" (click)="openGenerator()" />
       <!-- Multiwarden: the Health page. -->
-      <bit-nav-item icon="bwi-shield" [text]="'health' | i18n" route="multiwarden-health" />
+      <bit-nav-item
+        icon="bwi-shield"
+        data-multiwarden-icon="health"
+        [text]="'health' | i18n"
+        route="multiwarden-health"
+      />
       @if (importUpgradeEnabled()) {
         <bit-nav-item icon="bwi-import" [text]="'importNoun' | i18n" route="import" />
       } @else {
