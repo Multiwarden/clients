@@ -12,6 +12,7 @@ import { BrowserPremiumUpgradePromptService } from "@bitwarden/browser/billing/p
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
+import { syncOtherAccounts } from "@bitwarden/common/multiwarden/sync-other-accounts";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
@@ -109,7 +110,9 @@ export class VaultSettingsComponent implements OnInit, OnDestroy {
 
     try {
       const success = await this.syncService.fullSync(true);
-      if (success) {
+      // Multiwarden: the other unlocked accounts too, whose items are shown and suggested as well.
+      const failed = await syncOtherAccounts(this.syncService, true);
+      if (success && failed.length === 0) {
         await this.setLastSync();
         this.messagingService.send(FORCE_TARGETING_RULES_UPDATE_COMMAND);
         toastConfig = {

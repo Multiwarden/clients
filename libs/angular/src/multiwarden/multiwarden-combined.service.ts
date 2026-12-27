@@ -153,13 +153,17 @@ export class MultiwardenCombinedService {
 
   /**
    * Bitwarden's row actions (fill, copy, menus) act on the active account. Pressing or focusing
-   * anything inside a row whose badge names a cipher makes that cipher's account active first.
+   * anything inside a row whose badge names a cipher makes that cipher's account active first. An
+   * open item drawer does the same for the account it names, as the list next to it stays usable.
    */
   private trackRowInteractions(doc: Document) {
     const handler = (event: Event) => {
       const cipherId = cipherIdForEvent(event);
+      const userId = dialogAccountForEvent(event);
       if (cipherId) {
         void this.prepareFor(cipherId);
+      } else if (userId) {
+        void this.activateUnlocked(userId);
       }
     };
     doc.addEventListener("pointerdown", handler, { capture: true });
@@ -274,6 +278,37 @@ export class MultiwardenCombinedService {
     );
   }
 
+  /**
+   * What the vault shows of `load`: in combined mode, merged from every unlocked account (see
+   * {@link mergeForUsers}). Otherwise `load(activeUserId)`, unchanged.
+   */
+  shown$<T extends { id?: unknown }>(
+    activeUserId: UserId,
+    load: (userId: UserId) => Observable<T[]>,
+  ): Observable<T[]> {
+    return this.enabled$.pipe(
+      switchMap((enabled) => (enabled ? this.mergeForUsers(load) : load(activeUserId))),
+    );
+  }
+
+  /**
+   * Whether `check` holds for every account the vault shows, for what is only hidden when no shown
+   * account has it. Outside combined mode: `check(activeUserId)`, unchanged.
+   */
+  everyAccount$(
+    activeUserId: UserId,
+    check: (userId: UserId) => Observable<boolean>,
+  ): Observable<boolean> {
+    return this.enabled$.pipe(
+      switchMap((enabled) =>
+        enabled ? this.userIds$.pipe(filter((userIds) => userIds.length > 0)) : of([activeUserId]),
+      ),
+      switchMap((userIds) =>
+        combineLatest(userIds.map(check)).pipe(map((results) => results.every(Boolean))),
+      ),
+    );
+  }
+
   /** Whether `check` holds for any account the vault shows, for what those accounts share. */
   anyAccount$(check: (userId: UserId) => Observable<boolean>): Observable<boolean> {
     return this.userIds$.pipe(
@@ -351,6 +386,15 @@ export class MultiwardenCombinedService {
     return new Set(ids.map((id) => this.scope?.ownerOf(id)).filter((id) => id != null)).size <= 1;
   }
 
+  /**
+   * The accounts of the given items, each once. Undefined stands for the active account: that of
+   * items without a known account, and of every item outside combined mode.
+   */
+  async ownersOf(ids: readonly string[]): Promise<(UserId | undefined)[]> {
+    const enabled = await firstValueFrom(this.enabled$);
+    return [...new Set(ids.map((id) => (enabled ? this.scope?.ownerOf(id) : undefined)))];
+  }
+
   /** The account an item belongs to, as shown on its badge. */
   accountFor$(cipherId: string | null | undefined): Observable<MultiwardenAccount | undefined> {
     return combineLatest([this.enabled$, this.accounts$]).pipe(
@@ -385,6 +429,13 @@ export class MultiwardenCombinedService {
           await this.activate(firstUnlocked.userId);
         }
       }
+    }
+  }
+
+  /** {@link activate}, unless the account has been locked or logged out. */
+  private async activateUnlocked(userId: UserId): Promise<void> {
+    if (await this.scope?.isUnlocked(userId)) {
+      await this.activate(userId);
     }
   }
 
@@ -447,6 +498,13 @@ function idOf(item: { id?: unknown }): string | undefined {
 }
 
 const BADGE_SELECTOR = "[data-multiwarden-cipher]";
+
+/** The account that the banner of the dialog or drawer an event happened in names. */
+function dialogAccountForEvent(event: Event): UserId | undefined {
+  const dialog = event.target instanceof Element ? event.target.closest("bit-dialog") : null;
+  const banner = dialog?.querySelector("[data-multiwarden-user]");
+  return (banner?.getAttribute("data-multiwarden-user") as UserId | null) ?? undefined;
+}
 
 /** The cipher of the row an event happened in: the nearest ancestor holding exactly one badge. */
 function cipherIdForEvent(event: Event): string | undefined {

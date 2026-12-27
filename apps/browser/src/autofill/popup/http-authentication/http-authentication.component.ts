@@ -11,9 +11,11 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute } from "@angular/router";
 import { combineLatest, map, switchMap } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { IconComponent } from "@bitwarden/angular/vault/components/icon.component";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
+import { UserId } from "@bitwarden/common/types/guid";
 import { CipherRepromptType } from "@bitwarden/common/vault/enums";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { ItemModule, LinkModule } from "@bitwarden/components";
@@ -51,6 +53,7 @@ export class HttpAuthenticationComponent {
   private readonly accountService = inject(AccountService);
   private readonly fillCipherPolicy = inject(FillCipherPolicy);
   private readonly passwordRepromptService = inject(PasswordRepromptService);
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
 
   // `bit-item-content` is a component, so the reference is read as the button element itself.
   private readonly loginButtons = viewChildren("loginButton", {
@@ -77,11 +80,14 @@ export class HttpAuthenticationComponent {
   protected readonly ciphers = toSignal(
     combineLatest([this.queryParameters$, this.accountService.activeAccount$.pipe(getUserId)]).pipe(
       switchMap(async ([{ cipherIds }, userId]) => {
-        const offeredCiphers = await this.fillCipherPolicy.ciphersForIds(
-          userId,
-          cipherIds,
-          CipherUse.AutomaticFill,
-        );
+        // Multiwarden: the logins can belong to any unlocked account.
+        const load = (id: UserId) =>
+          this.fillCipherPolicy.ciphersForIds(id, cipherIds, CipherUse.AutomaticFill);
+        const scope = this.multiwardenCombined.scope;
+        const offeredCiphers = scope
+          ? (await scope.collectForAutofill(load, userId)).map(({ item }) => item)
+          : await load(userId);
+        await this.nameAccounts(cipherIds);
 
         return cipherIds
           .map((cipherId) => offeredCiphers.find((cipher) => cipher.id === cipherId))
@@ -90,6 +96,9 @@ export class HttpAuthenticationComponent {
     ),
     { initialValue: [] as CipherView[] },
   );
+
+  /** Multiwarden: by login, what its account is called, when several accounts are unlocked. */
+  protected readonly accountLabels = signal<Record<string, string>>({});
 
   protected readonly submitting = signal(false);
 
@@ -109,6 +118,18 @@ export class HttpAuthenticationComponent {
     });
   }
 
+  private async nameAccounts(cipherIds: string[]) {
+    const scope = this.multiwardenCombined.scope;
+    if (!scope || !(await scope.hasMultipleUnlocked())) {
+      return;
+    }
+    const labels: Record<string, string> = {};
+    for (const id of cipherIds) {
+      labels[id] = (await scope.labelFor(scope.ownerOf(id))) ?? "";
+    }
+    this.accountLabels.set(labels);
+  }
+
   protected async selectCipher(cipher: CipherView) {
     if (this.submitting()) {
       return;
@@ -118,7 +139,10 @@ export class HttpAuthenticationComponent {
     // password. Cancelling returns to the list.
     if (
       cipher.reprompt !== CipherRepromptType.None &&
-      !(await this.passwordRepromptService.showPasswordPrompt())
+      !(await this.passwordRepromptService.showPasswordPrompt(
+        // Multiwarden: checked against the item's own account.
+        this.multiwardenCombined.scope?.ownerOf(cipher.id),
+      ))
     ) {
       return;
     }

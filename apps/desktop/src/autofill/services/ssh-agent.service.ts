@@ -1,6 +1,6 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
-import { Injectable, OnDestroy } from "@angular/core";
+import { Optional, Injectable, OnDestroy } from "@angular/core";
 import {
   catchError,
   combineLatest,
@@ -18,11 +18,13 @@ import {
   take,
   takeUntil,
   tap,
+  Observable,
   timeout,
   TimeoutError,
   withLatestFrom,
 } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
@@ -49,6 +51,12 @@ const AuthorizationScope = Object.freeze({
 } as const);
 type AuthorizationScope = (typeof AuthorizationScope)[keyof typeof AuthorizationScope];
 
+/** Multiwarden: an item that several accounts share is offered once. */
+function uniqueById(ciphers: CipherView[]): CipherView[] {
+  const seen = new Set<string>();
+  return ciphers.filter((cipher) => !seen.has(cipher.id) && seen.add(cipher.id));
+}
+
 @Injectable({
   providedIn: "root",
 })
@@ -70,7 +78,46 @@ export class SshAgentService implements OnDestroy {
     private i18nService: I18nService,
     private desktopSettingsService: DesktopSettingsService,
     private accountService: AccountService,
+    // Multiwarden: last and optional, as upstream's tests build this service by hand.
+    @Optional() private multiwardenCombined?: MultiwardenCombinedService,
   ) {}
+
+  /**
+   * Multiwarden: the accounts whose keys the agent offers: every unlocked one in combined mode,
+   * otherwise the active account.
+   */
+  private agentUserIds$(activeUserId: UserId): Observable<UserId[]> {
+    if (this.multiwardenCombined == null) {
+      return of([activeUserId]);
+    }
+    return this.multiwardenCombined.enabled$.pipe(
+      switchMap((enabled) =>
+        enabled
+          ? // None unlocked: the agent keeps its keys, so that using one asks to unlock.
+            this.multiwardenCombined!.userIds$.pipe(filter((userIds) => userIds.length > 0))
+          : of([activeUserId]),
+      ),
+    );
+  }
+
+  private agentCipherViews$(activeUserId: UserId): Observable<CipherView[] | null> {
+    return this.agentUserIds$(activeUserId).pipe(
+      switchMap((userIds) =>
+        combineLatest(userIds.map((userId) => this.cipherService.cipherViews$(userId))),
+      ),
+      map((perAccount) =>
+        perAccount.some((views) => views == null) ? null : uniqueById(perAccount.flat()),
+      ),
+    );
+  }
+
+  private async agentCiphers(activeUserId: UserId): Promise<CipherView[]> {
+    const userIds = await firstValueFrom(this.agentUserIds$(activeUserId));
+    const perAccount = await Promise.all(
+      userIds.map((userId) => this.cipherService.getAllDecrypted(userId)),
+    );
+    return uniqueById(perAccount.flatMap((ciphers) => ciphers ?? []));
+  }
 
   async init() {
     await this.initListeners();
@@ -153,7 +200,7 @@ export class SshAgentService implements OnDestroy {
           return of([message, account.id]);
         }),
         concatMap(([message, userId]: [Record<string, unknown>, UserId]) =>
-          from(this.cipherService.getAllDecrypted(userId)).pipe(
+          from(this.agentCiphers(userId)).pipe(
             map((ciphers) => [message, ciphers] as const),
             catchError((error: unknown) =>
               from(
@@ -259,9 +306,7 @@ export class SshAgentService implements OnDestroy {
           return of([message, account.id] as const);
         }),
         concatMap(([message, userId]: [Record<string, unknown>, UserId]) =>
-          from(this.cipherService.getAllDecrypted(userId)).pipe(
-            map((ciphers) => [message, ciphers] as const),
-          ),
+          from(this.agentCiphers(userId)).pipe(map((ciphers) => [message, ciphers] as const)),
         ),
         concatMap(async ([message, ciphers]) => {
           const requestId = message.requestId as number;
@@ -317,7 +362,7 @@ export class SshAgentService implements OnDestroy {
               // so replace() is not called and existing keys are left in the native store.
               return from(this.ensureAgentRunning()).pipe(
                 // Subscribe to live cipher data for the active account.
-                switchMap(() => this.cipherService.cipherViews$(account.id)),
+                switchMap(() => this.agentCipherViews$(account.id)),
                 // Skip emissions before cipher data is available (e.g. during initial decrypt).
                 filter((views) => views != null),
                 // Project to the SSH key fields needed by the agent.

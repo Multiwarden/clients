@@ -4,7 +4,11 @@ import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authenticatio
 import { LogoutReason } from "@bitwarden/common/auth/logout";
 import { UserId } from "@bitwarden/common/types/guid";
 
+import { forgetAccount } from "../autofill/multiwarden/last-account";
+
 import MainBackground from "./main.background";
+
+jest.mock("../autofill/multiwarden/last-account");
 
 const alice = "alice" as UserId;
 const bob = "bob" as UserId;
@@ -17,6 +21,7 @@ describe("MainBackground.logout", () => {
     MainBackground.prototype.logout.call(background, reason, userId);
 
   beforeEach(() => {
+    jest.mocked(forgetAccount).mockReset();
     const service = () => new Proxy({} as any, { get: (t, key) => (t[key] ??= jest.fn()) });
     background = new Proxy({} as any, { get: (t, key) => (t[key] ??= service()) });
     background.accountService = {
@@ -40,6 +45,7 @@ describe("MainBackground.logout", () => {
       expect(background.accountService.clean).toHaveBeenCalledWith(bob);
       expect(background.updateOverlayCiphers).toHaveBeenCalled();
       expect(background.mainContextMenuHandler.noAccess).not.toHaveBeenCalled();
+      expect(forgetAccount).not.toHaveBeenCalled();
     },
   );
 
@@ -47,6 +53,7 @@ describe("MainBackground.logout", () => {
     await logout("userInitiated", bob);
 
     expect(background.switchAccount).toHaveBeenCalledWith(alice);
+    expect(forgetAccount).toHaveBeenCalledWith(bob);
   });
 
   it("goes to the next account when the active one is logged out", async () => {

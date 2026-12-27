@@ -194,6 +194,8 @@ export type NotificationBackgroundExtensionMessageHandlers = {
   showLoginSavedNotification: ({ message }: BackgroundMessageParam) => Promise<void>;
   /** Multiwarden: organizations of the account picked in the save prompt. */
   bgGetOrgData: ({ message }: BackgroundMessageParam) => Promise<unknown[]>;
+  /** Multiwarden: whether the chosen account may not save to "My vault". */
+  bgGetMultiwardenRemoveIndividualVault: ({ message }: BackgroundMessageParam) => Promise<boolean>;
   /** Multiwarden: unlocked accounts for the save prompt's account selector. */
   bgGetMultiwardenAccounts: ({ sender }: BackgroundSenderParam) => Promise<{
     accounts: {

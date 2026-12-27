@@ -66,7 +66,8 @@ jobs:
 
       - name: Test Multiwarden changes
         run: |
-          (cd libs/common && npx jest src/multiwarden src/platform/services/fido2)
+          (cd libs/common && npx jest src/multiwarden src/platform/services/fido2 \
+            src/platform/server-notifications)
           (cd libs/angular && npx jest src/multiwarden)
           (cd libs/tools/send/send-ui && npx jest)
           (cd libs/vault && npx jest src/multiwarden src/services \
@@ -75,6 +76,7 @@ jobs:
           (cd apps/desktop && npx jest --runInBand \
             src/multiwarden \
             src/vault/app/vault-v3 \
+            src/autofill/services/ssh-agent.service.spec.ts \
             src/auth/components/account-switcher \
             src/app/accounts/settings-dialog.component.spec.ts \
             src/main/native-messaging.main.spec.ts)
@@ -92,7 +94,10 @@ jobs:
             src/vault/popup/components/vault/add-edit \
             src/auth/popup/account-switching \
             src/popup \
+            src/background \
+            src/platform/sync \
             src/autofill/background/notification.background.spec.ts \
+            src/autofill/background/web-request.background.spec.ts \
             src/autofill/background/overlay.background.spec.ts \
             src/autofill/orchestration \
             src/autofill/services/autofill.service.spec.ts \

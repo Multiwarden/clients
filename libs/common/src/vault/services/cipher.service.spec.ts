@@ -160,6 +160,24 @@ describe("Cipher Service", () => {
     jest.resetAllMocks();
   });
 
+  it("Multiwarden: keeps the next card or login per account", async () => {
+    const [first, second] = ["first", "second"] as UserId[];
+    const cipher = (id: string) => Object.assign(new CipherView(), { id });
+    const load = async (_: unknown, id: UserId) => [cipher(`${id}-1`), cipher(`${id}-2`)];
+    cipherService["getAllDecryptedCiphersOfType"] = load as any;
+    cipherService.getAllDecryptedForUrl = load as any;
+
+    expect((await cipherService.getNextCardCipher(first)).id).toMatch("first");
+    expect((await cipherService.getNextCardCipher(second)).id).toMatch("second");
+
+    const url = "https://example.com";
+    const before = await cipherService.getNextCipherForUrl(url, first);
+    cipherService.updateLastUsedIndexForUrl(url);
+    const after = await cipherService.getNextCipherForUrl(url, first);
+    expect([before.id, after.id].sort()).toEqual(["first-1", "first-2"]);
+    expect((await cipherService.getNextCipherForUrl(url, second)).id).toMatch("second");
+  });
+
   describe("saveAttachmentRawWithServer()", () => {
     it("routes through SDK createAttachment + uploadPrepared (non-admin)", async () => {
       const fileName = "filename";

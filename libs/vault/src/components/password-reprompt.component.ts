@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { firstValueFrom } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import { MultiwardenVaultBannerComponent } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { MasterPasswordUnlockService } from "@bitwarden/common/key-management/master-password/abstractions/master-password-unlock.service";
@@ -29,6 +30,7 @@ import {
 @Component({
   selector: "vault-password-reprompt",
   imports: [
+    MultiwardenVaultBannerComponent,
     JslibModule,
     AsyncActionsModule,
     ButtonModule,
@@ -45,7 +47,7 @@ export class PasswordRepromptComponent {
   });
 
   // Multiwarden: the account whose master password is asked for, if not the active one.
-  private readonly multiwardenData = inject<{ multiwardenUserId?: UserId } | null>(DIALOG_DATA, {
+  protected readonly multiwardenData = inject<{ multiwardenUserId?: UserId } | null>(DIALOG_DATA, {
     optional: true,
   });
 

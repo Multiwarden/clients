@@ -111,27 +111,15 @@ export class VaultPopupListFiltersService {
 
   /** Multiwarden: in combined mode, the organizations of every unlocked account. */
   private multiwardenOrganizations$(userId: UserId): Observable<Organization[]> {
-    return this.multiwardenCombined.enabled$.pipe(
-      switchMap((enabled) =>
-        enabled
-          ? this.multiwardenCombined.mergeForUsers((id) =>
-              this.organizationService.memberOrganizations$(id),
-            )
-          : this.organizationService.memberOrganizations$(userId),
-      ),
+    return this.multiwardenCombined.shown$(userId, (id) =>
+      this.organizationService.memberOrganizations$(id),
     );
   }
 
   /** Multiwarden: in combined mode, the collections of every unlocked account. */
   private multiwardenCollections$(userId: UserId): Observable<CollectionView[]> {
-    return this.multiwardenCombined.enabled$.pipe(
-      switchMap((enabled) =>
-        enabled
-          ? this.multiwardenCombined.mergeForUsers((id) =>
-              this.collectionService.decryptedCollections$(id),
-            )
-          : this.collectionService.decryptedCollections$(userId),
-      ),
+    return this.multiwardenCombined.shown$(userId, (id) =>
+      this.collectionService.decryptedCollections$(id),
     );
   }
 
@@ -363,7 +351,10 @@ export class VaultPopupListFiltersService {
       switchMap((userId) =>
         combineLatest([
           this.multiwardenOrganizations$(userId),
-          this.policyService.policyAppliesToUser$(PolicyType.OrganizationDataOwnership, userId),
+          // Multiwarden: "My vault" stays while any shown account has one.
+          this.multiwardenCombined.everyAccount$(userId, (id) =>
+            this.policyService.policyAppliesToUser$(PolicyType.OrganizationDataOwnership, id),
+          ),
         ]),
       ),
       map(([orgs, organizationDataOwnership]): [Organization[], boolean] => [
@@ -430,12 +421,19 @@ export class VaultPopupListFiltersService {
   folders$: Observable<ChipFilterOption<FolderView>[]> = this.activeUserId$.pipe(
     switchMap((userId) => {
       // Observable of cipher views
-      const cipherViews$ = this.cipherService.cipherListViews$(userId).pipe(
-        map((ciphers) => {
-          this.cipherViews = ciphers ? Object.values(ciphers) : [];
-          return this.cipherViews;
-        }),
-      );
+      // Multiwarden: in combined mode, of every unlocked account, like the folders below.
+      const cipherViews$ = this.multiwardenCombined
+        .shown$<PopupCipherViewLike>(userId, (id) =>
+          this.cipherService
+            .cipherListViews$(id)
+            .pipe(map((ciphers) => (ciphers ? Object.values(ciphers) : []))),
+        )
+        .pipe(
+          map((ciphers) => {
+            this.cipherViews = ciphers;
+            return this.cipherViews;
+          }),
+        );
 
       return combineLatest([
         this.filters$.pipe(

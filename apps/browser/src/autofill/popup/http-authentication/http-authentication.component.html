@@ -23,7 +23,12 @@
             >
               <app-vault-icon slot="start" [cipher]="cipher"></app-vault-icon>
               <span data-testid="item-name">{{ cipher.name }}</span>
-              <ng-container slot="secondary">{{ cipher.login.username }}</ng-container>
+              <ng-container slot="secondary"
+                >{{ cipher.login.username }}
+                @if (accountLabels()[cipher.id]; as account) {
+                  · {{ account }}
+                }
+              </ng-container>
             </button>
           </bit-item>
         </li>

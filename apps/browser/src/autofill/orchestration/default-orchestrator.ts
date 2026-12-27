@@ -531,20 +531,24 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
       );
     }
     const isAutomatic = reason === FillReason.automatic;
-    const lastLaunchedCipher = await this.fillCipherPolicy.lastLaunchedForUrl(
-      tabUrl,
-      activeUserId,
-      isAutomatic,
-    );
-    const lastLaunched = lastLaunchedCipher?.localData?.lastLaunched;
-    if (
-      lastLaunchedCipher &&
-      lastLaunched &&
-      this.now() - lastLaunched.valueOf() < LOGIN_LAST_LAUNCHED_WINDOW_MS
-    ) {
+    const lastLaunchedCipher = await this.recentlyLaunched(tabUrl, activeUserId, isAutomatic);
+    if (lastLaunchedCipher) {
       return lastLaunchedCipher;
     }
     return this.fillCipherPolicy.lastUsedForUrl(tabUrl, activeUserId, isAutomatic);
+  }
+
+  /** The cipher for the URL that was launched within {@link LOGIN_LAST_LAUNCHED_WINDOW_MS}. */
+  private async recentlyLaunched(
+    tabUrl: string,
+    userId: UserId,
+    isAutomatic: boolean,
+  ): Promise<CipherView | undefined> {
+    const cipher = await this.fillCipherPolicy.lastLaunchedForUrl(tabUrl, userId, isAutomatic);
+    const lastLaunched = cipher?.localData?.lastLaunched;
+    return lastLaunched && this.now() - lastLaunched.valueOf() < LOGIN_LAST_LAUNCHED_WINDOW_MS
+      ? cipher
+      : undefined;
   }
 
   /**
@@ -564,6 +568,12 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     const { pageLoadAutofillAccount } = await getMultiwardenSettings();
     if (pageLoadAutofillAccount === PageLoadAutofillAccount.Active) {
       return active;
+    }
+    for (const userId of allowed) {
+      const launched = await this.recentlyLaunched(url, userId, true);
+      if (launched) {
+        return userId;
+      }
     }
     const lastUsed = await getLastAccountForSite(Utils.getDomain(url));
     const remembered = lastUsed != null && allowed.includes(lastUsed) ? lastUsed : undefined;
@@ -675,7 +685,7 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
 
     const result = await this.autofillService.doAutoFill(options);
     if (result.outcome === AutofillOutcome.Filled) {
-      await this.recordActiveAccountActivity();
+      await this.recordActiveAccountActivity(options.cipher?.id);
     }
     return result;
   }
@@ -737,7 +747,7 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
     return liveFrameUrl === request.frameUrl ? liveTab : undefined;
   }
 
-  private async recordActiveAccountActivity() {
+  private async recordActiveAccountActivity(filledCipherId?: string) {
     const activeUserId = await firstValueFrom(
       this.accountService.activeAccount$.pipe(map((account) => account?.id)),
     );
@@ -747,5 +757,10 @@ export class DefaultAutofillOrchestrator implements AutofillOrchestrator {
       return;
     }
     await this.accountService.setAccountActivity(activeUserId, new Date(this.now()));
+    // Multiwarden: the filled item's own account is in use too, so it shouldn't time out.
+    const usedUserId = getMultiAccountScope()?.ownerOf(filledCipherId);
+    if (usedUserId && usedUserId !== activeUserId) {
+      await this.accountService.setAccountActivity(usedUserId, new Date(this.now()));
+    }
   }
 }

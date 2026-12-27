@@ -10,6 +10,10 @@ import {
   UriMatchStrategy,
   UriMatchStrategySetting,
 } from "@bitwarden/common/models/domain/domain-service";
+import {
+  MultiAccountScope,
+  registerMultiAccountScope,
+} from "@bitwarden/common/multiwarden/multi-account-scope";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { Message, MessageListener } from "@bitwarden/common/platform/messaging";
@@ -459,6 +463,34 @@ describe("WebRequestBackground", () => {
       );
       expect(callback).toHaveBeenCalledWith({
         authCredentials: { username: "jane.doe@example.com", password: "fake-password" },
+      });
+    });
+
+    it("Multiwarden: offers the logins of every unlocked account, while the active one is locked", async () => {
+      const other = "other-user-id" as UserId;
+      const scope = new MultiAccountScope(
+        { accounts$: of({ [userId]: {}, [other]: {} }), activeAccount$ } as any,
+        {
+          authStatuses$: of({
+            [userId]: AuthenticationStatus.Locked,
+            [other]: AuthenticationStatus.Unlocked,
+          }),
+        } as any,
+      );
+      registerMultiAccountScope(scope);
+      authService.authStatusFor$.mockImplementation((id) =>
+        of(id === other ? AuthenticationStatus.Unlocked : AuthenticationStatus.Locked),
+      );
+      cipherService.getAllDecryptedForUrl.mockImplementation(async (_url, id) =>
+        id === other ? [createCipher("other@example.com", "fake-password", "other-cipher")] : [],
+      );
+
+      await triggerAuthRequired();
+      registerMultiAccountScope(undefined);
+
+      expect(openedPopouts[0].cipherIds).toEqual(["other-cipher"]);
+      expect(callback).toHaveBeenCalledWith({
+        authCredentials: { username: "other@example.com", password: "fake-password" },
       });
     });
 

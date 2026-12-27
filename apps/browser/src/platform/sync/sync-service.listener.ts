@@ -9,7 +9,7 @@ import {
   MessageSender,
   isExternalMessage,
 } from "@bitwarden/common/platform/messaging";
-import { SyncOptions } from "@bitwarden/common/platform/sync/sync.service";
+import { MultiwardenSyncOptions } from "@bitwarden/common/platform/sync/sync.service";
 import { SyncService } from "@bitwarden/common/vault/abstractions/sync/sync.service.abstraction";
 
 import { DO_FULL_SYNC } from "./foreground-sync.service";
@@ -41,7 +41,7 @@ export class SyncServiceListener {
     );
   }
 
-  private async doFullSync(forceSync: boolean, options: SyncOptions, requestId: string) {
+  private async doFullSync(forceSync: boolean, options: MultiwardenSyncOptions, requestId: string) {
     try {
       const result = await this.syncService.fullSync(forceSync, options);
       this.messageSender.send(FULL_SYNC_FINISHED, {
