@@ -24,7 +24,9 @@
       <div class="tw-flex tw-items-center tw-gap-2">
         <bit-icon name="bwi-file" slot="start" />
         {{ "sendTypeFile" | i18n }}
-        <app-premium-badge></app-premium-badge>
+        @if (hasNoPremium) {
+          <app-premium-badge></app-premium-badge>
+        }
       </div>
       <span class="tw-sr-only">{{ "popOutNewWindow" | i18n }}</span>
       <bit-icon name="bwi-popout" class="tw-text-muted" slot="end" />

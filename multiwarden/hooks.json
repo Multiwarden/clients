@@ -219,6 +219,10 @@
     "markers": 1,
     "references": 4
   },
+  "apps/browser/src/tools/popup/send-v2/send-fab/send-fab.component.ts": {
+    "markers": 1,
+    "references": 6
+  },
   "apps/browser/src/tools/popup/settings/about-dialog/about-dialog.component.html": {
     "markers": 1,
     "references": 2
@@ -287,9 +291,21 @@
     "markers": 2,
     "references": 11
   },
+  "apps/browser/src/vault/popup/settings/archive.component.html": {
+    "markers": 1,
+    "references": 2
+  },
+  "apps/browser/src/vault/popup/settings/archive.component.ts": {
+    "markers": 1,
+    "references": 14
+  },
   "apps/browser/src/vault/popup/settings/folders.component.ts": {
     "markers": 4,
     "references": 17
+  },
+  "apps/browser/src/vault/popup/settings/vault-settings.component.ts": {
+    "markers": 1,
+    "references": 7
   },
   "apps/desktop/desktop_native/biometric/src/linux.rs": {
     "markers": 1,
@@ -339,6 +355,10 @@
     "markers": 2,
     "references": 11
   },
+  "apps/desktop/src/app/tools/send/send.component.ts": {
+    "markers": 2,
+    "references": 10
+  },
   "apps/desktop/src/auth/components/account-switcher/account-switcher-v2.component.html": {
     "markers": 2,
     "references": 8
@@ -379,6 +399,10 @@
     "markers": 1,
     "references": 3
   },
+  "apps/desktop/src/vault/app/vault-v3/vault-filter/filters/status-filter.component.ts": {
+    "markers": 1,
+    "references": 7
+  },
   "apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts": {
     "markers": 2,
     "references": 8
@@ -395,6 +419,14 @@
     "markers": 1,
     "references": 3
   },
+  "apps/desktop/src/vault/app/vault-v3/vault-list-table/vault-list-table.component.spec.ts": {
+    "markers": 1,
+    "references": 1
+  },
+  "apps/desktop/src/vault/app/vault-v3/vault-list-table/vault-list-table.component.ts": {
+    "markers": 1,
+    "references": 4
+  },
   "apps/desktop/src/vault/app/vault-v3/vault-list.component.html": {
     "markers": 1,
     "references": 3
@@ -404,8 +436,8 @@
     "references": 3
   },
   "apps/desktop/src/vault/app/vault-v3/vault.component.ts": {
-    "markers": 10,
-    "references": 36
+    "markers": 11,
+    "references": 39
   },
   "apps/desktop/webpack.base.js": {
     "markers": 2,
@@ -471,6 +503,18 @@
     "markers": 1,
     "references": 4
   },
+  "libs/tools/send/send-ui/src/new-send-dropdown-v2/new-send-dropdown-v2.component.spec.ts": {
+    "markers": 3,
+    "references": 3
+  },
+  "libs/tools/send/send-ui/src/new-send-dropdown-v2/new-send-dropdown-v2.component.ts": {
+    "markers": 1,
+    "references": 6
+  },
+  "libs/tools/send/send-ui/src/new-send-dropdown/new-send-dropdown.component.ts": {
+    "markers": 1,
+    "references": 6
+  },
   "libs/tools/send/send-ui/src/send-list-items-container/send-list-items-container.component.html": {
     "markers": 1,
     "references": 3
@@ -507,6 +551,10 @@
     "markers": 1,
     "references": 3
   },
+  "libs/vault/src/components/vault-manage-nav/vault-manage-nav.component.ts": {
+    "markers": 1,
+    "references": 7
+  },
   "libs/vault/src/index.ts": {
     "markers": 1,
     "references": 4
@@ -524,8 +572,8 @@
     "references": 10
   },
   "libs/vault/src/services/vault-batch-bar.service.ts": {
-    "markers": 6,
-    "references": 23
+    "markers": 7,
+    "references": 27
   },
   "libs/vault/src/vault-item-dialog/vault-item-dialog.component.html": {
     "markers": 1,

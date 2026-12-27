@@ -26,7 +26,8 @@ describe("NewSendDropdownV2Component", () => {
     premiumUpgradeService = mock<PremiumUpgradePromptService>();
 
     // Default: user has premium
-    accountService.activeAccount$ = of({ id: "user-123" } as any);
+    // Multiwarden: doesn't complete, as in the app, so that a later account is picked up.
+    accountService.activeAccount$ = new BehaviorSubject({ id: "user-123" } as any);
     billingService.hasPremiumFromAnySource$.mockReturnValue(of(true));
 
     const i18nService = mock<I18nService>();
@@ -104,6 +105,8 @@ describe("NewSendDropdownV2Component", () => {
     });
 
     it("hasNoPremium defaults to true when no active account", () => {
+      // Multiwarden: the accounts are shared between components, so let go of the first one.
+      fixture.destroy();
       accountService.activeAccount$ = of(null);
 
       fixture = TestBed.createComponent(NewSendDropdownV2Component);
@@ -230,6 +233,8 @@ describe("NewSendDropdownV2Component", () => {
 
   describe("edge cases", () => {
     it("handles null account without errors", () => {
+      // Multiwarden: the accounts are shared between components, so let go of the first one.
+      fixture.destroy();
       accountService.activeAccount$ = of(null);
 
       expect(() => {

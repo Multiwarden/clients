@@ -2,10 +2,11 @@ import { CommonModule } from "@angular/common";
 import { Component, inject, OnDestroy, OnInit, viewChild } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { Router, RouterModule } from "@angular/router";
-import { firstValueFrom, map, switchMap } from "rxjs";
+import { firstValueFrom, switchMap } from "rxjs";
 
 import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/premium-badge";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import { MultiwardenArchiveService } from "@bitwarden/angular/multiwarden";
 import { NudgesService, NudgeType } from "@bitwarden/angular/vault";
 import { BrowserPremiumUpgradePromptService } from "@bitwarden/browser/billing/popup/services/browser-premium-upgrade-prompt.service";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
@@ -14,7 +15,6 @@ import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
 import { SyncService } from "@bitwarden/common/vault/abstractions/sync/sync.service.abstraction";
 import {
@@ -59,19 +59,12 @@ export class VaultSettingsComponent implements OnInit, OnDestroy {
 
   lastSync = "--";
   syncLoading = false;
-  private userId$ = this.accountService.activeAccount$.pipe(getUserId);
+  // Multiwarden: in combined mode, the archive of every unlocked account.
+  private readonly multiwardenArchive = inject(MultiwardenArchiveService);
 
-  protected readonly userCanArchive = toSignal(
-    this.userId$.pipe(switchMap((userId) => this.cipherArchiveService.userCanArchive$(userId))),
-  );
+  protected readonly userCanArchive = toSignal(this.multiwardenArchive.canArchive$);
 
-  protected readonly userHasArchivedItems = toSignal(
-    this.userId$.pipe(
-      switchMap((userId) =>
-        this.cipherArchiveService.archivedCiphers$(userId).pipe(map((c) => c.length > 0)),
-      ),
-    ),
-  );
+  protected readonly userHasArchivedItems = toSignal(this.multiwardenArchive.hasItems$);
 
   protected emptyVaultImportBadge$ = this.accountService.activeAccount$.pipe(
     getUserId,
@@ -87,7 +80,6 @@ export class VaultSettingsComponent implements OnInit, OnDestroy {
     private i18nService: I18nService,
     private nudgeService: NudgesService,
     private accountService: AccountService,
-    private cipherArchiveService: CipherArchiveService,
     private messagingService: MessagingService,
     private configService: ConfigService,
   ) {}

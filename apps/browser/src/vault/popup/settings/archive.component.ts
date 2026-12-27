@@ -6,6 +6,11 @@ import { combineLatest, firstValueFrom, map, Observable, startWith, switchMap } 
 
 import { CollectionService } from "@bitwarden/admin-console/common";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import {
+  MultiwardenAccountBadgeComponent,
+  MultiwardenArchiveService,
+  MultiwardenCombinedService,
+} from "@bitwarden/angular/multiwarden";
 import { NoResults } from "@bitwarden/assets/svg";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
@@ -83,6 +88,7 @@ import { ROUTES_AFTER_EDIT_DELETION } from "../services/vault-popup-after-deleti
     ButtonComponent,
     IconModule,
     Vfo1I18nPipe,
+    MultiwardenAccountBadgeComponent,
   ],
 })
 export class ArchiveComponent {
@@ -97,6 +103,9 @@ export class ArchiveComponent {
   private passwordRepromptService = inject(PasswordRepromptService);
   private organizationService = inject(OrganizationService);
   private collectionService = inject(CollectionService);
+  // Multiwarden: in combined mode, the archive of every unlocked account.
+  private multiwardenCombined = inject(MultiwardenCombinedService);
+  private multiwardenArchive = inject(MultiwardenArchiveService);
 
   private userId$: Observable<UserId> = this.accountService.activeAccount$.pipe(getUserId);
 
@@ -112,32 +121,27 @@ export class ArchiveComponent {
   );
 
   private readonly orgMap = toSignal(
-    this.userId$.pipe(
-      switchMap((userId) =>
-        this.organizationService.organizations$(userId).pipe(
-          map((orgs) => {
-            const map = new Map<string, Organization>();
-            for (const org of orgs) {
-              map.set(org.id, org);
-            }
-            return map;
-          }),
-        ),
+    this.multiwardenCombined
+      .mergeForUsers((userId) => this.organizationService.organizations$(userId))
+      .pipe(
+        map((orgs) => {
+          const map = new Map<string, Organization>();
+          for (const org of orgs) {
+            map.set(org.id, org);
+          }
+          return map;
+        }),
       ),
-    ),
   );
 
   private readonly collections = toSignal(
-    this.userId$.pipe(switchMap((userId) => this.collectionService.decryptedCollections$(userId))),
+    this.multiwardenCombined.mergeForUsers((userId) =>
+      this.collectionService.decryptedCollections$(userId),
+    ),
   );
 
-  protected archivedCiphers$ = this.userId$.pipe(
-    switchMap((userId) => this.cipherArchiveService.archivedCiphers$(userId)),
-  );
+  protected archivedCiphers$ = this.multiwardenArchive.items$;
 
-  protected userCanArchive$ = this.userId$.pipe(
-    switchMap((userId) => this.cipherArchiveService.userCanArchive$(userId)),
-  );
   protected CipherViewLikeUtils = CipherViewLikeUtils;
   protected RestrictedCipherAction = RestrictedCipherAction;
 
@@ -165,9 +169,7 @@ export class ArchiveComponent {
     }),
   );
 
-  protected showSubscriptionEndedMessaging$ = this.userId$.pipe(
-    switchMap((userId) => this.cipherArchiveService.showSubscriptionEndedMessaging$(userId)),
-  );
+  protected showSubscriptionEndedMessaging$ = this.multiwardenArchive.subscriptionEnded$;
 
   protected userHasPremium$ = this.userId$.pipe(
     switchMap((userId) => this.cipherArchiveService.userHasPremium$(userId)),
