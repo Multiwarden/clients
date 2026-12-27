@@ -1,7 +1,8 @@
-# Multiwarden: checks the Chrome Web Store secrets without uploading anything.
-# Run it from the Actions tab after adding or renewing the CWS_* secrets
-# (see multiwarden/store/chrome-web-store.md). It signs in with the refresh token and reads the
-# store item's status, which shows whether the IDs and credentials are right.
+# Multiwarden: checks the store secrets without uploading anything.
+# Run it from the Actions tab after adding or renewing the CWS_* or AMO_* secrets
+# (see chrome-web-store.md and firefox-add-ons.md in multiwarden/store).
+# Chrome Web Store: it signs in with the refresh token and reads the store item's status, which
+# shows whether the IDs and credentials are right. Firefox Add-ons: it only signs in.
 name: Multiwarden store check
 
 on:
@@ -55,3 +56,39 @@ jobs:
             exit 1
           fi
           echo "::notice::Chrome Web Store credentials work for item $CWS_EXTENSION_ID."
+
+  firefox-add-ons:
+    name: Firefox Add-ons credentials
+    runs-on: ubuntu-latest
+    env:
+      AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+      AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+    steps:
+      - name: Sign in
+        run: |
+          set -euo pipefail
+          for name in AMO_JWT_ISSUER AMO_JWT_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name is not set"
+              exit 1
+            fi
+          done
+          token="$(node -e '
+            const { createHmac, randomUUID } = require("node:crypto");
+            const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+            const now = Math.floor(Date.now() / 1000);
+            const body = [
+              encode({ alg: "HS256", typ: "JWT" }),
+              encode({ iss: process.env.AMO_JWT_ISSUER, jti: randomUUID(), iat: now, exp: now + 60 }),
+            ].join(".");
+            const signature = createHmac("sha256", process.env.AMO_JWT_SECRET).update(body);
+            console.log(`${body}.${signature.digest("base64url")}`);
+          ')"
+          echo "::add-mask::$token"
+          code="$(curl -sS -o /tmp/profile.json -w '%{http_code}' -H "Authorization: JWT $token" \
+            https://addons.mozilla.org/api/v5/accounts/profile/)"
+          if [ "$code" != "200" ]; then
+            echo "::error::Firefox Add-ons refused the credentials (HTTP $code): $(jq -c '{detail}' /tmp/profile.json)"
+            exit 1
+          fi
+          echo "::notice::Firefox Add-ons credentials work."

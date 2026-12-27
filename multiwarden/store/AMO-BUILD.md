@@ -8,8 +8,9 @@ other Bitwarden clients in `libs/`, and Multiwarden's own changes are listed in
 
 ## Requirements
 
-- Linux or macOS (the official builds run on Ubuntu 24.04)
-- Node.js 24.17 or newer with npm 11 (see `.nvmrc` and `engines` in `package.json`)
+- Linux or macOS (the official builds run on Ubuntu 24.04, x64)
+- Node.js 24.17 or newer with npm 11, from https://nodejs.org/en/download (the default reviewer
+  environment has 24.14, which is too old for the `engines` in `package.json`)
 - `zip`
 - About 8 GB of memory for webpack
 
@@ -31,8 +32,7 @@ cd apps/browser/build
 zip -qr ../../../multiwarden-firefox.zip .
 ```
 
-`multiwarden-firefox.zip` then matches the submitted add-on. The only difference is the build
-time stored in `multiwarden.json`.
+Every file in `apps/browser/build` is then identical to the one in the submitted add-on.
 
 ## What the steps do
 
