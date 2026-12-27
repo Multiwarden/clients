@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "हालै प्रयोग गरिएका"
   },
-  "multiwardenVaultSection": {
-    "message": "भल्ट"
-  },
-  "multiwardenTidyButton": {
-    "message": "भल्ट मिलाउनुहोस्"
-  },
-  "multiwardenTidyTitle": {
-    "message": "भल्ट मिलाउनुहोस्"
-  },
   "multiwardenDuplicates": {
     "message": "दोहोरिएका"
   },
   "multiwardenNoDuplicates": {
-    "message": "कुनै दोहोरिएको लगइन भेटिएन।"
+    "message": "कुनै दोहोरिएको लगइन भेटिएन"
   },
   "multiwardenDuplicatesHint": {
     "message": "एउटै वेबसाइट र प्रयोगकर्ता नामका लगइनहरू। मर्ज गर्दा सबैभन्दा नयाँ प्रति राखिन्छ, अरू प्रतिका वेबसाइटहरू त्यसमा थपिन्छन् र एउटै खाताका अरू प्रतिहरू रद्दीटोकरीमा सारिन्छन्।"
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "सबैभन्दा नयाँ"
-  },
   "multiwardenShowAll": {
     "message": "सबै देखाउनुहोस् ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "तपाईंका $COUNT$ अनलक गरिएका खाताहरूमा",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "सफाइ"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 दोहोरिएको लगइन"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ दोहोरिएका लगइन",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "उही वेबसाइट र प्रयोगकर्ता नाम"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "हरेक लगइन एक पटक सुरक्षित गरिएको छ"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "मर्ज गर्न तयार"
+  },
+  "multiwardenCheckByHand": {
+    "message": "आफैं जाँच्नुहोस्"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ प्रतिहरू",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "राख्ने"
+  },
+  "multiwardenToTrash": {
+    "message": "रद्दीटोकरीमा"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "फरक खाताहरूमा सुरक्षित"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "एउटा प्रति संगठनको हो"
+  },
+  "multiwardenReasonPassword": {
+    "message": "प्रतिहरूको पासवर्ड फरक छन्"
+  },
+  "multiwardenReasonDetails": {
+    "message": "एउटा प्रतिमा अरूमा नभएका विवरण छन्"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "पासवर्ड परिवर्तन गरिएको: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

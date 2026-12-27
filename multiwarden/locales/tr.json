@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Son kullanılanlar"
   },
-  "multiwardenVaultSection": {
-    "message": "Kasa"
-  },
-  "multiwardenTidyButton": {
-    "message": "Kasayı düzenle"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Kasayı düzenle"
-  },
   "multiwardenDuplicates": {
     "message": "Kopyalar"
   },
   "multiwardenNoDuplicates": {
-    "message": "Yinelenen hesap bulunamadı."
+    "message": "Yinelenen hesap bulunamadı"
   },
   "multiwardenDuplicatesHint": {
     "message": "Aynı web sitesi ve kullanıcı adına ait hesaplar. Birleştir en yeni kopyayı tutar, diğer kopyaların web sitelerini ona ekler ve aynı hesaptaki diğer kopyaları çöp kutusuna taşır."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "En yeni"
-  },
   "multiwardenShowAll": {
     "message": "Tümünü göster ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Kilidi açık $COUNT$ hesabınızda",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Temizlik"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 yinelenen hesap kaydı"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ yinelenen hesap kaydı",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Aynı web sitesi ve kullanıcı adı"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Her kayıt bir kez saklanıyor"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Birleştirmeye hazır"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Elle kontrol edin"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopya",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Kalacak"
+  },
+  "multiwardenToTrash": {
+    "message": "Çöp kutusuna"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Farklı hesaplarda kayıtlı"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Kopyalardan biri bir kuruluşa ait"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopyaların parolaları farklı"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Kopyalardan birinde diğerlerinde olmayan bilgiler var"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Parola değiştirildi: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

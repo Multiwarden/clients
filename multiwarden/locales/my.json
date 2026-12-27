@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "မကြာသေးမီက သုံးထားသည်"
   },
-  "multiwardenVaultSection": {
-    "message": "မှတ်တမ်းတိုက်"
-  },
-  "multiwardenTidyButton": {
-    "message": "မှတ်တမ်းတိုက်ကို သပ်ရပ်အောင်လုပ်ရန်"
-  },
-  "multiwardenTidyTitle": {
-    "message": "မှတ်တမ်းတိုက်ကို သပ်ရပ်အောင်လုပ်ရန်"
-  },
   "multiwardenDuplicates": {
     "message": "ထပ်နေသည်များ"
   },
   "multiwardenNoDuplicates": {
-    "message": "ထပ်နေသော ဝင်ရောက်မှု မတွေ့ပါ။"
+    "message": "ထပ်နေသော ဝင်ရောက်မှု မတွေ့ပါ"
   },
   "multiwardenDuplicatesHint": {
     "message": "ဝဘ်ဆိုက်နှင့် အသုံးပြုသူအမည် တူညီသော ဝင်ရောက်မှုများ။ ပေါင်းခြင်းသည် အသစ်ဆုံးမိတ္တူကို ထားပြီး အခြားမိတ္တူများ၏ ဝဘ်ဆိုက်များကို ထည့်ကာ တူညီသောအကောင့်ရှိ အခြားမိတ္တူများကို အမှိုက်ပုံးသို့ ရွှေ့သည်။"
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "အသစ်ဆုံး"
-  },
   "multiwardenShowAll": {
     "message": "အားလုံးပြရန် ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "သော့ဖွင့်ထားသော အကောင့် $COUNT$ ခုလုံး",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "ရှင်းလင်းခြင်း"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "ထပ်နေသော လော့ဂ်အင် 1 ခု"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "ထပ်နေသော လော့ဂ်အင် $COUNT$ ခု",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "တူညီသော ဝဘ်ဆိုက်နှင့် အသုံးပြုသူအမည်"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "လော့ဂ်အင်တိုင်းကို တစ်ကြိမ်သာ သိမ်းထားသည်"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "ပေါင်းရန် အဆင်သင့်"
+  },
+  "multiwardenCheckByHand": {
+    "message": "ကိုယ်တိုင်စစ်ဆေးပါ"
+  },
+  "multiwardenCopies": {
+    "message": "မိတ္တူ $COUNT$ ခု",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "ထားမည်"
+  },
+  "multiwardenToTrash": {
+    "message": "အမှိုက်ပုံးသို့"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "အကောင့်အမျိုးမျိုးတွင် သိမ်းထားသည်"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "မိတ္တူတစ်ခုသည် အဖွဲ့အစည်းပိုင်ဖြစ်သည်"
+  },
+  "multiwardenReasonPassword": {
+    "message": "မိတ္တူများ၏ စကားဝှက်များ မတူညီပါ"
+  },
+  "multiwardenReasonDetails": {
+    "message": "မိတ္တူတစ်ခုတွင် အခြားမိတ္တူများ၌ မရှိသော အချက်အလက်များ ရှိသည်"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "စကားဝှက် ပြောင်းလဲခဲ့သည်- $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

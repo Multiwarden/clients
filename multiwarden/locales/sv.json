@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Senast använda"
   },
-  "multiwardenVaultSection": {
-    "message": "Valv"
-  },
-  "multiwardenTidyButton": {
-    "message": "Städa valvet"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Städa valvet"
-  },
   "multiwardenDuplicates": {
     "message": "Dubbletter"
   },
   "multiwardenNoDuplicates": {
-    "message": "Inga dubblerade inloggningar hittades."
+    "message": "Inga dubblerade inloggningar hittades"
   },
   "multiwardenDuplicatesHint": {
     "message": "Inloggningar för samma webbplats och användarnamn. Slå ihop behåller den nyaste kopian, lägger till de andra kopiornas webbplatser i den och flyttar de andra kopiorna i samma konto till papperskorgen."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Nyaste"
-  },
   "multiwardenShowAll": {
     "message": "Visa alla ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "I dina $COUNT$ upplåsta konton",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Städning"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 dubblettinloggning"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ dubblettinloggningar",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Samma webbplats och användarnamn"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Varje inloggning är sparad en gång"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Klara att slå samman"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Kontrollera själv"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopior",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Behåll"
+  },
+  "multiwardenToTrash": {
+    "message": "Till papperskorgen"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Sparad i olika konton"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "En kopia tillhör en organisation"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopiorna har olika lösenord"
+  },
+  "multiwardenReasonDetails": {
+    "message": "En kopia har uppgifter som de andra saknar"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Lösenord ändrat: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

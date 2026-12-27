@@ -7940,20 +7940,11 @@
   "multiwardenCompactLayoutHint": {
     "message": "Shorter rows and less spacing, so more items fit on screen."
   },
-  "multiwardenVaultSection": {
-    "message": "Vault"
-  },
-  "multiwardenTidyButton": {
-    "message": "Tidy up vault"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Tidy up vault"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicates"
   },
   "multiwardenNoDuplicates": {
-    "message": "No duplicate logins found."
+    "message": "No duplicate logins found"
   },
   "multiwardenDuplicatesHint": {
     "message": "Logins for the same website and username. Merge keeps the newest copy, adds the other copies' websites to it and moves the other copies in the same account to the trash."
@@ -7969,9 +7960,6 @@
         "example": "1/31/2026"
       }
     }
-  },
-  "multiwardenNewest": {
-    "message": "Newest"
   },
   "multiwardenShowAll": {
     "message": "Show all ($COUNT$)",
@@ -8024,5 +8012,119 @@
         "example": "2"
       }
     }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Across your $COUNT$ unlocked accounts",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Ready to merge"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Check by hand"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ copies",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Keep"
+  },
+  "multiwardenToTrash": {
+    "message": "To trash"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Saved in different accounts"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "A copy belongs to an organization"
+  },
+  "multiwardenReasonPassword": {
+    "message": "The copies have different passwords"
+  },
+  "multiwardenReasonDetails": {
+    "message": "A copy has details the others don't have"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Password changed $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
+      }
+    }
+  },
+  "health": {
+    "message": "Health"
+  },
+  "passwordsNeedFixing": {
+    "message": "$AT_RISK$ of $TOTAL$ passwords need fixing",
+    "description": "Count of the user's passwords that are at risk, out of the total number scanned.",
+    "placeholders": {
+      "at_risk": {
+        "content": "$1",
+        "example": "63"
+      },
+      "total": {
+        "content": "$2",
+        "example": "200"
+      }
+    }
+  },
+  "yourVaultIsHealthy": {
+    "message": "Your vault is healthy",
+    "description": "Heading shown when none of the user's passwords are at risk."
+  },
+  "scanningYourVault": {
+    "message": "Scanning your vault",
+    "description": "Heading shown while the vault health scan is running."
+  },
+  "healthScanFailed": {
+    "message": "Something went wrong",
+    "description": "Heading shown when the vault health scan did not complete."
+  },
+  "healthScanFailedDescription": {
+    "message": "Your vault scan didn't complete due to an unexpected error.",
+    "description": "Explains that the vault health scan did not complete."
+  },
+  "exposedPasswordsTitle": {
+    "message": "Exposed passwords"
+  },
+  "exposedPasswordsDescription": {
+    "message": "Passwords for these logins were exposed in data breaches. Change them immediately to protect your accounts."
+  },
+  "exposedPasswordsNoneDesc": {
+    "message": "None of your passwords were found in data breaches",
+    "description": "Description of the exposed risk category row when no passwords are exposed."
+  },
+  "weakPasswordsTitle": {
+    "message": "Weak passwords"
+  },
+  "weakPasswordsDescription": {
+    "message": "These passwords can be easily guessed because they are too short or simple. Strengthen them by making them more complex."
+  },
+  "weakPasswordsNoneDesc": {
+    "message": "All your passwords are strong",
+    "description": "Description of the weak risk category row when no passwords are weak."
+  },
+  "reusedPasswordsTitle": {
+    "message": "Reused passwords"
+  },
+  "reusedPasswordsDescription": {
+    "message": "These logins have a reused password. Create a unique password for each account to prevent someone accessing multiple accounts with one password."
+  },
+  "reusedPasswordsNoneDesc": {
+    "message": "All your passwords are unique",
+    "description": "Description of the reused risk category row when no passwords are reused."
   }
 }

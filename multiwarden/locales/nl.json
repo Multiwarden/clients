@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Laatst gebruikt"
   },
-  "multiwardenVaultSection": {
-    "message": "Kluis"
-  },
-  "multiwardenTidyButton": {
-    "message": "Kluis opruimen"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Kluis opruimen"
-  },
   "multiwardenDuplicates": {
     "message": "Dubbele items"
   },
   "multiwardenNoDuplicates": {
-    "message": "Geen dubbele logins gevonden."
+    "message": "Geen dubbele logins gevonden"
   },
   "multiwardenDuplicatesHint": {
     "message": "Logins voor dezelfde website en gebruikersnaam. Samenvoegen houdt de nieuwste kopie, voegt de websites van de andere kopieën eraan toe en verplaatst de andere kopieën in hetzelfde account naar de prullenbak."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Nieuwste"
-  },
   "multiwardenShowAll": {
     "message": "Alles tonen ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "In je $COUNT$ ontgrendelde accounts",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Opruimen"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 dubbele login"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ dubbele logins",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Zelfde website en gebruikersnaam"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Elke login is één keer opgeslagen"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Klaar om samen te voegen"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Zelf controleren"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ kopieën",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Behouden"
+  },
+  "multiwardenToTrash": {
+    "message": "Naar prullenbak"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Opgeslagen in verschillende accounts"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Een kopie hoort bij een organisatie"
+  },
+  "multiwardenReasonPassword": {
+    "message": "De kopieën hebben verschillende wachtwoorden"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Een kopie heeft gegevens die de andere niet hebben"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Wachtwoord gewijzigd: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }
