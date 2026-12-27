@@ -4,6 +4,7 @@
   bit-dialog
   dialogSize="default"
   [title]="'deleteAccount' | i18n"
+  [subtitle]="(multiwardenAccount$ | async)?.label"
 >
   <ng-container bitDialogContent>
     <p bitTypography="body1">{{ "deleteAccountDesc" | i18n }}</p>

@@ -7,7 +7,10 @@ import { SendType } from "@bitwarden/common/tools/send/types/send-type";
 import { UserId } from "@bitwarden/common/types/guid";
 import { CenterPositionStrategy, DialogService } from "@bitwarden/components";
 
-import { MultiwardenChooseAccountDialogComponent } from "./multiwarden-choose-account-dialog.component";
+import {
+  MultiwardenChooseAccountDialogComponent,
+  MultiwardenChooseAccountDialogData,
+} from "./multiwarden-choose-account-dialog.component";
 import { MultiwardenCombinedService } from "./multiwarden-combined.service";
 
 /**
@@ -77,17 +80,42 @@ export async function multiwardenChooseNewItemAccount(
     }
   }
 
+  return (await askForAccount(combined, dialogService, { accounts })) != null;
+}
+
+/**
+ * Multiwarden: "Delete account" is about the active account, which combined mode doesn't show. Asks
+ * which account to delete and makes it active. Resolves to false when the user cancels.
+ */
+export async function multiwardenChooseAccountToDelete(
+  combined: MultiwardenCombinedService,
+  dialogService: DialogService,
+): Promise<boolean> {
+  if (!(await firstValueFrom(combined.enabled$))) {
+    return true;
+  }
+  const accounts = (await firstValueFrom(combined.accounts$)).filter((a) => a.unlocked);
+  if (accounts.length < 2) {
+    return true;
+  }
+  const userId = await askForAccount(combined, dialogService, { accounts, purpose: "delete" });
+  // Never go on with another account, should activating the chosen one have failed.
+  return userId != null && (await firstValueFrom(combined.activeAccount$))?.userId === userId;
+}
+
+/** Asks which account, and makes it active. */
+async function askForAccount(
+  combined: MultiwardenCombinedService,
+  dialogService: DialogService,
+  data: MultiwardenChooseAccountDialogData,
+): Promise<UserId | undefined> {
   const dialogRef = dialogService.open<UserId | undefined>(
     MultiwardenChooseAccountDialogComponent,
-    {
-      positionStrategy: new CenterPositionStrategy(),
-      data: { accounts },
-    },
+    { positionStrategy: new CenterPositionStrategy(), data },
   );
   const userId = await firstValueFrom(dialogRef.closed);
-  if (!userId) {
-    return false;
+  if (userId) {
+    await combined.activate(userId);
   }
-  await combined.activate(userId);
-  return true;
+  return userId;
 }

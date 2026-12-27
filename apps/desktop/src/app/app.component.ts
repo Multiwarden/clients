@@ -11,6 +11,7 @@ import { LoginApprovalDialogComponent } from "@bitwarden/angular/auth/login-appr
 import { DeviceTrustToastService } from "@bitwarden/angular/auth/services/device-trust-toast.service.abstraction";
 import {
   MultiwardenCombinedService,
+  multiwardenChooseAccountToDelete,
   multiwardenChooseNewItemAccount,
 } from "@bitwarden/angular/multiwarden";
 import { DocumentLangSetter } from "@bitwarden/angular/platform/i18n";
@@ -935,6 +936,10 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private async deleteAccount() {
+    // Multiwarden: in combined mode, ask which account.
+    if (!(await multiwardenChooseAccountToDelete(this.multiwardenCombined, this.dialogService))) {
+      return;
+    }
     await this.accountDeletionDialogService.openDeleteAccountFlow();
   }
 

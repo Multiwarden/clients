@@ -80,6 +80,8 @@ export class DefaultCipherFormConfigService implements CipherFormConfigService {
       collections,
       organizations,
       folders,
+      // Multiwarden: another account can become active before the form is saved.
+      multiwardenUserId: activeUserId,
     };
   }
 

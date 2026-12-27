@@ -355,6 +355,12 @@ export class MultiwardenCombinedService {
     );
   }
 
+  /** In combined mode, the account that Bitwarden's own pages act on. */
+  readonly activeAccount$: Observable<MultiwardenAccount | undefined> = combineLatest([
+    this.enabled$,
+    this.accounts$,
+  ]).pipe(map(([enabled, accounts]) => (enabled ? accounts.find((a) => a.active) : undefined)));
+
   /** Turns combined mode on or off. Turning it on makes sure an unlocked account is active. */
   async setCombined(on: boolean): Promise<void> {
     if (!this.available) {

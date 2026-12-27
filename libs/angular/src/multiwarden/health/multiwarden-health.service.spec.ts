@@ -2,11 +2,13 @@ import { TestBed } from "@angular/core/testing";
 import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, firstValueFrom, Subject, takeUntil } from "rxjs";
 
+import { ApiService } from "@bitwarden/common/abstractions/api.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { UserId } from "@bitwarden/common/types/guid";
 import { CipherRiskService } from "@bitwarden/common/vault/abstractions/cipher-risk.service";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
 import { CipherType } from "@bitwarden/common/vault/enums/cipher-type";
+import { AttachmentView } from "@bitwarden/common/vault/models/view/attachment.view";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { LoginUriView } from "@bitwarden/common/vault/models/view/login-uri.view";
 
@@ -17,6 +19,8 @@ import { MultiwardenHealthService, MultiwardenHealthState } from "./multiwarden-
 const alice = "alice" as UserId;
 const bob = "bob" as UserId;
 const locked = "locked" as UserId;
+const newId = "11111111-1111-4111-8111-111111111111";
+const oldId = "22222222-2222-4222-8222-222222222222";
 
 function login(id: string, site: string, password: string, revised = "2026-01-01"): CipherView {
   const cipher = new CipherView();
@@ -45,6 +49,8 @@ describe("MultiwardenHealthService", () => {
   let failing: boolean;
   let done: Subject<void>;
   let states: MultiwardenHealthState[];
+  /** What the server has, when it is newer than the vault here. */
+  let onServer: Map<string, CipherView>;
 
   beforeEach(() => {
     done = new Subject();
@@ -62,6 +68,17 @@ describe("MultiwardenHealthService", () => {
     ]);
     cipherService = mock<CipherService>();
     cipherService.cipherViews$.mockImplementation((userId) => vaults[userId] as never);
+    onServer = new Map();
+    const apiService = mock<ApiService>();
+    apiService.send.mockImplementation(async (_method, path) => ({
+      id: path.split("/").pop(),
+      creationDate: "2026-01-01T00:00:00Z",
+      revisionDate: "2026-01-01T00:00:00Z",
+    }));
+    cipherService.decrypt.mockImplementation(
+      async (cipher, userId) =>
+        onServer.get(cipher.id) ?? vaults[userId].value!.find((view) => view.id === cipher.id)!,
+    );
     riskService = mock<CipherRiskService>();
     riskService.computeRiskForCiphers.mockImplementation(async (ciphers) =>
       ciphers.map(
@@ -79,6 +96,7 @@ describe("MultiwardenHealthService", () => {
     );
     TestBed.configureTestingModule({
       providers: [
+        { provide: ApiService, useValue: apiService },
         { provide: MultiwardenCombinedService, useValue: { accounts$ } },
         { provide: CipherService, useValue: cipherService },
         { provide: CipherRiskService, useValue: riskService },
@@ -158,25 +176,53 @@ describe("MultiwardenHealthService", () => {
 
   it("merges in the copies' own account: websites first, then the trash", async () => {
     vaults[bob].next([
-      login("new", "one.com", "p", "2026-01-01"),
-      login("old", "one.com/login", "p", "2024-01-01"),
+      login(newId, "one.com", "p", "2026-01-01"),
+      login(oldId, "one.com/login", "p", "2024-01-01"),
     ]);
     const { ready } = await firstValueFrom(service.duplicates$);
 
     await service.merge(ready.map((entry) => entry.plan));
 
     const [saved, userId] = cipherService.updateWithServer.mock.calls[0];
-    expect(saved.id).toBe("new");
+    expect(saved.id).toBe(newId);
     expect(saved.login.uris.map((uri) => uri.uri)).toEqual([
       "https://one.com",
       "https://one.com/login",
     ]);
     expect(userId).toBe(bob);
-    expect(cipherService.softDeleteManyWithServer).toHaveBeenCalledWith(["old"], bob);
+    expect(cipherService.softDeleteManyWithServer).toHaveBeenCalledWith([oldId], bob);
+  });
+
+  it.each<[string, (cipher: CipherView) => void]>([
+    ["password", (cipher) => (cipher.login.password = "changed")],
+    ["notes", (cipher) => (cipher.notes = "new note")],
+    ["trash", (cipher) => (cipher.deletedDate = new Date())],
+    [
+      "attachments",
+      (cipher) => (cipher.attachments = [Object.assign(new AttachmentView(), { id: "file" })]),
+    ],
+  ])("merges nothing when a copy's %s changed on another device", async (_, change) => {
+    vaults[alice].next([
+      login(newId, "one.com", "p", "2026-01-01"),
+      login(oldId, "one.com", "p", "2024-01-01"),
+    ]);
+    const { ready } = await firstValueFrom(service.duplicates$);
+    const changed = login(oldId, "one.com", "p", "2026-02-02");
+    change(changed);
+    onServer.set(oldId, changed);
+
+    await expect(service.merge(ready.map((entry) => entry.plan))).rejects.toThrow("changed");
+
+    expect(cipherService.updateWithServer).not.toHaveBeenCalled();
+    expect(cipherService.softDeleteManyWithServer).not.toHaveBeenCalled();
+    expect(cipherService.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({ id: oldId }),
+      alice,
+    );
   });
 
   it("trashes nothing when saving the kept copy fails", async () => {
-    vaults[alice].next([login("a", "one.com", "p"), login("b", "one.com", "p")]);
+    vaults[alice].next([login(newId, "one.com", "p"), login(oldId, "one.com", "p")]);
     const { ready } = await firstValueFrom(service.duplicates$);
     cipherService.updateWithServer.mockRejectedValue(new Error("offline"));
 

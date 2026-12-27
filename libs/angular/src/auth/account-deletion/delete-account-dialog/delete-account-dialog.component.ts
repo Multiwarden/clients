@@ -1,7 +1,7 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
 import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { firstValueFrom } from "rxjs";
 
@@ -25,6 +25,8 @@ import {
 } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
+import { MultiwardenCombinedService } from "../../../multiwarden/multiwarden-combined.service";
+
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
 @Component({
@@ -45,6 +47,8 @@ export class DeleteAccountDialogComponent {
     verification: undefined as Verification | undefined,
   });
   invalidSecret: boolean = false;
+  // Multiwarden: in combined mode, says which account is deleted.
+  protected readonly multiwardenAccount$ = inject(MultiwardenCombinedService).activeAccount$;
 
   constructor(
     private i18nService: I18nService,

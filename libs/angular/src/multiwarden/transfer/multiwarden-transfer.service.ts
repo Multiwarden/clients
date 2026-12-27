@@ -22,6 +22,7 @@ import { isCipherGetAttachmentDownloadUrlError } from "@bitwarden/sdk-internal";
 import { MultiwardenAccount } from "../multiwarden-combined.service";
 
 import { sameContent } from "./cipher-content";
+import { fetchCipherFromServer } from "./fetch-cipher";
 
 export const TransferResult = Object.freeze({
   Copied: "copied",
@@ -85,7 +86,7 @@ export class MultiwardenTransferService {
     let copyId: CipherId | undefined;
     let original: Cipher;
     try {
-      original = await this.fetchCipher(cipherId, source);
+      original = await fetchCipherFromServer(this.apiService, cipherId, source);
       if (move && original.organizationId != null) {
         throw new Error("Items of an organization can only be copied");
       }
@@ -116,7 +117,7 @@ export class MultiwardenTransferService {
     }
     try {
       // An edit made elsewhere in the meantime is not in the copy.
-      const now = await this.fetchCipher(cipherId, source);
+      const now = await fetchCipherFromServer(this.apiService, cipherId, source);
       if (now.revisionDate.getTime() !== original.revisionDate.getTime()) {
         return TransferResult.OriginalKept;
       }
@@ -126,12 +127,6 @@ export class MultiwardenTransferService {
       this.logService.error("[Multiwarden] Could not move the original to the trash", e);
       return TransferResult.OriginalKept;
     }
-  }
-
-  /** The item as the server has it now, which can be newer than what this device last synced. */
-  private async fetchCipher(cipherId: CipherId, userId: UserId): Promise<Cipher> {
-    const response = await this.apiService.send("GET", `/ciphers/${cipherId}`, null, userId, true);
-    return new Cipher(new CipherData(new CipherResponse(response)));
   }
 
   /**
@@ -158,7 +153,10 @@ export class MultiwardenTransferService {
 
   /** Throws unless the copy on the server has the same content and files as the original. */
   private async verify(copyId: CipherId, target: UserId, original: CipherView, files: File[]) {
-    const copy = await this.cipherService.decrypt(await this.fetchCipher(copyId, target), target);
+    const copy = await this.cipherService.decrypt(
+      await fetchCipherFromServer(this.apiService, copyId, target),
+      target,
+    );
     if (!sameContent(original, copy)) {
       throw new Error("The copy differs from the original");
     }
