@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { firstValueFrom } from "rxjs";
 
@@ -8,7 +8,9 @@ import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { MasterPasswordUnlockService } from "@bitwarden/common/key-management/master-password/abstractions/master-password-unlock.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+import { UserId } from "@bitwarden/common/types/guid";
 import {
+  DIALOG_DATA,
   DialogRef,
   AsyncActionsModule,
   ButtonModule,
@@ -42,6 +44,11 @@ export class PasswordRepromptComponent {
     masterPassword: ["", { validators: [Validators.required], updateOn: "submit" }],
   });
 
+  // Multiwarden: the account whose master password is asked for, if not the active one.
+  private readonly multiwardenData = inject<{ multiwardenUserId?: UserId } | null>(DIALOG_DATA, {
+    optional: true,
+  });
+
   constructor(
     protected masterPasswordUnlockService: MasterPasswordUnlockService,
     protected platformUtilsService: PlatformUtilsService,
@@ -59,7 +66,9 @@ export class PasswordRepromptComponent {
       return;
     }
 
-    const userId = await firstValueFrom(getUserId(this.accountService.activeAccount$));
+    const userId =
+      this.multiwardenData?.multiwardenUserId ??
+      (await firstValueFrom(getUserId(this.accountService.activeAccount$)));
 
     if (userId == null) {
       throw new Error("An active user is expected while doing password reprompt.");

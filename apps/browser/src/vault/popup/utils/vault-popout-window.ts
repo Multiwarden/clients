@@ -1,5 +1,6 @@
 // FIXME: Update this file to be type safe and remove this and next line
 // @ts-strict-ignore
+import { getMultiAccountScope } from "@bitwarden/common/multiwarden/multi-account-scope";
 import { CipherType } from "@bitwarden/common/vault/enums";
 
 import { BrowserApi } from "../../../platform/browser/browser-api";
@@ -42,6 +43,11 @@ async function openViewVaultItemPopout(
   }
   if (action) {
     promptWindowPath += formatQueryString("action", action);
+  }
+  // Multiwarden: the window can't tell by itself which account the item is in.
+  const multiwardenUserId = getMultiAccountScope()?.ownerOf(cipherId);
+  if (multiwardenUserId) {
+    promptWindowPath += formatQueryString("multiwardenUserId", multiwardenUserId);
   }
 
   await BrowserPopupUtils.openPopout(promptWindowPath, {
@@ -106,6 +112,11 @@ async function openAddEditVaultItemPopout(
   if (cipherId && !cipherType) {
     singleActionKey += `_${cipherId}`;
     addEditCipherUrl += formatQueryString("cipherId", cipherId);
+    // Multiwarden: the window can't tell by itself which account the item is in.
+    const multiwardenUserId = getMultiAccountScope()?.ownerOf(cipherId);
+    if (multiwardenUserId) {
+      addEditCipherUrl += formatQueryString("multiwardenUserId", multiwardenUserId);
+    }
   }
   if (cipherType && !cipherId) {
     singleActionKey += `_${cipherType}`;

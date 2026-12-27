@@ -196,6 +196,17 @@ describe("DefaultSyncService", () => {
       stateProvider.getUser.mockReturnValue(mock());
     });
 
+    it("syncs, and logs out, the account it is asked to instead of the active one", async () => {
+      const other = "other-user" as UserId;
+      apiService.getAccountRevisionDate.mockResolvedValue(-1);
+      jest.spyOn(sut, "lastSync$").mockReturnValue(of(new Date()));
+
+      await sut.fullSync(false, { multiwardenUserId: other });
+
+      expect(apiService.getAccountRevisionDate).toHaveBeenCalledWith(other);
+      expect(logoutCallback).toHaveBeenCalledWith("accountDeleted", other);
+    });
+
     describe("key management sync handler", () => {
       const syncResponseWithUserDecryption = (userDecryption: Record<string, unknown>) =>
         new SyncResponse({

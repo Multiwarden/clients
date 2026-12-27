@@ -225,8 +225,8 @@ export class SendService implements InternalSendServiceAbstraction {
     );
   }
 
-  async getFromState(id: string): Promise<Send> {
-    const [, sends] = await this.stateProvider.getEncryptedSends();
+  async getFromState(id: string, multiwardenUserId?: UserId): Promise<Send> {
+    const [, sends] = await this.stateProvider.getEncryptedSends(multiwardenUserId);
     // eslint-disable-next-line
     if (sends == null || !sends.hasOwnProperty(id)) {
       return null;
@@ -269,8 +269,8 @@ export class SendService implements InternalSendServiceAbstraction {
     return decSends;
   }
 
-  async upsert(send: SendData | SendData[]): Promise<any> {
-    const [userId, currentSends] = await this.stateProvider.getEncryptedSends();
+  async upsert(send: SendData | SendData[], multiwardenUserId?: UserId): Promise<any> {
+    const [userId, currentSends] = await this.stateProvider.getEncryptedSends(multiwardenUserId);
     let sends = currentSends;
     if (sends == null) {
       sends = {};

@@ -590,7 +590,10 @@ export class ContextMenuClickedHandler {
   private async isPasswordRepromptRequired(cipher: CipherView): Promise<boolean> {
     return (
       cipher.reprompt === CipherRepromptType.Password &&
-      (await this.userVerificationService.hasMasterPassword())
+      // Multiwarden: the account that owns the item decides.
+      (await this.userVerificationService.hasMasterPassword(
+        getMultiAccountScope()?.ownerOf(cipher.id),
+      ))
     );
   }
 

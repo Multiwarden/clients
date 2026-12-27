@@ -166,6 +166,17 @@ export class MultiwardenCombinedService {
     doc.addEventListener("focusin", handler, { capture: true });
   }
 
+  /**
+   * Remembers whose item is shown. An item that several accounts share stays with the first one,
+   * unless that account isn't shown any more, for example because it was locked.
+   */
+  private rememberShown(id: string, userId: UserId, shown: readonly UserId[]) {
+    const owner = this.scope?.ownerOf(id);
+    if (owner == null || !shown.includes(owner)) {
+      this.scope?.remember(id, userId);
+    }
+  }
+
   /** Merges per-account lists, active account first, keeping one copy of items shared by both. */
   mergeForUsers<T extends { id?: unknown }>(
     load: (userId: UserId) => Observable<T[]>,
@@ -181,8 +192,8 @@ export class MultiwardenCombinedService {
               map((items) => {
                 for (const item of items ?? []) {
                   const id = idOf(item);
-                  if (id && this.scope?.ownerOf(id) == null) {
-                    this.scope?.remember(id, userId);
+                  if (id) {
+                    this.rememberShown(id, userId, userIds);
                   }
                 }
                 return items ?? [];
@@ -246,9 +257,7 @@ export class MultiwardenCombinedService {
                           noFolder ??= folder;
                           continue;
                         }
-                        if (this.scope?.ownerOf(id) == null) {
-                          this.scope?.remember(id, userId);
-                        }
+                        this.rememberShown(id, userId, userIds);
                         merged.push(
                           Object.assign(Object.create(Object.getPrototypeOf(folder)), folder, {
                             name: `${label} · ${folder.name}`,
@@ -396,6 +405,18 @@ export class MultiwardenCombinedService {
     );
     this.platform!.requestActivation(userId);
     await switched;
+  }
+
+  /**
+   * Makes the item's account active for a window that was opened for this one item, also outside
+   * combined mode: autofill offers the items of every unlocked account there too. The window
+   * doesn't know the owner yet, so the background passes it on.
+   */
+  async prepareForOwner(cipherId: string, userId: UserId): Promise<void> {
+    if (await this.scope?.isUnlocked(userId)) {
+      this.scope?.remember(cipherId, userId);
+      await this.activate(userId);
+    }
   }
 
   /** In combined mode, makes the item's account active before something acts on it. */

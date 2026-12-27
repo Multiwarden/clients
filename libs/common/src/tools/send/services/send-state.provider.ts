@@ -29,7 +29,15 @@ export class SendStateProvider implements SendStateProviderAbstraction {
   }
 
   /** Gets the encrypted sends from state for an active user */
-  async getEncryptedSends(): Promise<CombinedState<{ [id: string]: SendData }>> {
+  async getEncryptedSends(
+    multiwardenUserId?: UserId,
+  ): Promise<CombinedState<{ [id: string]: SendData }>> {
+    // Multiwarden: the account that was asked for, also when another one is active.
+    if (multiwardenUserId) {
+      return await firstValueFrom(
+        this.stateProvider.getUser(multiwardenUserId, SEND_USER_ENCRYPTED).combinedState$,
+      );
+    }
     return await firstValueFrom(this.encryptedState$);
   }
 
