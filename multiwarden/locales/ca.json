@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Gestiona els comptes"
   },
+  "multiwardenLogOutOf": {
+    "message": "Voleu tancar la sessió de $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "A quina caixa forta voleu desar?"
   },

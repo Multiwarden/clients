@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "จัดการบัญชี"
   },
+  "multiwardenLogOutOf": {
+    "message": "ออกจากระบบ $EMAIL$ หรือไม่",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "บันทึกลงตู้นิรภัยใด?"
   },

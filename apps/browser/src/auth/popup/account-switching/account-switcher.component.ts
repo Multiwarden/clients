@@ -1,5 +1,5 @@
 import { CommonModule, Location } from "@angular/common";
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { Observable, Subject, firstValueFrom, map, of, startWith, switchMap } from "rxjs";
 
@@ -26,6 +26,7 @@ import {
 } from "@bitwarden/components";
 import { LockService, LockSource } from "@bitwarden/unlock";
 
+import { MultiwardenAccountsPageService } from "../../../multiwarden/popup/multiwarden-accounts-page.service";
 import { MultiwardenCombinedItemComponent } from "../../../multiwarden/popup/multiwarden-combined-item.component";
 import { PopOutComponent } from "../../../platform/popup/components/pop-out.component";
 import { PopupHeaderComponent } from "../../../platform/popup/layout/popup-header.component";
@@ -58,6 +59,9 @@ import { AccountSwitcherService } from "./services/account-switcher.service";
   ],
 })
 export class AccountSwitcherComponent implements OnInit, OnDestroy {
+  /** Multiwarden: which accounts this page shows, and which one "Log out" is about. */
+  protected readonly multiwarden = inject(MultiwardenAccountsPageService);
+
   readonly lockedStatus = AuthenticationStatus.Locked;
   private destroy$ = new Subject<void>();
 
@@ -88,7 +92,8 @@ export class AccountSwitcherComponent implements OnInit, OnDestroy {
     return this.accountSwitcherService.SPECIAL_ADD_ACCOUNT_ID;
   }
 
-  readonly availableAccounts$ = this.accountSwitcherService.availableAccounts$;
+  // Multiwarden: in combined mode no account is shown as the active one.
+  readonly availableAccounts$ = this.multiwarden.accounts$;
   readonly currentAccount$ = this.accountService.activeAccount$.pipe(
     switchMap((a) =>
       a == null
@@ -141,14 +146,22 @@ export class AccountSwitcherComponent implements OnInit, OnDestroy {
   }
 
   async logOut(userId: UserId) {
+    // Multiwarden: combined mode asks which account to log out of; the confirmation names it.
+    const account = await this.multiwarden.chooseLogOutAccount(userId);
+    if (account == null) {
+      return;
+    }
+    userId = account.userId;
+
     this.loading = true;
     const confirmed = await this.dialogService.openSimpleDialog({
-      title: { key: "logOut" },
+      title: { key: "multiwardenLogOutOf", placeholders: [account.email] },
       content: { key: "logOutConfirmation" },
       type: "info",
     });
 
     if (confirmed) {
+      await this.multiwarden.prepareLogOut(userId);
       await this.logoutService.logout(userId, "userInitiated");
       // navigate to root so redirect guard can properly route next active user or null user to correct page
       await this.router.navigate(["/"]);

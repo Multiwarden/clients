@@ -56,6 +56,15 @@
   "multiwardenManageAccounts": {
     "message": "Spravovať účty"
   },
+  "multiwardenLogOutOf": {
+    "message": "Odhlásiť sa z $EMAIL$?",
+    "placeholders": {
+      "email": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
   "multiwardenChooseVault": {
     "message": "Do ktorého trezora uložiť?"
   },

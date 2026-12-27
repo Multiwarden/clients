@@ -440,11 +440,12 @@ describe("DefaultAccountSwitcherService", () => {
       [userE]: AuthenticationStatus.LoggedOut,
     };
 
-    it("does not allow another account when five accounts are not logged out", async () => {
+    // Multiwarden: no account limit.
+    it("still allows another account when five accounts are not logged out", async () => {
       setupFive(allWithStatus(AuthenticationStatus.Locked));
 
-      expect(await firstValueFrom(sut.canAddAccount$)).toBe(false);
-      expect((await firstValueFrom(sut.entries$)).canAddAccount).toBe(false);
+      expect(await firstValueFrom(sut.canAddAccount$)).toBe(true);
+      expect((await firstValueFrom(sut.entries$)).canAddAccount).toBe(true);
     });
 
     it("allows another account when four accounts are not logged out", async () => {
@@ -454,7 +455,7 @@ describe("DefaultAccountSwitcherService", () => {
       expect((await firstValueFrom(sut.entries$)).canAddAccount).toBe(true);
     });
 
-    it("allows another account again after an account logs out", async () => {
+    it("keeps allowing another account after an account logs out", async () => {
       setupFive(allWithStatus(AuthenticationStatus.Locked));
       const emissions: boolean[] = [];
       const subscription = sut.canAddAccount$.subscribe((canAdd) => emissions.push(canAdd));
@@ -462,7 +463,7 @@ describe("DefaultAccountSwitcherService", () => {
       authStatuses$.next(fourOfFive);
       subscription.unsubscribe();
 
-      expect(emissions).toEqual([false, true]);
+      expect(emissions).toEqual([true, true]);
     });
 
     it("does not read avatar or environment data for canAddAccount$", async () => {
