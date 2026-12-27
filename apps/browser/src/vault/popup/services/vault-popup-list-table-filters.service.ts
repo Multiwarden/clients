@@ -147,6 +147,13 @@ export class VaultPopupListTableFiltersService {
     return this.multiwardenCombined.folders$(userId, (id) => this.folderService.folderViews$(id));
   }
 
+  /** Multiwarden: in combined mode, the organizations of every unlocked account. */
+  private multiwardenOrganizations$(userId: UserId): Observable<Organization[]> {
+    return this.multiwardenCombined.shown$(userId, (id) =>
+      this.organizationService.memberOrganizations$(id),
+    );
+  }
+
   private readonly activeUserId$ = this.accountService.activeAccount$.pipe(
     map((a) => a?.id),
     filter((userId): userId is UserId => userId != null),
@@ -304,7 +311,7 @@ export class VaultPopupListTableFiltersService {
 
     return this.accountService.activeAccount$.pipe(
       getUserId,
-      switchMap((userId) => this.organizationService.memberOrganizations$(userId)),
+      switchMap((userId) => this.multiwardenOrganizations$(userId)),
       map((orgs) => {
         const selected = orgs.filter((org) => named.includes(idString(org.id)!));
         return selected.length > 0 && selected.every((org) => !org.enabled);
@@ -519,8 +526,11 @@ export class VaultPopupListTableFiltersService {
       getUserId,
       switchMap((userId) =>
         combineLatest([
-          this.organizationService.memberOrganizations$(userId),
-          this.policyService.policyAppliesToUser$(PolicyType.OrganizationDataOwnership, userId),
+          this.multiwardenOrganizations$(userId),
+          // Multiwarden: "My vault" stays while any shown account has one.
+          this.multiwardenCombined.everyAccount$(userId, (id) =>
+            this.policyService.policyAppliesToUser$(PolicyType.OrganizationDataOwnership, id),
+          ),
           this.userAvatarColor$,
         ]),
       ),
@@ -590,8 +600,10 @@ export class VaultPopupListTableFiltersService {
       getUserId,
       switchMap((userId) =>
         combineLatest([
-          this.collectionService.decryptedCollections$(userId),
-          this.organizationService.memberOrganizations$(userId),
+          this.multiwardenCombined.shown$(userId, (id) =>
+            this.collectionService.decryptedCollections$(id),
+          ),
+          this.multiwardenOrganizations$(userId),
         ]),
       ),
       map(([allCollections, orgs]) =>

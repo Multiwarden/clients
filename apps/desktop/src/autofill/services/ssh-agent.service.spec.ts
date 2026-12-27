@@ -138,6 +138,34 @@ describe("SshAgentService", () => {
     ]);
   });
 
+  it("Multiwarden: in combined mode, offers the keys of every unlocked account", async () => {
+    const userIds$ = new BehaviorSubject(["user-1", "user-2"] as UserId[]);
+    const views: Record<string, CipherView[]> = {
+      "user-1": [makeSshCipher("c1", "One", "pem1"), makeSshCipher("shared", "S", "pem")],
+      "user-2": [makeSshCipher("shared", "S", "pem"), makeSshCipher("c2", "Two", "pem2")],
+    };
+    (service as any).cipherService.cipherViews$ = (id: UserId) => of(views[id]);
+    (service as any).cipherService.getAllDecrypted = async (id: UserId) => views[id];
+    (service as any).multiwardenCombined = { enabled$: of(true), userIds$ };
+    enabledSubject.next(true);
+    accountSubject.next({ id: "user-1" as UserId });
+    authSubjectFor("user-1").next(AuthenticationStatus.Unlocked);
+    await flush();
+
+    const offered = () => mockReplace.mock.calls.at(-1)[0].map((k: any) => k.cipherId);
+    expect(offered()).toEqual(["c1", "shared", "c2"]);
+    const usable = await (service as any).agentCiphers("user-1");
+    expect(usable.map((c: CipherView) => c.id)).toEqual(["c1", "shared", "c2"]);
+
+    // Locking one account takes its keys away; locking the last one keeps them, as upstream does.
+    userIds$.next(["user-2" as UserId]);
+    await flush();
+    expect(offered()).toEqual(["shared", "c2"]);
+    userIds$.next([]);
+    await flush();
+    expect(offered()).toEqual(["shared", "c2"]);
+  });
+
   it("when vault re-locks, retains keys in the agent (no stop)", async () => {
     enabledSubject.next(true);
     accountSubject.next({ id: "user-1" as UserId });

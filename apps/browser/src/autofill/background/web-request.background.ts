@@ -23,6 +23,7 @@ import {
   isEligibleForHTTPAuthentication,
 } from "@bitwarden/common/autofill/utils/http-authentication-eligibility";
 import { EventCollectionService, EventType } from "@bitwarden/common/dirt/event-logs";
+import { getMultiAccountScope } from "@bitwarden/common/multiwarden/multi-account-scope";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { isExternalMessage, MessageListener } from "@bitwarden/common/platform/messaging";
@@ -403,9 +404,7 @@ export default class WebRequestBackground {
       return {};
     }
 
-    const authStatus = await firstValueFrom(this.authService.authStatusFor$(activeUserId));
-
-    if (authStatus < AuthenticationStatus.Unlocked) {
+    if (!(await this.anyAccountUnlocked(activeUserId))) {
       return {};
     }
 
@@ -433,11 +432,7 @@ export default class WebRequestBackground {
         return {};
       }
 
-      const authStatusAfterSelection = await firstValueFrom(
-        this.authService.authStatusFor$(activeUserId),
-      );
-
-      if (authStatusAfterSelection < AuthenticationStatus.Unlocked) {
+      if (!(await this.anyAccountUnlocked(activeUserId))) {
         return {};
       }
 
@@ -468,12 +463,31 @@ export default class WebRequestBackground {
     }
   }
 
+  /** Multiwarden: whether any account can answer. Without a scope, only the active one counts. */
+  private async anyAccountUnlocked(activeUserId: UserId): Promise<boolean> {
+    const scope = getMultiAccountScope();
+    if (scope) {
+      return (await scope.autofillUserIds()).length > 0;
+    }
+    const authStatus = await firstValueFrom(this.authService.authStatusFor$(activeUserId));
+    return authStatus >= AuthenticationStatus.Unlocked;
+  }
+
   /**
    * The logins that may be offered for a challenge: those matching the request URL with HTTP
    * authentication turned on in their own settings.
    */
   private async getCandidateCiphers(url: string, userId: UserId): Promise<CipherView[]> {
-    const ciphers = await this.fillCipherPolicy.ciphersForUrl(url, userId, CipherUse.AutomaticFill);
+    // Multiwarden: of every unlocked account that takes part in autofill. An item that several
+    // accounts share is offered once.
+    const load = (id: UserId) =>
+      this.fillCipherPolicy.ciphersForUrl(url, id, CipherUse.AutomaticFill);
+    const scope = getMultiAccountScope();
+    const ciphers = scope
+      ? (await scope.collectForAutofill(load, userId))
+          .map(({ item }) => item)
+          .filter((cipher, index, all) => all.findIndex((c) => c.id === cipher.id) === index)
+      : await load(userId);
 
     return (ciphers ?? []).filter(
       (cipher) => isEligibleForHTTPAuthentication(cipher) && hasOptedInToHTTPAuthentication(cipher),
@@ -521,10 +535,7 @@ export default class WebRequestBackground {
           map((): null => null),
         ),
         this.listenersUnregistered$.pipe(map((): null => null)),
-        this.authService.authStatusFor$(userId).pipe(
-          filter((authStatus) => authStatus < AuthenticationStatus.Unlocked),
-          map((): null => null),
-        ),
+        this.offeringAccountLocked$(userId, offeredCipherIds),
         this.accountService.activeAccount$.pipe(
           getOptionalUserId,
           filter((activeUserId) => activeUserId !== userId),
@@ -562,6 +573,19 @@ export default class WebRequestBackground {
     } finally {
       await closeHttpAuthenticationPopout(sessionId);
     }
+  }
+
+  /**
+   * Emits when an account whose logins are offered locks. Multiwarden: that can be another account
+   * than the active one, which is the only one without a scope.
+   */
+  private offeringAccountLocked$(activeUserId: UserId, cipherIds: string[]): Observable<null> {
+    const scope = getMultiAccountScope();
+    const userIds = new Set(cipherIds.map((id) => scope?.ownerOf(id) ?? activeUserId));
+    return merge(...[...userIds].map((userId) => this.authService.authStatusFor$(userId))).pipe(
+      filter((authStatus) => authStatus < AuthenticationStatus.Unlocked),
+      map((): null => null),
+    );
   }
 
   /**

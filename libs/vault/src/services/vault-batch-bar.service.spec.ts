@@ -3,6 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { mock, MockProxy } from "jest-mock-extended";
 import { BehaviorSubject, of } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
 import { CollectionView, Unassigned } from "@bitwarden/common/admin-console/models/collections";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
@@ -831,6 +832,25 @@ describe("VaultBatchBarService", () => {
   describe("bulkArchive()", () => {
     beforeEach(() => {
       userCanArchiveSubject.next(true);
+    });
+
+    it("Multiwarden: asks for the master password of every account with protected items", async () => {
+      const owners = ["user-a", "user-b"] as UserId[];
+      jest.spyOn(TestBed.inject(MultiwardenCombinedService), "ownersOf").mockResolvedValue(owners);
+
+      expect(
+        await (service as any).reprompt([
+          { id: "a", reprompt: CipherRepromptType.Password },
+          { id: "free", reprompt: CipherRepromptType.None },
+          { id: "b", reprompt: CipherRepromptType.Password },
+        ]),
+      ).toBe(true);
+
+      expect(TestBed.inject(MultiwardenCombinedService).ownersOf).toHaveBeenCalledWith(["a", "b"]);
+      expect(mockPasswordRepromptService.showPasswordPrompt.mock.calls).toEqual([
+        ["user-a"],
+        ["user-b"],
+      ]);
     });
 
     it("does nothing when reprompt is denied", async () => {

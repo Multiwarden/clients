@@ -772,7 +772,7 @@ export class CipherService implements CipherServiceAbstraction {
   }
 
   async getNextCardCipher(userId: UserId): Promise<CipherView> {
-    const cacheKey = "cardCiphers";
+    const cacheKey = this.multiwardenCacheKey("cardCiphers", userId);
 
     if (!this.sortedCiphersCache.isCached(cacheKey)) {
       const ciphers = await this.getAllDecryptedCiphersOfType([CipherType.Card], userId);
@@ -783,11 +783,12 @@ export class CipherService implements CipherServiceAbstraction {
       this.sortedCiphersCache.addCiphers(cacheKey, ciphers);
     }
 
+    this.multiwardenCacheKeys.set("cardCiphers", cacheKey);
     return this.sortedCiphersCache.getNext(cacheKey);
   }
 
   async getNextIdentityCipher(userId: UserId): Promise<CipherView> {
-    const cacheKey = "identityCiphers";
+    const cacheKey = this.multiwardenCacheKey("identityCiphers", userId);
 
     if (!this.sortedCiphersCache.isCached(cacheKey)) {
       const ciphers = await this.getAllDecryptedCiphersOfType([CipherType.Identity], userId);
@@ -798,11 +799,21 @@ export class CipherService implements CipherServiceAbstraction {
       this.sortedCiphersCache.addCiphers(cacheKey, ciphers);
     }
 
+    this.multiwardenCacheKeys.set("identityCiphers", cacheKey);
     return this.sortedCiphersCache.getNext(cacheKey);
   }
 
   updateLastUsedIndexForUrl(url: string) {
-    this.sortedCiphersCache.updateLastUsedIndex(url);
+    // Multiwarden: moves on in the account that the last item for this key came from.
+    this.sortedCiphersCache.updateLastUsedIndex(this.multiwardenCacheKeys.get(url) ?? url);
+  }
+
+  /** Multiwarden: which account's items were last asked for, per key of {@link sortedCiphersCache}. */
+  private readonly multiwardenCacheKeys = new Map<string, string>();
+
+  /** Multiwarden: the short-lived cache is kept per account, so one never gets another's items. */
+  private multiwardenCacheKey(key: string, userId: UserId): string {
+    return `${userId}:${key}`;
   }
 
   async updateLastUsedDate(id: string, userId: UserId): Promise<void> {
@@ -1726,7 +1737,10 @@ export class CipherService implements CipherServiceAbstraction {
     lastLaunched: boolean,
     autofillOnPageLoad: boolean,
   ): Promise<CipherView> {
-    const cacheKey = autofillOnPageLoad ? "autofillOnPageLoad-" + url : url;
+    const cacheKey = this.multiwardenCacheKey(
+      autofillOnPageLoad ? "autofillOnPageLoad-" + url : url,
+      userId,
+    );
     if (!this.sortedCiphersCache.isCached(cacheKey)) {
       let ciphers = await this.getAllDecryptedForUrl(url, userId);
 
@@ -1763,6 +1777,7 @@ export class CipherService implements CipherServiceAbstraction {
     } else if (lastUsed) {
       return this.sortedCiphersCache.getLastUsed(cacheKey);
     } else {
+      this.multiwardenCacheKeys.set(url, cacheKey);
       return this.sortedCiphersCache.getNext(cacheKey);
     }
   }
@@ -1780,6 +1795,7 @@ export class CipherService implements CipherServiceAbstraction {
 
   private clearSortedCiphers() {
     this.sortedCiphersCache.clear();
+    this.multiwardenCacheKeys.clear();
   }
 
   /**

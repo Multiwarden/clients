@@ -66,6 +66,7 @@ import { TrayMain } from "./main/tray.main";
 import { UpdaterMain } from "./main/updater.main";
 import { WindowMain } from "./main/window.main";
 import { multiwardenMayHandleBitwardenLinks } from "./multiwarden/main/multiwarden-main";
+import { portableDataPath } from "./multiwarden/main/portable-data";
 import { flagEnabled } from "./platform/flags";
 import { ClipboardMain } from "./platform/main/clipboard.main";
 import { DesktopCredentialStorageListener } from "./platform/main/desktop-credential-storage-listener";
@@ -128,7 +129,8 @@ export class Main {
     if (process.env.BITWARDEN_APPDATA_DIR != null) {
       appDataPath = process.env.BITWARDEN_APPDATA_DIR;
     } else if (process.platform === "win32" && process.env.PORTABLE_EXECUTABLE_DIR != null) {
-      appDataPath = path.join(process.env.PORTABLE_EXECUTABLE_DIR, "bitwarden-appdata");
+      // Multiwarden: its own folder, not the one Bitwarden's portable app uses.
+      appDataPath = portableDataPath(process.env.PORTABLE_EXECUTABLE_DIR);
     } else if (process.platform === "linux" && process.env.SNAP_USER_DATA != null) {
       appDataPath = path.join(process.env.SNAP_USER_DATA, "appdata");
     }

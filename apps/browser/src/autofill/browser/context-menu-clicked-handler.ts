@@ -241,6 +241,11 @@ export class ContextMenuClickedHandler {
     }
 
     await this.accountService.setAccountActivity(activeUserId, new Date());
+    // Multiwarden: the item's own account is in use too, so it shouldn't time out.
+    const usedUserId = cipher ? getMultiAccountScope()?.ownerOf(cipher.id) : undefined;
+    if (usedUserId && usedUserId !== activeUserId) {
+      await this.accountService.setAccountActivity(usedUserId, new Date());
+    }
     switch (info.parentMenuItemId) {
       case AUTOFILL_ID:
       case AUTOFILL_IDENTITY_ID:

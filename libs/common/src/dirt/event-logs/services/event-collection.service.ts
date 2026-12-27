@@ -8,6 +8,7 @@ import { AccountService } from "../../../auth/abstractions/account.service";
 import { AuthService } from "../../../auth/abstractions/auth.service";
 import { AuthenticationStatus } from "../../../auth/enums/authentication-status";
 import { getUserId } from "../../../auth/services/account.service";
+import { getMultiAccountScope } from "../../../multiwarden/multi-account-scope";
 import { StateProvider } from "../../../platform/state";
 import { UserId } from "../../../types/guid";
 import { CipherService } from "../../../vault/abstractions/cipher.service";
@@ -88,10 +89,21 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
     uploadImmediately = false,
     organizationId: string = null,
   ): Promise<any> {
-    const userId = await firstValueFrom(getUserId(this.accountService.activeAccount$));
+    const activeUserId = await firstValueFrom(getUserId(this.accountService.activeAccount$));
+    // Multiwarden: the event belongs to the account that owns the item.
+    const userId = getMultiAccountScope()?.ownerOf(cipherId) ?? activeUserId;
     const eventStore = this.stateProvider.getUser(userId, EVENT_COLLECTION);
 
-    if (!(await this.shouldUpdate(userId, organizationId, eventType, undefined, cipherId))) {
+    if (
+      !(await this.shouldUpdate(
+        userId,
+        organizationId,
+        eventType,
+        undefined,
+        cipherId,
+        activeUserId,
+      ))
+    ) {
       return;
     }
 
@@ -107,8 +119,9 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
       return events;
     });
 
-    if (uploadImmediately) {
-      await this.eventUploadService.uploadEvents();
+    if (uploadImmediately || userId !== activeUserId) {
+      // Multiwarden: the regular upload only takes the active account's events.
+      await this.eventUploadService.uploadEvents(userId === activeUserId ? undefined : userId);
     }
   }
 
@@ -123,6 +136,7 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
     eventType: EventType = null,
     ciphers: CipherView[] = [],
     cipherId?: string,
+    activeUserId: UserId = userId,
   ): Promise<boolean> {
     const cipher$ = from(this.cipherService.get(cipherId, userId));
 
@@ -131,7 +145,13 @@ export class EventCollectionService implements EventCollectionServiceAbstraction
       .pipe(map((orgs) => this.getOrgIds(orgs)));
 
     const [authStatus, orgIds, cipher] = await firstValueFrom(
-      zip(this.authService.activeAccountStatus$, orgIds$, cipher$),
+      zip(
+        userId === activeUserId
+          ? this.authService.activeAccountStatus$
+          : this.authService.authStatusFor$(userId),
+        orgIds$,
+        cipher$,
+      ),
     );
 
     // The user must be authorized

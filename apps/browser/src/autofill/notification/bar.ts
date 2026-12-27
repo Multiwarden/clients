@@ -301,13 +301,23 @@ async function initNotificationBar(message: NotificationBarWindowMessage) {
       new Promise<CollectionView[]>((resolve) =>
         sendPlatformMessage({ command: "bgGetCollectionData", orgId, multiwardenUserId }, resolve),
       ),
-    ]).then(([organizations, folders, ciphers, collections]) => {
+      // Multiwarden: whether the chosen account may save to "My vault" follows its own policies.
+      availableAccounts.get().length > 1
+        ? new Promise<boolean>((resolve) =>
+            sendPlatformMessage(
+              { command: "bgGetMultiwardenRemoveIndividualVault", multiwardenUserId },
+              resolve,
+            ),
+          )
+        : Boolean(personalVaultDisallowed),
+    ]).then(([organizations, folders, ciphers, collections, removeIndividualVault]) => {
       notificationBarIframeInitData = {
         ...notificationBarIframeInitData,
         organizations,
         folders,
         ciphers,
         collections,
+        removeIndividualVault,
       };
 
       // @TODO use context to avoid prop drilling
@@ -318,7 +328,7 @@ async function initNotificationBar(message: NotificationBarWindowMessage) {
           type: notificationType,
           theme: resolvedTheme,
           notificationTestId,
-          personalVaultIsAllowed: !personalVaultDisallowed,
+          personalVaultIsAllowed: !removeIndividualVault,
           handleCloseNotification,
           handleSaveAction,
           handleEditOrUpdateAction,

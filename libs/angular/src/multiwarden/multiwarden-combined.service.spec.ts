@@ -234,4 +234,29 @@ describe("MultiwardenCombinedService", () => {
       expect(act).toHaveBeenCalledWith(["x", "y"]);
     });
   });
+
+  describe("what the vault shows", () => {
+    const items = (userId: UserId) => of([{ id: `${userId}-1` }]);
+    const isA = (userId: UserId) => of(userId === userA);
+
+    it("covers every unlocked account in combined mode", async () => {
+      expect(await firstValueFrom(service.shown$(userA, items))).toHaveLength(2);
+      expect(await firstValueFrom(service.everyAccount$(userA, isA))).toBe(false);
+      expect(await firstValueFrom(service.everyAccount$(userA, () => of(true)))).toBe(true);
+      expect(await service.ownersOf(["user-a-1", "user-b-1", "unknown"])).toEqual([
+        userA,
+        userB,
+        undefined,
+      ]);
+    });
+
+    it("covers the active account otherwise", async () => {
+      await firstValueFrom(service.shown$(userA, items));
+      combinedMode$.next(false);
+
+      expect(await firstValueFrom(service.shown$(userA, items))).toEqual([{ id: "user-a-1" }]);
+      expect(await firstValueFrom(service.everyAccount$(userA, isA))).toBe(true);
+      expect(await service.ownersOf(["user-a-1", "user-b-1"])).toEqual([undefined]);
+    });
+  });
 });

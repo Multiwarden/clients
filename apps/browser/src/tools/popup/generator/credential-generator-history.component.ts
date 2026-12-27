@@ -2,7 +2,17 @@
 // @ts-strict-ignore
 import { CommonModule } from "@angular/common";
 import { Component, Input, OnChanges, SimpleChanges, OnInit, OnDestroy } from "@angular/core";
-import { ReplaySubject, Subject, firstValueFrom, map, switchMap, takeUntil } from "rxjs";
+import {
+  ReplaySubject,
+  Subject,
+  distinctUntilChanged,
+  filter,
+  firstValueFrom,
+  map,
+  skip,
+  switchMap,
+  takeUntil,
+} from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { MultiwardenAccountChipComponent } from "@bitwarden/angular/multiwarden";
@@ -100,6 +110,18 @@ export class CredentialGeneratorHistoryComponent implements OnChanges, OnInit, O
         "account not specified; using active account settings",
       );
       this.account$.next(this.account);
+      // Multiwarden: another account can be chosen on this page.
+      this.accountService.activeAccount$
+        .pipe(
+          filter((account) => account != null),
+          distinctUntilChanged((a, b) => a.id === b.id),
+          skip(1),
+          takeUntil(this.destroyed),
+        )
+        .subscribe((account) => {
+          this.account = account;
+          this.account$.next(account);
+        });
     }
 
     this.account$

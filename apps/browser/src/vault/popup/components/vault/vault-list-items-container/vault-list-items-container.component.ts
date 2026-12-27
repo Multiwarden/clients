@@ -19,7 +19,10 @@ import { Router } from "@angular/router";
 import { firstValueFrom, map } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
-import { MultiwardenAccountBadgeComponent } from "@bitwarden/angular/multiwarden";
+import {
+  MultiwardenAccountBadgeComponent,
+  MultiwardenCombinedService,
+} from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -87,6 +90,7 @@ import { ItemMoreOptionsComponent } from "../item-more-options/item-more-options
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VaultListItemsContainerComponent {
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
   private compactModeService = inject(CompactModeService);
   private vaultPopupSectionService = inject(VaultPopupSectionService);
   protected CipherViewLikeUtils = CipherViewLikeUtils;
@@ -321,6 +325,8 @@ export class VaultListItemsContainerComponent {
       this.viewCipherTimeout = undefined;
     }
 
+    // Multiwarden: the launch is recorded in the account of the item.
+    await this.multiwardenCombined.prepareFor(uuidAsString(cipher.id!));
     const activeUserId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
     await this.cipherService.updateLastLaunchedDate(uuidAsString(cipher.id!), activeUserId);
 

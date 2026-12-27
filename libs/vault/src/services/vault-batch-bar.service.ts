@@ -880,7 +880,15 @@ export class VaultBatchBarService<C extends CipherViewLike> {
   }
 
   private async reprompt(ciphers: CipherViewLike[]): Promise<boolean> {
-    const notProtected = !ciphers.find((c) => c.reprompt !== CipherRepromptType.None);
-    return notProtected || (await this.passwordRepromptService.showPasswordPrompt());
+    const protectedIds = ciphers
+      .filter((c) => c.reprompt !== CipherRepromptType.None)
+      .map((c) => uuidAsString(c.id as unknown as CipherId));
+    // Multiwarden: asks for the master password of each account that owns protected items.
+    for (const owner of await this.multiwardenCombined.ownersOf(protectedIds)) {
+      if (!(await this.passwordRepromptService.showPasswordPrompt(owner))) {
+        return false;
+      }
+    }
+    return true;
   }
 }
