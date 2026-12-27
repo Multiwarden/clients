@@ -1,6 +1,6 @@
 import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { CipherId, CollectionId, OrganizationId } from "@bitwarden/common/types/guid";
+import { CipherId, CollectionId, OrganizationId, UserId } from "@bitwarden/common/types/guid";
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { Cipher } from "@bitwarden/common/vault/models/domain/cipher";
 import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
@@ -104,6 +104,12 @@ type BaseCipherFormConfig = {
    * List of organizations that the user can create ciphers for.
    */
   organizations?: Organization[];
+
+  /**
+   * Multiwarden: the account the form was opened for. It is saved there, also when another account
+   * became active in the meantime.
+   */
+  multiwardenUserId?: UserId;
 
   /** Hides the fields that are only applicable to individuals, useful in the Admin Console where folders aren't applicable */
   hideIndividualVaultFields?: true;

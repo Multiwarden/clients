@@ -251,6 +251,10 @@
     "markers": 1,
     "references": 3
   },
+  "apps/browser/src/vault/popup/components/vault/add-edit/add-edit.component.ts": {
+    "markers": 1,
+    "references": 10
+  },
   "apps/browser/src/vault/popup/components/vault/vault-header/vault-header.component.html": {
     "markers": 1,
     "references": 3
@@ -352,8 +356,8 @@
     "references": 6
   },
   "apps/desktop/src/app/app.component.ts": {
-    "markers": 2,
-    "references": 9
+    "markers": 3,
+    "references": 13
   },
   "apps/desktop/src/app/layout/desktop-layout.component.html": {
     "markers": 2,
@@ -452,8 +456,8 @@
     "references": 3
   },
   "apps/desktop/src/vault/app/vault-v3/vault.component.ts": {
-    "markers": 11,
-    "references": 39
+    "markers": 12,
+    "references": 43
   },
   "apps/desktop/webpack.base.js": {
     "markers": 2,
@@ -466,6 +470,10 @@
   "bitwarden_license/bit-browser/src/popup/main.ts": {
     "markers": 1,
     "references": 1
+  },
+  "libs/angular/src/auth/account-deletion/delete-account-dialog/delete-account-dialog.component.ts": {
+    "markers": 1,
+    "references": 6
   },
   "libs/assets/src/svg/svgs/index.ts": {
     "markers": 1,
@@ -539,6 +547,22 @@
     "markers": 2,
     "references": 9
   },
+  "libs/vault/src/cipher-form/abstractions/cipher-form-config.service.ts": {
+    "markers": 1,
+    "references": 2
+  },
+  "libs/vault/src/cipher-form/services/default-cipher-form-config.service.ts": {
+    "markers": 1,
+    "references": 2
+  },
+  "libs/vault/src/cipher-form/services/default-cipher-form.service.spec.ts": {
+    "markers": 1,
+    "references": 4
+  },
+  "libs/vault/src/cipher-form/services/default-cipher-form.service.ts": {
+    "markers": 2,
+    "references": 6
+  },
   "libs/vault/src/components/my-folders/inject-my-folder-trail.ts": {
     "markers": 1,
     "references": 6
@@ -573,7 +597,7 @@
   },
   "libs/vault/src/index.ts": {
     "markers": 1,
-    "references": 4
+    "references": 6
   },
   "libs/vault/src/services/bulk-delete.service.ts": {
     "markers": 3,

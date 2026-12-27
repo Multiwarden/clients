@@ -147,6 +147,7 @@ import {
   MY_ITEMS_ROUTE,
   organizationInScope,
   organizationNameForScope,
+  multiwardenOwnInitialValues,
   organizationVaultPage,
   OrganizationVaultPage,
   resolveVaultScope,
@@ -1146,11 +1147,12 @@ export class VaultComponent<C extends CipherViewLike> implements OnInit, OnDestr
     }
 
     const formConfig = await this.cipherFormConfigService.buildConfig("add", undefined, cipherType);
-    formConfig.initialValues = {
-      folderId,
-      organizationId: organizationId ?? undefined,
-      collectionIds,
-    };
+    // Multiwarden: without the folder or organization of an account that wasn't chosen.
+    formConfig.initialValues = await multiwardenOwnInitialValues(
+      this.multiwardenCombined,
+      formConfig,
+      { folderId, organizationId: organizationId ?? undefined, collectionIds },
+    );
     await this.openDialog("form", formConfig);
 
     if (type === CipherType.SshKey) {

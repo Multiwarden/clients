@@ -1,12 +1,15 @@
+import { UriMatchStrategy } from "../models/domain/domain-service";
 import { UserId } from "../types/guid";
+import { CipherRepromptType } from "../vault/enums/cipher-reprompt-type";
 import { CipherType } from "../vault/enums/cipher-type";
 import { CipherView } from "../vault/models/view/cipher.view";
 import { FieldView } from "../vault/models/view/field.view";
 import { LoginUriView } from "../vault/models/view/login-uri.view";
 import { LoginView } from "../vault/models/view/login.view";
+import { PasswordHistoryView } from "../vault/models/view/password-history.view";
 
 import {
-  applyMergeUris,
+  applyMerge,
   findDuplicateGroups,
   OwnedCipher,
   overviewDuplicates,
@@ -113,7 +116,6 @@ describe("Multiwarden vault tidy", () => {
       expect(plan.keep.cipher.id).toBe("new");
       expect(plan.remove.map((i) => i.cipher.id)).toEqual(["old"]);
       expect(plan.skipped.map((i) => i.cipher.id).sort()).toEqual(["bobs", "org"]);
-      expect(plan.uris).toEqual(["https://example.com", "https://example.com/app"]);
     });
 
     it("has nothing to merge when every copy is in a different account", () => {
@@ -195,15 +197,52 @@ describe("Multiwarden vault tidy", () => {
       expect(planFor(a, b)?.remove).toHaveLength(1);
     });
 
-    it("applies the website list, keeping existing match settings", () => {
-      const keep = login("k", { uris: ["https://example.com"] });
-      keep.login.uris[0].match = 3 as never;
-      applyMergeUris(keep, ["https://example.com", "https://example.com/app"]);
-      expect(keep.login.uris.map((u) => u.uri)).toEqual([
-        "https://example.com",
-        "https://example.com/app",
+    it("leaves copies alone with an earlier password that the kept copy doesn't have", () => {
+      const history = (password: string) => Object.assign(new PasswordHistoryView(), { password });
+      const keep = login("keep", { revised: "2026-01-01" });
+      keep.passwordHistory = [history("older")];
+      const known = login("known");
+      known.passwordHistory = [history("older"), history("secret")];
+      const unknown = login("unknown");
+      unknown.passwordHistory = [history("oldest")];
+
+      expect(planFor(keep, known, unknown)?.remove.map((i) => i.cipher.id)).toEqual(["known"]);
+    });
+  });
+
+  describe("applyMerge", () => {
+    it("adds the websites, and what the kept copy doesn't have itself", () => {
+      const keep = login("keep", { uris: ["https://example.com"] });
+      const old = login("old", { uris: ["https://EXAMPLE.com", "https://example.com/app"] });
+      old.login.uris[0].match = UriMatchStrategy.Exact;
+      old.login.uris[1].match = UriMatchStrategy.Never;
+      old.folderId = "folder";
+      old.favorite = true;
+      old.reprompt = CipherRepromptType.Password;
+
+      const merged = applyMerge(keep, [old]);
+
+      expect(merged.login.uris.map((u) => [u.uri, u.match])).toEqual([
+        ["https://example.com", UriMatchStrategy.Exact],
+        ["https://example.com/app", UriMatchStrategy.Never],
       ]);
-      expect(keep.login.uris[0].match).toBe(3);
+      expect(merged.folderId).toBe("folder");
+      expect(merged.favorite).toBe(true);
+      expect(merged.reprompt).toBe(CipherRepromptType.Password);
+    });
+
+    it("keeps the kept copy's own folder and match setting", () => {
+      const keep = login("keep");
+      keep.login.uris[0].match = UriMatchStrategy.Domain;
+      keep.folderId = "folder";
+      const old = login("old");
+      old.login.uris[0].match = UriMatchStrategy.Exact;
+      old.folderId = "other";
+
+      const merged = applyMerge(keep, [old]);
+
+      expect(merged.login.uris.map((u) => u.match)).toEqual([UriMatchStrategy.Domain]);
+      expect(merged.folderId).toBe("folder");
     });
   });
 

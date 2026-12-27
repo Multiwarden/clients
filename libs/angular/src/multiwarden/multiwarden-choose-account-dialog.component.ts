@@ -16,13 +16,19 @@ import { MultiwardenAccount } from "./multiwarden-combined.service";
 
 export type MultiwardenChooseAccountDialogData = {
   accounts: MultiwardenAccount[];
-  /** What the account is chosen for: saving a new item (default) or logging out. */
-  purpose?: "save" | "logOut";
+  /** What the account is chosen for: saving a new item (default), logging out or deleting it. */
+  purpose?: "save" | "logOut" | "delete";
 };
 
+const LOOKS = {
+  save: { icon: "bwi-vault", title: "multiwardenChooseVault" },
+  logOut: { icon: "bwi-sign-out", title: "logOut" },
+  delete: { icon: "bwi-trash", title: "deleteAccount" },
+} as const;
+
 /**
- * Multiwarden: asks which account's vault a new item goes into, or which account to log out of.
- * Closes with that user id.
+ * Multiwarden: asks which account's vault a new item goes into, or which account to log out of
+ * or delete. Closes with that user id.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,14 +43,10 @@ export type MultiwardenChooseAccountDialogData = {
   ],
   template: `
     <bit-simple-dialog>
-      <bit-icon
-        bitDialogIcon
-        [name]="logOut ? 'bwi-sign-out' : 'bwi-vault'"
-        class="tw-text-3xl tw-text-primary-600"
-      />
-      <div bitDialogTitle>{{ (logOut ? "logOut" : "multiwardenChooseVault") | i18n }}</div>
+      <bit-icon bitDialogIcon [name]="look.icon" class="tw-text-3xl tw-text-primary-600" />
+      <div bitDialogTitle>{{ look.title | i18n }}</div>
       <div bitDialogContent class="tw-flex tw-w-full tw-flex-col">
-        @if (!logOut) {
+        @if (look === LOOKS.save) {
           <p bitTypography="body1">{{ "multiwardenChooseVaultDesc" | i18n }}</p>
         }
         <bit-item-group>
@@ -80,7 +82,8 @@ export type MultiwardenChooseAccountDialogData = {
 })
 export class MultiwardenChooseAccountDialogComponent {
   protected readonly data = inject<MultiwardenChooseAccountDialogData>(DIALOG_DATA);
-  protected readonly logOut = this.data.purpose === "logOut";
+  protected readonly LOOKS = LOOKS;
+  protected readonly look = LOOKS[this.data.purpose ?? "save"];
   private readonly dialogRef = inject<DialogRef<UserId | undefined>>(DialogRef);
 
   protected choose(userId: UserId) {

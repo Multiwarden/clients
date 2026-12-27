@@ -17,6 +17,7 @@ import {
   timer,
 } from "rxjs";
 
+import { ApiService } from "@bitwarden/common/abstractions/api.service";
 import {
   AccountHealthReport,
   buildAccountHealthReport,
@@ -24,7 +25,7 @@ import {
   PasswordScore,
 } from "@bitwarden/common/multiwarden/account-health";
 import {
-  applyMergeUris,
+  applyMerge,
   DuplicateOverview,
   findDuplicateGroups,
   MergePlan,
@@ -32,13 +33,15 @@ import {
   overviewDuplicates,
 } from "@bitwarden/common/multiwarden/vault-tidy";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
-import { UserId } from "@bitwarden/common/types/guid";
+import { CipherId, UserId } from "@bitwarden/common/types/guid";
 import { CipherRiskService } from "@bitwarden/common/vault/abstractions/cipher-risk.service";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
 import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { filterOutNullish } from "@bitwarden/common/vault/utils/observable-utilities";
 
 import { MultiwardenAccount, MultiwardenCombinedService } from "../multiwarden-combined.service";
+import { sameContent } from "../transfer/cipher-content";
+import { fetchCipherFromServer } from "../transfer/fetch-cipher";
 
 export type MultiwardenHealthState = {
   status: "scanning" | "ready" | "error";
@@ -60,6 +63,7 @@ const VAULT_CHANGE_DEBOUNCE_MS = 300;
 export class MultiwardenHealthService {
   private readonly combined = inject(MultiwardenCombinedService);
   private readonly cipherService = inject(CipherService);
+  private readonly apiService = inject(ApiService);
   private readonly cipherRiskService = inject(CipherRiskService);
   private readonly logService = inject(LogService);
 
@@ -116,20 +120,47 @@ export class MultiwardenHealthService {
   }
 
   /**
-   * Merges each group in turn: the kept copy gets the other copies' websites, and those copies
+   * Merges each group in turn: the kept copy gets what the other copies add to it, and those copies
    * move to the trash. Stops at the first group that fails.
+   *
+   * The copies are read from the server first: another device may have changed one since the last
+   * sync, and then what the plan is based on is no longer true.
    */
   async merge(plans: readonly MergePlan[]): Promise<void> {
     for (const plan of plans) {
-      const original = plan.keep.cipher;
-      const edited = CipherView.fromJSON(JSON.parse(JSON.stringify(original)));
-      applyMergeUris(edited, plan.uris);
-      await this.cipherService.updateWithServer(edited, plan.keep.userId, original);
+      const { userId } = plan.keep;
+      const original = await this.fetchUnchanged(plan.keep);
+      const removed: CipherView[] = [];
+      for (const item of plan.remove) {
+        removed.push(await this.fetchUnchanged(item));
+      }
+      const edited = applyMerge(
+        CipherView.fromJSON(JSON.parse(JSON.stringify(original)))!,
+        removed,
+      );
+      await this.cipherService.updateWithServer(edited, userId, original);
       await this.cipherService.softDeleteManyWithServer(
-        plan.remove.map((item) => item.cipher.id),
-        plan.keep.userId,
+        removed.map((cipher) => cipher.id),
+        userId,
       );
     }
+  }
+
+  /** The item as the server has it. Throws when it no longer is what the user was shown. */
+  private async fetchUnchanged({ cipher, userId }: OwnedCipher): Promise<CipherView> {
+    const current = await fetchCipherFromServer(this.apiService, cipher.id as CipherId, userId);
+    const view = await this.cipherService.decrypt(current, userId);
+    if (
+      !sameContent(view, cipher) ||
+      view.isDeleted ||
+      (view.organizationId ?? null) !== (cipher.organizationId ?? null) ||
+      attachmentIds(view) !== attachmentIds(cipher)
+    ) {
+      // So that the page shows the item as it is now.
+      await this.cipherService.upsert(current.toCipherData(), userId);
+      throw new Error("Multiwarden: an item was changed on another device");
+    }
+    return view;
   }
 
   private check$(logins: OwnedCipher[]): Observable<MultiwardenHealthState> {
@@ -197,4 +228,11 @@ const SCANNING: MultiwardenHealthState = Object.freeze({ status: "scanning", rep
 /** A login's revision moves whenever it is saved, so this changes with its password. */
 function scoreKey({ userId, cipher }: OwnedCipher): string {
   return `${userId}|${cipher.id}|${new Date(cipher.revisionDate ?? 0).getTime()}`;
+}
+
+function attachmentIds(cipher: CipherView): string {
+  return (cipher.attachments ?? [])
+    .map((attachment) => attachment.id)
+    .sort()
+    .join();
 }

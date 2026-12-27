@@ -26,8 +26,6 @@ export type DuplicateGroup = {
 export type MergePlan = {
   /** The copy that stays: the most recently changed one in its account. */
   keep: OwnedCipher;
-  /** The kept item's website list after the merge (its own first, then the others' new ones). */
-  uris: string[];
   /** Copies to move to the trash, all in the kept item's account. */
   remove: OwnedCipher[];
   /**
@@ -114,12 +112,16 @@ function mergeable(item: OwnedCipher): boolean {
   return item.cipher.organizationId == null && item.cipher.edit !== false;
 }
 
-/** Whether trashing `cipher` would lose something, other than a website, that `keep` doesn't have. */
+/** Whether trashing `cipher` would lose something that `keep` doesn't have and can't take over. */
 function hasMoreThan(cipher: CipherView, keep: CipherView): boolean {
   const missing = (value: string | null | undefined, kept: string | null | undefined) =>
     !!value?.trim() && value.trim() !== kept?.trim();
   const fieldKey = (field: FieldView) =>
     JSON.stringify([field.type, field.name ?? "", field.value ?? "", field.linkedId ?? null]);
+  const keptPasswords = new Set([
+    keep.login?.password,
+    ...(keep.passwordHistory ?? []).map((entry) => entry.password),
+  ]);
   const keptFields = new Set((keep.fields ?? []).map(fieldKey));
   return (
     (!!cipher.login?.password && cipher.login.password !== keep.login?.password) ||
@@ -127,7 +129,8 @@ function hasMoreThan(cipher: CipherView, keep: CipherView): boolean {
     missing(cipher.notes, keep.notes) ||
     (cipher.login?.fido2Credentials?.length ?? 0) > 0 ||
     (cipher.attachments?.length ?? 0) > 0 ||
-    (cipher.fields ?? []).some((field) => !keptFields.has(fieldKey(field)))
+    (cipher.fields ?? []).some((field) => !keptFields.has(fieldKey(field))) ||
+    (cipher.passwordHistory ?? []).some((entry) => !keptPasswords.has(entry.password))
   );
 }
 
@@ -137,9 +140,10 @@ function hasMoreThan(cipher: CipherView, keep: CipherView): boolean {
  * one in its account.
  *
  * A copy is never trashed when that would lose something: a different password, a passkey, an
- * authenticator key, notes, custom fields or attachments. The date an item was changed says nothing
- * about which password is the current one, since editing a note moves it too. Copies in other
- * accounts or in organizations are skipped as well. `null` when there is nothing to merge.
+ * authenticator key, notes, custom fields, attachments or an earlier password. The date an item was
+ * changed says nothing about which password is the current one, since editing a note moves it too.
+ * Copies in other accounts or in organizations are skipped as well. What the kept copy takes over is
+ * in {@link applyMerge}. `null` when there is nothing to merge.
  */
 export function planMerge(group: DuplicateGroup): MergePlan | null {
   const candidates = group.items
@@ -151,28 +155,12 @@ export function planMerge(group: DuplicateGroup): MergePlan | null {
     if (remove.length > 0) {
       return {
         keep,
-        uris: mergedUris([keep, ...remove]),
         remove,
         skipped: group.items.filter((item) => item !== keep && !remove.includes(item)),
       };
     }
   }
   return null;
-}
-
-function mergedUris(items: readonly OwnedCipher[]): string[] {
-  const uris: string[] = [];
-  const seen = new Set<string>();
-  for (const item of items) {
-    for (const uri of item.cipher.login?.uris ?? []) {
-      const value = uri.uri?.trim();
-      if (value && !seen.has(value.toLowerCase())) {
-        seen.add(value.toLowerCase());
-        uris.push(value);
-      }
-    }
-  }
-  return uris;
 }
 
 /** When the login's password was last changed: when it was saved, if it never was. */
@@ -216,21 +204,35 @@ function manualReason(group: DuplicateGroup): ManualReason {
 }
 
 /**
- * The kept cipher with the merged website list, ready to save. The kept item's own websites keep
- * their match settings; added ones use the default.
+ * Adds to the kept copy what the removed copies have and it doesn't: their websites and how those
+ * are matched, the folder, favorite and the master password prompt. The kept copy's own settings win.
  */
-export function applyMergeUris(keep: CipherView, uris: readonly string[]): CipherView {
-  const existing = new Map(
-    (keep.login?.uris ?? []).map((uri) => [uri.uri?.trim().toLowerCase() ?? "", uri]),
-  );
-  keep.login.uris = uris.map((value) => {
-    const found = existing.get(value.toLowerCase());
-    if (found) {
-      return found;
+export function applyMerge(keep: CipherView, removed: readonly CipherView[]): CipherView {
+  const uris = [...(keep.login.uris ?? [])];
+  const byAddress = new Map(uris.map((uri) => [addressKey(uri), uri]));
+  for (const cipher of removed) {
+    for (const added of cipher.login?.uris ?? []) {
+      const key = addressKey(added);
+      if (!key) {
+        continue;
+      }
+      let uri = byAddress.get(key);
+      if (uri == null) {
+        uri = new LoginUriView();
+        uri.uri = added.uri!.trim();
+        byAddress.set(key, uri);
+        uris.push(uri);
+      }
+      uri.match ??= added.match;
     }
-    const uri = new LoginUriView();
-    uri.uri = value;
-    return uri;
-  });
+    keep.folderId ||= cipher.folderId;
+    keep.favorite ||= cipher.favorite;
+    keep.reprompt ||= cipher.reprompt;
+  }
+  keep.login.uris = uris;
   return keep;
+}
+
+function addressKey(uri: LoginUriView): string {
+  return uri.uri?.trim().toLowerCase() ?? "";
 }
