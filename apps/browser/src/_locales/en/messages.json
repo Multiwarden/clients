@@ -9607,20 +9607,11 @@
   "multiwardenSortLastUsed": {
     "message": "Recently used"
   },
-  "multiwardenVaultSection": {
-    "message": "Vault"
-  },
-  "multiwardenTidyButton": {
-    "message": "Tidy up vault"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Tidy up vault"
-  },
   "multiwardenDuplicates": {
     "message": "Duplicates"
   },
   "multiwardenNoDuplicates": {
-    "message": "No duplicate logins found."
+    "message": "No duplicate logins found"
   },
   "multiwardenDuplicatesHint": {
     "message": "Logins for the same website and username. Merge keeps the newest copy, adds the other copies' websites to it and moves the other copies in the same account to the trash."
@@ -9680,15 +9671,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Newest"
-  },
   "multiwardenShowAll": {
     "message": "Show all ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Across your $COUNT$ unlocked accounts",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Clean-up"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 duplicate login"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ duplicate logins",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Same website and username"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Every login is saved once"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Ready to merge"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Check by hand"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ copies",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Keep"
+  },
+  "multiwardenToTrash": {
+    "message": "To trash"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Saved in different accounts"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "A copy belongs to an organization"
+  },
+  "multiwardenReasonPassword": {
+    "message": "The copies have different passwords"
+  },
+  "multiwardenReasonDetails": {
+    "message": "A copy has details the others don't have"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Password changed $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

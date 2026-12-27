@@ -250,7 +250,7 @@ describe("DesktopLayoutComponent", () => {
     it("renders the current navigation unchanged", () => {
       expect(fixture.nativeElement.querySelector("app-vault-filter")).toBeTruthy();
       expect(fixture.nativeElement.querySelector("app-send-filters-nav")).toBeTruthy();
-      expect(navText()).toEqual(["generator", "importNoun", "exportNoun"]);
+      expect(navText()).toEqual(["generator", "health", "importNoun", "exportNoun"]);
     });
   });
 
@@ -269,6 +269,7 @@ describe("DesktopLayoutComponent", () => {
         "Acme",
         "tools",
         "generator",
+        "health",
         "exportNoun",
         "manage",
         "myFolders",

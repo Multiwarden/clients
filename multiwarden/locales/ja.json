@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "最近使用"
   },
-  "multiwardenVaultSection": {
-    "message": "保管庫"
-  },
-  "multiwardenTidyButton": {
-    "message": "保管庫を整理"
-  },
-  "multiwardenTidyTitle": {
-    "message": "保管庫を整理"
-  },
   "multiwardenDuplicates": {
     "message": "重複"
   },
   "multiwardenNoDuplicates": {
-    "message": "重複したログインは見つかりませんでした。"
+    "message": "重複したログインは見つかりませんでした"
   },
   "multiwardenDuplicatesHint": {
     "message": "同じウェブサイトとユーザー名のログインです。統合すると最新のコピーが残り、他のコピーのウェブサイトがそこに追加され、同じアカウント内の他のコピーはごみ箱に移動します。"
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "最新"
-  },
   "multiwardenShowAll": {
     "message": "すべて表示 ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "ロック解除中の $COUNT$ 個のアカウント全体",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "整理"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "重複したログイン 1 件"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "重複したログイン $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "ウェブサイトとユーザー名が同じ"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "どのログインも 1 件だけ保存されています"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "統合できます"
+  },
+  "multiwardenCheckByHand": {
+    "message": "手動で確認"
+  },
+  "multiwardenCopies": {
+    "message": "コピー $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "残す"
+  },
+  "multiwardenToTrash": {
+    "message": "ごみ箱へ"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "別々のアカウントに保存されています"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "コピーの 1 つが組織のものです"
+  },
+  "multiwardenReasonPassword": {
+    "message": "コピーごとにパスワードが異なります"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ほかのコピーにない情報を持つコピーがあります"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "パスワード変更: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

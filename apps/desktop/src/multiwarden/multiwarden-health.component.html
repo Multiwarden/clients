@@ -1,0 +1,70 @@
+<div class="tw-m-4 tw-p-4">
+  <app-header />
+  <div class="tw-max-w-4xl">
+    @if (passwords(); as state) {
+      @if (state.report; as report) {
+        <p bitTypography="body1" class="tw-text-fg-body-subtle" data-testid="multiwarden-health">
+          @if (report.atRiskCount > 0) {
+            {{ "passwordsNeedFixing" | i18n: report.atRiskCount : report.totalCount }}
+          } @else {
+            {{ "yourVaultIsHealthy" | i18n }}
+          }
+          @if (accountCount() > 1) {
+            · {{ "multiwardenHealthAccounts" | i18n: accountCount() }}
+          }
+        </p>
+      } @else if (state.status === "error") {
+        <bit-callout type="warning" [title]="'healthScanFailed' | i18n">
+          <p>{{ "healthScanFailedDescription" | i18n }}</p>
+          <button type="button" bitButton buttonType="secondary" (click)="retry()">
+            {{ "tryAgain" | i18n }}
+          </button>
+        </bit-callout>
+      } @else {
+        <p bitTypography="body1" class="tw-text-fg-body-subtle" role="status">
+          <bit-spinner size="sm" class="tw-me-2"></bit-spinner>
+          {{ "scanningYourVault" | i18n }}
+        </p>
+      }
+    }
+
+    <div class="tw-mb-6 tw-flex tw-flex-wrap tw-gap-3">
+      @for (card of cards(); track card.section) {
+        <button
+          type="button"
+          class="tw-flex tw-min-w-44 tw-flex-1 tw-items-center tw-gap-3 tw-rounded-xl tw-border tw-border-solid tw-bg-background tw-p-3 tw-text-start tw-text-main focus-visible:tw-outline-none focus-visible:tw-ring-2 focus-visible:tw-ring-primary-600"
+          [class]="
+            card.section === section()
+              ? 'tw-border-primary-600'
+              : 'tw-border-secondary-300 hover:tw-border-primary-600'
+          "
+          [attr.aria-pressed]="card.section === section()"
+          [attr.data-testid]="'multiwarden-health-' + card.section"
+          (click)="section.set(card.section)"
+        >
+          <bit-icon-tile
+            [icon]="card.count === 0 ? 'bwi-check' : card.icon"
+            [variant]="card.count === 0 ? 'success' : card.variant"
+          ></bit-icon-tile>
+          <span class="tw-flex tw-min-w-0 tw-flex-col">
+            <span class="tw-text-xl tw-font-medium">{{ card.count ?? "–" }}</span>
+            <span class="tw-text-sm tw-text-muted">{{ card.title | i18n }}</span>
+          </span>
+        </button>
+      }
+    </div>
+
+    @if (section() === "duplicates") {
+      <app-multiwarden-duplicates (openItem)="open($event)" />
+    } @else if (riskSection(); as risk) {
+      @if (passwords()?.report; as report) {
+        <app-multiwarden-risk-list
+          [category]="risk"
+          [logins]="report.categories[risk]"
+          (openItem)="open($event)"
+          (changePassword)="changePassword($event)"
+        />
+      }
+    }
+  </div>
+</div>

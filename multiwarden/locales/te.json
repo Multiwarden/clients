@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "ఇటీవల ఉపయోగించినవి"
   },
-  "multiwardenVaultSection": {
-    "message": "వాల్ట్"
-  },
-  "multiwardenTidyButton": {
-    "message": "వాల్ట్‌ను చక్కదిద్దు"
-  },
-  "multiwardenTidyTitle": {
-    "message": "వాల్ట్‌ను చక్కదిద్దు"
-  },
   "multiwardenDuplicates": {
     "message": "నకిలీలు"
   },
   "multiwardenNoDuplicates": {
-    "message": "నకిలీ లాగిన్‌లు ఏవీ కనుగొనబడలేదు."
+    "message": "నకిలీ లాగిన్‌లు ఏవీ కనుగొనబడలేదు"
   },
   "multiwardenDuplicatesHint": {
     "message": "ఒకే వెబ్‌సైట్ మరియు వినియోగదారు పేరు కోసం లాగిన్‌లు. విలీనం సరికొత్త కాపీని ఉంచి, ఇతర కాపీల వెబ్‌సైట్‌లను దానికి జోడించి, అదే ఖాతాలోని ఇతర కాపీలను ట్రాష్‌కు తరలిస్తుంది."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "సరికొత్తది"
-  },
   "multiwardenShowAll": {
     "message": "అన్నీ చూపించు ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "మీ $COUNT$ అన్‌లాక్ చేసిన ఖాతాలలో",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "శుభ్రపరచడం"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 నకిలీ లాగిన్"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ నకిలీ లాగిన్‌లు",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "అదే వెబ్‌సైట్ మరియు వినియోగదారు పేరు"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ప్రతి లాగిన్ ఒకసారి సేవ్ చేయబడింది"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "విలీనానికి సిద్ధం"
+  },
+  "multiwardenCheckByHand": {
+    "message": "మీరే తనిఖీ చేయండి"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ కాపీలు",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "ఉంచు"
+  },
+  "multiwardenToTrash": {
+    "message": "ట్రాష్‌కు"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "వేర్వేరు ఖాతాలలో సేవ్ చేయబడింది"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "ఒక కాపీ సంస్థకు చెందినది"
+  },
+  "multiwardenReasonPassword": {
+    "message": "కాపీల పాస్‌వర్డ్‌లు వేర్వేరుగా ఉన్నాయి"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ఒక కాపీలో ఇతర వాటిలో లేని వివరాలు ఉన్నాయి"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "పాస్‌వర్డ్ మార్చబడింది: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

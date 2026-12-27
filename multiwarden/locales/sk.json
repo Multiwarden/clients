@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Nedávno použité"
   },
-  "multiwardenVaultSection": {
-    "message": "Trezor"
-  },
-  "multiwardenTidyButton": {
-    "message": "Upratať trezor"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Upratať trezor"
-  },
   "multiwardenDuplicates": {
     "message": "Duplikáty"
   },
   "multiwardenNoDuplicates": {
-    "message": "Nenašli sa žiadne duplicitné prihlasovacie údaje."
+    "message": "Nenašli sa žiadne duplicitné prihlasovacie údaje"
   },
   "multiwardenDuplicatesHint": {
     "message": "Prihlasovacie údaje pre rovnakú stránku a používateľské meno. Zlúčenie ponechá najnovšiu kópiu, pridá do nej stránky ostatných kópií a ostatné kópie v rovnakom účte presunie do koša."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Najnovšia"
-  },
   "multiwardenShowAll": {
     "message": "Zobraziť všetko ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Odomknuté účty: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Upratovanie"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Duplicitné prihlasovacie údaje: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Duplicitné prihlasovacie údaje: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Rovnaký web a používateľské meno"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Všetky prihlasovacie údaje sú uložené raz"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Pripravené na zlúčenie"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Skontrolujte ručne"
+  },
+  "multiwardenCopies": {
+    "message": "Kópie: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Ponechať"
+  },
+  "multiwardenToTrash": {
+    "message": "Do koša"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Uložené v rôznych účtoch"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Jedna kópia patrí organizácii"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kópie majú rôzne heslá"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Jedna kópia má údaje, ktoré ostatné nemajú"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Heslo zmenené: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

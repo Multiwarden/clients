@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Жакында колдонулган"
   },
-  "multiwardenVaultSection": {
-    "message": "Сейф"
-  },
-  "multiwardenTidyButton": {
-    "message": "Сейфти тазалоо"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Сейфти тазалоо"
-  },
   "multiwardenDuplicates": {
     "message": "Кайталанмалар"
   },
   "multiwardenNoDuplicates": {
-    "message": "Кайталанган кирүүлөр табылган жок."
+    "message": "Кайталанган кирүүлөр табылган жок"
   },
   "multiwardenDuplicatesHint": {
     "message": "Бир эле сайт жана колдонуучу аты үчүн кирүүлөр. Бириктирүү эң жаңы көчүрмөнү сактап, ага башка көчүрмөлөрдүн сайттарын кошот жана ошол эле аккаунттагы башка көчүрмөлөрдү таштандыга жылдырат."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Эң жаңы"
-  },
   "multiwardenShowAll": {
     "message": "Баарын көрсөтүү ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Кулпусу ачылган аккаунттар: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Тазалоо"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 кайталанган логин"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ кайталанган логин",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Бир эле вебсайт жана колдонуучу аты"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Ар бир логин бир жолу сакталган"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Бириктирүүгө даяр"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Өзүңүз текшериңиз"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ көчүрмө",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Калат"
+  },
+  "multiwardenToTrash": {
+    "message": "Таштандыга"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Ар башка аккаунттарда сакталган"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Бир көчүрмө уюмга таандык"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Көчүрмөлөрдүн сырсөздөрү ар башка"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Бир көчүрмөдө башкаларында жок маалымат бар"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Сырсөз өзгөртүлгөн: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

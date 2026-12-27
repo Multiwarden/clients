@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "അടുത്തിടെ ഉപയോഗിച്ചവ"
   },
-  "multiwardenVaultSection": {
-    "message": "വോൾട്ട്"
-  },
-  "multiwardenTidyButton": {
-    "message": "വോൾട്ട് വൃത്തിയാക്കുക"
-  },
-  "multiwardenTidyTitle": {
-    "message": "വോൾട്ട് വൃത്തിയാക്കുക"
-  },
   "multiwardenDuplicates": {
     "message": "തനിപ്പകർപ്പുകൾ"
   },
   "multiwardenNoDuplicates": {
-    "message": "തനിപ്പകർപ്പ് ലോഗിനുകളൊന്നും കണ്ടെത്തിയില്ല."
+    "message": "തനിപ്പകർപ്പ് ലോഗിനുകളൊന്നും കണ്ടെത്തിയില്ല"
   },
   "multiwardenDuplicatesHint": {
     "message": "ഒരേ വെബ്‌സൈറ്റിനും ഉപയോക്തൃനാമത്തിനുമുള്ള ലോഗിനുകൾ. ലയിപ്പിക്കൽ ഏറ്റവും പുതിയ പകർപ്പ് നിലനിർത്തി, മറ്റ് പകർപ്പുകളുടെ വെബ്‌സൈറ്റുകൾ അതിൽ ചേർത്ത്, അതേ അക്കൗണ്ടിലെ മറ്റ് പകർപ്പുകൾ ട്രാഷിലേക്ക് നീക്കുന്നു."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "ഏറ്റവും പുതിയത്"
-  },
   "multiwardenShowAll": {
     "message": "എല്ലാം കാണിക്കുക ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "നിങ്ങളുടെ $COUNT$ അൺലോക്ക് ചെയ്ത അക്കൗണ്ടുകളിൽ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "വൃത്തിയാക്കൽ"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "1 ഡ്യൂപ്ലിക്കേറ്റ് ലോഗിൻ"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "$COUNT$ ഡ്യൂപ്ലിക്കേറ്റ് ലോഗിനുകൾ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "ഒരേ വെബ്സൈറ്റും ഉപയോക്തൃനാമവും"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "ഓരോ ലോഗിനും ഒരിക്കൽ മാത്രം സംരക്ഷിച്ചിരിക്കുന്നു"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "ലയിപ്പിക്കാൻ തയ്യാർ"
+  },
+  "multiwardenCheckByHand": {
+    "message": "സ്വയം പരിശോധിക്കുക"
+  },
+  "multiwardenCopies": {
+    "message": "$COUNT$ പകർപ്പുകൾ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "നിലനിർത്തുക"
+  },
+  "multiwardenToTrash": {
+    "message": "ട്രാഷിലേക്ക്"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "വ്യത്യസ്ത അക്കൗണ്ടുകളിൽ സംരക്ഷിച്ചിരിക്കുന്നു"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "ഒരു പകർപ്പ് ഒരു സംഘടനയുടേതാണ്"
+  },
+  "multiwardenReasonPassword": {
+    "message": "പകർപ്പുകളുടെ പാസ്‌വേഡുകൾ വ്യത്യസ്തമാണ്"
+  },
+  "multiwardenReasonDetails": {
+    "message": "ഒരു പകർപ്പിൽ മറ്റുള്ളവയിൽ ഇല്ലാത്ത വിവരങ്ങളുണ്ട്"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "പാസ്‌വേഡ് മാറ്റിയത്: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }

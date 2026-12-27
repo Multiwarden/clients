@@ -119,20 +119,11 @@
   "multiwardenSortLastUsed": {
     "message": "Neseniai naudoti"
   },
-  "multiwardenVaultSection": {
-    "message": "Saugykla"
-  },
-  "multiwardenTidyButton": {
-    "message": "Sutvarkyti saugyklą"
-  },
-  "multiwardenTidyTitle": {
-    "message": "Sutvarkyti saugyklą"
-  },
   "multiwardenDuplicates": {
     "message": "Dublikatai"
   },
   "multiwardenNoDuplicates": {
-    "message": "Pasikartojančių prisijungimų nerasta."
+    "message": "Pasikartojančių prisijungimų nerasta"
   },
   "multiwardenDuplicatesHint": {
     "message": "Prisijungimai prie tos pačios svetainės su tuo pačiu naudotojo vardu. Sujungimas palieka naujausią kopiją, prideda prie jos kitų kopijų svetaines ir perkelia kitas tos pačios paskyros kopijas į šiukšlinę."
@@ -192,15 +183,84 @@
       }
     }
   },
-  "multiwardenNewest": {
-    "message": "Naujausia"
-  },
   "multiwardenShowAll": {
     "message": "Rodyti visus ($COUNT$)",
     "placeholders": {
       "count": {
         "content": "$1",
         "example": "12"
+      }
+    }
+  },
+  "multiwardenHealthAccounts": {
+    "message": "Atrakintos paskyros: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenCleanUp": {
+    "message": "Tvarkymas"
+  },
+  "multiwardenDuplicateOne": {
+    "message": "Pasikartojantys prisijungimai: 1"
+  },
+  "multiwardenDuplicateMany": {
+    "message": "Pasikartojantys prisijungimai: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "multiwardenDuplicatesDesc": {
+    "message": "Ta pati svetainė ir naudotojo vardas"
+  },
+  "multiwardenNoDuplicatesDesc": {
+    "message": "Kiekvienas prisijungimas išsaugotas vieną kartą"
+  },
+  "multiwardenReadyToMerge": {
+    "message": "Paruošta sujungti"
+  },
+  "multiwardenCheckByHand": {
+    "message": "Patikrinkite patys"
+  },
+  "multiwardenCopies": {
+    "message": "Kopijos: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "multiwardenKeep": {
+    "message": "Palikti"
+  },
+  "multiwardenToTrash": {
+    "message": "Į šiukšliadėžę"
+  },
+  "multiwardenReasonAccounts": {
+    "message": "Išsaugota skirtingose paskyrose"
+  },
+  "multiwardenReasonOrganization": {
+    "message": "Viena kopija priklauso organizacijai"
+  },
+  "multiwardenReasonPassword": {
+    "message": "Kopijų slaptažodžiai skiriasi"
+  },
+  "multiwardenReasonDetails": {
+    "message": "Vienoje kopijoje yra duomenų, kurių nėra kitose"
+  },
+  "multiwardenPasswordChanged": {
+    "message": "Slaptažodis pakeistas: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "1/31/2026"
       }
     }
   }
