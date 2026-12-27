@@ -247,6 +247,8 @@ To release:
    is still reviewing an earlier version, or refuses to submit until something in the listing is
    fixed, the job ends with a warning instead of failing: fix it in the Developer Dashboard and
    submit from there (or re-run the job after the review).
+5. The Firefox Add-ons job submits `store-firefox-<version>.zip` and the source package for review,
+   once its secrets are set ([store/firefox-add-ons.md](store/firefox-add-ons.md)).
 
 Releases after an upstream sync happen automatically (see above).
 

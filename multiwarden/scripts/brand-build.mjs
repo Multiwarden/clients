@@ -31,6 +31,17 @@ const EXT_DESC =
   "All your vaults, working as one. Unofficial fork of the Bitwarden extension: autofill, saving and passkeys across accounts.";
 const HOMEPAGE = "https://github.com/multiwarden/clients";
 const GECKO_ID = "multiwarden@mteij.nl";
+// Firefox Add-ons refuses new add-ons that don't declare the data they send off the device.
+// Firefox shows this list when the add-on is installed. All of it goes to the user's own
+// Bitwarden server, or to a service they turn on; see multiwarden/store/privacy-policy.md.
+const GECKO_DATA_COLLECTION = {
+  required: [
+    "authenticationInfo", // logins and passkeys, and the account's own sign-in
+    "personallyIdentifyingInfo", // the account's email address, saved identities
+    "financialAndPaymentInfo", // saved cards
+    "browsingActivity", // addresses of saved logins, and their domains for website icons
+  ],
+};
 
 if (!existsSync(join(buildDir, "manifest.json"))) {
   console.error(`No manifest.json in ${buildDir}. Build the extension first.`);
@@ -61,6 +72,7 @@ if (manifest.sidebar_action) {
 // Firefox: Bitwarden's add-on ID belongs to their listing; Multiwarden needs its own.
 if (manifest.browser_specific_settings?.gecko) {
   manifest.browser_specific_settings.gecko.id = GECKO_ID;
+  manifest.browser_specific_settings.gecko.data_collection_permissions = GECKO_DATA_COLLECTION;
 }
 if (manifest.applications?.gecko) {
   manifest.applications.gecko.id = GECKO_ID;
@@ -126,7 +138,8 @@ for (const target of readdirSync(imagesDir)) {
 // 4. Colours: Bitwarden's blues in illustrations and inline SVGs become the Multiwarden indigo.
 const recolored = recolorDir(buildDir);
 
-// 5. Version details for Settings → Multiwarden.
+// 5. Version details for Settings → Multiwarden. No build time here: Mozilla rebuilds the add-on
+// from source and refuses it when any file differs.
 const upstreamCommit = readFileSync(join(root, "multiwarden/upstream-commit"), "utf8").trim();
 writeFileSync(
   join(buildDir, "multiwarden.json"),
@@ -137,7 +150,6 @@ writeFileSync(
       bitwardenVersion,
       upstreamCommit,
       repository: HOMEPAGE,
-      builtAt: new Date().toISOString(),
     },
     null,
     2,
