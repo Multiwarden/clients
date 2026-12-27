@@ -38,7 +38,9 @@ function makeMenu(
   isLocked = false,
   isLockable = true,
 ): FirstMenu {
-  const i18nService = { t: (s: string) => s } as unknown as I18nService;
+  const i18nService = {
+    t: (s: string, p1?: string) => (p1 ? `${s} ${p1}` : s),
+  } as unknown as I18nService;
   const messagingService = { send: jest.fn() } as unknown as MessagingService;
   const updater = { checkForUpdate: jest.fn() } as unknown as UpdaterMain;
   const window = {} as BrowserWindow;
@@ -317,6 +319,18 @@ describe("FirstMenu", () => {
         userId: "user1",
         logoutReason: "userInitiated",
       });
+    });
+
+    it("names the account in the confirmation", async () => {
+      const menu = makeMenu({ user1: makeAccount({ email: "a@b.com" }) });
+      (dialog.showMessageBox as jest.Mock).mockResolvedValue({ response: 1 });
+
+      await (menu as any).logOutSubmenu[0].click();
+
+      expect(dialog.showMessageBox).toHaveBeenLastCalledWith(
+        expect.anything(),
+        expect.objectContaining({ message: "multiwardenLogOutOf a@b.com" }),
+      );
     });
 
     it("does not send logout message when dialog is cancelled", async () => {

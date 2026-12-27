@@ -3,9 +3,14 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, input } from "@angular/core";
 import { Router } from "@angular/router";
-import { combineLatest, firstValueFrom, map, Observable, of } from "rxjs";
+import { combineLatest, firstValueFrom, map, Observable, of, startWith } from "rxjs";
 
-import { MultiwardenCombinedService, MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
+import {
+  MultiwardenAccount,
+  MultiwardenCombinedAvatarsComponent,
+  MultiwardenCombinedService,
+  MultiwardenPlatform,
+} from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import {
   AccountSwitcherEntries,
@@ -34,12 +39,29 @@ type SwitcherView = Omit<AccountSwitcherEntries, "active" | "inactive"> & {
   active: SwitcherEntry | null;
   inactive: SwitcherEntry[];
   showSwitcher: boolean;
+  /** Multiwarden: the accounts in the menu; in combined mode the active one is among them. */
+  listed: SwitcherEntry[];
+  /** Multiwarden: the "Combined" entry, offered while more than one account is unlocked. */
+  combined: { show: boolean; on: boolean; accounts: MultiwardenAccount[] };
 };
 
 /** Multiwarden: the user's own name for the account goes before its Bitwarden name. */
 function withOwnName(entry: AccountSwitcherEntry, options: AccountOptionsMap): SwitcherEntry {
   const ownName = options[entry.id]?.name;
   return ownName ? { ...entry, name: ownName, ownName } : entry;
+}
+
+/**
+ * Multiwarden: every account, for combined mode. There the active account is only the one whose
+ * item was used last, so it is listed like the others and the order doesn't follow it.
+ */
+function inFixedOrder(
+  active: SwitcherEntry | null,
+  inactive: SwitcherEntry[],
+  accounts: MultiwardenAccount[],
+): SwitcherEntry[] {
+  const position = (entry: SwitcherEntry) => accounts.findIndex((a) => a.userId === entry.id);
+  return [...(active ? [active] : []), ...inactive].sort((a, b) => position(a) - position(b));
 }
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
@@ -55,6 +77,7 @@ function withOwnName(entry: AccountSwitcherEntry, options: AccountOptionsMap): S
     IconButtonModule,
     IconComponent,
     BadgeComponent,
+    MultiwardenCombinedAvatarsComponent,
   ],
 })
 export class AccountSwitcherV2Component {
@@ -70,12 +93,8 @@ export class AccountSwitcherV2Component {
 
   disabled = false;
 
-  // Multiwarden: the "Combined" entry, offered while more than one account is unlocked.
+  // Multiwarden: the "Combined" entry.
   protected readonly multiwardenCombined = inject(MultiwardenCombinedService);
-  protected readonly multiwardenCombinedEntry$ = combineLatest([
-    this.multiwardenCombined.accounts$,
-    this.multiwardenCombined.enabled$,
-  ]).pipe(map(([accounts, on]) => ({ show: accounts.filter((a) => a.unlocked).length > 1, on })));
 
   constructor(
     private messagingService: MessagingService,
@@ -85,17 +104,34 @@ export class AccountSwitcherV2Component {
     private biometricsService: DesktopBiometricsService,
     private accountSwitcherService: AccountSwitcherService,
   ) {
-    // Multiwarden: the user's own names for their accounts (`ownName`).
+    // Multiwarden: the user's own names for their accounts (`ownName`), and combined mode.
     this.view$ = combineLatest([
       this.accountSwitcherService.entries$,
       inject(MultiwardenPlatform, { optional: true })?.accountOptions$ ?? of({}),
+      this.multiwardenCombined.accounts$.pipe(startWith<MultiwardenAccount[]>([])),
+      this.multiwardenCombined.enabled$,
     ]).pipe(
-      map(([entries, options]: [AccountSwitcherEntries, AccountOptionsMap]) => ({
-        ...entries,
-        active: entries.active && withOwnName(entries.active, options),
-        inactive: entries.inactive.map((entry) => withOwnName(entry, options)),
-        showSwitcher: entries.active != null || entries.inactive.length > 0,
-      })),
+      map(
+        ([entries, options, accounts, enabled]: [
+          AccountSwitcherEntries,
+          AccountOptionsMap,
+          MultiwardenAccount[],
+          boolean,
+        ]) => {
+          const active = entries.active && withOwnName(entries.active, options);
+          const inactive = entries.inactive.map((entry) => withOwnName(entry, options));
+          const show = accounts.filter((a) => a.unlocked).length > 1;
+          const on = show && enabled;
+          return {
+            ...entries,
+            active,
+            inactive,
+            showSwitcher: entries.active != null || entries.inactive.length > 0,
+            listed: on ? inFixedOrder(active, inactive, accounts) : inactive,
+            combined: { show, on, accounts },
+          };
+        },
+      ),
     );
   }
 
