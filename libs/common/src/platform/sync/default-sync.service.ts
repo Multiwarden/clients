@@ -59,7 +59,7 @@ import { StateProvider } from "../state";
 
 import { CoreSyncService } from "./core-sync.service";
 import { SyncResponse } from "./sync.response";
-import { SyncOptions } from "./sync.service";
+import { MultiwardenSyncOptions } from "./sync.service";
 
 const PERF_TRACK_GROUP = PerfTrackGroup.Sync;
 const PERF_TRACK = "Full Sync";
@@ -125,14 +125,20 @@ export class DefaultSyncService extends CoreSyncService {
 
   override async fullSync(
     forceSync: boolean,
-    allowThrowOnErrorOrOptions?: boolean | SyncOptions,
+    allowThrowOnErrorOrOptions?: boolean | MultiwardenSyncOptions,
   ): Promise<boolean> {
-    const { allowThrowOnError = false, skipTokenRefresh = false } =
-      typeof allowThrowOnErrorOrOptions === "boolean"
-        ? { allowThrowOnError: allowThrowOnErrorOrOptions }
-        : (allowThrowOnErrorOrOptions ?? {});
+    const {
+      allowThrowOnError = false,
+      skipTokenRefresh = false,
+      multiwardenUserId = undefined,
+    }: MultiwardenSyncOptions = typeof allowThrowOnErrorOrOptions === "boolean"
+      ? { allowThrowOnError: allowThrowOnErrorOrOptions }
+      : (allowThrowOnErrorOrOptions ?? {});
 
-    const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(map((a) => a?.id)));
+    // Multiwarden: syncs another account when asked to.
+    const userId =
+      multiwardenUserId ??
+      (await firstValueFrom(this.accountService.activeAccount$.pipe(map((a) => a?.id))));
     this.syncStarted();
     const authStatus = await firstValueFrom(this.authService.authStatusFor$(userId));
     if (authStatus === AuthenticationStatus.LoggedOut) {
@@ -265,7 +271,8 @@ export class DefaultSyncService extends CoreSyncService {
     const response = await this.apiService.getAccountRevisionDate(userId);
     if (response < 0 && this.logoutCallback) {
       // Account was deleted, log out now
-      await this.logoutCallback("accountDeleted");
+      // Multiwarden: the account that was synced, which may not be the active one.
+      await this.logoutCallback("accountDeleted", userId);
     }
 
     if (new Date(response) <= lastSync) {
@@ -278,7 +285,8 @@ export class DefaultSyncService extends CoreSyncService {
     const stamp = await this.tokenService.getSecurityStamp(response.id);
     if (stamp != null && stamp !== response.securityStamp) {
       if (this.logoutCallback != null) {
-        await this.logoutCallback("invalidSecurityStamp");
+        // Multiwarden: the account that was synced, which may not be the active one.
+        await this.logoutCallback("invalidSecurityStamp", response.id);
       }
 
       throw new Error("Stamp has changed");
@@ -365,10 +373,10 @@ export class DefaultSyncService extends CoreSyncService {
     ) {
       // TDE user w/out MP went from having no password reset permission to having it.
       // Must set the force password reset reason so the auth guard will redirect to the set password page.
-      const userId = (await firstValueFrom(this.accountService.activeAccount$))?.id;
+      // Multiwarden: for the account that was synced, which may not be the active one.
       await this.masterPasswordService.setForceSetPasswordReason(
         ForceSetPasswordReason.TdeUserWithoutPasswordHasPasswordResetPermission,
-        userId,
+        profileResponse.id,
       );
     }
   }

@@ -155,6 +155,18 @@ Premium in combined mode, also hooks:
   `new-send-dropdown/`, `new-send-dropdown-v2/`, `send-fab/` and the desktop app's
   `send.component.ts`.
 
+The item's own account instead of the active one, also hooks:
+
+- The master password prompt asks for the password of the account that owns the item:
+  `password-reprompt.service.ts` and `password-reprompt.component.ts` (passkey window), and the
+  checks before filling in `autofill.service.ts` and `context-menu-clicked-handler.ts`.
+- A window that autofill opens for one item gets that item's account in its address
+  (`vault-popout-window.ts`), and makes it active, also outside combined mode.
+- A Send is saved in the account its form was opened for: `default-send-form.service.ts`, and the
+  optional account in `send-api.service.ts`, `send.service.ts` and `send-state.provider.ts`.
+- A passkey that isn't found is looked for again after syncing every unlocked account:
+  `fido2-authenticator.service.ts`, and the optional account in `default-sync.service.ts`.
+
 Branding is **not** done in upstream files: `multiwarden/scripts/brand-build.mjs` rewrites the
 built extension's name, description, manifest fields and icons (including Safari's) after the
 build, and `multiwarden/scripts/brand-desktop.mjs` does the same for the desktop app (plus the

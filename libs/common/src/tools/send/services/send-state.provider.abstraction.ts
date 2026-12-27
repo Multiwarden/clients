@@ -13,7 +13,8 @@ export abstract class SendStateProvider {
   encryptedState$: Observable<EncryptedSendState>;
   decryptedState$: Observable<SendView[]>;
 
-  getEncryptedSends: () => Promise<EncryptedSendState>;
+  /** Multiwarden: `multiwardenUserId` reads another account than the active one. */
+  getEncryptedSends: (multiwardenUserId?: UserId) => Promise<EncryptedSendState>;
 
   setEncryptedSends: (value: { [id: string]: SendData }, userId: UserId) => Promise<void>;
 

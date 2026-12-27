@@ -116,15 +116,19 @@ export class SendApiService implements SendApiServiceAbstraction {
     file: File | ArrayBuffer | null,
     plaintextPassword?: string,
     signal?: AbortSignal,
+    multiwardenUserId?: UserId,
   ): Promise<Send> {
-    const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
+    // Multiwarden: the account the Send was started in.
+    const userId =
+      multiwardenUserId ??
+      (await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId)));
 
     const sdkView =
       view.id == null && view.type === SendType.File
         ? await this.createFileSend(view, file, userId, plaintextPassword, signal)
         : await this.mutateSend(view, userId, plaintextPassword);
 
-    return await this.refreshAfterMutation(sdkView.id as unknown as string);
+    return await this.refreshAfterMutation(sdkView.id as unknown as string, multiwardenUserId);
   }
 
   async delete(id: string): Promise<any> {
@@ -243,12 +247,14 @@ export class SendApiService implements SendApiServiceAbstraction {
    * Falls back to the SDK's local copy if the server refetch fails, rather than failing a
    * mutation that already landed (a retry would duplicate the send).
    */
-  async refreshAfterMutation(sendId: string): Promise<Send> {
+  async refreshAfterMutation(sendId: string, multiwardenUserId?: UserId): Promise<Send> {
     try {
-      return await this.refreshSendFromServer(sendId);
+      return await this.refreshSendFromServer(sendId, multiwardenUserId);
     } catch (error) {
       this.logService.error(`Send refresh failed after successful mutation: ${error}`);
-      const local = await this.sendService.getFromState(sendId);
+      const local = await (multiwardenUserId
+        ? this.sendService.getFromState(sendId, multiwardenUserId)
+        : this.sendService.getFromState(sendId));
       if (local == null) {
         throw error;
       }
@@ -358,10 +364,14 @@ export class SendApiService implements SendApiServiceAbstraction {
   }
 
   // The SDK only exposes plaintext views; local state needs the wire-encrypted form.
-  private async refreshSendFromServer(id: string): Promise<Send> {
-    const r = await this.apiService.send("GET", "/sends/" + id, null, true, true);
+  private async refreshSendFromServer(id: string, multiwardenUserId?: UserId): Promise<Send> {
+    const r = multiwardenUserId
+      ? await this.apiService.send("GET", "/sends/" + id, null, multiwardenUserId, true)
+      : await this.apiService.send("GET", "/sends/" + id, null, true, true);
     const data = new SendData(new SendResponse(r));
-    await this.sendService.upsert(data);
+    await (multiwardenUserId
+      ? this.sendService.upsert(data, multiwardenUserId)
+      : this.sendService.upsert(data));
     return new Send(data);
   }
 
