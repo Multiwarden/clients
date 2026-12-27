@@ -157,6 +157,7 @@ export {
 } from "./tokens/vault-item-filter.token";
 export { VAULT_ROW_ACTIONS } from "./tokens/vault-row-actions.token";
 // Multiwarden: "Copy or move to account" in an item's menu.
+export { multiwardenOwnInitialValues } from "./multiwarden/own-initial-values";
 export { MultiwardenTransferAction } from "./multiwarden/multiwarden-transfer-action";
 export {
   ACTIVE_FILTER_ID,
