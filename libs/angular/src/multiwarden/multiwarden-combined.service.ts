@@ -265,6 +265,49 @@ export class MultiwardenCombinedService {
     );
   }
 
+  /** Whether `check` holds for any account the vault shows, for what those accounts share. */
+  anyAccount$(check: (userId: UserId) => Observable<boolean>): Observable<boolean> {
+    return this.userIds$.pipe(
+      switchMap((userIds) =>
+        userIds.length === 0
+          ? of(false)
+          : combineLatest(userIds.map(check)).pipe(map((results) => results.some(Boolean))),
+      ),
+      distinctUntilChanged(),
+    );
+  }
+
+  /**
+   * A test for whether `check` holds for the account of every given item. Items without a known
+   * account count as the active account's, and so does every item outside combined mode.
+   */
+  everyOwner$(
+    check: (userId: UserId) => Observable<boolean>,
+  ): Observable<(itemIds: readonly string[]) => boolean> {
+    const active$ = this.accountService?.activeAccount$ ?? of(null);
+    return combineLatest([this.enabled$, this.userIds$]).pipe(
+      switchMap(([enabled, userIds]) =>
+        combineLatest([
+          active$,
+          userIds.length === 0
+            ? of<UserId[]>([])
+            : combineLatest(userIds.map(check)).pipe(
+                map((results) => userIds.filter((_, index) => results[index])),
+              ),
+        ]).pipe(
+          map(
+            ([active, passing]) =>
+              (itemIds: readonly string[]) =>
+                itemIds.every((id) => {
+                  const owner = (enabled ? this.scope?.ownerOf(id) : undefined) ?? active?.id;
+                  return owner != null && passing.includes(owner);
+                }),
+          ),
+        ),
+      ),
+    );
+  }
+
   /**
    * Runs `act` once per account for the given item or folder ids, with that account made active
    * first, and resolves to whether every call succeeded. Ids without a known account go with the

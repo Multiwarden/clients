@@ -142,6 +142,25 @@ describe("Multiwarden bulk actions in combined mode", () => {
     ]);
   });
 
+  it.each([
+    ["b", bob],
+    ["a", alice],
+  ])("offers to archive only items whose own account has Premium (%s)", async (id, premium) => {
+    archiveService.userCanArchive$.mockImplementation((userId) => of(userId === premium));
+    const service = TestBed.inject(VaultBatchBarService) as VaultBatchBarService<CipherView>;
+
+    // Whichever account is active.
+    for (const active of [alice, bob]) {
+      activeAccount$.next({ id: active, email: "" });
+      await new Promise((resolve) => setTimeout(resolve));
+      service.selection.setSelection({ cipher: cipher(id) });
+      expect(service.canArchive()).toBe(true);
+
+      service.selection.setSelection({ cipher: cipher("a") }, { cipher: cipher("b") });
+      expect(service.canArchive()).toBe(false);
+    }
+  });
+
   it("offers folders only for items of one account", () => {
     const service = TestBed.inject(VaultBatchBarService) as VaultBatchBarService<CipherView>;
 

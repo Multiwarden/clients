@@ -2,12 +2,10 @@
 // @ts-strict-ignore
 import { CommonModule } from "@angular/common";
 import { Component, viewChild, input, inject } from "@angular/core";
-import { combineLatest, firstValueFrom, map, switchMap } from "rxjs";
+import { combineLatest, firstValueFrom } from "rxjs";
 
 import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/premium-badge";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
+import { MultiwardenArchiveService } from "@bitwarden/angular/multiwarden";
 import { TreeNode } from "@bitwarden/common/vault/models/domain/tree-node";
 import { NavigationModule, A11yTitleDirective } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
@@ -21,8 +19,8 @@ import { VaultFilter, CipherStatus, CipherTypeFilter } from "@bitwarden/vault";
   imports: [CommonModule, A11yTitleDirective, NavigationModule, PremiumBadgeComponent, I18nPipe],
 })
 export class StatusFilterComponent {
-  private accountService: AccountService = inject(AccountService);
-  private cipherArchiveService: CipherArchiveService = inject(CipherArchiveService);
+  // Multiwarden: in combined mode, the archive of every unlocked account.
+  private multiwardenArchive = inject(MultiwardenArchiveService);
 
   protected readonly activeFilter = input.required<VaultFilter>();
 
@@ -54,16 +52,9 @@ export class StatusFilterComponent {
     }
   }
 
-  private userId$ = this.accountService.activeAccount$.pipe(getUserId);
-  protected canArchive$ = this.userId$.pipe(
-    switchMap((userId) => this.cipherArchiveService.userCanArchive$(userId)),
-  );
+  protected canArchive$ = this.multiwardenArchive.canArchive$;
 
-  protected hasArchivedCiphers$ = this.userId$.pipe(
-    switchMap((userId) =>
-      this.cipherArchiveService.archivedCiphers$(userId).pipe(map((ciphers) => ciphers.length > 0)),
-    ),
-  );
+  protected hasArchivedCiphers$ = this.multiwardenArchive.hasItems$;
 
   protected async handleArchiveFilter(event: Event) {
     const [canArchive, hasArchivedCiphers] = await firstValueFrom(

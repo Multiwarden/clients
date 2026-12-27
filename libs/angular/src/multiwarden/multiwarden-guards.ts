@@ -1,7 +1,9 @@
 import { inject } from "@angular/core";
 import { ActivatedRouteSnapshot, CanActivateFn } from "@angular/router";
-import { firstValueFrom } from "rxjs";
+import { firstValueFrom, Observable } from "rxjs";
 
+import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
+import { SendType } from "@bitwarden/common/tools/send/types/send-type";
 import { UserId } from "@bitwarden/common/types/guid";
 import { CenterPositionStrategy, DialogService } from "@bitwarden/components";
 
@@ -23,7 +25,8 @@ export const multiwardenCipherOwnerGuard: CanActivateFn = async (route: Activate
 
 /**
  * Multiwarden: in combined mode, a new item or Send first asks which account it goes into, then
- * opens Bitwarden's normal form with that account active.
+ * opens Bitwarden's normal form with that account active. A file Send needs Premium, so there only
+ * the accounts that have it can be chosen.
  */
 export const multiwardenNewItemTargetGuard: CanActivateFn = async (
   route: ActivatedRouteSnapshot,
@@ -36,24 +39,42 @@ export const multiwardenNewItemTargetGuard: CanActivateFn = async (
   ) {
     return true;
   }
-  return multiwardenChooseNewItemAccount(inject(MultiwardenCombinedService), inject(DialogService));
+  const billing = inject(BillingAccountProfileStateService);
+  const isFileSend =
+    route.routeConfig?.path === "add-send" &&
+    route.queryParamMap.get("type") === String(SendType.File);
+  return multiwardenChooseNewItemAccount(
+    inject(MultiwardenCombinedService),
+    inject(DialogService),
+    isFileSend ? (userId) => billing.hasPremiumFromAnySource$(userId) : undefined,
+  );
 };
 
 /**
  * Multiwarden: in combined mode, asks which account a new item goes into and makes it active.
  * Resolves to false when the user cancels; true when there was nothing to ask or an account
- * was chosen. For clients that open the new-item form without a route (desktop).
+ * was chosen. For clients that open the new-item form without a route (desktop). With `allowed`,
+ * only the accounts it holds for can be chosen; without any, Bitwarden's form says what is missing.
  */
 export async function multiwardenChooseNewItemAccount(
   combined: MultiwardenCombinedService,
   dialogService: DialogService,
+  allowed?: (userId: UserId) => Observable<boolean>,
 ): Promise<boolean> {
   if (!(await firstValueFrom(combined.enabled$))) {
     return true;
   }
-  const accounts = (await firstValueFrom(combined.accounts$)).filter((a) => a.unlocked);
-  if (accounts.length < 2) {
+  const unlocked = (await firstValueFrom(combined.accounts$)).filter((a) => a.unlocked);
+  if (unlocked.length < 2) {
     return true;
+  }
+  let accounts = unlocked;
+  if (allowed) {
+    const results = await Promise.all(unlocked.map((a) => firstValueFrom(allowed(a.userId))));
+    accounts = unlocked.filter((_, index) => results[index]);
+    if (accounts.length === 0) {
+      return true;
+    }
   }
 
   const dialogRef = dialogService.open<UserId | undefined>(
