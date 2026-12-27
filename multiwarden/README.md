@@ -209,10 +209,10 @@ Multiwarden follows Bitwarden's **released** browser extension and desktop app (
 - **Settings → Actions → General → Workflow permissions**: tick "Allow GitHub Actions to create
   and approve pull requests" (the sync opens PRs, Merge sync merges them).
 - **Settings → Branches**: a rule for `main` that requires the Multiwarden CI checks
-  (`Lint and test`, `Build chrome`, `Build edge`, `Build opera`, `Build firefox`,
-  `Build desktop linux`, `Build desktop windows`) before merging, so changes go through pull
-  requests. Don't require the macOS and Safari builds: they don't run on pull requests, because
-  GitHub often has no Mac free. They run on `main`, for syncs and for releases.
+  (`Lint and test`, `Build chrome`, `Build firefox`, `Build desktop linux`,
+  `Build desktop windows`) before merging, so changes go through pull requests. Don't require the
+  Edge, Opera, macOS and Safari builds: they don't run on pull requests, to keep those quick (and
+  GitHub often has no Mac free). They run on `main`, for syncs and for releases.
 - **Settings → Secrets and variables → Actions**: the Chrome Web Store secrets, see
   [store/chrome-web-store.md](store/chrome-web-store.md).
 

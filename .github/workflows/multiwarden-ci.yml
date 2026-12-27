@@ -23,6 +23,12 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  # Releases and syncs (workflow_dispatch) get their own group, so they never wait for or lose to
+  # a push. A newer commit replaces the run of an older one, on pull requests and on main.
+  group: multiwarden-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
 permissions:
   contents: write
 
@@ -102,15 +108,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - browser: chrome
-            manifest: "3"
-          - browser: edge
-            manifest: "3"
-          - browser: opera
-            manifest: "3"
-          - browser: firefox
-            manifest: "2"
+        # Edge and Opera use the same Manifest V3 code as Chrome, so pull requests skip them. They
+        # still build on main, for syncs and for releases.
+        browser: ${{ fromJSON(github.event_name == 'pull_request' && '["chrome", "firefox"]' || '["chrome", "edge", "opera", "firefox"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -127,7 +127,7 @@ jobs:
         env:
           NODE_ENV: production
           BROWSER: ${{ matrix.browser }}
-          MANIFEST_VERSION: ${{ matrix.manifest }}
+          MANIFEST_VERSION: ${{ matrix.browser == 'firefox' && '2' || '3' }}
           NODE_OPTIONS: --max-old-space-size=8192
         run: npx webpack
 
@@ -221,6 +221,9 @@ jobs:
           "windows": "--win --x64",
           "macos": "--mac --universal"
         }')[matrix.os] }}
+      # Compressing the installers takes minutes, so on pull requests they are bigger but quick.
+      COMPRESSION_ARGS: >-
+        ${{ github.event_name == 'pull_request' && '-c.compression=store -c.deb.compression=gz' || '' }}
       PACKAGE_FILES: >-
         ${{ fromJSON('{
           "linux": "Multiwarden-*.AppImage Multiwarden-*.deb latest-linux.yml",
@@ -276,7 +279,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: |
           npx electron-builder --config ../../multiwarden/.build/electron-builder.json \
-            $PACKAGE_ARGS -p never
+            $PACKAGE_ARGS $COMPRESSION_ARGS -p never
           # The update files the app checks (see multiwarden/scripts/desktop-update-info.mjs).
           node ../../multiwarden/scripts/desktop-update-info.mjs dist
           mkdir -p ../../desktop-dist
