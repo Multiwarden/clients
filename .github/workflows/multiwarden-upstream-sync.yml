@@ -129,12 +129,20 @@ jobs:
 
           # A new Bitwarden version starts the Multiwarden release number at 1 again
           # (version = <Bitwarden version>.<release>, see multiwarden/README.md).
+          # The desktop app shares that number but can stay on its Bitwarden version. The number then
+          # goes up instead, or the new desktop build would be older than the released one.
           read_version='JSON.parse(require("fs").readFileSync(0, "utf8")).version'
           old_version="$(git show HEAD:apps/browser/src/manifest.json | node -p "$read_version")"
           new_version="$(node -p "$read_version" < apps/browser/src/manifest.json 2> /dev/null || echo "$old_version")"
           if [ "$old_version" != "$new_version" ]; then
-            echo "Bitwarden $old_version -> $new_version: resetting the Multiwarden release to 1"
-            printf '{\n  "release": 1\n}\n' > multiwarden/version.json
+            old_desktop="$(git show HEAD:apps/desktop/package.json | node -p "$read_version")"
+            new_desktop="$(node -p "$read_version" < apps/desktop/package.json 2> /dev/null || echo "$old_desktop")"
+            release=1
+            if [ "$old_desktop" = "$new_desktop" ]; then
+              release="$(node -p 'require("./multiwarden/version.json").release + 1')"
+            fi
+            echo "Bitwarden $old_version -> $new_version: setting the Multiwarden release to $release"
+            printf '{\n  "release": %s\n}\n' "$release" > multiwarden/version.json
             git add multiwarden/version.json
           fi
 
