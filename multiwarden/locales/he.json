@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "הגדרות עבור"
   },
+  "multiwardenAccountName": {
+    "message": "השם שלך לחשבון הזה"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "מוצג במקום כתובת הדוא\"ל, רק בדפדפן הזה."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "הצעת הפריטים של חשבון זה באתרים"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "כשהאפשרות כבויה, עדיין אפשר למצוא את הפריטים בכספת."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "לא מוצע באתרים"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "להציע קודם את החשבון האחרון שהיה בשימוש"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "בכל אתר, הפריטים מהחשבון האחרון שבו השתמשת שם מופיעים ראשונים."
+  },
+  "multiwardenTransfer": {
+    "message": "העתקה או העברה לחשבון"
+  },
+  "multiwardenTransferDesc": {
+    "message": "מפתחות גישה וקבצים מצורפים עוברים גם הם, תיקיות לא. בהעברה, המקור עובר לאשפה לאחר שההעתק הושלם."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "פריט זה שייך לארגון, ולכן אפשר רק להעתיק אותו. מפתחות גישה וקבצים מצורפים עוברים גם הם."
+  },
+  "multiwardenTransferBusy": {
+    "message": "יש להשאיר את החלון הזה פתוח עד הסיום."
+  },
+  "multiwardenTransferCopied": {
+    "message": "הפריט הועתק אל $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "הפריט הועבר אל $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "הפריט הועתק אל $ACCOUNT$, אבל המקור עדיין בחשבון שלו.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "לא ניתן היה להעתיק את הפריט. המקור לא השתנה."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "ההעתק בחשבון $ACCOUNT$ אינו שלם, לכן יש למחוק אותו. המקור לא השתנה.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "כללי ארגון אינם מאפשרים להעתיק את הפריט הזה."
+  },
   "multiwardenPageLoadAccount": {
     "message": "מילוי אוטומטי בטעינה משתמש ב"
   },

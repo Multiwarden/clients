@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "პარამეტრები ანგარიშისთვის"
   },
+  "multiwardenAccountName": {
+    "message": "თქვენი სახელი ამ ანგარიშისთვის"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "ელფოსტის მისამართის ნაცვლად ჩანს, მხოლოდ ამ ბრაუზერში."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "ამ ანგარიშის ელემენტების შეთავაზება ვებსაიტებზე"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "გამორთვისას მისი ელემენტები მაინც იპოვება საცავში."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "ვებსაიტებზე არ არის შეთავაზებული"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "ჯერ ბოლოს გამოყენებული ანგარიშის შეთავაზება"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "თითოეულ ვებსაიტზე პირველია იქ ბოლოს გამოყენებული ანგარიშის ელემენტები."
+  },
+  "multiwardenTransfer": {
+    "message": "ანგარიშში კოპირება ან გადატანა"
+  },
+  "multiwardenTransferDesc": {
+    "message": "წვდომის გასაღებები და დანართებიც გადადის, საქაღალდეები — არა. გადატანისას ორიგინალი ნაგავში გადადის, როცა ასლი სრულია."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "ეს ელემენტი ორგანიზაციას ეკუთვნის, ამიტომ მხოლოდ კოპირება შეიძლება. წვდომის გასაღებები და დანართებიც გადადის."
+  },
+  "multiwardenTransferBusy": {
+    "message": "დასრულებამდე ეს ფანჯარა ღია დატოვეთ."
+  },
+  "multiwardenTransferCopied": {
+    "message": "ელემენტი დაკოპირდა: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "ელემენტი გადატანილია: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "ელემენტი დაკოპირდა: $ACCOUNT$, მაგრამ ორიგინალი ისევ თავის ანგარიშშია.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "ელემენტის კოპირება ვერ მოხერხდა. ორიგინალი არ შეცვლილა."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "ასლი ანგარიშში $ACCOUNT$ არასრულია, ამიტომ წაშალეთ. ორიგინალი არ შეცვლილა.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "ორგანიზაციის წესები ამ ელემენტის კოპირებას არ უშვებს."
+  },
   "multiwardenPageLoadAccount": {
     "message": "გვერდის ჩატვირთვისას ავტოშევსება იყენებს"
   },

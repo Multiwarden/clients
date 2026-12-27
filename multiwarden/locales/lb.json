@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Astellunge fir"
   },
+  "multiwardenAccountName": {
+    "message": "Ären Numm fir dëse Kont"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Gëtt amplaz vun der E-Mail-Adress ugewisen, nëmmen an dësem Browser."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Elementer vun dësem Kont op Websäiten virschloen"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Wann ausgeschalt, fannt Dir seng Elementer weiderhin am Tresor."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Gëtt op Websäite net virgeschloen"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "De leschte benotzte Kont als éischt virschloen"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Op all Websäit stinn d'Elementer vum Kont, deen Dir do fir d'lescht benotzt hutt, uewen."
+  },
+  "multiwardenTransfer": {
+    "message": "An e Kont kopéieren oder verréckelen"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passkeys an Unhäng kommen mat, Dossieren net. Beim Verréckele kënnt den Original an d'Dreckskëscht, soubal d'Kopie komplett ass."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Dëst Element gehéiert enger Organisatioun a kann dofir nëmme kopéiert ginn. Passkeys an Unhäng kommen mat."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Loosst dës Fënster op, bis et fäerdeg ass."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Element op $ACCOUNT$ kopéiert",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Element op $ACCOUNT$ verréckelt",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Element op $ACCOUNT$ kopéiert, awer den Original ass nach a sengem Kont.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "D'Element konnt net kopéiert ginn. Den Original ass onverännert."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "D'Kopie an $ACCOUNT$ ass net komplett, läscht se w.e.g. Den Original ass onverännert.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "D'Reegele vun enger Organisatioun erlaben et net, dëst Element ze kopéieren."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Autofill beim Lueden benotzt"
   },

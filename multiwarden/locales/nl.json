@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Instellingen voor"
   },
+  "multiwardenAccountName": {
+    "message": "Jouw naam voor dit account"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Wordt getoond in plaats van het e-mailadres, alleen in deze browser."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Items van dit account voorstellen op websites"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Staat dit uit, dan vind je de items nog wel in de kluis."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Niet voorgesteld op websites"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Laatst gebruikte account eerst voorstellen"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Op elke website staan items van het account dat je daar het laatst gebruikte bovenaan."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopiëren of verplaatsen naar account"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passkeys en bijlagen gaan mee, mappen niet. Bij verplaatsen gaat het origineel naar de prullenbak zodra de kopie compleet is."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Dit item hoort bij een organisatie en kan daarom alleen worden gekopieerd. Passkeys en bijlagen gaan mee."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Houd dit venster open tot het klaar is."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Item gekopieerd naar $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Item verplaatst naar $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Item gekopieerd naar $ACCOUNT$, maar het origineel staat nog in het oude account.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Het item kon niet worden gekopieerd. Het origineel is niet gewijzigd."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "De kopie in $ACCOUNT$ is niet compleet, dus verwijder die. Het origineel is niet gewijzigd.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "De regels van een organisatie staan niet toe dat je dit item kopieert."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Automatisch invullen bij laden gebruikt"
   },

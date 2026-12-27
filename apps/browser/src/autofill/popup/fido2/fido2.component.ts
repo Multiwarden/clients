@@ -51,6 +51,7 @@ import {
 } from "@bitwarden/components";
 import { PasswordRepromptService } from "@bitwarden/vault";
 
+import { multiwardenSetting$ } from "../../../multiwarden/multiwarden-settings";
 import { ZonedMessageListenerService } from "../../../platform/browser/zoned-message-listener.service";
 import { PopupHeaderComponent } from "../../../platform/popup/layout/popup-header.component";
 import { PopupPageComponent } from "../../../platform/popup/layout/popup-page.component";
@@ -64,7 +65,6 @@ import {
   getLastAccountForSite as getLastPasskeyAccount,
   setLastAccountForSite as setLastPasskeyAccount,
 } from "../../multiwarden/last-account";
-import { multiwardenSetting$ } from "../../../multiwarden/multiwarden-settings";
 import { CipherUse, FillCipherPolicy } from "../../services/abstractions/fill-cipher-policy";
 
 import { Fido2CipherRowComponent } from "./fido2-cipher-row.component";

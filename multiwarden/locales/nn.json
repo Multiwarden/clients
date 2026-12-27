@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Innstillingar for"
   },
+  "multiwardenAccountName": {
+    "message": "Namnet ditt på denne kontoen"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Blir vist i staden for e-postadressa, berre i denne nettlesaren."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Føreslå elementa til denne kontoen på nettstader"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Når det er av, finn du framleis elementa i kvelven."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Blir ikkje føreslått på nettstader"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Føreslå sist brukte konto først"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "På kvar nettstad kjem elementa frå kontoen du sist brukte der, først."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopier eller flytt til konto"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passnøklar og vedlegg blir med, mapper blir ikkje med. Når du flyttar, hamnar originalen i papirkorga når kopien er fullstendig."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Dette elementet høyrer til ein organisasjon og kan difor berre kopierast. Passnøklar og vedlegg blir med."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Hald dette vindauget ope til det er ferdig."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Element kopiert til $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Element flytta til $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Elementet er kopiert til $ACCOUNT$, men originalen er framleis i kontoen sin.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Elementet kunne ikkje kopierast. Originalen er ikkje endra."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopien i $ACCOUNT$ er ufullstendig, så slett han. Originalen er ikkje endra.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Reglane til ein organisasjon tillèt ikkje at dette elementet blir kopiert."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Autofyll ved lasting brukar"
   },

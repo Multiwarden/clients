@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Настройки за"
   },
+  "multiwardenAccountName": {
+    "message": "Вашето име за този акаунт"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Показва се вместо адреса на е-пощата, само в този браузър."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Предлагане на елементите от този акаунт в уеб сайтове"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Когато е изключено, елементите му пак могат да се намерят в трезора."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Не се предлага в уеб сайтове"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Първо да се предлага последно използваният акаунт"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Във всеки уеб сайт първи са елементите от акаунта, който последно сте използвали там."
+  },
+  "multiwardenTransfer": {
+    "message": "Копиране или преместване в акаунт"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Секретните ключове и прикачените файлове се прехвърлят, папките — не. При преместване оригиналът отива в кошчето, след като копието е завършено."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Този елемент принадлежи на организация, затова може само да се копира. Секретните ключове и прикачените файлове също се копират."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Дръжте този прозорец отворен до края."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Елементът е копиран в $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Елементът е преместен в $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Елементът е копиран в $ACCOUNT$, но оригиналът все още е в своя акаунт.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Елементът не можа да бъде копиран. Оригиналът не е променен."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Копието в $ACCOUNT$ е непълно, затова го изтрийте. Оригиналът не е променен.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Правилата на организация не позволяват копирането на този елемент."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Автоматичното попълване при зареждане използва"
   },

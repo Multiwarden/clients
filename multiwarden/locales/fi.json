@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Asetukset tilille"
   },
+  "multiwardenAccountName": {
+    "message": "Nimesi tälle tilille"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Näytetään sähköpostiosoitteen sijaan vain tässä selaimessa."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Ehdota tämän tilin kohteita sivustoilla"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Kun tämä on pois päältä, löydät kohteet yhä holvista."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Ei ehdoteta sivustoilla"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Ehdota viimeksi käytettyä tiliä ensin"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Kullakin sivustolla näytetään ensin siellä viimeksi käyttämäsi tilin kohteet."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopioi tai siirrä tilille"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Suojausavaimet ja liitteet siirtyvät mukana, kansiot eivät. Siirrettäessä alkuperäinen siirtyy roskakoriin, kun kopio on valmis."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Tämä kohde kuuluu organisaatiolle, joten sen voi vain kopioida. Suojausavaimet ja liitteet siirtyvät mukana."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Pidä tämä ikkuna auki, kunnes toiminto on valmis."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Kohde kopioitiin tilille $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Kohde siirrettiin tilille $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Kohde kopioitiin tilille $ACCOUNT$, mutta alkuperäinen on yhä omalla tilillään.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Kohdetta ei voitu kopioida. Alkuperäinen ei muuttunut."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopio tilillä $ACCOUNT$ on puutteellinen, joten poista se. Alkuperäinen ei muuttunut.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Organisaation säännöt eivät salli tämän kohteen kopiointia."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Automaattinen täyttö latauksessa käyttää"
   },

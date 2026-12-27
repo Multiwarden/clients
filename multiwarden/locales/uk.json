@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Налаштування для"
   },
+  "multiwardenAccountName": {
+    "message": "Ваша назва для цього облікового запису"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Показується замість адреси е-пошти, лише в цьому браузері."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Пропонувати записи цього облікового запису на вебсайтах"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Якщо вимкнено, його записи все одно можна знайти у сховищі."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Не пропонується на вебсайтах"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Спершу пропонувати останній використаний обліковий запис"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "На кожному вебсайті першими йдуть записи облікового запису, який ви там використовували востаннє."
+  },
+  "multiwardenTransfer": {
+    "message": "Копіювати або перемістити до облікового запису"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Ключі доступу та вкладення переносяться, теки — ні. Під час переміщення оригінал потрапляє в смітник, коли копія готова."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Цей запис належить організації, тому його можна лише скопіювати. Ключі доступу та вкладення теж копіюються."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Не закривайте це вікно до завершення."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Запис скопійовано до $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Запис переміщено до $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Запис скопійовано до $ACCOUNT$, але оригінал залишився у своєму обліковому записі.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Не вдалося скопіювати запис. Оригінал не змінено."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Копія в $ACCOUNT$ неповна, тому видаліть її. Оригінал не змінено.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Правила організації не дозволяють копіювати цей запис."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Автозаповнення під час завантаження використовує"
   },

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Setări pentru"
   },
+  "multiwardenAccountName": {
+    "message": "Numele dvs. pentru acest cont"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Afișat în locul adresei de e-mail, doar în acest browser."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Sugerează articolele acestui cont pe site-uri"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Când este dezactivat, găsiți în continuare articolele în seif."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Nu este sugerat pe site-uri"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Sugerează întâi ultimul cont folosit"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Pe fiecare site apar întâi articolele contului folosit ultima dată acolo."
+  },
+  "multiwardenTransfer": {
+    "message": "Copiază sau mută într-un cont"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Cheile de acces și atașamentele merg împreună, dosarele nu. La mutare, originalul ajunge în coșul de gunoi după ce copia este completă."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Acest articol aparține unei organizații, deci poate fi doar copiat. Cheile de acces și atașamentele merg împreună."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Țineți această fereastră deschisă până la final."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Articol copiat în $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Articol mutat în $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Articol copiat în $ACCOUNT$, dar originalul este încă în contul său.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Articolul nu a putut fi copiat. Originalul nu s-a schimbat."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Copia din $ACCOUNT$ este incompletă, deci ștergeți-o. Originalul nu s-a schimbat.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Regulile unei organizații nu permit copierea acestui articol."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Completarea la încărcare folosește"
   },

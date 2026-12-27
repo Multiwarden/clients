@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "ဆက်တင် အကောင့်"
   },
+  "multiwardenAccountName": {
+    "message": "ဤအကောင့်အတွက် သင့်အမည်"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "ဤဘရောက်ဇာတွင်သာ အီးမေးလ်လိပ်စာအစား ပြသည်။"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "ဝဘ်ဆိုက်များတွင် ဤအကောင့်၏ အရာများကို အကြံပြုပါ"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "ပိတ်ထားလည်း ၎င်း၏ အရာများကို သေတ္တာတွင် ရှာတွေ့နိုင်သည်။"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "ဝဘ်ဆိုက်များတွင် အကြံမပြုပါ"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "နောက်ဆုံးသုံးသော အကောင့်ကို ဦးစွာ အကြံပြုပါ"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "ဝဘ်ဆိုက်တိုင်းတွင် သင်နောက်ဆုံးသုံးခဲ့သော အကောင့်၏ အရာများက ဦးစွာ ပေါ်သည်။"
+  },
+  "multiwardenTransfer": {
+    "message": "အကောင့်သို့ ကူးယူရန် သို့မဟုတ် ရွှေ့ရန်"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passkey နှင့် ပူးတွဲဖိုင်များ ပါသွားသော်လည်း ဖိုင်တွဲများ မပါပါ။ ရွှေ့လျှင် မိတ္တူပြည့်စုံပြီးနောက် မူရင်းသည် အမှိုက်ပုံးသို့ ရောက်သည်။"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "ဤအရာသည် အဖွဲ့အစည်းတစ်ခုပိုင်ဖြစ်၍ ကူးယူရုံသာ ရနိုင်သည်။ Passkey နှင့် ပူးတွဲဖိုင်များ ပါသွားသည်။"
+  },
+  "multiwardenTransferBusy": {
+    "message": "ပြီးဆုံးသည်အထိ ဤဝင်းဒိုးကို ဖွင့်ထားပါ။"
+  },
+  "multiwardenTransferCopied": {
+    "message": "$ACCOUNT$ သို့ ကူးယူပြီးပါပြီ",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "$ACCOUNT$ သို့ ရွှေ့ပြီးပါပြီ",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "$ACCOUNT$ သို့ ကူးယူပြီးသော်လည်း မူရင်းသည် ၎င်း၏အကောင့်တွင် ရှိနေသေးသည်။",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "ကူးယူ၍ မရပါ။ မူရင်း မပြောင်းလဲပါ။"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ ရှိ မိတ္တူ မပြည့်စုံသဖြင့် ဖျက်ပါ။ မူရင်း မပြောင်းလဲပါ။",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "အဖွဲ့အစည်း၏ စည်းမျဉ်းများက ဤအရာကို ကူးယူခွင့်မပြုပါ။"
+  },
   "multiwardenPageLoadAccount": {
     "message": "စာမျက်နှာဖွင့်ချိန် အလိုအလျောက်ဖြည့်ရာတွင် သုံးသည်"
   },

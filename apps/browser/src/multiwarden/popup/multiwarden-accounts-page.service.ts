@@ -9,7 +9,10 @@ import {
 import { UserId } from "@bitwarden/common/types/guid";
 import { CenterPositionStrategy, DialogService } from "@bitwarden/components";
 
-import { AccountSwitcherService } from "../../auth/popup/account-switching/services/account-switcher.service";
+import {
+  AccountSwitcherService,
+  AvailableAccount,
+} from "../../auth/popup/account-switching/services/account-switcher.service";
 
 /**
  * Multiwarden: the accounts page in combined mode. There the active account is only the one whose
@@ -28,7 +31,7 @@ export class MultiwardenAccountsPageService {
   );
 
   /**
-   * The account switcher's list. In combined mode no account is marked active, and the order is
+   * The account switcher's list, with the user's own names for the accounts. In combined mode no account is marked active, and the order is
    * the account menu's, so it doesn't change with the item used last.
    */
   readonly accounts$ = combineLatest([
@@ -36,7 +39,8 @@ export class MultiwardenAccountsPageService {
     this.combinedOn$,
     this.combined.accounts$,
   ]).pipe(
-    map(([available, combinedOn, accounts]) => {
+    map(([listed, combinedOn, accounts]) => {
+      const available = listed.map((item) => withOwnName(item, accounts));
       if (!combinedOn) {
         return available;
       }
@@ -86,4 +90,19 @@ export class MultiwardenAccountsPageService {
     }
     await this.combined.activate(accounts.find((a) => a.unlocked && a.userId !== userId)?.userId);
   }
+}
+
+/** Shows an account that has its own name by that name, with the email address below it. */
+function withOwnName(item: AvailableAccount, accounts: MultiwardenAccount[]): AvailableAccount {
+  const account = accounts.find((a) => a.userId === item.id);
+  if (account == null || account.label === account.email) {
+    return item;
+  }
+  return {
+    ...item,
+    name: account.name,
+    // The page's first line.
+    email: account.label,
+    server: [account.email, item.server].filter(Boolean).join(" · "),
+  };
 }

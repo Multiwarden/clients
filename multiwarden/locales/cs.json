@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Nastavení pro"
   },
+  "multiwardenAccountName": {
+    "message": "Váš název pro tento účet"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Zobrazuje se místo e-mailové adresy, jen v tomto prohlížeči."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Nabízet položky tohoto účtu na webech"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Když je vypnuto, jeho položky stále najdete v trezoru."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Nenabízí se na webech"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Nejprve nabízet naposledy použitý účet"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Na každém webu jsou první položky účtu, který jste tam použili naposledy."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopírovat nebo přesunout do účtu"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Přístupové klíče a přílohy se přenesou, složky ne. Při přesunu jde originál do koše, jakmile je kopie úplná."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Tato položka patří organizaci, takže ji lze jen zkopírovat. Přístupové klíče a přílohy se přenesou."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Nechte toto okno otevřené, dokud se akce nedokončí."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Položka zkopírována do $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Položka přesunuta do $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Položka byla zkopírována do $ACCOUNT$, ale originál je stále ve svém účtu.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Položku se nepodařilo zkopírovat. Originál se nezměnil."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopie v $ACCOUNT$ není úplná, proto ji smažte. Originál se nezměnil.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Pravidla organizace nedovolují tuto položku kopírovat."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Automatické vyplnění při načtení používá"
   },

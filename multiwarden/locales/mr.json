@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "सेटिंग्ज यासाठी"
   },
+  "multiwardenAccountName": {
+    "message": "या खात्यासाठी तुमचे नाव"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "फक्त या ब्राउझरमध्ये ईमेल पत्त्याऐवजी दाखवले जाते."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "वेबसाइटवर या खात्यातील आयटम सुचवा"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "बंद असतानाही त्याचे आयटम तिजोरीत सापडतील."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "वेबसाइटवर सुचवले जात नाही"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "शेवटी वापरलेले खाते प्रथम सुचवा"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "प्रत्येक वेबसाइटवर, तिथे शेवटी वापरलेल्या खात्याचे आयटम प्रथम येतात."
+  },
+  "multiwardenTransfer": {
+    "message": "खात्यात कॉपी करा किंवा हलवा"
+  },
+  "multiwardenTransferDesc": {
+    "message": "पासकी आणि संलग्नके सोबत जातात, फोल्डर नाहीत. हलवताना, प्रत पूर्ण झाल्यावर मूळ आयटम कचऱ्यात जातो."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "हा आयटम एका संस्थेचा आहे, त्यामुळे तो फक्त कॉपी करता येतो. पासकी आणि संलग्नके सोबत जातात."
+  },
+  "multiwardenTransferBusy": {
+    "message": "पूर्ण होईपर्यंत ही विंडो उघडी ठेवा."
+  },
+  "multiwardenTransferCopied": {
+    "message": "आयटम $ACCOUNT$ मध्ये कॉपी केला",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "आयटम $ACCOUNT$ मध्ये हलवला",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "आयटम $ACCOUNT$ मध्ये कॉपी केला, पण मूळ अजूनही त्याच्या खात्यात आहे.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "आयटम कॉपी करता आला नाही. मूळ बदललेला नाही."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ मधील प्रत अपूर्ण आहे, म्हणून ती हटवा. मूळ बदललेला नाही.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "संस्थेचे नियम हा आयटम कॉपी करू देत नाहीत."
+  },
   "multiwardenPageLoadAccount": {
     "message": "पेज लोडवेळी ऑटोफिल वापरते"
   },

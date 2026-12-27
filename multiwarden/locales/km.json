@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "ការកំណត់សម្រាប់"
   },
+  "multiwardenAccountName": {
+    "message": "ឈ្មោះរបស់អ្នកសម្រាប់គណនីនេះ"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "បង្ហាញជំនួសអាសយដ្ឋានអ៊ីមែល តែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "ណែនាំធាតុរបស់គណនីនេះនៅលើគេហទំព័រ"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "ពេលបិទ អ្នកនៅតែអាចរកធាតុរបស់វាក្នុងទូដែក។"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "មិនត្រូវបានណែនាំនៅលើគេហទំព័រ"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "ណែនាំគណនីដែលប្រើចុងក្រោយមុនគេ"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "នៅលើគេហទំព័រនីមួយៗ ធាតុពីគណនីដែលអ្នកបានប្រើចុងក្រោយនៅទីនោះបង្ហាញមុនគេ។"
+  },
+  "multiwardenTransfer": {
+    "message": "ចម្លង ឬផ្លាស់ទីទៅគណនី"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Passkey និងឯកសារភ្ជាប់ទៅជាមួយ ប៉ុន្តែថតមិនទៅទេ។ ពេលផ្លាស់ទី ធាតុដើមទៅធុងសំរាមនៅពេលច្បាប់ចម្លងពេញលេញ។"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "ធាតុនេះជារបស់អង្គការ ដូច្នេះអាចត្រឹមតែចម្លង។ Passkey និងឯកសារភ្ជាប់ទៅជាមួយ។"
+  },
+  "multiwardenTransferBusy": {
+    "message": "ទុកបង្អួចនេះឱ្យបើករហូតដល់រួចរាល់។"
+  },
+  "multiwardenTransferCopied": {
+    "message": "បានចម្លងធាតុទៅ $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "បានផ្លាស់ទីធាតុទៅ $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "បានចម្លងធាតុទៅ $ACCOUNT$ ប៉ុន្តែធាតុដើមនៅតែក្នុងគណនីរបស់វា។",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "មិនអាចចម្លងធាតុបានទេ។ ធាតុដើមមិនបានផ្លាស់ប្ដូរទេ។"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "ច្បាប់ចម្លងក្នុង $ACCOUNT$ មិនពេញលេញ ដូច្នេះសូមលុបវា។ ធាតុដើមមិនបានផ្លាស់ប្ដូរទេ។",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "ច្បាប់របស់អង្គការមិនអនុញ្ញាតឱ្យចម្លងធាតុនេះទេ។"
+  },
   "multiwardenPageLoadAccount": {
     "message": "ការបំពេញស្វ័យប្រវត្តិពេលផ្ទុកប្រើ"
   },

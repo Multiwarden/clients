@@ -8,7 +8,7 @@ import { DeviceManagementComponentServiceAbstraction } from "@bitwarden/angular/
 import { LoginViaWebAuthnComponentService } from "@bitwarden/angular/auth/login-via-webauthn/login-via-webauthn-component.service";
 import { ChangePasswordService } from "@bitwarden/angular/auth/password-management/change-password";
 import { ExternalCheckoutPremiumUpgradeNudgeService } from "@bitwarden/angular/billing/services/external-checkout-premium-upgrade-nudge.service";
-import { MultiwardenPlatform, MultiwardenTransferAction } from "@bitwarden/angular/multiwarden";
+import { MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
 import { AngularThemingService } from "@bitwarden/angular/platform/services/theming/angular-theming.service";
 import { SafeProvider, safeProvider } from "@bitwarden/angular/platform/utils/safe-provider";
 import { ViewCacheService } from "@bitwarden/angular/platform/view-cache";
@@ -233,6 +233,7 @@ import { BrowserSessionTimeoutTypeService } from "../../key-management/session-t
 import { ForegroundUnlockService } from "../../key-management/unlock/foreground-unlock.service";
 import { ForegroundVaultTimeoutService } from "../../key-management/vault-timeout/foreground-vault-timeout.service";
 import { BrowserMultiwardenPlatform } from "../../multiwarden/popup/browser-multiwarden-platform";
+import { MultiwardenTransferAction } from "../../multiwarden/popup/multiwarden-transfer-action";
 import { BrowserActionsService } from "../../platform/actions/browser-actions.service";
 import { BrowserApi } from "../../platform/browser/browser-api";
 import { runInsideAngular } from "../../platform/browser/run-inside-angular.operator";
