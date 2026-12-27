@@ -9,10 +9,12 @@ import {
   Observable,
   startWith,
   pairwise,
+  switchMap,
 } from "rxjs";
 
 import { DomainSettingsService } from "@bitwarden/common/autofill/services/domain-settings.service";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
+import { iconsUrlFor$ } from "@bitwarden/common/multiwarden/icons-url";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
 import { buildCipherIcon, CipherIconDetails } from "@bitwarden/common/vault/icon/build-cipher-icon";
@@ -84,7 +86,12 @@ export class IconComponent {
     private readonly configService: ConfigService,
   ) {
     const iconSettings$ = combineLatest([
-      this.environmentService.environment$.pipe(map((e) => e.getIconsUrl())),
+      // Multiwarden: from the server of the item's own account.
+      toObservable(this.cipher).pipe(
+        map((cipher) => (cipher?.id == null ? undefined : String(cipher.id))),
+        distinctUntilChanged(),
+        switchMap((id) => iconsUrlFor$(this.environmentService, id)),
+      ),
       this.domainSettingsService.showFavicons$.pipe(distinctUntilChanged()),
     ]).pipe(
       map(([iconsUrl, showFavicon]) => ({ iconsUrl, showFavicon })),

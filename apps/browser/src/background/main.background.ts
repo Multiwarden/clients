@@ -141,6 +141,7 @@ import {
   MultiAccountScope,
   registerMultiAccountScope,
 } from "@bitwarden/common/multiwarden/multi-account-scope";
+import { syncOtherAccounts } from "@bitwarden/common/multiwarden/sync-other-accounts";
 import {
   AnimationControlService,
   DefaultAnimationControlService,
@@ -372,6 +373,7 @@ import {
   BrowserFido2ParentWindowReference,
   BrowserFido2UserInterfaceService,
 } from "../autofill/fido2/services/browser-fido2-user-interface.service";
+import { forgetAccount } from "../autofill/multiwarden/last-account";
 import {
   AutofillOrchestrator,
   DefaultAutofillOrchestrator,
@@ -399,6 +401,7 @@ import { ExtensionLockService } from "../key-management/lock/services/extension-
 import { BrowserSessionTimeoutTypeService } from "../key-management/session-timeout/services/browser-session-timeout-type.service";
 import { BackgroundUnlockService } from "../key-management/unlock/background-unlock.service";
 import VaultTimeoutService from "../key-management/vault-timeout/vault-timeout.service";
+import { anotherAccountLocked$ } from "../multiwarden/account-locked";
 import { keepServiceWorkerAlive } from "../multiwarden/keep-alive";
 import { multiwardenSetting$ } from "../multiwarden/multiwarden-settings";
 import { BrowserActionsService } from "../platform/actions/browser-actions.service";
@@ -1982,6 +1985,12 @@ export default class MainBackground {
         this.multiAccountScope.unlockedAccounts$.pipe(map((accounts) => accounts.length > 0)),
       );
     }
+    // Multiwarden: the suggestions still hold the items of an account that just locked.
+    anotherAccountLocked$(this.multiAccountScope.unlockedAccounts$).subscribe(() => {
+      Promise.all([this.updateOverlayCiphers(), this.refreshMenu()]).catch((error) =>
+        this.logService.error(error),
+      );
+    });
     this.webRequestBackground?.startListening();
     this.syncServiceListener?.listener$().subscribe();
     await this.autoSubmitLoginBackground.init();
@@ -2181,6 +2190,11 @@ export default class MainBackground {
     await this.stateService.clean({ userId: userBeingLoggedOut });
     await this.tokenService.clearTokens(userBeingLoggedOut);
     await this.accountService.clean(userBeingLoggedOut);
+    // Multiwarden: which sites the account was last used on. Kept after a timeout, when the same
+    // user signs in again.
+    if (logoutReason === "userInitiated" || logoutReason === "accountDeleted") {
+      await forgetAccount(userBeingLoggedOut);
+    }
 
     await this.stateEventRunnerService.handleEvent("logout", userBeingLoggedOut);
 
@@ -2319,6 +2333,12 @@ export default class MainBackground {
     if (override || lastSyncAgo >= syncInternal) {
       await this.syncService.fullSync(override);
     }
+
+    // Multiwarden: the other unlocked accounts, each by its own last sync.
+    await syncOtherAccounts(this.syncService, override, {
+      minimumAge: override ? undefined : syncInternal,
+      onError: (error) => this.logService.error("Could not sync another account", error),
+    });
   }
 
   /**

@@ -22,6 +22,7 @@ import { UserNotificationSettingsServiceAbstraction } from "@bitwarden/common/au
 import { ProductTierType } from "@bitwarden/common/billing/enums/product-tier-type.enum";
 import { NeverDomains } from "@bitwarden/common/models/domain/domain-service";
 import { accountAvatar, AccountAvatar } from "@bitwarden/common/multiwarden/account-avatar";
+import { iconsUrlFor } from "@bitwarden/common/multiwarden/icons-url";
 import { getMultiAccountScope } from "@bitwarden/common/multiwarden/multi-account-scope";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { ServerConfig } from "@bitwarden/common/platform/abstractions/config/server-config";
@@ -160,6 +161,8 @@ export default class NotificationBackground {
     bgGetCollectionData: ({ message }) => this.getCollectionData(message),
     bgGetOrgData: ({ message }) => this.getOrgData(message),
     bgGetMultiwardenAccounts: ({ sender }) => this.getMultiwardenAccounts(sender),
+    bgGetMultiwardenRemoveIndividualVault: ({ message }) =>
+      this.removeIndividualVault(message.multiwardenUserId),
     bgNeverSave: ({ sender }) => this.withSenderTab(sender, (tab) => this.saveNever(tab)),
     bgOpenAddEditVaultItemPopout: ({ message, sender }) =>
       this.withSenderTab(sender, (tab) => this.openAddEditVaultItem(message, tab)),
@@ -310,11 +313,12 @@ export default class NotificationBackground {
               cipherIds,
               CipherUse.SavePrompt,
             );
-        return cipherViews.map((cipherView) => {
+        const iconsUrls = await this.multiwardenIconsUrls(cipherViews, iconsServerUrl);
+        return cipherViews.map((cipherView, index) => {
           const organizationType = getOrganizationType(cipherView.organizationId);
           return this.convertToNotificationCipherData(
             cipherView,
-            iconsServerUrl,
+            iconsUrls[index],
             showFavicons,
             organizationType,
           );
@@ -335,12 +339,27 @@ export default class NotificationBackground {
       ];
     }
 
-    return decryptedCiphers.map((view) =>
+    const iconsUrls = await this.multiwardenIconsUrls(decryptedCiphers, iconsServerUrl);
+    return decryptedCiphers.map((view, index) =>
       this.convertToNotificationCipherData(
         view,
-        iconsServerUrl,
+        iconsUrls[index],
         showFavicons,
         getOrganizationType(view.organizationId),
+      ),
+    );
+  }
+
+  /** Multiwarden: for each item, the icon server of its own account. */
+  private multiwardenIconsUrls(
+    ciphers: CipherView[],
+    fallback: string | null,
+  ): Promise<(string | null)[]> {
+    return Promise.all(
+      ciphers.map((cipher) =>
+        getMultiAccountScope()?.ownerOf(cipher.id)
+          ? iconsUrlFor(this.environmentService, cipher.id)
+          : fallback,
       ),
     );
   }
@@ -1788,7 +1807,17 @@ export default class NotificationBackground {
     return env.getWebVaultUrl();
   }
 
-  private async removeIndividualVault(): Promise<boolean> {
+  /** @param requested Multiwarden: the account to check instead of the active one. */
+  private async removeIndividualVault(requested?: string): Promise<boolean> {
+    const requestedUserId = requested ? await this.userIdForRequest(requested) : null;
+    if (requestedUserId) {
+      return await firstValueFrom(
+        this.policyService.policyAppliesToUser$(
+          PolicyType.OrganizationDataOwnership,
+          requestedUserId,
+        ),
+      );
+    }
     return await firstValueFrom(
       this.accountService.activeAccount$.pipe(
         getUserId,

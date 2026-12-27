@@ -26,6 +26,7 @@ import {
 
 import { LoginApprovalDialogComponent } from "@bitwarden/angular/auth/login-approval/login-approval-dialog.component";
 import { DeviceTrustToastService } from "@bitwarden/angular/auth/services/device-trust-toast.service.abstraction";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { DocumentLangSetter } from "@bitwarden/angular/platform/i18n";
 import {
   AuthRequestServiceAbstraction,
@@ -83,6 +84,7 @@ const ACTIVE_USER_SYNC_TIMEOUT_MS = 1_000;
 export class AppComponent implements OnInit, OnDestroy {
   private compactModeService = inject(PopupCompactModeService);
   private sdkService = inject(SdkService);
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
 
   private lastActivity: Date;
   private activeUserId: UserId;
@@ -358,6 +360,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.lastActivity = now;
     await this.accountService.setAccountActivity(this.activeUserId, now);
+    // Multiwarden: in combined mode every shown account is in use, so none of them times out.
+    for (const userId of await firstValueFrom(this.multiwardenCombined.userIds$)) {
+      if (userId !== this.activeUserId) {
+        await this.accountService.setAccountActivity(userId, now);
+      }
+    }
   }
 
   private showToast(msg: any) {

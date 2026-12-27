@@ -16,6 +16,7 @@ import {
   timer,
 } from "rxjs";
 
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { getUserId } from "@bitwarden/common/auth/services/account.service";
 import { uuidAsString } from "@bitwarden/common/platform/abstractions/sdk/sdk.service";
@@ -101,6 +102,7 @@ export class VaultPopupListTableService {
   private readonly vaultPopupLoadingService = inject(VaultPopupLoadingService);
   private readonly ngZone = inject(NgZone);
   private readonly cipherService = inject(CipherService);
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
   private readonly accountService = inject(AccountService);
   private readonly passwordRepromptService = inject(PasswordRepromptService);
   private readonly dialogService = inject(DialogService);
@@ -364,6 +366,8 @@ export class VaultPopupListTableService {
       this.viewCipherTimeout = undefined;
     }
 
+    // Multiwarden: the launch is recorded in the account of the item.
+    await this.multiwardenCombined.prepareFor(uuidAsString(cipher.id!));
     const activeUserId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
     await this.cipherService.updateLastLaunchedDate(uuidAsString(cipher.id!), activeUserId);
 

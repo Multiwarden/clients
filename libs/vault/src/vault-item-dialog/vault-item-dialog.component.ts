@@ -21,6 +21,7 @@ import {
   EMPTY,
   firstValueFrom,
   Observable,
+  of,
   Subject,
   switchMap,
 } from "rxjs";
@@ -234,17 +235,19 @@ export class VaultItemDialogComponent implements OnInit, OnDestroy {
    */
   protected collections?: CollectionView[];
 
+  // Multiwarden: the item's own account, also when another account becomes active meanwhile.
+  protected userId$: Observable<UserId> =
+    this.params.formConfig.multiwardenUserId != null
+      ? of(this.params.formConfig.multiwardenUserId)
+      : this.accountService.activeAccount$.pipe(getUserId);
+
   /**
    * Flag to indicate if the user has a premium subscription. Using for access to attachments, and archives
    * @protected
    */
-  protected userHasPremium$ = this.accountService.activeAccount$.pipe(
-    switchMap((account) =>
-      this.billingAccountProfileStateService.hasPremiumFromAnySource$(account.id),
-    ),
+  protected userHasPremium$ = this.userId$.pipe(
+    switchMap((userId) => this.billingAccountProfileStateService.hasPremiumFromAnySource$(userId)),
   );
-
-  protected userId$ = this.accountService.activeAccount$.pipe(getUserId);
 
   /**
    * Flag to indicate if the user can archive items.
@@ -1107,9 +1110,7 @@ export class VaultItemDialogComponent implements OnInit, OnDestroy {
       this.params.isAdminConsoleAction &&
       (this.organization?.canEditAllCiphers || cipherIsUnassigned);
 
-    const activeUserId = await firstValueFrom(
-      this.accountService.activeAccount$.pipe(map((a) => a?.id)),
-    );
+    const activeUserId = await firstValueFrom(this.userId$);
 
     if (this.cipher.isDeleted) {
       await this.cipherService.deleteWithServer(this.cipher.id, activeUserId, asAdmin);

@@ -44,6 +44,7 @@ import {
   VaultTimeoutSettingsService,
   VaultTimeoutStringType,
 } from "@bitwarden/common/key-management/vault-timeout";
+import { syncOtherAccounts } from "@bitwarden/common/multiwarden/sync-other-accounts";
 import { BroadcasterService } from "@bitwarden/common/platform/abstractions/broadcaster.service";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
@@ -361,6 +362,10 @@ export class AppComponent implements OnInit, OnDestroy {
           case "syncVault":
             try {
               await this.syncService.fullSync(true, true);
+              // Multiwarden: the other unlocked accounts too.
+              if ((await syncOtherAccounts(this.syncService, true)).length > 0) {
+                throw new Error("Could not sync every account");
+              }
               this.platformUtilsService.showToast(
                 "success",
                 null,
@@ -385,6 +390,11 @@ export class AppComponent implements OnInit, OnDestroy {
               if (lastSyncAgo >= SyncInterval) {
                 await this.syncService.fullSync(false);
               }
+              // Multiwarden: the other unlocked accounts, each by its own last sync.
+              await syncOtherAccounts(this.syncService, false, {
+                minimumAge: SyncInterval,
+                onError: (e) => this.logService.error(e),
+              });
             } catch (e) {
               this.logService.error(e);
             }
@@ -818,6 +828,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.lastActivity = now;
     await this.accountService.setAccountActivity(this.activeUserId, now);
+    // Multiwarden: in combined mode every shown account is in use, so none of them times out.
+    for (const userId of await firstValueFrom(this.multiwardenCombined.userIds$)) {
+      if (userId !== this.activeUserId) {
+        await this.accountService.setAccountActivity(userId, now);
+      }
+    }
 
     // Idle states
     if (this.isIdle) {

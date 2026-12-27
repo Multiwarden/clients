@@ -48,6 +48,8 @@
                 <span class="tw-sr-only">, {{ "pendingDeletion" | i18n }}</span>
               }
             </button>
+            <!-- Multiwarden: which account the Send is in, in combined mode. -->
+            <app-multiwarden-account-badge [cipherId]="s.id"></app-multiwarden-account-badge>
             @if (s.authType !== authType.None) {
               <bit-icon
                 name="bwi-lock"

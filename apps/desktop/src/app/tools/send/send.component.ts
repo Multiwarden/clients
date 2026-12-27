@@ -153,6 +153,7 @@ export class SendComponent {
   }
 
   protected async selectSend(sendId: string): Promise<void> {
+    await this.multiwardenCombined.prepareFor(sendId);
     const formConfig = await this.sendFormConfigService.buildConfig("edit", sendId as SendId);
     await this.openSendDialog(formConfig);
   }
@@ -184,6 +185,8 @@ export class SendComponent {
   }
 
   protected async onCopySend(send: SendView): Promise<void> {
+    // Multiwarden: the link points to the server of the Send's own account.
+    await this.multiwardenCombined.prepareFor(send.id);
     const env = await this.environmentService.getEnvironment();
     const link = env.getSendUrl() + send.accessId + "/" + send.urlB64Key;
     this.platformUtilsService.copyToClipboard(link);
@@ -211,6 +214,7 @@ export class SendComponent {
     }
 
     try {
+      await this.multiwardenCombined.prepareFor(send.id);
       await this.sendApiService.removeAuth(send.id);
       this.toastService.showToast({
         variant: "success",
@@ -233,6 +237,7 @@ export class SendComponent {
       return;
     }
 
+    await this.multiwardenCombined.prepareFor(send.id);
     await this.sendApiService.delete(send.id);
 
     this.toastService.showToast({

@@ -2,6 +2,7 @@ import { firstValueFrom } from "rxjs";
 
 import { ApiService } from "../../abstractions/api.service";
 import { DomainSettingsService } from "../../autofill/services/domain-settings.service";
+import { iconsUrlFor } from "../../multiwarden/icons-url";
 import { EnvironmentService } from "../../platform/abstractions/environment.service";
 import { Utils } from "../../platform/misc/utils";
 import { ChangeLoginPasswordService } from "../abstractions/change-login-password.service";
@@ -44,7 +45,7 @@ export class DefaultChangeLoginPasswordService implements ChangeLoginPasswordSer
     }
 
     for (const url of urls) {
-      const wellKnownChangeUrl = await this.fetchWellKnownChangePasswordUri(url.href);
+      const wellKnownChangeUrl = await this.fetchWellKnownChangePasswordUri(url.href, cipher.id);
 
       if (wellKnownChangeUrl) {
         return wellKnownChangeUrl;
@@ -59,8 +60,11 @@ export class DefaultChangeLoginPasswordService implements ChangeLoginPasswordSer
    * Fetches the well-known change-password-uri for the given URL.
    * @returns The full URL to the change password page, or null if it could not be found.
    */
-  private async fetchWellKnownChangePasswordUri(url: string): Promise<string | null> {
-    const getChangePasswordUriRequest = await this.buildChangePasswordUriRequest(url);
+  private async fetchWellKnownChangePasswordUri(
+    url: string,
+    cipherId: string,
+  ): Promise<string | null> {
+    const getChangePasswordUriRequest = await this.buildChangePasswordUriRequest(url, cipherId);
 
     const response = await this.apiService.fetch(getChangePasswordUriRequest);
 
@@ -78,14 +82,17 @@ export class DefaultChangeLoginPasswordService implements ChangeLoginPasswordSer
   /**
    * Construct the request for the change-password-uri endpoint.
    */
-  private async buildChangePasswordUriRequest(cipherUri: string): Promise<Request> {
+  private async buildChangePasswordUriRequest(
+    cipherUri: string,
+    cipherId: string,
+  ): Promise<Request> {
     const searchParams = new URLSearchParams();
     searchParams.set("uri", cipherUri);
 
     // The change-password-uri endpoint lives within the icons service
     // as it uses decrypted cipher data.
-    const env = await firstValueFrom(this.environmentService.environment$);
-    const iconsUrl = env.getIconsUrl();
+    // Multiwarden: of the item's own account.
+    const iconsUrl = await iconsUrlFor(this.environmentService, cipherId);
 
     const url = new URL(`${iconsUrl}/change-password-uri?${searchParams.toString()}`);
 
