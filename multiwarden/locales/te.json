@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "సెట్టింగ్‌ల ఖాతా"
   },
+  "multiwardenAccountName": {
+    "message": "ఈ ఖాతాకు మీ పేరు"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "ఈ బ్రౌజర్‌లో మాత్రమే ఇమెయిల్ చిరునామాకు బదులుగా చూపబడుతుంది."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "వెబ్‌సైట్‌లలో ఈ ఖాతా అంశాలను సూచించు"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "ఆఫ్‌లో ఉన్నా, దాని అంశాలు వాల్ట్‌లో దొరుకుతాయి."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "వెబ్‌సైట్‌లలో సూచించబడదు"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "చివరిగా వాడిన ఖాతాను ముందుగా సూచించు"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "ప్రతి వెబ్‌సైట్‌లో, అక్కడ చివరిగా వాడిన ఖాతా అంశాలు ముందు వస్తాయి."
+  },
+  "multiwardenTransfer": {
+    "message": "ఖాతాకు కాపీ చేయండి లేదా తరలించండి"
+  },
+  "multiwardenTransferDesc": {
+    "message": "పాస్‌కీలు, జోడింపులు కూడా వెళ్తాయి, ఫోల్డర్‌లు వెళ్లవు. తరలించినప్పుడు, కాపీ పూర్తయ్యాక అసలు అంశం ట్రాష్‌కు వెళ్తుంది."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "ఈ అంశం ఒక సంస్థకు చెందినది, కాబట్టి కాపీ మాత్రమే చేయవచ్చు. పాస్‌కీలు, జోడింపులు కూడా వెళ్తాయి."
+  },
+  "multiwardenTransferBusy": {
+    "message": "పూర్తయ్యే వరకు ఈ విండోను తెరిచి ఉంచండి."
+  },
+  "multiwardenTransferCopied": {
+    "message": "అంశం $ACCOUNT$ కు కాపీ చేయబడింది",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "అంశం $ACCOUNT$ కు తరలించబడింది",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "అంశం $ACCOUNT$ కు కాపీ చేయబడింది, కానీ అసలు ఇంకా దాని ఖాతాలోనే ఉంది.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "అంశాన్ని కాపీ చేయలేకపోయాము. అసలు అంశం మారలేదు."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ లోని కాపీ అసంపూర్ణంగా ఉంది, కాబట్టి దాన్ని తొలగించండి. అసలు అంశం మారలేదు.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "ఒక సంస్థ నియమాలు ఈ అంశాన్ని కాపీ చేయడానికి అనుమతించవు."
+  },
   "multiwardenPageLoadAccount": {
     "message": "పేజీ లోడ్‌లో ఆటోఫిల్ ఉపయోగించేది"
   },

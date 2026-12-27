@@ -2,6 +2,12 @@ import { inject, Injectable } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { firstValueFrom } from "rxjs";
 
+import {
+  MultiwardenCombinedService,
+  MultiwardenTransferDialogComponent,
+  MultiwardenTransferDialogData,
+  MultiwardenTransferService,
+} from "@bitwarden/angular/multiwarden";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { CipherId } from "@bitwarden/common/types/guid";
 import { CipherAuthorizationService } from "@bitwarden/common/vault/services/cipher-authorization.service";
@@ -11,14 +17,6 @@ import {
 } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
 import { CenterPositionStrategy, DialogService, ToastService } from "@bitwarden/components";
 import { PasswordRepromptService, VaultItemsTableRowAction } from "@bitwarden/vault";
-
-import { MultiwardenCombinedService } from "../multiwarden-combined.service";
-
-import {
-  MultiwardenTransferDialogComponent,
-  MultiwardenTransferDialogData,
-} from "./multiwarden-transfer-dialog.component";
-import { MultiwardenTransferService } from "./multiwarden-transfer.service";
 
 /** Multiwarden: "Copy or move to account" in an item's menu, when another account is unlocked. */
 @Injectable({ providedIn: "root" })
@@ -58,7 +56,7 @@ export class MultiwardenTransferAction {
       return;
     }
     if (!(await firstValueFrom(this.cipherAuthorizationService.canCloneCipher$(cipher)))) {
-      this.showError("multiwardenTransferNotAllowed");
+      this.showNotAllowed();
       return;
     }
     const targets = await this.transferService.allowedTargets(
@@ -66,7 +64,7 @@ export class MultiwardenTransferAction {
       accounts.filter((account) => account.unlocked && account.userId !== source.userId),
     );
     if (targets.length === 0) {
-      this.showError("multiwardenTransferNoTarget");
+      this.showNotAllowed();
       return;
     }
     const data: MultiwardenTransferDialogData = {
@@ -82,7 +80,10 @@ export class MultiwardenTransferAction {
     });
   }
 
-  private showError(key: string) {
-    this.toastService.showToast({ variant: "error", message: this.i18nService.t(key) });
+  private showNotAllowed() {
+    this.toastService.showToast({
+      variant: "error",
+      message: this.i18nService.t("multiwardenTransferNotAllowed"),
+    });
   }
 }

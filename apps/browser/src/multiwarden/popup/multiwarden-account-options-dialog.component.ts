@@ -28,55 +28,53 @@ import { updateAccountOptions } from "../multiwarden-settings";
     I18nPipe,
   ],
   template: `
-    <form [formGroup]="form" (ngSubmit)="save()">
-      <bit-dialog dialogSize="small">
-        <span bitDialogTitle class="tw-truncate">{{ account.email }}</span>
-        <div bitDialogContent>
-          <bit-form-field>
-            <bit-label>{{ "multiwardenAccountName" | i18n }}</bit-label>
-            <input
-              bitInput
-              id="multiwarden-account-options_input_name"
-              type="text"
-              formControlName="name"
-              autocomplete="off"
-              [attr.maxlength]="maxLength"
-            />
-            <bit-hint>{{ "multiwardenAccountNameHint" | i18n }}</bit-hint>
-          </bit-form-field>
-          <bit-form-control disableMargin>
-            <input
-              bitCheckbox
-              id="multiwarden-account-options_input_autofill"
-              type="checkbox"
-              formControlName="autofill"
-            />
-            <bit-label for="multiwarden-account-options_input_autofill">{{
-              "multiwardenAccountAutofill" | i18n
-            }}</bit-label>
-            <bit-hint>{{ "multiwardenAccountAutofillHint" | i18n }}</bit-hint>
-          </bit-form-control>
-        </div>
-        <ng-container bitDialogFooter>
-          <button
-            id="multiwarden-account-options_button_save"
-            bitButton
-            buttonType="primary"
-            type="submit"
-          >
-            {{ "save" | i18n }}
-          </button>
-          <button
-            id="multiwarden-account-options_button_cancel"
-            bitButton
-            buttonType="secondary"
-            type="button"
-            bitDialogClose
-          >
-            {{ "cancel" | i18n }}
-          </button>
-        </ng-container>
-      </bit-dialog>
+    <form bit-dialog dialogSize="small" [formGroup]="form" (ngSubmit)="save()">
+      <span bitDialogTitle class="tw-truncate">{{ account.email }}</span>
+      <div bitDialogContent>
+        <bit-form-field>
+          <bit-label>{{ "multiwardenAccountName" | i18n }}</bit-label>
+          <input
+            bitInput
+            id="multiwarden-account-options_input_name"
+            type="text"
+            formControlName="name"
+            autocomplete="off"
+            [attr.maxlength]="maxLength"
+          />
+          <bit-hint>{{ "multiwardenAccountNameHint" | i18n }}</bit-hint>
+        </bit-form-field>
+        <bit-form-control disableMargin>
+          <input
+            bitCheckbox
+            id="multiwarden-account-options_input_autofill"
+            type="checkbox"
+            formControlName="autofill"
+          />
+          <bit-label for="multiwarden-account-options_input_autofill">{{
+            "multiwardenAccountAutofill" | i18n
+          }}</bit-label>
+          <bit-hint>{{ "multiwardenAccountAutofillHint" | i18n }}</bit-hint>
+        </bit-form-control>
+      </div>
+      <ng-container bitDialogFooter>
+        <button
+          id="multiwarden-account-options_button_save"
+          bitButton
+          buttonType="primary"
+          type="submit"
+        >
+          {{ "save" | i18n }}
+        </button>
+        <button
+          id="multiwarden-account-options_button_cancel"
+          bitButton
+          buttonType="secondary"
+          type="button"
+          bitDialogClose
+        >
+          {{ "cancel" | i18n }}
+        </button>
+      </ng-container>
     </form>
   `,
 })

@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Seaded kontole"
   },
+  "multiwardenAccountName": {
+    "message": "Sinu nimi sellele kontole"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Kuvatakse e-posti aadressi asemel, ainult selles brauseris."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Paku selle konto kirjeid veebilehtedel"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Kui see on väljas, leiad kirjed endiselt hoidlast."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Veebilehtedel ei pakuta"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Paku esmalt viimati kasutatud kontot"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Igal veebilehel on esimesed selle konto kirjed, mida seal viimati kasutasid."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopeeri või teisalda kontole"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Pääsuvõtmed ja manused lähevad kaasa, kaustad mitte. Teisaldamisel läheb originaal prügikasti, kui koopia on valmis."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "See kirje kuulub organisatsioonile, seega saab seda ainult kopeerida. Pääsuvõtmed ja manused lähevad kaasa."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Hoia see aken lahti, kuni kõik on valmis."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Kirje kopeeriti kontole $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Kirje teisaldati kontole $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Kirje kopeeriti kontole $ACCOUNT$, kuid originaal on endiselt oma kontol.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Kirjet ei saanud kopeerida. Originaal ei muutunud."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Koopia kontol $ACCOUNT$ on puudulik, seega kustuta see. Originaal ei muutunud.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Organisatsiooni reeglid ei luba seda kirjet kopeerida."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Lehe laadimisel automaatne täitmine kasutab"
   },

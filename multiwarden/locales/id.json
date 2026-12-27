@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Pengaturan untuk"
   },
+  "multiwardenAccountName": {
+    "message": "Nama Anda untuk akun ini"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Ditampilkan sebagai ganti alamat email, hanya di peramban ini."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Sarankan item akun ini di situs web"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Jika dimatikan, itemnya tetap dapat ditemukan di brankas."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Tidak disarankan di situs web"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Sarankan akun yang terakhir digunakan lebih dulu"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Di setiap situs web, item dari akun yang terakhir Anda gunakan di sana muncul lebih dulu."
+  },
+  "multiwardenTransfer": {
+    "message": "Salin atau pindahkan ke akun"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Kunci sandi dan lampiran ikut, folder tidak. Saat dipindahkan, aslinya masuk ke sampah setelah salinan lengkap."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Item ini milik organisasi, jadi hanya dapat disalin. Kunci sandi dan lampiran ikut."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Biarkan jendela ini terbuka sampai selesai."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Item disalin ke $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Item dipindahkan ke $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Item disalin ke $ACCOUNT$, tetapi aslinya masih ada di akunnya.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Item tidak dapat disalin. Aslinya tidak berubah."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Salinan di $ACCOUNT$ tidak lengkap, jadi hapus salinan itu. Aslinya tidak berubah.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Aturan organisasi tidak mengizinkan item ini disalin."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Isi otomatis saat memuat menggunakan"
   },

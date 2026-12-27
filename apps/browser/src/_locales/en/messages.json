@@ -8364,7 +8364,7 @@
       }
     }
   },
-   "openTransferItemsHelpArticle": {
+  "openTransferItemsHelpArticle": {
     "message": "Open help article on transferring items"
   },
   "acceptTransfer": {
@@ -9590,13 +9590,13 @@
     "message": "Your name for this account"
   },
   "multiwardenAccountNameHint": {
-    "message": "For example Work. Shown instead of the email address, only in this browser."
+    "message": "Shown instead of the email address, only in this browser."
   },
   "multiwardenAccountAutofill": {
     "message": "Suggest this account's items on websites"
   },
   "multiwardenAccountAutofillHint": {
-    "message": "When off, its items are not offered or filled on websites. You can still find and use them in the vault."
+    "message": "When off, you can still find its items in the vault."
   },
   "multiwardenAccountNotSuggested": {
     "message": "Not suggested on websites"
@@ -9610,26 +9610,11 @@
   "multiwardenTransfer": {
     "message": "Copy or move to account"
   },
-  "multiwardenTransferTitle": {
-    "message": "Copy or move \"$NAME$\"",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "My login"
-      }
-    }
-  },
   "multiwardenTransferDesc": {
-    "message": "Choose an account. Passkeys and attachments go along, folders don't. When you move the item, the original goes to the trash once the copy is complete."
+    "message": "Passkeys and attachments go along, folders don't. When you move an item, the original goes to the trash once the copy is complete."
   },
   "multiwardenTransferCopyOnly": {
-    "message": "Choose an account. This item belongs to an organization, so it can only be copied. Passkeys and attachments go along."
-  },
-  "multiwardenTransferMove": {
-    "message": "Move"
-  },
-  "multiwardenTransferCopy": {
-    "message": "Copy"
+    "message": "This item belongs to an organization, so it can only be copied. Passkeys and attachments go along."
   },
   "multiwardenTransferBusy": {
     "message": "Keep this window open until it's done."
@@ -9653,7 +9638,7 @@
     }
   },
   "multiwardenTransferOriginalKept": {
-    "message": "Item copied to $ACCOUNT$, but the original was not moved to the trash. It may have changed in the meantime.",
+    "message": "Item copied to $ACCOUNT$, but the original is still in its account.",
     "placeholders": {
       "account": {
         "content": "$1",
@@ -9662,16 +9647,10 @@
     }
   },
   "multiwardenTransferFailed": {
-    "message": "The item could not be copied to $ACCOUNT$. The original has not changed.",
-    "placeholders": {
-      "account": {
-        "content": "$1",
-        "example": "Work"
-      }
-    }
+    "message": "The item could not be copied. The original has not changed."
   },
   "multiwardenTransferLeftover": {
-    "message": "The copy is not complete. The original has not changed. Delete the incomplete item in $ACCOUNT$.",
+    "message": "The copy in $ACCOUNT$ is incomplete, so delete it. The original has not changed.",
     "placeholders": {
       "account": {
         "content": "$1",
@@ -9680,10 +9659,7 @@
     }
   },
   "multiwardenTransferNotAllowed": {
-    "message": "The organization doesn't allow you to copy this item."
-  },
-  "multiwardenTransferNoTarget": {
-    "message": "None of your other unlocked accounts can store this item, because of their organization's policies."
+    "message": "An organization's rules don't allow copying this item."
   },
   "multiwardenPageLoadAccount": {
     "message": "Autofill on page load uses"

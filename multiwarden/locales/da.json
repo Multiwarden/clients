@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Indstillinger for"
   },
+  "multiwardenAccountName": {
+    "message": "Dit navn til denne konto"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Vises i stedet for e-mailadressen, kun i denne browser."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Foreslå denne kontos emner på websteder"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Når det er slået fra, kan du stadig finde dens emner i boksen."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Foreslås ikke på websteder"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Foreslå den senest brugte konto først"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "På hvert websted vises emner fra den konto, du sidst brugte der, først."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopiér eller flyt til konto"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Adgangsnøgler og vedhæftninger følger med, mapper gør ikke. Ved flytning lægges originalen i papirkurven, når kopien er fuldstændig."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Dette emne tilhører en organisation og kan derfor kun kopieres. Adgangsnøgler og vedhæftninger følger med."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Hold dette vindue åbent, til det er færdigt."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Emne kopieret til $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Emne flyttet til $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Emnet er kopieret til $ACCOUNT$, men originalen er stadig i sin konto.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Emnet kunne ikke kopieres. Originalen er ikke ændret."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopien i $ACCOUNT$ er ufuldstændig, så slet den. Originalen er ikke ændret.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "En organisations regler tillader ikke, at dette emne kopieres."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Autoudfyld ved indlæsning bruger"
   },

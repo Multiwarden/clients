@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Postavke za"
   },
+  "multiwardenAccountName": {
+    "message": "Tvoj naziv za ovaj račun"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Prikazuje se umjesto adrese e-pošte, samo u ovom pregledniku."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Predloži stavke ovog računa na web stranicama"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Kad je isključeno, njegove stavke i dalje možeš pronaći u trezoru."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Ne predlaže se na web stranicama"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Prvo predloži zadnji korišteni račun"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Na svakoj web stranici prve su stavke računa koji je tamo zadnji korišten."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopiraj ili premjesti na račun"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Pristupni ključevi i privici se prenose, mape ne. Kod premještanja izvornik ide u smeće kad je kopija potpuna."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Ova stavka pripada organizaciji pa se može samo kopirati. Pristupni ključevi i privici se također kopiraju."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Ovaj prozor drži otvorenim dok se ne završi."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Stavka kopirana na $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Stavka premještena na $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Stavka je kopirana na $ACCOUNT$, ali izvornik je još u svom računu.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Stavku nije moguće kopirati. Izvornik nije promijenjen."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopija na $ACCOUNT$ je nepotpuna pa je izbriši. Izvornik nije promijenjen.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Pravila organizacije ne dopuštaju kopiranje ove stavke."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Auto-ispuna pri učitavanju koristi"
   },

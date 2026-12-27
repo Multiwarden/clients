@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Inställningar för"
   },
+  "multiwardenAccountName": {
+    "message": "Ditt namn på det här kontot"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Visas i stället för e-postadressen, bara i den här webbläsaren."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Föreslå det här kontots objekt på webbplatser"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "När det är av hittar du fortfarande objekten i valvet."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Föreslås inte på webbplatser"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Föreslå det senast använda kontot först"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "På varje webbplats visas objekt från det konto du senast använde där först."
+  },
+  "multiwardenTransfer": {
+    "message": "Kopiera eller flytta till konto"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Lösennycklar och bilagor följer med, mappar gör det inte. När du flyttar hamnar originalet i papperskorgen när kopian är fullständig."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Det här objektet tillhör en organisation och kan därför bara kopieras. Lösennycklar och bilagor följer med."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Håll det här fönstret öppet tills det är klart."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Objektet kopierades till $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Objektet flyttades till $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Objektet kopierades till $ACCOUNT$, men originalet finns kvar i sitt konto.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Objektet kunde inte kopieras. Originalet har inte ändrats."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Kopian i $ACCOUNT$ är ofullständig, så ta bort den. Originalet har inte ändrats.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "En organisations regler tillåter inte att objektet kopieras."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Autofyll vid sidladdning använder"
   },

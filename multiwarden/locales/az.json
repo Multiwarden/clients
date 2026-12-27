@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Ayarlar hesabı"
   },
+  "multiwardenAccountName": {
+    "message": "Bu hesab üçün adınız"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "E-poçt ünvanının yerinə yalnız bu brauzerdə göstərilir."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Bu hesabın elementlərini veb saytlarda təklif et"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Söndürüldükdə elementlərini yenə də seyfdə tapa bilərsiniz."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Veb saytlarda təklif edilmir"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Əvvəlcə son istifadə edilən hesabı təklif et"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Hər veb saytda orada son istifadə etdiyiniz hesabın elementləri birinci gəlir."
+  },
+  "multiwardenTransfer": {
+    "message": "Hesaba kopyala və ya daşı"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Keçid açarları və qoşmalar da köçürülür, qovluqlar yox. Daşıdıqda, surət tamamlanandan sonra orijinal tullantı qutusuna atılır."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Bu element bir təşkilata aiddir, buna görə yalnız kopyalana bilər. Keçid açarları və qoşmalar da köçürülür."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Bitənə qədər bu pəncərəni açıq saxlayın."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Element $ACCOUNT$ hesabına kopyalandı",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Element $ACCOUNT$ hesabına daşındı",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Element $ACCOUNT$ hesabına kopyalandı, lakin orijinal hələ də öz hesabındadır.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Element kopyalana bilmədi. Orijinal dəyişməyib."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "$ACCOUNT$ hesabındakı surət tam deyil, onu silin. Orijinal dəyişməyib.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Bir təşkilatın qaydaları bu elementin kopyalanmasına icazə vermir."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Səhifə yüklənəndə avto-doldurma bunu istifadə edir"
   },

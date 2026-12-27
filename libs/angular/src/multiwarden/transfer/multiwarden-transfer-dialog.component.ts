@@ -53,8 +53,9 @@ const RESULT_MESSAGES: Record<TransferResult, string> = {
   template: `
     <bit-simple-dialog>
       <bit-icon bitDialogIcon name="bwi-vault" class="tw-text-3xl tw-text-primary-600" />
-      <div bitDialogTitle>{{ "multiwardenTransferTitle" | i18n: data.name }}</div>
+      <div bitDialogTitle>{{ "multiwardenTransfer" | i18n }}</div>
       <div bitDialogContent class="tw-flex tw-w-full tw-flex-col">
+        <p bitTypography="body1" class="tw-mb-2 tw-break-words tw-font-medium">{{ data.name }}</p>
         <p bitTypography="body1">
           {{ (data.canMove ? "multiwardenTransferDesc" : "multiwardenTransferCopyOnly") | i18n }}
         </p>
@@ -107,7 +108,7 @@ const RESULT_MESSAGES: Record<TransferResult, string> = {
             [disabled]="!ready()"
             (click)="run(true)"
           >
-            {{ "multiwardenTransferMove" | i18n }}
+            {{ "move" | i18n }}
           </button>
         }
         <button
@@ -118,7 +119,7 @@ const RESULT_MESSAGES: Record<TransferResult, string> = {
           [disabled]="!ready()"
           (click)="run(false)"
         >
-          {{ "multiwardenTransferCopy" | i18n }}
+          {{ "copy" | i18n }}
         </button>
         <button
           id="multiwarden-transfer_button_cancel"

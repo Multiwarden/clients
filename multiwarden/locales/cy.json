@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "Gosodiadau ar gyfer"
   },
+  "multiwardenAccountName": {
+    "message": "Eich enw ar gyfer y cyfrif hwn"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "Yn cael ei ddangos yn lle'r cyfeiriad ebost, yn y porwr hwn yn unig."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "Awgrymu eitemau'r cyfrif hwn ar wefannau"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "Os yw wedi'i ddiffodd, gallwch ddod o hyd i'w eitemau yn y gell o hyd."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "Heb ei awgrymu ar wefannau"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "Awgrymu'r cyfrif a ddefnyddiwyd ddiwethaf yn gyntaf"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "Ar bob gwefan, eitemau'r cyfrif a ddefnyddioch yno ddiwethaf sy'n dod gyntaf."
+  },
+  "multiwardenTransfer": {
+    "message": "Copïo neu symud i gyfrif"
+  },
+  "multiwardenTransferDesc": {
+    "message": "Mae cod-allweddi ac atodiadau'n mynd hefyd, ond nid ffolderi. Wrth symud, mae'r gwreiddiol yn mynd i'r sbwriel pan fydd y copi'n gyflawn."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "Mae'r eitem hon yn perthyn i sefydliad, felly dim ond ei chopïo sy'n bosibl. Mae cod-allweddi ac atodiadau'n mynd hefyd."
+  },
+  "multiwardenTransferBusy": {
+    "message": "Cadwch y ffenestr hon ar agor nes iddo orffen."
+  },
+  "multiwardenTransferCopied": {
+    "message": "Copïwyd yr eitem i $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "Symudwyd yr eitem i $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "Copïwyd yr eitem i $ACCOUNT$, ond mae'r gwreiddiol yn ei gyfrif o hyd.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "Doedd dim modd copïo'r eitem. Nid yw'r gwreiddiol wedi newid."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "Mae'r copi yn $ACCOUNT$ yn anghyflawn, felly dilëwch ef. Nid yw'r gwreiddiol wedi newid.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "Nid yw rheolau sefydliad yn caniatáu copïo'r eitem hon."
+  },
   "multiwardenPageLoadAccount": {
     "message": "Mae awtolenwi wrth lwytho yn defnyddio"
   },

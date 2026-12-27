@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "การตั้งค่าสำหรับ"
   },
+  "multiwardenAccountName": {
+    "message": "ชื่อที่คุณตั้งให้บัญชีนี้"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "แสดงแทนที่อยู่อีเมล เฉพาะในเบราว์เซอร์นี้"
+  },
+  "multiwardenAccountAutofill": {
+    "message": "แนะนำรายการของบัญชีนี้บนเว็บไซต์"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "เมื่อปิด คุณยังหารายการของบัญชีนี้ได้ในตู้นิรภัย"
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "ไม่แนะนำบนเว็บไซต์"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "แนะนำบัญชีที่ใช้ล่าสุดก่อน"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "ในแต่ละเว็บไซต์ รายการจากบัญชีที่คุณใช้ล่าสุดที่นั่นจะแสดงก่อน"
+  },
+  "multiwardenTransfer": {
+    "message": "คัดลอกหรือย้ายไปยังบัญชี"
+  },
+  "multiwardenTransferDesc": {
+    "message": "พาสคีย์และไฟล์แนบไปด้วย แต่โฟลเดอร์ไม่ไป เมื่อย้าย ต้นฉบับจะไปที่ถังขยะหลังจากสำเนาครบถ้วน"
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "รายการนี้เป็นขององค์กร จึงคัดลอกได้เท่านั้น พาสคีย์และไฟล์แนบไปด้วย"
+  },
+  "multiwardenTransferBusy": {
+    "message": "เปิดหน้าต่างนี้ไว้จนกว่าจะเสร็จ"
+  },
+  "multiwardenTransferCopied": {
+    "message": "คัดลอกรายการไปยัง $ACCOUNT$ แล้ว",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "ย้ายรายการไปยัง $ACCOUNT$ แล้ว",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "คัดลอกรายการไปยัง $ACCOUNT$ แล้ว แต่ต้นฉบับยังอยู่ในบัญชีเดิม",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "คัดลอกรายการไม่ได้ ต้นฉบับไม่เปลี่ยนแปลง"
+  },
+  "multiwardenTransferLeftover": {
+    "message": "สำเนาใน $ACCOUNT$ ไม่ครบถ้วน โปรดลบ ต้นฉบับไม่เปลี่ยนแปลง",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "กฎขององค์กรไม่อนุญาตให้คัดลอกรายการนี้"
+  },
   "multiwardenPageLoadAccount": {
     "message": "การป้อนอัตโนมัติเมื่อโหลดหน้าใช้"
   },

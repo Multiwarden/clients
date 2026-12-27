@@ -98,6 +98,81 @@
   "multiwardenSettingsFor": {
     "message": "تنظیمات برای"
   },
+  "multiwardenAccountName": {
+    "message": "نام شما برای این حساب"
+  },
+  "multiwardenAccountNameHint": {
+    "message": "به جای نشانی ایمیل، فقط در این مرورگر نشان داده می‌شود."
+  },
+  "multiwardenAccountAutofill": {
+    "message": "پیشنهاد موارد این حساب در وب‌سایت‌ها"
+  },
+  "multiwardenAccountAutofillHint": {
+    "message": "در حالت خاموش، موارد آن همچنان در گاوصندوق پیدا می‌شوند."
+  },
+  "multiwardenAccountNotSuggested": {
+    "message": "در وب‌سایت‌ها پیشنهاد نمی‌شود"
+  },
+  "multiwardenPreferLastAccount": {
+    "message": "ابتدا آخرین حساب استفاده‌شده پیشنهاد شود"
+  },
+  "multiwardenPreferLastAccountHint": {
+    "message": "در هر وب‌سایت، موارد حسابی که آخرین بار آنجا استفاده کرده‌اید اول می‌آیند."
+  },
+  "multiwardenTransfer": {
+    "message": "کپی یا انتقال به حساب"
+  },
+  "multiwardenTransferDesc": {
+    "message": "کلیدهای عبور و پیوست‌ها هم منتقل می‌شوند، پوشه‌ها نه. در انتقال، پس از کامل شدن کپی، مورد اصلی به سطل زباله می‌رود."
+  },
+  "multiwardenTransferCopyOnly": {
+    "message": "این مورد متعلق به یک سازمان است، پس فقط می‌توان آن را کپی کرد. کلیدهای عبور و پیوست‌ها هم کپی می‌شوند."
+  },
+  "multiwardenTransferBusy": {
+    "message": "تا پایان کار این پنجره را باز نگه دارید."
+  },
+  "multiwardenTransferCopied": {
+    "message": "مورد در $ACCOUNT$ کپی شد",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferMoved": {
+    "message": "مورد به $ACCOUNT$ منتقل شد",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferOriginalKept": {
+    "message": "مورد در $ACCOUNT$ کپی شد، اما مورد اصلی هنوز در حساب خودش است.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferFailed": {
+    "message": "مورد کپی نشد. مورد اصلی تغییری نکرده است."
+  },
+  "multiwardenTransferLeftover": {
+    "message": "کپی موجود در $ACCOUNT$ ناقص است، پس آن را حذف کنید. مورد اصلی تغییری نکرده است.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "multiwardenTransferNotAllowed": {
+    "message": "قوانین یک سازمان اجازهٔ کپی این مورد را نمی‌دهد."
+  },
   "multiwardenPageLoadAccount": {
     "message": "پرکردن خودکار هنگام بارگذاری از این استفاده می‌کند"
   },

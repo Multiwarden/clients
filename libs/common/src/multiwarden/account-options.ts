@@ -32,6 +32,11 @@ export function withAccountOptions(
     ...(name ? { name } : {}),
     ...(merged.autofill === false ? { autofill: false } : {}),
   };
-  const { [userId]: _, ...others } = current;
-  return Object.keys(options).length > 0 ? { ...others, [userId]: options } : others;
+  const next: Partial<Record<UserId, AccountOptions>> = { ...current };
+  if (Object.keys(options).length > 0) {
+    next[userId] = options;
+  } else {
+    delete next[userId];
+  }
+  return next;
 }
