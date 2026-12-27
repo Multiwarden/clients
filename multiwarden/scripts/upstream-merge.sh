@@ -10,8 +10,10 @@
 #   theirs = upstream at <new>,  without those paths
 #   ours   = HEAD
 # Every upstream change lands; files that both sides changed get conflict markers.
-# The desktop app's version is the exception, because Bitwarden can release a desktop version that
-# is not in the browser release we sync to: ours never conflicts, and never goes down.
+#
+# Bitwarden releases the extension and the desktop app separately, and hotfixes for each on their own
+# branch. A sync to one of them therefore keeps fixes that only the other one had, and the version of
+# either app never conflicts and never goes down.
 # The result is staged (not committed). Conflicted paths are written to the file named by
 # $CONFLICTS_FILE (default /tmp/conflicts.txt), one per line.
 # Exit code: 0 clean, 1 conflicts, anything else an error.
@@ -33,47 +35,79 @@ while read -r path; do
   patterns+=("$path")
 done < <(grep -v '^#' multiwarden/upstream-removed-paths | grep -v '^[[:space:]]*$')
 
-desktop_files=(
-  apps/desktop/package.json
-  apps/desktop/src/package.json
-  apps/desktop/src/package-lock.json
-  package-lock.json
-)
-
-# Bitwarden's desktop version in commit $1.
-desktop_version() {
-  git show "$1:apps/desktop/package.json" | sed -n 's/^  "version": "\(.*\)",$/\1/p'
+# Files that hold the version of app $1 (browser or desktop).
+version_files() {
+  case "$1" in
+    browser) echo apps/browser/package.json apps/browser/src/manifest.json apps/browser/src/manifest.v3.json ;;
+    desktop) echo apps/desktop/package.json apps/desktop/src/package.json apps/desktop/src/package-lock.json ;;
+  esac
+  echo package-lock.json
 }
 
-# A commit with upstream's tree at $1, minus the removed paths, with desktop version $2.
+# Bitwarden's version of app $2 in commit or tree $1.
+app_version() {
+  git show "$1:apps/$2/package.json" | sed -n 's/^  "version": "\(.*\)",$/\1/p'
+}
+
+# A commit with upstream's tree $1, minus the removed paths, with browser version $2 and desktop
+# version $3.
 filtered_commit() {
-  local index tree from file mode blob
+  local index tree app from to file mode blob range
   index="$(mktemp)"
   rm -f "$index"
   GIT_INDEX_FILE="$index" git read-tree "$1"
   if [ "${#patterns[@]}" -gt 0 ]; then
     GIT_INDEX_FILE="$index" git rm -r -q -f --cached --ignore-unmatch -- "${patterns[@]}" > /dev/null
   fi
-  from="$(desktop_version "$1")"
-  if [ "$from" != "$2" ]; then
-    for file in "${desktop_files[@]}"; do
-      mode="$(git ls-tree "$1" -- "$file" | cut -d' ' -f1)"
-      blob="$(git show "$1:$file" \
-        | sed "/\"name\": \"@bitwarden\/desktop\"/,+4 s/\"version\": \"$from\"/\"version\": \"$2\"/" \
+  for app in browser desktop; do
+    from="$(app_version "$1" "$app")"
+    to="$2"
+    [ "$app" = desktop ] && to="$3"
+    [ "$from" = "$to" ] && continue
+    for file in $(version_files "$app"); do
+      # The version is at the top of each app's own files, and below its name in the shared lock file.
+      range="1,12"
+      [ "$file" = package-lock.json ] && range="/\"name\": \"@bitwarden\/$app\"/,+4"
+      mode="$(GIT_INDEX_FILE="$index" git ls-files -s -- "$file" | cut -d' ' -f1)"
+      blob="$(GIT_INDEX_FILE="$index" git show ":$file" \
+        | sed "$range s/\"version\": \"$from\"/\"version\": \"$to\"/" \
         | git hash-object -w --stdin)"
       GIT_INDEX_FILE="$index" git update-index --cacheinfo "$mode,$blob,$file"
     done
-  fi
+  done
   tree="$(GIT_INDEX_FILE="$index" git write-tree)"
   rm -f "$index"
   git -c user.name=multiwarden -c user.email=multiwarden@localhost \
     commit-tree "$tree" -m "upstream $1 (filtered)"
 }
 
-our_desktop="$(desktop_version HEAD)"
-new_desktop="$(printf '%s\n%s\n' "$our_desktop" "$(desktop_version "$new")" | sort -V | tail -n 1)"
-base="$(filtered_commit "$last" "$our_desktop")"
-theirs="$(filtered_commit "$new" "$new_desktop")"
+# The highest of two versions.
+highest() {
+  printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n 1
+}
+
+# When <new> has an older version of either app than <last>, it comes from the other app's hotfix
+# branch and can miss fixes that <last> has. Those are kept; where both changed the same lines, <new>
+# wins.
+source="$new"
+for app in browser desktop; do
+  last_version="$(app_version "$last" "$app")"
+  if [ "$(highest "$last_version" "$(app_version "$new" "$app")")" != "$(app_version "$new" "$app")" ]; then
+    source="$(git merge-tree --write-tree --no-messages -X theirs "$last" "$new" | head -n 1)" || true
+    if ! git cat-file -e "$source^{tree}" 2> /dev/null; then
+      echo "upstream-merge: could not combine $last and $new" >&2
+      exit 2
+    fi
+    break
+  fi
+done
+
+our_browser="$(app_version HEAD browser)"
+our_desktop="$(app_version HEAD desktop)"
+base="$(filtered_commit "$last" "$our_browser" "$our_desktop")"
+theirs="$(filtered_commit "$source" \
+  "$(highest "$our_browser" "$(app_version "$new" browser)")" \
+  "$(highest "$our_desktop" "$(app_version "$new" desktop)")")"
 
 set +e
 git merge-tree --write-tree --name-only --no-messages --merge-base="$base" HEAD "$theirs" \

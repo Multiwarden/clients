@@ -1,7 +1,8 @@
-# Multiwarden: brings in each new Bitwarden browser extension release, checked every night.
+# Multiwarden: brings in each new Bitwarden browser extension and desktop release, checked every night.
 #
-# Multiwarden follows Bitwarden's released extension (tags like browser-v2026.12.0), not their
-# `main` branch, so every Multiwarden version is built on code Bitwarden has shipped.
+# Multiwarden follows Bitwarden's released extension and desktop app (tags like browser-v2026.12.0 and
+# desktop-v2026.12.0), not their `main` branch, so every Multiwarden version is built on code Bitwarden
+# has shipped. Each run syncs one of them, the extension first; the next run brings in the other.
 # Multiwarden's history starts from a snapshot of upstream (see multiwarden/upstream-commit),
 # so multiwarden/scripts/upstream-merge.sh merges upstream's changes from the last synced commit
 # to the release tag with a 3-way merge (git merge-tree). The result is opened as a pull request:
@@ -18,8 +19,13 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
+      app:
+        description: "Which Bitwarden app the version below is for"
+        type: choice
+        options: [browser, desktop]
+        default: browser
       version:
-        description: "Bitwarden browser version to sync to, e.g. 2026.12.0 (default: the newest)"
+        description: "Bitwarden version to sync to, e.g. 2026.12.0 (default: the newest of either app)"
         type: string
         default: ""
 
@@ -46,42 +52,56 @@ jobs:
           git remote add upstream https://github.com/bitwarden/clients.git
           # Release tags go to their own namespace so they are never pushed to Multiwarden.
           git fetch --no-tags upstream main \
-            "+refs/tags/browser-v*:refs/upstream-tags/browser-v*"
+            "+refs/tags/browser-v*:refs/upstream-tags/browser-v*" \
+            "+refs/tags/desktop-v*:refs/upstream-tags/desktop-v*"
 
       - name: Find the release to sync to
         id: range
         env:
           GH_TOKEN: ${{ github.token }}
           REQUESTED: ${{ inputs.version }}
+          REQUESTED_APP: ${{ inputs.app }}
         run: |
-          current="$(node -p 'require("./apps/browser/src/manifest.json").version')"
+          read_current() {
+            node -p "require('./apps/$1/package.json').version"
+          }
+          app=""
           if [ -n "$REQUESTED" ]; then
+            app="${REQUESTED_APP:-browser}"
             target="$REQUESTED"
+            current="$(read_current "$app")"
           else
-            # Newest stable release (no -beta or -rc suffix).
-            target="$(git for-each-ref --format='%(refname:lstrip=2)' refs/upstream-tags \
-              | sed -n 's/^browser-v\([0-9]*\.[0-9]*\.[0-9]*\)$/\1/p' | sort -V | tail -n 1)"
+            for candidate in browser desktop; do
+              current="$(read_current "$candidate")"
+              # Newest stable release (no -beta or -rc suffix).
+              target="$(git for-each-ref --format='%(refname:lstrip=2)' refs/upstream-tags \
+                | sed -n "s/^$candidate-v\([0-9]*\.[0-9]*\.[0-9]*\)\$/\1/p" | sort -V | tail -n 1)"
+              echo "Multiwarden is on Bitwarden $candidate $current; newest release is $target"
+              newest="$(printf '%s\n%s\n' "$current" "$target" | sort -V | tail -n 1)"
+              if [ "$newest" != "$current" ]; then
+                app="$candidate"
+                break
+              fi
+            done
           fi
-          if ! git rev-parse -q --verify "refs/upstream-tags/browser-v$target" > /dev/null; then
-            echo "::error::Bitwarden has no release tag browser-v$target"
-            exit 1
-          fi
-          echo "Multiwarden is on Bitwarden $current; newest release is $target"
-          newest="$(printf '%s\n%s\n' "$current" "$target" | sort -V | tail -n 1)"
-          if [ -z "$REQUESTED" ] && { [ "$target" = "$current" ] || [ "$newest" = "$current" ]; }; then
-            echo "Already on the newest Bitwarden release"
+          if [ -z "$app" ]; then
+            echo "Already on the newest Bitwarden releases"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if ! git rev-parse -q --verify "refs/upstream-tags/$app-v$target" > /dev/null; then
+            echo "::error::Bitwarden has no release tag $app-v$target"
+            exit 1
+          fi
 
           last="$(tr -d '[:space:]' < multiwarden/upstream-commit)"
-          new="$(git rev-parse "refs/upstream-tags/browser-v$target^{commit}")"
+          new="$(git rev-parse "refs/upstream-tags/$app-v$target^{commit}")"
           if [ "$last" = "$new" ]; then
             echo "Already synced to $target"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          branch="sync/bitwarden-$target"
+          branch="sync/bitwarden-$app-$target"
           # Skip only when a sync PR is open. A branch without a PR (for example because opening
           # the PR failed) is merged again and replaced.
           open_prs="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${branch}" --jq length)"
@@ -91,6 +111,7 @@ jobs:
             exit 0
           fi
           {
+            echo "app=$app"
             echo "current=$current"
             echo "target=$target"
             echo "last=$last"
@@ -128,28 +149,30 @@ jobs:
           fi
 
           # A new Bitwarden version starts the Multiwarden release number at 1 again
-          # (version = <Bitwarden version>.<release>, see multiwarden/README.md).
-          # The desktop app shares that number but can stay on its Bitwarden version. The number then
-          # goes up instead, or the new desktop build would be older than the released one.
-          read_version='JSON.parse(require("fs").readFileSync(0, "utf8")).version'
-          old_version="$(git show HEAD:apps/browser/src/manifest.json | node -p "$read_version")"
-          new_version="$(node -p "$read_version" < apps/browser/src/manifest.json 2> /dev/null || echo "$old_version")"
-          if [ "$old_version" != "$new_version" ]; then
-            old_desktop="$(git show HEAD:apps/desktop/package.json | node -p "$read_version")"
-            new_desktop="$(node -p "$read_version" < apps/desktop/package.json 2> /dev/null || echo "$old_desktop")"
-            release=1
-            if [ "$old_desktop" = "$new_desktop" ]; then
-              release="$(node -p 'require("./multiwarden/version.json").release + 1')"
-            fi
-            echo "Bitwarden $old_version -> $new_version: setting the Multiwarden release to $release"
-            printf '{\n  "release": %s\n}\n' "$release" > multiwarden/version.json
-            git add multiwarden/version.json
+          # (version = <Bitwarden version>.<release>, see multiwarden/README.md). The extension and the
+          # desktop app share that number. When only one of them has a new Bitwarden version, the number
+          # goes up instead, or the other would get a lower version than the one already released.
+          version_of() {
+            node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version'
+          }
+          changed=0
+          for app in browser desktop; do
+            old="$(git show "HEAD:apps/$app/package.json" | version_of)"
+            new="$(version_of < "apps/$app/package.json" 2> /dev/null || echo "$old")"
+            if [ "$old" != "$new" ]; then changed=$((changed + 1)); fi
+          done
+          release=1
+          if [ "$changed" -lt 2 ]; then
+            release="$(node -p 'require("./multiwarden/version.json").release + 1')"
           fi
+          echo "Setting the Multiwarden release to $release"
+          printf '{\n  "release": %s\n}\n' "$release" > multiwarden/version.json
+          git add multiwarden/version.json
 
           echo "${{ steps.range.outputs.new }}" > multiwarden/upstream-commit
           git add multiwarden/upstream-commit
-          git commit -m "Sync with Bitwarden browser ${{ steps.range.outputs.target }}" \
-            -m "Applies bitwarden/clients ${{ steps.range.outputs.last }}..${{ steps.range.outputs.new }} (tag browser-v${{ steps.range.outputs.target }})."
+          git commit -m "Sync with Bitwarden ${{ steps.range.outputs.app }} ${{ steps.range.outputs.target }}" \
+            -m "Applies bitwarden/clients ${{ steps.range.outputs.last }}..${{ steps.range.outputs.new }} (tag ${{ steps.range.outputs.app }}-v${{ steps.range.outputs.target }})."
           git push --force origin "${{ steps.range.outputs.branch }}"
 
       - name: Open pull request
@@ -160,8 +183,9 @@ jobs:
           last="${{ steps.range.outputs.last }}"
           new="${{ steps.range.outputs.new }}"
           {
+            app="${{ steps.range.outputs.app }}"
             target="${{ steps.range.outputs.target }}"
-            echo "Updates Multiwarden from Bitwarden ${{ steps.range.outputs.current }} to [Bitwarden browser ${target}](https://github.com/bitwarden/clients/releases/tag/browser-v${target}) ([all changes](https://github.com/bitwarden/clients/compare/${last}...${new}))."
+            echo "Updates Multiwarden from Bitwarden ${{ steps.range.outputs.current }} to [Bitwarden ${app} ${target}](https://github.com/bitwarden/clients/releases/tag/${app}-v${target}) ([all changes](https://github.com/bitwarden/clients/compare/${last}...${new}))."
             echo
             if [ "${{ steps.apply.outputs.conflicts }}" = "true" ]; then
               echo "## Conflicts"
@@ -175,7 +199,7 @@ jobs:
               echo "Applied cleanly. Multiwarden CI merges this PR and publishes a release once its checks pass."
             fi
           } > /tmp/body.md
-          title="Sync with Bitwarden browser ${{ steps.range.outputs.target }}"
+          title="Sync with Bitwarden ${{ steps.range.outputs.app }} ${{ steps.range.outputs.target }}"
           if [ "${{ steps.apply.outputs.conflicts }}" = "true" ]; then
             title="[conflicts] $title"
           fi
