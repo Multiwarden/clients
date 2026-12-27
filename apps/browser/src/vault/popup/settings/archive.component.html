@@ -43,6 +43,8 @@
                 </div>
                 <span data-testid="item-name">{{ cipher.name }}</span>
                 <div slot="default-trailing" class="tw-flex tw-gap-1.5">
+                  <!-- Multiwarden: whose item it is; using the row makes that account active. -->
+                  <app-multiwarden-account-badge [cipherId]="cipher.id" />
                   @if (cipher.organizationId) {
                     <i
                       appOrgIcon

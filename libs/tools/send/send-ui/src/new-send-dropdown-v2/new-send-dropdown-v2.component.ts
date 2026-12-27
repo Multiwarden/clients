@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { map, of, switchMap } from "rxjs";
+import { map } from "rxjs";
 
 import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/premium-badge";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { SendType } from "@bitwarden/common/tools/send/types/send-type";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
@@ -30,7 +30,7 @@ export class NewSendDropdownV2Component {
   protected readonly sendType = SendType;
 
   private readonly billingAccountProfileStateService = inject(BillingAccountProfileStateService);
-  private readonly accountService = inject(AccountService);
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
   private readonly sendPolicyService = inject(SendPolicyService);
   private readonly premiumUpgradePromptService = inject(PremiumUpgradePromptService);
 
@@ -39,16 +39,12 @@ export class NewSendDropdownV2Component {
   });
 
   protected readonly hasNoPremium = toSignal(
-    this.accountService.activeAccount$.pipe(
-      switchMap((account) => {
-        if (!account) {
-          return of(true);
-        }
-        return this.billingAccountProfileStateService
-          .hasPremiumFromAnySource$(account.id)
-          .pipe(map((hasPremium) => !hasPremium));
-      }),
-    ),
+    // Multiwarden: in combined mode, the new Send can go into any account with Premium.
+    this.multiwardenCombined
+      .anyAccount$((userId) =>
+        this.billingAccountProfileStateService.hasPremiumFromAnySource$(userId),
+      )
+      .pipe(map((hasPremium) => !hasPremium)),
     { initialValue: true },
   );
 

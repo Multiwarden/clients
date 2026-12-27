@@ -1,12 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, inject, Input, OnInit } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { Router, RouterLink } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
 import { PremiumBadgeComponent } from "@bitwarden/angular/billing/components/premium-badge";
 import { JslibModule } from "@bitwarden/angular/jslib.module";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { BillingAccountProfileStateService } from "@bitwarden/common/billing/abstractions";
 import { SendType } from "@bitwarden/common/tools/send/types/send-type";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
@@ -41,27 +41,25 @@ export class NewSendDropdownComponent implements OnInit {
 
   hasNoPremium = false;
 
+  private readonly multiwardenCombined = inject(MultiwardenCombinedService);
+
   protected readonly allowedSendTypes = toSignal(this.sendPolicyService.allowedSendTypes$, {
     initialValue: [SendType.Text, SendType.File],
   });
 
   constructor(
     private billingAccountProfileStateService: BillingAccountProfileStateService,
-    private accountService: AccountService,
     private router: Router,
     private premiumUpgradePromptService: PremiumUpgradePromptService,
     private sendPolicyService: SendPolicyService,
   ) {}
 
   async ngOnInit() {
-    const account = await firstValueFrom(this.accountService.activeAccount$);
-    if (!account) {
-      this.hasNoPremium = true;
-      return;
-    }
-
+    // Multiwarden: in combined mode, the new Send can go into any account with Premium.
     this.hasNoPremium = !(await firstValueFrom(
-      this.billingAccountProfileStateService.hasPremiumFromAnySource$(account.id),
+      this.multiwardenCombined.anyAccount$((userId) =>
+        this.billingAccountProfileStateService.hasPremiumFromAnySource$(userId),
+      ),
     ));
   }
 

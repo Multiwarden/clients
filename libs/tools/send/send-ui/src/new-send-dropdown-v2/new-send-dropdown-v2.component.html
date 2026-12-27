@@ -21,7 +21,9 @@
       <div class="tw-flex tw-items-center tw-gap-2">
         <bit-icon name="bwi-file" slot="start" />
         {{ "sendTypeFile" | i18n }}
-        <app-premium-badge></app-premium-badge>
+        @if (hasNoPremium()) {
+          <app-premium-badge></app-premium-badge>
+        }
       </div>
     </button>
   </bit-menu>

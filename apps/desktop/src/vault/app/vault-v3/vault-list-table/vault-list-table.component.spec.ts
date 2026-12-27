@@ -44,6 +44,9 @@ describe("VaultListTableComponent", () => {
       showSubscriptionEndedMessaging$,
     );
 
+    // Multiwarden: the callout also asks whether any account shown has Premium.
+    cipherArchiveService.userCanArchive$.mockReturnValue(of(false));
+
     const accountService = mock<AccountService>();
     accountService.activeAccount$ = of({ id: "user-1" as UserId } as Account);
     configService = mock<ConfigService>();

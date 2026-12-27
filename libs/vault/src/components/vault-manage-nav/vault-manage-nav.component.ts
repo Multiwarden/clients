@@ -1,11 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { isActive, QueryParamsHandling, Router } from "@angular/router";
-import { firstValueFrom, switchMap } from "rxjs";
+import { firstValueFrom } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getUserId } from "@bitwarden/common/auth/services/account.service";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
+import { MultiwardenArchiveService } from "@bitwarden/angular/multiwarden";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
 import { ChipActionComponent, NavigationModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
@@ -30,8 +28,8 @@ import { EXACT_PATH } from "../../routing/exact-path";
   imports: [ChipActionComponent, I18nPipe, NavigationModule],
 })
 export class VaultManageNavComponent {
-  private readonly accountService = inject(AccountService);
-  private readonly cipherArchiveService = inject(CipherArchiveService);
+  // Multiwarden: in combined mode, the archive of every unlocked account.
+  private readonly multiwardenArchive = inject(MultiwardenArchiveService);
   private readonly premiumUpgradePromptService = inject(PremiumUpgradePromptService);
   private readonly router = inject(Router);
 
@@ -39,13 +37,9 @@ export class VaultManageNavComponent {
 
   private readonly archiveRoute = vaultScopeCommands({ type: VaultScopeType.Archive });
 
-  private readonly userCanArchive = toSignal(
-    this.accountService.activeAccount$.pipe(
-      getUserId,
-      switchMap((userId) => this.cipherArchiveService.userCanArchive$(userId)),
-    ),
-    { initialValue: true },
-  );
+  private readonly userCanArchive = toSignal(this.multiwardenArchive.canArchive$, {
+    initialValue: true,
+  });
 
   protected readonly showArchivePremiumBadge = computed(() => !this.userCanArchive());
 
@@ -90,9 +84,7 @@ export class VaultManageNavComponent {
     }
 
     if (!this.userCanArchive()) {
-      const userId = await firstValueFrom(this.accountService.activeAccount$.pipe(getUserId));
-      const hasArchivedCiphers =
-        (await firstValueFrom(this.cipherArchiveService.archivedCiphers$(userId))).length > 0;
+      const hasArchivedCiphers = await firstValueFrom(this.multiwardenArchive.hasItems$);
       if (!hasArchivedCiphers) {
         await this.premiumUpgradePromptService.promptForPremium();
         return;

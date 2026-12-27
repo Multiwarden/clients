@@ -1,18 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { switchMap, take } from "rxjs";
+import { take } from "rxjs";
 
+import { MultiwardenArchiveService } from "@bitwarden/angular/multiwarden";
 import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
-import { getOptionalUserId } from "@bitwarden/common/auth/services/account.service";
 import { OrganizationId } from "@bitwarden/common/types/guid";
-import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
 import { PremiumUpgradePromptService } from "@bitwarden/common/vault/abstractions/premium-upgrade-prompt.service";
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
 import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
-import { filterOutNullish } from "@bitwarden/common/vault/utils/observable-utilities";
 import { ButtonModule, CalloutComponent, LinkModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 import {
@@ -46,18 +43,12 @@ import { VaultItemEvent } from "../vault-items/vault-item-event";
   },
 })
 export class VaultListTableComponent<C extends CipherViewLike> {
-  private readonly accountService = inject(AccountService);
-  private readonly cipherArchiveService = inject(CipherArchiveService);
   private readonly premiumUpgradePromptService = inject(PremiumUpgradePromptService);
   private readonly cipherRowMenuService = inject(CipherRowMenuService);
-  private readonly userId$ = this.accountService.activeAccount$.pipe(getOptionalUserId);
 
   private readonly subscriptionEndedMessaging = toSignal(
-    this.userId$.pipe(
-      filterOutNullish(),
-      switchMap((userId) => this.cipherArchiveService.showSubscriptionEndedMessaging$(userId)),
-      take(1),
-    ),
+    // Multiwarden: in combined mode, not while another account in the list has Premium.
+    inject(MultiwardenArchiveService).subscriptionEnded$.pipe(take(1)),
     { initialValue: false },
   );
 
