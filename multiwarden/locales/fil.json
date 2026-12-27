@@ -102,7 +102,7 @@
     "message": "Ang pangalan mo para sa account na ito"
   },
   "multiwardenAccountNameHint": {
-    "message": "Ipinapakita sa halip na email address, sa browser na ito lang."
+    "message": "Ipinapakita sa halip na email address, sa device na ito lang."
   },
   "multiwardenAccountAutofill": {
     "message": "Imungkahi ang mga item ng account na ito sa mga website"

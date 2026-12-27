@@ -102,7 +102,7 @@
     "message": "השם שלך לחשבון הזה"
   },
   "multiwardenAccountNameHint": {
-    "message": "מוצג במקום כתובת הדוא\"ל, רק בדפדפן הזה."
+    "message": "מוצג במקום כתובת הדוא\"ל, רק במכשיר הזה."
   },
   "multiwardenAccountAutofill": {
     "message": "הצעת הפריטים של חשבון זה באתרים"

@@ -102,7 +102,13 @@
                 }
                 <span class="sr-only">{{ "switchAccount" | i18n }}:&nbsp;</span>
                 <span class="tw-flex tw-min-w-0 tw-flex-col tw-overflow-hidden tw-text-start">
-                  <span class="tw-w-full tw-truncate">{{ account.email }}</span>
+                  <!-- Multiwarden: the user's own name for the account, with the email address below. -->
+                  <span class="tw-w-full tw-truncate">{{ account.ownName ?? account.email }}</span>
+                  @if (account.ownName) {
+                    <small class="tw-w-full tw-truncate tw-text-fg-nav-heading">
+                      <span class="sr-only"> / </span>{{ account.email }}
+                    </small>
+                  }
                   <small class="tw-w-full tw-truncate tw-text-fg-nav-heading">
                     <span class="sr-only"> / </span>{{ account.serverHostname }}
                   </small>

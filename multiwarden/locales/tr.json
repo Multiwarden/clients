@@ -102,7 +102,7 @@
     "message": "Bu hesap için verdiğiniz ad"
   },
   "multiwardenAccountNameHint": {
-    "message": "E-posta adresi yerine yalnızca bu tarayıcıda gösterilir."
+    "message": "E-posta adresi yerine yalnızca bu cihazda gösterilir."
   },
   "multiwardenAccountAutofill": {
     "message": "Bu hesabın kayıtlarını web sitelerinde öner"

@@ -102,7 +102,7 @@
     "message": "Váš názov pre tento účet"
   },
   "multiwardenAccountNameHint": {
-    "message": "Zobrazuje sa namiesto e-mailovej adresy, iba v tomto prehliadači."
+    "message": "Zobrazuje sa namiesto e-mailovej adresy, iba v tomto zariadení."
   },
   "multiwardenAccountAutofill": {
     "message": "Navrhovať položky tohto účtu na webových stránkach"

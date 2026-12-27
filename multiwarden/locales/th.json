@@ -102,7 +102,7 @@
     "message": "ชื่อที่คุณตั้งให้บัญชีนี้"
   },
   "multiwardenAccountNameHint": {
-    "message": "แสดงแทนที่อยู่อีเมล เฉพาะในเบราว์เซอร์นี้"
+    "message": "แสดงแทนที่อยู่อีเมล เฉพาะในอุปกรณ์นี้"
   },
   "multiwardenAccountAutofill": {
     "message": "แนะนำรายการของบัญชีนี้บนเว็บไซต์"

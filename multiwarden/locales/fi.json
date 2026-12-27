@@ -102,7 +102,7 @@
     "message": "Nimesi tälle tilille"
   },
   "multiwardenAccountNameHint": {
-    "message": "Näytetään sähköpostiosoitteen sijaan vain tässä selaimessa."
+    "message": "Näytetään sähköpostiosoitteen sijaan vain tällä laitteella."
   },
   "multiwardenAccountAutofill": {
     "message": "Ehdota tämän tilin kohteita sivustoilla"

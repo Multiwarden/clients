@@ -28,8 +28,10 @@ import { I18nPipe } from "@bitwarden/ui-common";
 import {
   GetOrgNameFromIdPipe,
   OrganizationNameBadgeComponent,
+  VAULT_ROW_ACTIONS,
   VaultCopyButtonsService,
   VaultItemCopyActionsComponent,
+  VaultItemsTableRowAction,
   Vfo1I18nPipe,
   Vfo1IconPipe,
 } from "@bitwarden/vault";
@@ -99,6 +101,10 @@ export class VaultCipherRowComponent<C extends CipherViewLike> {
   private platformUtilsService = inject(PlatformUtilsService);
   private i18nService = inject(I18nService);
   private vaultCopyButtonsService = inject(VaultCopyButtonsService);
+
+  // Multiwarden: this table predates VAULT_ROW_ACTIONS, so it adds them itself.
+  protected readonly multiwardenRowActions: readonly VaultItemsTableRowAction<CipherViewLike>[] =
+    inject(VAULT_ROW_ACTIONS, { optional: true }) ?? [];
 
   /** Whether copy actions render as individual quick-copy icons rather than a single menu. */
   protected readonly showQuickCopyActions = toSignal(

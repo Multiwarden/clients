@@ -2,8 +2,9 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
 import { Router } from "@angular/router";
 import { mock, MockProxy } from "jest-mock-extended";
-import { BehaviorSubject, Subject } from "rxjs";
+import { BehaviorSubject, of, Subject } from "rxjs";
 
+import { MultiwardenPlatform } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import {
   AccountSwitcherEntries,
@@ -11,6 +12,7 @@ import {
   AccountSwitcherService,
 } from "@bitwarden/common/auth/account-switcher";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
+import { AccountOptionsMap } from "@bitwarden/common/multiwarden/account-options";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
 import { MessageListener } from "@bitwarden/common/platform/messaging";
@@ -23,6 +25,7 @@ import { AccountSwitcherV2Component } from "./account-switcher-v2.component";
 describe("AccountSwitcherV2Component", () => {
   let fixture: ComponentFixture<AccountSwitcherV2Component>;
   let entries$: BehaviorSubject<AccountSwitcherEntries>;
+  let accountOptions$: BehaviorSubject<AccountOptionsMap>;
   let messagingService: MockProxy<MessagingService>;
   let accountService: MockProxy<AccountService>;
   let biometricsService: MockProxy<DesktopBiometricsService>;
@@ -66,6 +69,7 @@ describe("AccountSwitcherV2Component", () => {
       inactive: [],
       canAddAccount: true,
     });
+    accountOptions$ = new BehaviorSubject<AccountOptionsMap>({});
     messagingService = mock<MessagingService>();
     accountService = mock<AccountService>();
     biometricsService = mock<DesktopBiometricsService>();
@@ -80,6 +84,10 @@ describe("AccountSwitcherV2Component", () => {
       providers: [
         { provide: AccountSwitcherService, useValue: { entries$ } },
         { provide: MessagingService, useValue: messagingService },
+        {
+          provide: MultiwardenPlatform,
+          useValue: { combinedMode$: of(false), accountOptions$, setCombinedMode: jest.fn() },
+        },
         { provide: MessageListener, useValue: messageListener },
         { provide: Router, useValue: router },
         { provide: AccountService, useValue: accountService },
@@ -93,6 +101,19 @@ describe("AccountSwitcherV2Component", () => {
 
     fixture = TestBed.createComponent(AccountSwitcherV2Component);
     fixture.detectChanges();
+  });
+
+  it("shows the user's own names, with the email address below", () => {
+    accountOptions$.next({ ["a" as UserId]: { name: "Home" }, ["b" as UserId]: { name: "Work" } });
+    fixture.componentRef.setInput("expanded", true);
+    render({ active: entry("a"), inactive: [entry("b"), entry("c")], canAddAccount: true });
+
+    expect(fixture.nativeElement.textContent).toContain("Home");
+    expect(fixture.nativeElement.textContent).not.toContain("name-a");
+    openMenu();
+    expect(menuText()).toContain("Work");
+    expect(menuText()).toContain("b@example.com");
+    expect(menuText()).toContain("c@example.com");
   });
 
   it("renders nothing when there are no accounts", () => {

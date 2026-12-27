@@ -102,7 +102,7 @@
     "message": "您為此帳戶取的名稱"
   },
   "multiwardenAccountNameHint": {
-    "message": "僅在此瀏覽器中代替電子郵件地址顯示。"
+    "message": "僅在此裝置上代替電子郵件地址顯示。"
   },
   "multiwardenAccountAutofill": {
     "message": "在網站上建議此帳戶的項目"

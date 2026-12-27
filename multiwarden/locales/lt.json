@@ -102,7 +102,7 @@
     "message": "Jūsų pavadinimas šiai paskyrai"
   },
   "multiwardenAccountNameHint": {
-    "message": "Rodomas vietoj el. pašto adreso, tik šioje naršyklėje."
+    "message": "Rodomas vietoj el. pašto adreso, tik šiame įrenginyje."
   },
   "multiwardenAccountAutofill": {
     "message": "Siūlyti šios paskyros elementus svetainėse"

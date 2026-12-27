@@ -102,7 +102,7 @@
     "message": "Numele dvs. pentru acest cont"
   },
   "multiwardenAccountNameHint": {
-    "message": "Afișat în locul adresei de e-mail, doar în acest browser."
+    "message": "Afișat în locul adresei de e-mail, doar pe acest dispozitiv."
   },
   "multiwardenAccountAutofill": {
     "message": "Sugerează articolele acestui cont pe site-uri"

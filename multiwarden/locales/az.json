@@ -102,7 +102,7 @@
     "message": "Bu hesab üçün adınız"
   },
   "multiwardenAccountNameHint": {
-    "message": "E-poçt ünvanının yerinə yalnız bu brauzerdə göstərilir."
+    "message": "E-poçt ünvanının yerinə yalnız bu cihazda göstərilir."
   },
   "multiwardenAccountAutofill": {
     "message": "Bu hesabın elementlərini veb saytlarda təklif et"
