@@ -6,6 +6,7 @@ export * from "./multiwarden-vault-banner.component";
 export * from "./multiwarden-choose-account-dialog.component";
 export * from "./multiwarden-guards";
 export * from "./multiwarden-account-chip.component";
+export * from "./multiwarden-account-row.component";
 export * from "./multiwarden-premium-notices";
 export * from "./multiwarden-classic-colors";
 export * from "./accounts";

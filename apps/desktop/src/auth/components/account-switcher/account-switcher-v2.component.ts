@@ -7,9 +7,12 @@ import { combineLatest, firstValueFrom, map, Observable, of, startWith } from "r
 
 import {
   MultiwardenAccount,
+  MultiwardenAccountRowComponent,
   MultiwardenCombinedAvatarsComponent,
+  MultiwardenCombinedRowComponent,
   MultiwardenCombinedService,
   MultiwardenPlatform,
+  MultiwardenSelectedIconComponent,
 } from "@bitwarden/angular/multiwarden";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import {
@@ -27,7 +30,6 @@ import {
   MenuModule,
   MenuPositionIdentifier,
   IconComponent,
-  BadgeComponent,
 } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
@@ -39,8 +41,8 @@ type SwitcherView = Omit<AccountSwitcherEntries, "active" | "inactive"> & {
   active: SwitcherEntry | null;
   inactive: SwitcherEntry[];
   showSwitcher: boolean;
-  /** Multiwarden: the accounts in the menu; in combined mode the active one is among them. */
-  listed: SwitcherEntry[];
+  /** Multiwarden: every account, for the menu. The chosen one is marked, not left out. */
+  listed: MultiwardenAccount[];
   /** Multiwarden: the "Combined" entry, offered while more than one account is unlocked. */
   combined: { show: boolean; on: boolean; accounts: MultiwardenAccount[] };
 };
@@ -51,17 +53,26 @@ function withOwnName(entry: AccountSwitcherEntry, options: AccountOptionsMap): S
   return ownName ? { ...entry, name: ownName, ownName } : entry;
 }
 
-/**
- * Multiwarden: every account, for combined mode. There the active account is only the one whose
- * item was used last, so it is listed like the others and the order doesn't follow it.
- */
+/** Multiwarden: every account, in an order that doesn't change with the active account. */
 function inFixedOrder(
   active: SwitcherEntry | null,
   inactive: SwitcherEntry[],
   accounts: MultiwardenAccount[],
-): SwitcherEntry[] {
+): MultiwardenAccount[] {
   const position = (entry: SwitcherEntry) => accounts.findIndex((a) => a.userId === entry.id);
-  return [...(active ? [active] : []), ...inactive].sort((a, b) => position(a) - position(b));
+  return [...(active ? [active] : []), ...inactive]
+    .sort((a, b) => position(a) - position(b))
+    .map((entry) => ({
+      userId: entry.id,
+      email: entry.email,
+      name: entry.name ?? entry.email,
+      label: entry.ownName ?? entry.email,
+      autofill: true,
+      avatarColor: entry.avatarColor,
+      server: entry.serverHostname,
+      unlocked: entry.status === AuthenticationStatus.Unlocked,
+      active: entry === active,
+    }));
 }
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
@@ -76,8 +87,10 @@ function inFixedOrder(
     AvatarModule,
     IconButtonModule,
     IconComponent,
-    BadgeComponent,
+    MultiwardenAccountRowComponent,
     MultiwardenCombinedAvatarsComponent,
+    MultiwardenCombinedRowComponent,
+    MultiwardenSelectedIconComponent,
   ],
 })
 export class AccountSwitcherV2Component {
@@ -86,8 +99,6 @@ export class AccountSwitcherV2Component {
 
   /** Preferred opening position of the switcher menu, relative to the trigger. */
   readonly menuPosition = input<MenuPositionIdentifier>("below-end");
-
-  authStatus = AuthenticationStatus;
 
   view$: Observable<SwitcherView>;
 
@@ -127,12 +138,19 @@ export class AccountSwitcherV2Component {
             active,
             inactive,
             showSwitcher: entries.active != null || entries.inactive.length > 0,
-            listed: on ? inFixedOrder(active, inactive, accounts) : inactive,
+            listed: inFixedOrder(active, inactive, accounts),
             combined: { show, on, accounts },
           };
         },
       ),
     );
+  }
+
+  /** Multiwarden: the menu lists the current account too; choosing it again changes nothing. */
+  protected async choose(account: MultiwardenAccount, isChosen: boolean) {
+    if (!isChosen) {
+      await this.switch(account.userId);
+    }
   }
 
   async switch(userId: string) {

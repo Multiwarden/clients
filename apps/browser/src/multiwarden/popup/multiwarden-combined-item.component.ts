@@ -5,18 +5,24 @@ import { Router } from "@angular/router";
 import {
   MultiwardenCombinedAvatarsComponent,
   MultiwardenCombinedService,
+  MultiwardenSelectedIconComponent,
 } from "@bitwarden/angular/multiwarden";
-import { IconModule, ItemModule } from "@bitwarden/components";
+import { ItemModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
 /** Multiwarden: the "Combined" choice at the top of the account switcher page. */
 @Component({
   selector: "app-multiwarden-combined-item",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MultiwardenCombinedAvatarsComponent, IconModule, ItemModule, I18nPipe],
+  imports: [
+    MultiwardenCombinedAvatarsComponent,
+    MultiwardenSelectedIconComponent,
+    ItemModule,
+    I18nPipe,
+  ],
   template: `
     @if (accounts().length > 1) {
-      <bit-item class="tw-mb-6">
+      <bit-item class="tw-mb-6" [class.!tw-bg-bg-brand-soft]="on()">
         <button
           id="account-switcher_button_combined"
           bit-item-content
@@ -30,12 +36,7 @@ import { I18nPipe } from "@bitwarden/ui-common";
             {{ "multiwardenCombinedDesc" | i18n }}
           </span>
           @if (on()) {
-            <bit-icon
-              slot="end"
-              name="bwi-check-circle"
-              class="tw-text-lg"
-              [ariaLabel]="'multiwardenCurrentView' | i18n"
-            ></bit-icon>
+            <app-multiwarden-selected-icon slot="end" />
           }
         </button>
       </bit-item>

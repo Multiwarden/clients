@@ -76,7 +76,7 @@ describe("MultiwardenTransferAction", () => {
     expect(dialogService.open.mock.calls[0][1].data).toEqual({
       cipherId: "cipher",
       name: "Example",
-      source: "mine",
+      source: mine,
       targets: [work],
       canMove: true,
     });

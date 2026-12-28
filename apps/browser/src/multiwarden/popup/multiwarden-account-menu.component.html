@@ -26,17 +26,13 @@
       id="account-menu_button_combined"
       type="button"
       bitMenuItem
+      [class.!tw-bg-bg-brand-soft]="combinedOn()"
       (click)="chooseCombined()"
       data-testid="multiwarden-combined-option"
     >
-      <app-multiwarden-combined-avatars slot="start" [accounts]="accounts()" size="sm" />
-      {{ "multiwardenCombined" | i18n }}
+      <app-multiwarden-combined-row [accounts]="accounts()" />
       @if (combinedOn()) {
-        <bit-icon
-          slot="end"
-          name="bwi-check"
-          [ariaLabel]="'multiwardenCurrentView' | i18n"
-        ></bit-icon>
+        <app-multiwarden-selected-icon slot="end" />
       }
     </button>
     <bit-menu-divider></bit-menu-divider>
@@ -46,26 +42,12 @@
       [id]="'account-menu_button_account-' + $index"
       type="button"
       bitMenuItem
-      [title]="account.email"
+      [class.!tw-bg-bg-brand-soft]="account.active && !combinedOn()"
       (click)="chooseAccount(account)"
     >
-      <bit-avatar
-        slot="start"
-        size="sm"
-        [id]="account.userId"
-        [text]="account.name"
-        [color]="account.avatarColor ?? undefined"
-        aria-hidden="true"
-      ></bit-avatar>
-      {{ account.label }}
-      @if (!account.unlocked) {
-        <bit-icon slot="end" name="bwi-lock" [ariaLabel]="'locked' | i18n"></bit-icon>
-      } @else if (account.active && !combinedOn()) {
-        <bit-icon
-          slot="end"
-          name="bwi-check"
-          [ariaLabel]="'multiwardenCurrentView' | i18n"
-        ></bit-icon>
+      <app-multiwarden-account-row [account]="account" [showStatus]="true" />
+      @if (account.active && !combinedOn()) {
+        <app-multiwarden-selected-icon slot="end" />
       }
     </button>
   }

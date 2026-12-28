@@ -4,7 +4,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@a
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { CipherId, UserId } from "@bitwarden/common/types/guid";
 import {
-  AvatarModule,
   ButtonModule,
   DialogModule,
   IconModule,
@@ -15,6 +14,10 @@ import {
 } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
+import {
+  MultiwardenAccountRowComponent,
+  MultiwardenSelectedIconComponent,
+} from "../multiwarden-account-row.component";
 import { MultiwardenAccount } from "../multiwarden-combined.service";
 
 import { MultiwardenTransferService, TransferResult } from "./multiwarden-transfer.service";
@@ -22,7 +25,8 @@ import { MultiwardenTransferService, TransferResult } from "./multiwarden-transf
 export type MultiwardenTransferDialogData = {
   cipherId: CipherId;
   name: string;
-  source: UserId;
+  /** The account the item is in. */
+  source: MultiwardenAccount;
   /** The accounts to choose from. */
   targets: MultiwardenAccount[];
   /** False for items of an organization, which can only be copied. */
@@ -41,7 +45,6 @@ const RESULT_MESSAGES: Record<TransferResult, string> = {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AvatarModule,
     ButtonModule,
     DialogModule,
     IconModule,
@@ -49,19 +52,24 @@ const RESULT_MESSAGES: Record<TransferResult, string> = {
     SpinnerComponent,
     TypographyModule,
     I18nPipe,
+    MultiwardenAccountRowComponent,
+    MultiwardenSelectedIconComponent,
   ],
   template: `
     <bit-simple-dialog>
       <bit-icon bitDialogIcon name="bwi-vault" class="tw-text-3xl tw-text-primary-600" />
       <div bitDialogTitle>{{ "multiwardenTransfer" | i18n }}</div>
       <div bitDialogContent class="tw-flex tw-w-full tw-flex-col">
-        <p bitTypography="body1" class="tw-mb-2 tw-break-words tw-font-medium">{{ data.name }}</p>
+        <p bitTypography="body1" class="tw-mb-0 tw-break-words tw-font-medium">{{ data.name }}</p>
+        <p bitTypography="body2" class="tw-mb-2 tw-truncate tw-text-muted">
+          {{ data.source.label }}
+        </p>
         <p bitTypography="body1">
           {{ (data.canMove ? "multiwardenTransferDesc" : "multiwardenTransferCopyOnly") | i18n }}
         </p>
         <bit-item-group role="radiogroup" [attr.aria-label]="'multiwardenAccount' | i18n">
           @for (account of data.targets; track account.userId) {
-            <bit-item>
+            <bit-item [class.!tw-bg-bg-brand-soft]="target() === account.userId">
               <button
                 [id]="'multiwarden-transfer_button_account-' + $index"
                 bit-item-content
@@ -71,17 +79,9 @@ const RESULT_MESSAGES: Record<TransferResult, string> = {
                 [disabled]="busy()"
                 (click)="target.set(account.userId)"
               >
-                <bit-avatar
-                  slot="start"
-                  size="sm"
-                  [id]="account.userId"
-                  [text]="account.name"
-                  [color]="account.avatarColor ?? undefined"
-                  aria-hidden="true"
-                ></bit-avatar>
-                <span class="tw-truncate" [title]="account.email">{{ account.label }}</span>
+                <app-multiwarden-account-row [account]="account" />
                 @if (target() === account.userId) {
-                  <bit-icon slot="end" name="bwi-check" class="tw-text-primary-600" />
+                  <app-multiwarden-selected-icon slot="end" />
                 }
               </button>
             </bit-item>
@@ -158,7 +158,7 @@ export class MultiwardenTransferDialogComponent {
     const { cipherId, source } = this.data;
     const result = await this.transferService.transfer(
       cipherId,
-      source,
+      source.userId,
       target.userId,
       move && this.data.canMove,
     );

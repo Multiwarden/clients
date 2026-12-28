@@ -4,8 +4,11 @@ import { Router } from "@angular/router";
 
 import {
   MultiwardenAccount,
+  MultiwardenAccountRowComponent,
   MultiwardenCombinedAvatarsComponent,
+  MultiwardenCombinedRowComponent,
   MultiwardenCombinedService,
+  MultiwardenSelectedIconComponent,
 } from "@bitwarden/angular/multiwarden";
 import { AvatarModule, IconModule, MenuModule } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
@@ -20,7 +23,16 @@ import { AccountSwitcherService } from "../../auth/popup/account-switching/servi
 @Component({
   selector: "app-multiwarden-account-menu",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MultiwardenCombinedAvatarsComponent, AvatarModule, IconModule, MenuModule, I18nPipe],
+  imports: [
+    MultiwardenAccountRowComponent,
+    MultiwardenCombinedAvatarsComponent,
+    MultiwardenCombinedRowComponent,
+    MultiwardenSelectedIconComponent,
+    AvatarModule,
+    IconModule,
+    MenuModule,
+    I18nPipe,
+  ],
   templateUrl: "multiwarden-account-menu.component.html",
 })
 export class MultiwardenAccountMenuComponent {

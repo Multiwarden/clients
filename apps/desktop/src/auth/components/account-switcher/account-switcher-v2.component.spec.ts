@@ -160,7 +160,7 @@ describe("AccountSwitcherV2Component", () => {
       const items = openMenu().map((item) => item.textContent);
 
       expect(items).toHaveLength(5);
-      expect(items[0]).toContain("multiwardenCurrentView");
+      expect(document.querySelectorAll("app-multiwarden-selected-icon")).toHaveLength(1);
       expect(items[1]).toContain("a@example.com");
       expect(items[1]).toContain("unlocked");
       expect(items[2]).toContain("b@example.com");
@@ -192,7 +192,7 @@ describe("AccountSwitcherV2Component", () => {
       render({ ...entries, inactive: [entry("c"), entry("a")] });
 
       expect(fixture.nativeElement.textContent).toContain("name-b");
-      expect(openMenu()).toHaveLength(3);
+      expect(openMenu()).toHaveLength(4);
     });
   });
 
@@ -222,22 +222,40 @@ describe("AccountSwitcherV2Component", () => {
     expect(trigger().query(By.css("bit-avatar"))).toBeNull();
   });
 
-  it("lists inactive accounts in order with their server and status badge", () => {
+  it("lists every account in the same order, and marks only the current one", () => {
+    const listed = (["a", "b", "c"] as UserId[]).map(
+      (userId) => ({ userId }) as MultiwardenAccount,
+    );
+    combinedAccounts$.next(listed);
     render({
-      active: entry("a", AuthenticationStatus.Unlocked),
-      inactive: [entry("c", AuthenticationStatus.Unlocked), entry("b")],
+      active: entry("b", AuthenticationStatus.Unlocked),
+      inactive: [entry("c", AuthenticationStatus.Unlocked), entry("a")],
       canAddAccount: true,
     });
 
-    const [first, second] = openMenu();
+    const items = openMenu().slice(0, 3);
 
-    expect(first.textContent).toContain("c@example.com");
-    expect(first.textContent).toContain("server-c");
-    expect(first.textContent).toContain("unlocked");
-    expect(second.textContent).toContain("b@example.com");
-    expect(second.textContent).toContain("server-b");
-    expect(second.textContent).toContain("locked");
-    expect(second.textContent).not.toContain("unlocked");
+    expect(items.map((item) => item.querySelector("[title]")?.textContent)).toEqual([
+      "a@example.com",
+      "b@example.com",
+      "c@example.com",
+    ]);
+    expect(
+      items.map((item) => item.querySelector("app-multiwarden-selected-icon") != null),
+    ).toEqual([false, true, false]);
+    expect(items[0].textContent).toContain("server-a");
+    expect(items[0].textContent).toContain("locked");
+    expect(items[0].textContent).not.toContain("unlocked");
+    expect(items[1].textContent).toContain("unlocked");
+  });
+
+  it("does nothing when the current account is picked", async () => {
+    render({ active: entry("a"), inactive: [entry("b")], canAddAccount: true });
+
+    openMenu()[0].click();
+    await fixture.whenStable();
+
+    expect(messagingService.send).not.toHaveBeenCalled();
   });
 
   it("offers Add account when another account can be added", () => {
@@ -249,15 +267,7 @@ describe("AccountSwitcherV2Component", () => {
     expect(menuText()).not.toContain("accountSwitcherLimitReached");
   });
 
-  it("does not show a divider above Add account when there are no inactive accounts", () => {
-    render({ active: entry("a"), inactive: [], canAddAccount: true });
-
-    openMenu();
-
-    expect(document.querySelector("bit-menu-divider")).toBeNull();
-  });
-
-  it("shows a divider above Add account when there are inactive accounts", () => {
+  it("shows a divider above Add account", () => {
     render({ active: entry("a"), inactive: [entry("b")], canAddAccount: true });
 
     openMenu();
@@ -277,8 +287,7 @@ describe("AccountSwitcherV2Component", () => {
   it("switches to an account when its menu item is clicked", async () => {
     render({ active: entry("a"), inactive: [entry("b")], canAddAccount: true });
 
-    const [accountItem] = openMenu();
-    accountItem.click();
+    openMenu()[1].click();
     await fixture.whenStable();
 
     expect(biometricsService.setShouldAutopromptNow).toHaveBeenCalledWith(true);
