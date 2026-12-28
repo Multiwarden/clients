@@ -31,8 +31,8 @@ export class MultiwardenAccountsPageService {
   );
 
   /**
-   * The account switcher's list, with the user's own names for the accounts. In combined mode no account is marked active, and the order is
-   * the account menu's, so it doesn't change with the item used last.
+   * The account switcher's list, with the user's own names for the accounts, in the account menu's
+   * order, so it doesn't change with the active account. In combined mode none is marked active.
    */
   readonly accounts$ = combineLatest([
     inject(AccountSwitcherService).availableAccounts$,
@@ -41,16 +41,13 @@ export class MultiwardenAccountsPageService {
   ]).pipe(
     map(([listed, combinedOn, accounts]) => {
       const available = listed.map((item) => withOwnName(item, accounts));
-      if (!combinedOn) {
-        return available;
-      }
       const position = (id: string) => {
         const index = accounts.findIndex((a) => a.userId === id);
         // "Add account" isn't an account and stays last.
         return index < 0 ? accounts.length : index;
       };
       return available
-        .map((account) => ({ ...account, isActive: false }))
+        .map((account) => ({ ...account, isActive: account.isActive && !combinedOn }))
         .sort((a, b) => position(a.id) - position(b.id));
     }),
   );

@@ -18,7 +18,7 @@
           <app-multiwarden-combined-avatars
             [accounts]="view.combined.accounts"
             [size]="expanded() ? 'base' : 'sm'"
-            [max]="expanded() ? 3 : 2"
+            [max]="expanded() || menuPosition() === 'below-end' ? 3 : 2"
           />
         </button>
         @if (expanded()) {
@@ -83,71 +83,38 @@
     }
 
     <bit-menu #switcherMenu>
-      <div class="tw-flex tw-min-w-52 tw-max-w-72 tw-flex-col">
+      <div class="tw-flex tw-min-w-64 tw-max-w-80 tw-flex-col tw-gap-0.5">
         <!-- Multiwarden: "Combined" shows every unlocked account's vault at once. -->
         @if (view.combined.show) {
           <button
             bitMenuItem
             type="button"
             data-testid="multiwarden-combined"
+            [class.!tw-bg-bg-brand-soft]="view.combined.on"
             (click)="multiwardenCombined.setCombined(true)"
           >
-            <span class="tw-flex tw-items-center tw-gap-2">
-              <app-multiwarden-combined-avatars [accounts]="view.combined.accounts" size="sm" />
-              <span class="tw-flex tw-min-w-0 tw-flex-col tw-overflow-hidden tw-text-start">
-                <span class="tw-w-full tw-truncate">{{ "multiwardenCombined" | i18n }}</span>
-                <small class="tw-w-full tw-truncate tw-text-fg-nav-heading">
-                  {{ "multiwardenCombinedDesc" | i18n }}
-                </small>
-              </span>
-              @if (view.combined.on) {
-                <bit-icon name="bwi-check" aria-hidden="true"></bit-icon>
-                <span class="tw-sr-only">{{ "multiwardenCurrentView" | i18n }}</span>
-              }
-            </span>
+            <app-multiwarden-combined-row [accounts]="view.combined.accounts" />
+            @if (view.combined.on) {
+              <app-multiwarden-selected-icon slot="end" />
+            }
           </button>
           <bit-menu-divider></bit-menu-divider>
         }
-        @if (view.listed.length > 0) {
-          @for (account of view.listed; track account.id) {
-            <button bitMenuItem type="button" (click)="switch(account.id)">
-              <span class="tw-flex tw-gap-2">
-                @if (account.email != null) {
-                  <span class="tw-pt-1">
-                    <bit-avatar
-                      slot="start"
-                      [text]="account.name ?? account.email"
-                      [id]="account.id"
-                      [color]="account.avatarColor"
-                      aria-hidden="true"
-                    ></bit-avatar>
-                  </span>
-                }
-                <span class="sr-only">{{ "switchAccount" | i18n }}:&nbsp;</span>
-                <span class="tw-flex tw-min-w-0 tw-flex-col tw-overflow-hidden tw-text-start">
-                  <!-- Multiwarden: the user's own name for the account, with the email address below. -->
-                  <span class="tw-w-full tw-truncate">{{ account.ownName ?? account.email }}</span>
-                  @if (account.ownName) {
-                    <small class="tw-w-full tw-truncate tw-text-fg-nav-heading">
-                      <span class="sr-only"> / </span>{{ account.email }}
-                    </small>
-                  }
-                  <small class="tw-w-full tw-truncate tw-text-fg-nav-heading">
-                    <span class="sr-only"> / </span>{{ account.serverHostname }}
-                  </small>
-                </span>
-                @if (account.status === authStatus.Unlocked) {
-                  <bit-badge variant="secondary" startIcon="bwi-unlock">{{
-                    "unlocked" | i18n
-                  }}</bit-badge>
-                } @else {
-                  <bit-badge variant="secondary" startIcon="bwi-lock">{{
-                    "locked" | i18n
-                  }}</bit-badge>
-                }
-              </span>
-            </button>
-          }
+        <!-- Multiwarden: every account in a fixed order, the chosen one marked. -->
+        @for (account of view.listed; track account.userId) {
+          @let chosen = account.active && !view.combined.on;
+          <button
+            bitMenuItem
+            type="button"
+            [class.!tw-bg-bg-brand-soft]="chosen"
+            (click)="choose(account, chosen)"
+          >
+            <span class="sr-only">{{ "switchAccount" | i18n }}:&nbsp;</span>
+            <app-multiwarden-account-row [account]="account" [showStatus]="true" />
+            @if (chosen) {
+              <app-multiwarden-selected-icon slot="end" />
+            }
+          </button>
         }
         @if (view.active) {
           @if (view.listed.length > 0) {

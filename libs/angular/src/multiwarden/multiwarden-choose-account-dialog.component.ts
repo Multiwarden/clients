@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 
 import { UserId } from "@bitwarden/common/types/guid";
 import {
-  AvatarModule,
   ButtonModule,
   DialogModule,
   IconModule,
@@ -12,6 +11,7 @@ import {
 } from "@bitwarden/components";
 import { I18nPipe } from "@bitwarden/ui-common";
 
+import { MultiwardenAccountRowComponent } from "./multiwarden-account-row.component";
 import { MultiwardenAccount } from "./multiwarden-combined.service";
 
 export type MultiwardenChooseAccountDialogData = {
@@ -33,13 +33,13 @@ const LOOKS = {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AvatarModule,
     ButtonModule,
     DialogModule,
     IconModule,
     ItemModule,
     TypographyModule,
     I18nPipe,
+    MultiwardenAccountRowComponent,
   ],
   template: `
     <bit-simple-dialog>
@@ -58,15 +58,7 @@ const LOOKS = {
                 type="button"
                 (click)="choose(account.userId)"
               >
-                <bit-avatar
-                  slot="start"
-                  size="sm"
-                  [id]="account.userId"
-                  [text]="account.name"
-                  [color]="account.avatarColor ?? undefined"
-                  aria-hidden="true"
-                ></bit-avatar>
-                <span class="tw-truncate">{{ account.label }}</span>
+                <app-multiwarden-account-row [account]="account" />
               </button>
             </bit-item>
           }

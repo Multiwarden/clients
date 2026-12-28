@@ -11,30 +11,15 @@
       <!-- Multiwarden: "Combined" shows every unlocked account's vault at once -->
       <app-multiwarden-combined-item></app-multiwarden-combined-item>
       <ng-container *ngFor="let availableAccount of availableAccounts; first as isFirst">
-        <div
-          *ngIf="availableAccount.isActive"
-          [ngClass]="{ 'tw-mb-6': enableAccountSwitching$ | async }"
-        >
-          <auth-account [account]="availableAccount" (loading)="loading = $event"></auth-account>
-        </div>
-
-        <ng-container *ngIf="enableAccountSwitching$ | async">
-          <bit-section-header *ngIf="isFirst">
-            <h2 bitTypography="h6">
-              <!-- Multiwarden: in combined mode every account is in this one list -->
-              {{
-                ((multiwarden.combinedOn$ | async)
-                  ? "multiwardenAccountsSection"
-                  : "availableAccounts"
-                ) | i18n
-              }}
-            </h2>
-          </bit-section-header>
-
-          <div *ngIf="!availableAccount.isActive">
-            <auth-account [account]="availableAccount" (loading)="loading = $event"></auth-account>
-          </div>
-        </ng-container>
+        <!-- Multiwarden: one list in a fixed order, with the current account marked in its place -->
+        <bit-section-header *ngIf="isFirst">
+          <h2 bitTypography="h6">{{ "multiwardenAccountsSection" | i18n }}</h2>
+        </bit-section-header>
+        <auth-account
+          *ngIf="availableAccount.isActive || (enableAccountSwitching$ | async)"
+          [account]="availableAccount"
+          (loading)="loading = $event"
+        ></auth-account>
       </ng-container>
 
       <!--

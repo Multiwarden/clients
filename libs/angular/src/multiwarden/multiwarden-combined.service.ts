@@ -24,6 +24,7 @@ import {
   MultiAccountScope,
   registerMultiAccountScope,
 } from "@bitwarden/common/multiwarden/multi-account-scope";
+import { EnvironmentService } from "@bitwarden/common/platform/abstractions/environment.service";
 import { UserId } from "@bitwarden/common/types/guid";
 
 import { MultiwardenPlatform } from "./multiwarden-platform";
@@ -46,6 +47,8 @@ export type MultiwardenAccount = {
   /** Whether the account's items may be suggested on websites. */
   autofill: boolean;
   avatarColor: string | null;
+  /** The host name of the account's server. */
+  server?: string;
   unlocked: boolean;
   active: boolean;
 };
@@ -66,6 +69,7 @@ export class MultiwardenCombinedService {
   private readonly accountService = inject(AccountService, { optional: true });
   private readonly authService = inject(AuthService, { optional: true });
   private readonly avatarService = inject(AvatarService, { optional: true });
+  private readonly environmentService = inject(EnvironmentService, { optional: true });
   private readonly platform = inject(MultiwardenPlatform, { optional: true });
   private readonly available =
     this.accountService != null &&
@@ -99,6 +103,7 @@ export class MultiwardenCombinedService {
               label: accountLabel(options[userId], info?.email ?? ""),
               autofill: options[userId]?.autofill !== false,
               avatarColor: await firstValueFrom(this.avatarService!.getUserAvatarColor$(userId)),
+              server: await this.serverOf(userId),
               unlocked: statuses?.[userId] === AuthenticationStatus.Unlocked,
               active: active?.id === userId,
             };
@@ -135,6 +140,11 @@ export class MultiwardenCombinedService {
     distinctUntilChanged((a, b) => a.length === b.length && a.every((id, i) => id === b[i])),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
+
+  private async serverOf(userId: UserId): Promise<string | undefined> {
+    const environment$ = this.environmentService?.getEnvironment$(userId);
+    return environment$ && (await firstValueFrom(environment$))?.getHostname();
+  }
 
   constructor() {
     if (!this.available) {
