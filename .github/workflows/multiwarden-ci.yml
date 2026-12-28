@@ -24,6 +24,9 @@ env:
   VERSION: 2026.11.2.12
   PREVIOUS: 2026.11.2.11
   COMMIT: 797d7634c516de1f2b3d85b744bebd519f41322b
+  # Main after a change to the workflows only. GitHub doesn't let a workflow tag a commit whose
+  # workflow files differ from those on main.
+  TAG_COMMIT: 73991ff71adbc2aa300d053b94c21670e69ee4ad
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -76,7 +79,7 @@ jobs:
           # built, the previous one tells them that there is none.
           gh release download "v$PREVIOUS" --repo "$GITHUB_REPOSITORY" --pattern latest-mac.yml --dir dist
           ls -l dist
-          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$COMMIT" \
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$TAG_COMMIT" \
             --title "Multiwarden $VERSION" --generate-notes --notes-start-tag "v$PREVIOUS" --latest
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
