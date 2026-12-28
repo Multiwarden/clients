@@ -41,6 +41,9 @@ export class VaultManageNavComponent {
     initialValue: true,
   });
 
+  // Multiwarden: hidden with "Hide Premium notices" when it only leads to an upgrade.
+  protected readonly archiveNeedsUpgrade = toSignal(this.multiwardenArchive.needsUpgrade$);
+
   protected readonly showArchivePremiumBadge = computed(() => !this.userCanArchive());
 
   /**

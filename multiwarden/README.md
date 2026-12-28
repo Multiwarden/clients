@@ -150,6 +150,9 @@ Premium in combined mode, also hooks:
   `vault-manage-nav.component.ts`, the desktop app's `status-filter.component.ts`,
   `vault.component.ts` and `vault-list-table.component.ts`, and the extension's
   `vault-settings.component.ts` and `archive.component.*`.
+- With "Hide Premium notices", an archive that only leads to an upgrade (no account shown has Premium
+  or archived items, `needsUpgrade$`) is hidden, in the same hooks. "Archive" in an item's menu is
+  hidden by the CSS for menu items with a Premium badge.
 - A new file Send can start when any account shown has Premium, and then offers only the accounts
   that have it. The desktop app asks which account a new Send goes into. Hooks:
   `new-send-dropdown/`, `new-send-dropdown-v2/`, `send-fab/` and the desktop app's

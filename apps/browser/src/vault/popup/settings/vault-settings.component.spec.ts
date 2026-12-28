@@ -196,6 +196,19 @@ describe("VaultSettingsComponent", () => {
     });
   });
 
+  // Multiwarden
+  it("hides the archive with Hide Premium notices only when it leads to an upgrade", () => {
+    const isHidden = () =>
+      queryByTestId("premium-archive-link")?.nativeElement.closest("[data-multiwarden-premium]") !=
+      null;
+
+    setArchiveState(false, []);
+    expect(isHidden()).toBe(true);
+
+    setArchiveState(false, [{ id: "cipher1" } as CipherView]);
+    expect(isHidden()).toBe(false);
+  });
+
   describe("import", () => {
     it("navigates to the internal import route when the import upgrade flag is off", async () => {
       const configService = TestBed.inject(ConfigService);

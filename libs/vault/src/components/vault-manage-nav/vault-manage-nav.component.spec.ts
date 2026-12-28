@@ -176,6 +176,24 @@ describe("VaultManageNavComponent", () => {
     });
   });
 
+  // Multiwarden
+  describe("with Hide Premium notices", () => {
+    const isHidden = () =>
+      navItem("archiveNoun").nativeElement.hasAttribute("data-multiwarden-premium");
+
+    it("hides Archive for a user who cannot archive and has nothing archived", () => {
+      expect(isHidden()).toBe(false);
+
+      canArchive$.next(false);
+      fixture.detectChanges();
+      expect(isHidden()).toBe(true);
+
+      archivedCiphers$.next([{}]);
+      fixture.detectChanges();
+      expect(isHidden()).toBe(false);
+    });
+  });
+
   describe("clicking the entry for the page in view", () => {
     // PM-42525.
     const trashWithFilters = `/vault/${TRASH_ROUTE}?vault.sort=name&vault.direction=asc`;
