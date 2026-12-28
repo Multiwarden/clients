@@ -39,7 +39,7 @@ every time, so change them there: edits to those fields in the Developer Hub are
 The address is `addons.mozilla.org/firefox/addon/multiwarden-vaults`. The plain `multiwarden` address
 belongs to an unrelated add-on with a similar name.
 
-The add-on ID is `multiwarden@mteij.nl`, set by `brand-build.mjs`. It can never change once the
+The add-on ID is `multiwarden@multiwarden.com`, set by `brand-build.mjs`. It can never change once the
 listing exists, and the desktop app allows browser integration for that ID only.
 
 `brand-build.mjs` also declares the data the add-on sends off the device
