@@ -72,7 +72,7 @@ export class MultiwardenTransferAction {
     const data: MultiwardenTransferDialogData = {
       cipherId,
       name: cipher.name,
-      source: source.userId,
+      source,
       targets,
       canMove: cipher.organizationId == null,
     };

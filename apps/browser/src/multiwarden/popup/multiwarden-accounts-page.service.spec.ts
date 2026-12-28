@@ -78,11 +78,11 @@ describe("MultiwardenAccountsPageService", () => {
     });
   });
 
-  it("leaves the list alone outside combined mode", async () => {
+  it("keeps the same order outside combined mode, with the active account marked in its place", async () => {
     enabled$.next(false);
     const shown = await firstValueFrom(service.accounts$);
-    expect(shown.map((a) => a.id)).toEqual([userB, userA, userC, "addAccount"]);
-    expect(shown[0].isActive).toBe(true);
+    expect(shown.map((a) => a.id)).toEqual([userA, userB, userC, "addAccount"]);
+    expect(shown.map((a) => a.isActive)).toEqual([false, true, false, false]);
   });
 
   it("is off when only one account is still signed in", async () => {

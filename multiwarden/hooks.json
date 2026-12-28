@@ -5,15 +5,19 @@
   },
   "apps/browser/src/auth/popup/account-switching/account-switcher.component.html": {
     "markers": 3,
-    "references": 8
+    "references": 7
   },
   "apps/browser/src/auth/popup/account-switching/account-switcher.component.ts": {
     "markers": 3,
     "references": 16
   },
-  "apps/browser/src/auth/popup/account-switching/account.component.ts": {
+  "apps/browser/src/auth/popup/account-switching/account.component.html": {
     "markers": 1,
-    "references": 5
+    "references": 2
+  },
+  "apps/browser/src/auth/popup/account-switching/account.component.ts": {
+    "markers": 2,
+    "references": 9
   },
   "apps/browser/src/auth/popup/account-switching/current-account.component.html": {
     "markers": 1,
@@ -428,8 +432,8 @@
     "references": 13
   },
   "apps/desktop/src/auth/components/account-switcher/account-switcher-v2.component.ts": {
-    "markers": 7,
-    "references": 24
+    "markers": 8,
+    "references": 34
   },
   "apps/desktop/src/autofill/modal/credentials/fido2-modal-header.component.ts": {
     "markers": 1,

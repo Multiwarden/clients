@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { Router } from "@angular/router";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
+import { MultiwardenSelectedIconComponent } from "@bitwarden/angular/multiwarden";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
@@ -20,7 +21,14 @@ import { AccountSwitcherService, AvailableAccount } from "./services/account-swi
 @Component({
   selector: "auth-account",
   templateUrl: "account.component.html",
-  imports: [CommonModule, JslibModule, AvatarModule, IconModule, ItemModule],
+  imports: [
+    CommonModule,
+    JslibModule,
+    AvatarModule,
+    IconModule,
+    ItemModule,
+    MultiwardenSelectedIconComponent,
+  ],
 })
 export class AccountComponent {
   // FIXME(https://bitwarden.atlassian.net/browse/CL-903): Migrate to Signals
@@ -66,13 +74,10 @@ export class AccountComponent {
     this.loading.emit(false);
   }
 
-  get status(): { text: string; icon: BitwardenIcon } {
-    if (this.account.isActive) {
-      return { text: this.i18nService.t("active"), icon: "bwi-check-circle" };
-    }
-
+  // Multiwarden: also for the current account, which upstream only calls "active".
+  get status(): { text: string; icon?: BitwardenIcon } {
     if (this.account.status === AuthenticationStatus.Unlocked) {
-      return { text: this.i18nService.t("unlocked"), icon: "bwi-unlock" };
+      return { text: this.i18nService.t("unlocked") };
     }
 
     return { text: this.i18nService.t("locked"), icon: "bwi-lock" };
