@@ -500,6 +500,9 @@ jobs:
           gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" \
             --pattern "multiwarden-source-$VERSION.zip" --dir dist
           unzip -q "dist/store-firefox-$VERSION.zip" -d dist/firefox
+          # A space or line break pasted along with a key would make Mozilla refuse it.
+          WEB_EXT_API_KEY="$(tr -d '[:space:]' <<< "$WEB_EXT_API_KEY")"
+          WEB_EXT_API_SECRET="$(tr -d '[:space:]' <<< "$WEB_EXT_API_SECRET")"
           # Reviews can take days, so don't wait for one (approval timeout 0).
           npx --yes web-ext@10.10.0 sign --no-config-discovery \
             --source-dir dist/firefox --artifacts-dir dist/signed --channel listed \
