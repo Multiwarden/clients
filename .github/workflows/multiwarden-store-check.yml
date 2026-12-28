@@ -73,6 +73,9 @@ jobs:
               exit 1
             fi
           done
+          # A space or line break pasted along with a key would make Mozilla refuse it.
+          AMO_JWT_ISSUER="$(tr -d '[:space:]' <<< "$AMO_JWT_ISSUER")"
+          AMO_JWT_SECRET="$(tr -d '[:space:]' <<< "$AMO_JWT_SECRET")"
           token="$(node -e '
             const { createHmac, randomUUID } = require("node:crypto");
             const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
