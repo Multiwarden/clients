@@ -54,6 +54,9 @@ export class StatusFilterComponent {
 
   protected canArchive$ = this.multiwardenArchive.canArchive$;
 
+  // Multiwarden: hidden with "Hide Premium notices" when it only leads to an upgrade.
+  protected archiveNeedsUpgrade$ = this.multiwardenArchive.needsUpgrade$;
+
   protected hasArchivedCiphers$ = this.multiwardenArchive.hasItems$;
 
   protected async handleArchiveFilter(event: Event) {

@@ -1,6 +1,8 @@
 <bit-nav-item icon="bwi-folder" [text]="'myFolders' | i18n" route="folders"></bit-nav-item>
+<!-- Multiwarden: data-multiwarden-premium hides this with "Hide Premium notices". -->
 <bit-nav-item
   icon="bwi-archive"
+  [attr.data-multiwarden-premium]="archiveNeedsUpgrade() ? '' : null"
   [text]="'archiveNoun' | i18n"
   [forceActiveStyles]="archiveActive()"
   [ariaCurrentValue]="archiveActive() ? 'page' : undefined"

@@ -6,7 +6,8 @@
   </popup-header>
 
   @if (showSubscriptionEndedMessaging$ | async) {
-    <bit-card class="tw-mb-4">
+    <!-- Multiwarden: data-multiwarden-premium hides this with "Hide Premium notices". -->
+    <bit-card class="tw-mb-4" data-multiwarden-premium>
       <div class="tw-flex tw-gap-2 tw-items-baseline">
         <i class="bwi bwi-info-circle" aria-hidden="true"></i>
         <h3 class="tw-font-[500]" bitTypography="h5">{{ "premiumSubscriptionEnded" | i18n }}</h3>

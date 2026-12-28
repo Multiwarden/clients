@@ -67,6 +67,9 @@ export class VaultSettingsComponent implements OnInit, OnDestroy {
 
   protected readonly userHasArchivedItems = toSignal(this.multiwardenArchive.hasItems$);
 
+  // Multiwarden: hidden with "Hide Premium notices" when it only leads to an upgrade.
+  protected readonly archiveNeedsUpgrade = toSignal(this.multiwardenArchive.needsUpgrade$);
+
   protected emptyVaultImportBadge$ = this.accountService.activeAccount$.pipe(
     getUserId,
     switchMap((userId) =>

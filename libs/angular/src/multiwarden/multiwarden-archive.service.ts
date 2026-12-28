@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { map, Observable, of, switchMap } from "rxjs";
+import { combineLatest, map, Observable, of, switchMap } from "rxjs";
 
 import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
 import { CipherViewLike } from "@bitwarden/common/vault/utils/cipher-view-like-utils";
@@ -25,6 +25,15 @@ export class MultiwardenArchiveService {
   readonly hasItems$: Observable<boolean> = this.combined.anyAccount$((userId) =>
     this.archive.archivedCiphers$(userId).pipe(map((ciphers) => ciphers.length > 0)),
   );
+
+  /**
+   * The archive only leads to a Premium upgrade: no account shown has Premium or archived items.
+   * "Hide Premium notices" hides it then.
+   */
+  readonly needsUpgrade$: Observable<boolean> = combineLatest([
+    this.canArchive$,
+    this.hasItems$,
+  ]).pipe(map(([canArchive, hasItems]) => !canArchive && !hasItems));
 
   /** The archived items of every account shown. */
   readonly items$: Observable<CipherViewLike[]> = this.combined.mergeForUsers<CipherViewLike>(

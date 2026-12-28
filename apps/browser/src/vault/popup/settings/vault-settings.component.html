@@ -41,7 +41,8 @@
         </a>
       </bit-item>
     } @else {
-      <bit-item>
+      <!-- Multiwarden: data-multiwarden-premium hides this with "Hide Premium notices". -->
+      <bit-item [attr.data-multiwarden-premium]="archiveNeedsUpgrade() ? '' : null">
         <a
           data-test-id="premium-archive-link"
           bit-item-content

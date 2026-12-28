@@ -111,6 +111,23 @@ describe("Multiwarden: one account with Premium and one without", () => {
       expect(await firstValueFrom(archive.hasItems$)).toBe(false);
     });
 
+    it("only leads to an upgrade without Premium and without archived items", async () => {
+      combinedMode$.next(false);
+      const archive = TestBed.inject(MultiwardenArchiveService);
+      const needsUpgrade = () => firstValueFrom(archive.needsUpgrade$);
+
+      // A has no Premium, but still has an archived item.
+      expect(await needsUpgrade()).toBe(false);
+
+      activeAccount$.next({ id: userB, email: "" });
+      expect(await needsUpgrade()).toBe(false);
+      premium$.next([]);
+      expect(await needsUpgrade()).toBe(true);
+
+      combinedMode$.next(true);
+      expect(await needsUpgrade()).toBe(false);
+    });
+
     it("holds the items of accounts that aren't active", async () => {
       activeAccount$.next({ id: userB, email: "" });
       const archive = TestBed.inject(MultiwardenArchiveService);

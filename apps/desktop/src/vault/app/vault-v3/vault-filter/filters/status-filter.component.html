@@ -1,5 +1,7 @@
+<!-- Multiwarden: data-multiwarden-premium hides this with "Hide Premium notices". -->
 <bit-nav-item
   [icon]="archiveFilter.icon"
+  [attr.data-multiwarden-premium]="(archiveNeedsUpgrade$ | async) ? '' : null"
   [forceActiveStyles]="activeFilter()?.isArchived"
   (click)="handleArchiveFilter($event)"
   [text]="archiveFilter.name | i18n"
