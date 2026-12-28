@@ -1,120 +1,366 @@
-# One-off, never merged: publishes 2026.11.2.13 from the files that its release run already built,
-# without the macOS app, because GitHub had no Mac free. "add_mac" adds the macOS files later.
+# Multiwarden: tests the Multiwarden changes and builds the extension for every browser and the
+# desktop app for Windows, macOS and Linux. It publishes a GitHub release with one zip per
+# browser, the desktop installers, plus the source package Firefox Add-ons asks for, when started from the Actions tab with "release" ticked (it then creates the
+# tag itself), or when a tag like v2026.11.0.1 is pushed. A release is also uploaded to the
+# Chrome Web Store and Firefox Add-ons when their secrets are set (see the jobs of those names).
+#
+# On an upstream sync branch (sync/bitwarden-*) that passes every check, the "Merge sync" job
+# merges the sync PR and starts a release, so new Bitwarden versions ship without manual steps.
+#
+# Release checklist: bump "release" in multiwarden/version.json and commit, then run this
+# workflow on main with "release" ticked. The tag is v<bitwarden version>.<release>.
 name: Multiwarden CI
 
 on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
   workflow_dispatch:
     inputs:
       release:
+        description: "Publish a release (creates the version tag)"
         type: boolean
         default: false
-      add_mac:
-        type: boolean
-        default: false
-      from_run:
-        description: "Run that built the files"
-        type: string
-        required: true
+
+concurrency:
+  # Releases and syncs (workflow_dispatch) get their own group, so they never wait for or lose to
+  # a push. A newer commit replaces the run of an older one, on pull requests and on main.
+  group: multiwarden-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
-  actions: read
   contents: write
 
-env:
-  VERSION: 2026.11.2.13
-  PREVIOUS: 2026.11.2.12
-  COMMIT: 14146b82b5b488eadd81a4d6e9f101038603f959
-  # GitHub doesn't let a workflow tag a commit whose
-  # workflow files differ from those on main.
-  TAG_COMMIT: 14146b82b5b488eadd81a4d6e9f101038603f959
-  GH_TOKEN: ${{ github.token }}
-
 jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        # Upstream's lock file is occasionally out of step with package.json.
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Check translations
+        run: node multiwarden/scripts/check-translations.mjs
+
+      - name: Check Multiwarden hooks in Bitwarden's files
+        run: node multiwarden/scripts/check-hooks.mjs
+
+      - name: Lint Multiwarden code
+        run: |
+          npx eslint libs/common/src/multiwarden libs/angular/src/multiwarden \
+            apps/browser/src/multiwarden apps/browser/src/autofill/multiwarden \
+            apps/desktop/src/multiwarden
+          npx prettier --check libs/common/src/multiwarden libs/angular/src/multiwarden \
+            apps/browser/src/multiwarden apps/browser/src/autofill/multiwarden \
+            apps/desktop/src/multiwarden multiwarden/scripts
+
+      - name: Test Multiwarden changes
+        run: |
+          (cd libs/common && npx jest src/multiwarden src/platform/services/fido2 \
+            src/platform/server-notifications)
+          (cd libs/angular && npx jest src/multiwarden)
+          (cd libs/tools/send/send-ui && npx jest)
+          (cd libs/vault && npx jest src/multiwarden src/services \
+            src/components/shared-folders src/components/vault-items-table \
+            src/components/vault-manage-nav src/vault-item-dialog)
+          (cd apps/desktop && npx jest --runInBand \
+            src/multiwarden \
+            src/vault/app/vault-v3 \
+            src/autofill/services/ssh-agent.service.spec.ts \
+            src/auth/components/account-switcher \
+            src/app/app.component.spec.ts \
+            src/app/accounts/settings-dialog.component.spec.ts \
+            src/main/native-messaging.main.spec.ts)
+          (cd apps/browser && npx jest --runInBand \
+            src/multiwarden \
+            src/autofill/multiwarden \
+            src/autofill/browser \
+            src/autofill/services/autofill-badge-updater.service.spec.ts \
+            src/vault/popup/services \
+            src/vault/popup/settings \
+            src/tools/popup \
+            src/vault/popup/components/vault/vault-list-items-container \
+            src/vault/popup/components/vault/vault-popup-list-table \
+            src/vault/popup/components/vault/view \
+            src/vault/popup/components/vault/add-edit \
+            src/auth/popup/account-switching \
+            src/popup \
+            src/background \
+            src/platform/sync \
+            src/autofill/background/notification.background.spec.ts \
+            src/autofill/background/web-request.background.spec.ts \
+            src/autofill/background/overlay.background.spec.ts \
+            src/autofill/orchestration \
+            src/autofill/services/autofill.service.spec.ts \
+            src/autofill/notification \
+            src/autofill/content/components/notification \
+            src/autofill/fido2 \
+            src/autofill/popup/fido2)
+
+  build:
+    name: Build ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Edge and Opera use the same Manifest V3 code as Chrome, so pull requests skip them. They
+        # still build on main, for syncs and for releases.
+        browser: ${{ fromJSON(github.event_name == 'pull_request' && '["chrome", "firefox"]' || '["chrome", "edge", "opera", "firefox"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Build (open-source build only)
+        working-directory: apps/browser
+        env:
+          NODE_ENV: production
+          BROWSER: ${{ matrix.browser }}
+          MANIFEST_VERSION: ${{ matrix.browser == 'firefox' && '2' || '3' }}
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npx webpack
+
+      - name: Apply Multiwarden branding and package
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          node multiwarden/scripts/brand-build.mjs apps/browser/build
+          version="$(node -p "require('./apps/browser/build/manifest.json').version")"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          (cd apps/browser/build && zip -qr "../../../multiwarden-$BROWSER-$version.zip" .)
+          # Stores refuse the manifest "key" that fixes the ID of the GitHub builds.
+          node multiwarden/scripts/brand-build.mjs apps/browser/build --store
+          (cd apps/browser/build && zip -qr "../../../store-$BROWSER-$version.zip" .)
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: multiwarden-${{ matrix.browser }}
+          path: multiwarden-${{ matrix.browser }}-${{ env.VERSION }}.zip
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-${{ matrix.browser }}
+          path: store-${{ matrix.browser }}-${{ env.VERSION }}.zip
+
+  build-safari:
+    name: Build safari (unsigned)
+    # Not on pull requests: see the desktop build's list of systems.
+    if: github.event_name != 'pull_request'
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Build (open-source build only)
+        working-directory: apps/browser
+        env:
+          NODE_ENV: production
+          BROWSER: safari
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npx webpack
+
+      - name: Apply Multiwarden branding
+        env:
+          BROWSER: safari
+        run: |
+          node multiwarden/scripts/brand-build.mjs apps/browser/build
+          version="$(node -p "require('./apps/browser/build/manifest.json').version")"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Package unsigned Safari app
+        run: |
+          bash multiwarden/scripts/package-safari-unsigned.sh \
+            "$GITHUB_WORKSPACE/multiwarden-safari-unsigned-$VERSION.zip"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: multiwarden-safari
+          path: multiwarden-safari-unsigned-${{ env.VERSION }}.zip
+
+  build-desktop:
+    name: Build desktop ${{ matrix.os }}
+    runs-on: >-
+      ${{ fromJSON('{"linux":"ubuntu-22.04","windows":"windows-2022","macos":"macos-15"}')[matrix.os] }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        # No macOS on pull requests: GitHub often has no Mac free, and the job then fails after
+        # waiting. It still builds on main, for syncs and for releases.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["linux", "windows"]' || '["linux", "windows", "macos"]') }}
+    env:
+      # macOS: both architectures, merged into one universal app.
+      NATIVE_ARGS: >-
+        ${{ fromJSON('{
+          "linux": "--target=x86_64-unknown-linux-gnu --release",
+          "windows": "--target=x86_64-pc-windows-msvc --release",
+          "macos": "cross-platform --release"
+        }')[matrix.os] }}
+      PACKAGE_ARGS: >-
+        ${{ fromJSON('{
+          "linux": "--linux --x64",
+          "windows": "--win --x64",
+          "macos": "--mac --universal"
+        }')[matrix.os] }}
+      # Compressing the installers takes minutes, so on pull requests they are bigger but quick.
+      COMPRESSION_ARGS: >-
+        ${{ github.event_name == 'pull_request' && '-c.compression=store -c.deb.compression=gz' || '' }}
+      PACKAGE_FILES: >-
+        ${{ fromJSON('{
+          "linux": "Multiwarden-*.AppImage Multiwarden-*.deb latest-linux.yml",
+          "windows": "Multiwarden-*.exe latest.yml",
+          "macos": "Multiwarden-*.dmg Multiwarden-*.zip latest-mac.yml"
+        }')[matrix.os] }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5 # v2.8.2
+        with:
+          workspaces: apps/desktop/desktop_native -> target
+          key: ${{ matrix.os }}
+
+      - name: Install Linux build dependencies
+        if: matrix.os == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get -y install pkg-config libxss-dev
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Build native module
+        working-directory: apps/desktop/desktop_native
+        env:
+          PKG_CONFIG_ALLOW_CROSS: true
+          PKG_CONFIG_ALL_STATIC: true
+        run: node build.js $NATIVE_ARGS
+
+      - name: Build (open-source build only)
+        working-directory: apps/desktop
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: npm run build
+
+      - name: Apply Multiwarden branding
+        run: node multiwarden/scripts/brand-desktop.mjs
+
+      - name: Package
+        working-directory: apps/desktop
+        env:
+          # Unsigned builds: no certificates are looked up.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: |
+          npx electron-builder --config ../../multiwarden/.build/electron-builder.json \
+            $PACKAGE_ARGS $COMPRESSION_ARGS -p never
+          # The update files the app checks (see multiwarden/scripts/desktop-update-info.mjs).
+          node ../../multiwarden/scripts/desktop-update-info.mjs dist
+          mkdir -p ../../desktop-dist
+          cd dist && cp $PACKAGE_FILES ../../../desktop-dist/
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: multiwarden-desktop-${{ matrix.os }}
+          path: desktop-dist/*
+
   release:
     name: Publish release
-    if: inputs.release && !inputs.add_mac
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+    needs: [test, build, build-safari, build-desktop]
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.release.outputs.version }}
     steps:
-      - name: Check that the run built this commit and that only macOS is missing
-        run: |
-          set -euo pipefail
-          run="repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.from_run }}"
-          test "$(gh api "$run" --jq .head_sha)" = "$COMMIT"
-          for job in "Lint and test" "Build chrome" "Build firefox" "Build edge" "Build opera" \
-              "Build safari (unsigned)" "Build desktop windows" "Build desktop linux"; do
-            gh api "$run/jobs?per_page=100&filter=all" \
-              --jq '.jobs[] | select(.conclusion == "success") | .name' | grep -xF "$job" > /dev/null
-          done
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          ref: ${{ env.COMMIT }}
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist
           pattern: multiwarden-*
           merge-multiple: true
-          run-id: ${{ inputs.from_run }}
-          github-token: ${{ github.token }}
 
       - name: Package the source for Firefox Add-ons
         run: |
-          git archive --format=zip --prefix="multiwarden-$VERSION-source/" \
+          version="$(ls dist/multiwarden-chrome-*.zip | sed -E 's/.*multiwarden-chrome-(.*)\.zip/\1/')"
+          git archive --format=zip --prefix="multiwarden-$version-source/" \
             --add-file=multiwarden/store/AMO-BUILD.md \
-            -o "dist/multiwarden-source-$VERSION.zip" HEAD
+            -o "dist/multiwarden-source-$version.zip" HEAD
 
       - name: Create release
         id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          test -f "dist/multiwarden-chrome-$VERSION.zip"
-          test -f "dist/Multiwarden-$VERSION-Setup.exe"
-          test -f dist/latest.yml
-          test -f dist/latest-linux.yml
-          # Mac apps read this file to see whether there is a new version. Until the Mac app is
-          # built, the previous one tells them that there is none.
-          gh release download "v$PREVIOUS" --repo "$GITHUB_REPOSITORY" --pattern latest-mac.yml --dir dist
-          ls -l dist
-          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$TAG_COMMIT" \
-            --title "Multiwarden $VERSION" --generate-notes --notes-start-tag "v$PREVIOUS" --latest
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          # The version is in the zip names: multiwarden-<browser>-<version>.zip
+          version="$(ls dist/multiwarden-chrome-*.zip | sed -E 's/.*multiwarden-chrome-(.*)\.zip/\1/')"
+          tag="v${version}"
+          if gh release view "$tag" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            echo "::error::Release $tag already exists. Bump \"release\" in multiwarden/version.json first."
+            exit 1
+          fi
+          gh release create "$tag" dist/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
+            --title "Multiwarden ${version}" --generate-notes
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Complete the release notes
+      - name: Link spec pages in the release notes
+        # Adds a "Multiwarden features" section for every "Feature: <id>" line in the pull requests
+        # since the previous release. See spec/process.md in multiwarden/multiwarden.
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          tags="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 2 --json tagName --jq '.[].tagName')"
+          tag="$(sed -n 1p <<< "$tags")"
+          prev="$(sed -n 2p <<< "$tags")"
+          if [ -z "$prev" ]; then
+            echo "First release, nothing to compare with."
+            exit 0
+          fi
           curl -fsSL https://raw.githubusercontent.com/multiwarden/multiwarden/main/spec/scripts/feature-notes.sh -o "$RUNNER_TEMP/feature-notes.sh"
-          bash "$RUNNER_TEMP/feature-notes.sh" "$GITHUB_REPOSITORY" "v$PREVIOUS" "$COMMIT" > "$RUNNER_TEMP/features.md"
-          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/notes.md"
-          printf '\n%s\n' "$(cat "$RUNNER_TEMP/features.md")" >> "$RUNNER_TEMP/notes.md"
-          printf '\n%s\n' "The macOS app of this version follows later; until then, use v2026.11.2.11 on a Mac." >> "$RUNNER_TEMP/notes.md"
-          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
-
-  add-mac:
-    name: Add the macOS app
-    if: inputs.add_mac && !inputs.release
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          path: dist
-          name: multiwarden-desktop-macos
-          run-id: ${{ inputs.from_run }}
-          github-token: ${{ github.token }}
-
-      - name: Add the files to the release
-        run: |
-          set -euo pipefail
-          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.from_run }}" --jq .head_sha)" = "$COMMIT"
-          test -f "dist/Multiwarden-$VERSION-mac-universal.dmg"
-          gh release upload "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --clobber
-          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
-            | grep -v '^The macOS app of this version follows later' > notes.md
-          gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+          bash "$RUNNER_TEMP/feature-notes.sh" "$GITHUB_REPOSITORY" "$prev" "$GITHUB_SHA" > "$RUNNER_TEMP/features.md"
+          if [ -s "$RUNNER_TEMP/features.md" ]; then
+            gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/notes.md"
+            printf '\n%s\n' "$(cat "$RUNNER_TEMP/features.md")" >> "$RUNNER_TEMP/notes.md"
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
 
   chrome-web-store:
     name: Chrome Web Store
@@ -146,8 +392,6 @@ jobs:
         with:
           name: store-chrome
           path: dist
-          run-id: ${{ inputs.from_run }}
-          github-token: ${{ github.token }}
 
       - name: Upload and submit for review
         if: steps.check.outputs.ready == 'true'
@@ -215,7 +459,6 @@ jobs:
     needs: [release]
     runs-on: ubuntu-latest
     permissions:
-      actions: read
       contents: read
     # The secrets are described in multiwarden/store/firefox-add-ons.md. Without them this job
     # does nothing. The first run with them creates the listing.
@@ -247,8 +490,6 @@ jobs:
         with:
           name: store-firefox
           path: dist
-          run-id: ${{ inputs.from_run }}
-          github-token: ${{ github.token }}
 
       - name: Submit for review
         if: steps.check.outputs.ready == 'true'
@@ -269,3 +510,56 @@ jobs:
             --upload-source-code "dist/multiwarden-source-$VERSION.zip" \
             --approval-timeout 0
           echo "::notice::Multiwarden $VERSION is submitted to Firefox Add-ons."
+
+  merge-sync:
+    name: Merge sync
+    # Only for the upstream sync branches, started by multiwarden-upstream-sync.yml.
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/sync/bitwarden-')
+    needs: [test, build, build-safari, build-desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the sync PR and start a release
+        env:
+          # The "Protect main" ruleset refuses merges by the workflow token: GitHub reports
+          # the required "Lint and test" check as missing, even though this run passed it.
+          # A token of a repository admin may merge past the ruleset, and this job only runs
+          # once the test and build jobs above have passed. Falls back to the workflow token.
+          GH_TOKEN: ${{ secrets.MULTIWARDEN_SYNC_TOKEN || github.token }}
+          HAS_SYNC_TOKEN: ${{ secrets.MULTIWARDEN_SYNC_TOKEN != '' }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open \
+            --json number,title,headRefOid --jq '.[0]')"
+          if [ -z "$pr" ]; then
+            echo "No open PR for $BRANCH"
+            exit 0
+          fi
+          number="$(jq -r .number <<< "$pr")"
+          case "$(jq -r .title <<< "$pr")" in
+            "[conflicts]"*)
+              echo "::notice::PR #$number has conflicts; resolve them and merge it by hand."
+              exit 0
+              ;;
+          esac
+          if [ "$(jq -r .headRefOid <<< "$pr")" != "$GITHUB_SHA" ]; then
+            echo "::notice::PR #$number has newer commits than this run; not merging."
+            exit 0
+          fi
+          # The REST merge, not "gh pr merge", which refuses up front when the ruleset blocks
+          # the PR, before an admin token gets the chance to merge past it.
+          if ! gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$number/merge" \
+              -f merge_method=squash -f sha="$GITHUB_SHA" > /dev/null; then
+            if [ "$HAS_SYNC_TOKEN" != "true" ]; then
+              echo "::error::GitHub refused to merge PR #$number with the workflow token. Add a MULTIWARDEN_SYNC_TOKEN secret (a fine-grained token of a repository admin with Actions, Contents and Pull requests read/write) so this job can merge past the 'Protect main' ruleset, or merge the PR by hand and run Multiwarden CI on main with release=true."
+            fi
+            exit 1
+          fi
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" > /dev/null || true
+          # Merges made with the workflow token start no workflows, so start the release here.
+          # The sync reset "release" to 1 for the new Bitwarden version, so the tag is new.
+          gh workflow run multiwarden-ci.yml --repo "$GITHUB_REPOSITORY" --ref main -f release=true
