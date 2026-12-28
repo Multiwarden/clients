@@ -189,6 +189,8 @@ Every unlocked account instead of only the active one, also hooks:
   `app.component.ts` and `default-server-notifications.service.ts`.
 - In combined mode, using the app counts as activity for every shown account, so none times out:
   both `app.component.ts` files. Filling an item counts for its account.
+- In combined mode, the extension's lock shortcut (`commands.background.ts`) and "Lock vault" in
+  desktop's tray menu (`app.component.ts`) lock every account.
 - When any account locks, the inline menu and context menu drop its items
   (`apps/browser/src/multiwarden/account-locked.ts`).
 - Browser login pop-ups (`web-request.background.ts`, `http-authentication.component.*`) and, in

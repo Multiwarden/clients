@@ -78,6 +78,7 @@ jobs:
             src/vault/app/vault-v3 \
             src/autofill/services/ssh-agent.service.spec.ts \
             src/auth/components/account-switcher \
+            src/app/app.component.spec.ts \
             src/app/accounts/settings-dialog.component.spec.ts \
             src/main/native-messaging.main.spec.ts)
           (cd apps/browser && npx jest --runInBand \

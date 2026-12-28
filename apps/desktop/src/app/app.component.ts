@@ -228,6 +228,14 @@ export class AppComponent implements OnInit, OnDestroy {
             this.loading = false;
             break;
           case "lockVault":
+            // Multiwarden: in combined mode, the tray's "Lock vault" locks every account.
+            if (
+              message.userId == null &&
+              (await firstValueFrom(this.multiwardenCombined.enabled$))
+            ) {
+              await this.lockService.lockAll(LockSource.Manual);
+              break;
+            }
             await this.lockService.lock(message.userId ?? this.activeUserId, LockSource.Manual);
             break;
           case "lockAllVaults": {

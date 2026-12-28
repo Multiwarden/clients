@@ -6,6 +6,7 @@ import { EMPTY, of } from "rxjs";
 
 import { AccountDeletionDialogService } from "@bitwarden/angular/auth/account-deletion";
 import { DeviceTrustToastService } from "@bitwarden/angular/auth/services/device-trust-toast.service.abstraction";
+import { MultiwardenCombinedService } from "@bitwarden/angular/multiwarden";
 import { DocumentLangSetter } from "@bitwarden/angular/platform/i18n";
 import { ModalService } from "@bitwarden/angular/services/modal.service";
 import {
@@ -48,7 +49,7 @@ import { DialogService, ToastService } from "@bitwarden/components";
 import { KeyService, BiometricStateService } from "@bitwarden/key-management";
 // eslint-disable-next-line no-restricted-imports
 import { LegacyCompatKeyService } from "@bitwarden/legacy-crypto";
-import { LockService } from "@bitwarden/unlock";
+import { LockService, LockSource } from "@bitwarden/unlock";
 
 import { AppComponent } from "./app.component";
 import { ImportDesktopComponent } from "./tools/import/import-desktop.component";
@@ -69,6 +70,7 @@ describe("AppComponent (desktop)", () => {
   let authService: MockProxy<AuthService>;
   let messagingService: MockProxy<MessagingService>;
   let modalService: MockProxy<ModalService>;
+  let lockService: MockProxy<LockService>;
   let keyService: MockProxy<KeyService>;
   let userDecryptionOptionsService: MockProxy<UserDecryptionOptionsServiceAbstraction>;
   let accountSwitcherService: MockProxy<AccountSwitcherService>;
@@ -94,6 +96,7 @@ describe("AppComponent (desktop)", () => {
     authService = mock<AuthService>();
     messagingService = mock<MessagingService>();
     modalService = mock<ModalService>();
+    lockService = mock<LockService>();
     keyService = mock<KeyService>();
     userDecryptionOptionsService = mock<UserDecryptionOptionsServiceAbstraction>();
     accountSwitcherService = mock<AccountSwitcherService>();
@@ -151,7 +154,7 @@ describe("AppComponent (desktop)", () => {
           mock<RestrictedItemTypesService>(),
           mock<PinServiceAbstraction>(),
           mock<TokenService>(),
-          mock<LockService>(),
+          lockService,
           mock<PremiumUpgradePromptService>(),
           mock<PendingAuthRequestsStateService>(),
           mock<AuthRequestServiceAbstraction>(),
@@ -231,6 +234,32 @@ describe("AppComponent (desktop)", () => {
     await dispatchMessage({ command: "windowIsFocused", windowIsFocused: true });
 
     expect(syncService.fullSync).toHaveBeenCalledTimes(1);
+  });
+
+  // Multiwarden
+  describe("lockVault message", () => {
+    const setCombined = (enabled: boolean) =>
+      Object.defineProperty(TestBed.inject(MultiwardenCombinedService), "enabled$", {
+        value: of(enabled),
+      });
+
+    it("locks every account from the tray in combined mode", async () => {
+      setCombined(true);
+
+      await dispatchMessage({ command: "lockVault" });
+
+      expect(lockService.lockAll).toHaveBeenCalledWith(LockSource.Manual);
+      expect(lockService.lock).not.toHaveBeenCalled();
+    });
+
+    it("locks only the account that was named", async () => {
+      setCombined(true);
+
+      await dispatchMessage({ command: "lockVault", userId: "user-2" });
+
+      expect(lockService.lock).toHaveBeenCalledWith("user-2", LockSource.Manual);
+      expect(lockService.lockAll).not.toHaveBeenCalled();
+    });
   });
 
   describe("importVault message", () => {

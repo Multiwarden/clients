@@ -1,7 +1,7 @@
 import { mock, MockProxy } from "jest-mock-extended";
 import { of, Subject } from "rxjs";
 
-import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
+import { Account, AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { AuthService } from "@bitwarden/common/auth/abstractions/auth.service";
 import { AuthenticationStatus } from "@bitwarden/common/auth/enums/authentication-status";
 import { ExtensionCommand, ExtensionCommandType } from "@bitwarden/common/autofill/constants";
@@ -12,8 +12,9 @@ import {
   Message,
   MessageListener,
 } from "@bitwarden/common/platform/messaging";
+import { UserId } from "@bitwarden/common/types/guid";
 import { CipherType } from "@bitwarden/common/vault/enums";
-import { LockService } from "@bitwarden/unlock";
+import { LockService, LockSource } from "@bitwarden/unlock";
 
 import {
   LockedVaultPendingNotificationsData,
@@ -23,10 +24,19 @@ import {
 import { AutofillOrchestrator } from "../autofill/orchestration";
 import { createChromeTabMock } from "../autofill/spec/autofill-mocks";
 import { crossContextBoundary, flushPromises } from "../autofill/spec/testing-utils";
+import {
+  DEFAULT_MULTIWARDEN_SETTINGS,
+  getMultiwardenSettings,
+} from "../multiwarden/multiwarden-settings";
 import { BrowserApi } from "../platform/browser/browser-api";
 
 import CommandsBackground from "./commands.background";
 import MainBackground from "./main.background";
+
+jest.mock("../multiwarden/multiwarden-settings", () => ({
+  ...jest.requireActual("../multiwarden/multiwarden-settings"),
+  getMultiwardenSettings: jest.fn(),
+}));
 
 describe("CommandsBackground", () => {
   const senderTab = createChromeTabMock({ id: 4, windowId: 2 });
@@ -35,6 +45,8 @@ describe("CommandsBackground", () => {
   let autofillOrchestrator: MockProxy<AutofillOrchestrator>;
   let authService: MockProxy<AuthService>;
   let logService: MockProxy<LogService>;
+  let accountService: MockProxy<AccountService>;
+  let lockService: MockProxy<LockService>;
   // A real channel rather than a mock: what is under test is that the class reads the
   // channel's own messages, which no mocked listener would demonstrate.
   let intraprocessMessageSender: IntraprocessMessageSender;
@@ -67,6 +79,8 @@ describe("CommandsBackground", () => {
       value: autofillOrchestrator,
       configurable: true,
     });
+    accountService = mock<AccountService>();
+    lockService = mock<LockService>();
     authService = mock<AuthService>();
     authService.getAuthStatus.mockResolvedValue(AuthenticationStatus.Unlocked);
     intraprocessMessageSender = new IntraprocessMessageSender();
@@ -77,8 +91,8 @@ describe("CommandsBackground", () => {
       mock<PlatformUtilsService>(),
       authService,
       () => of("generated-password"),
-      mock<AccountService>(),
-      mock<LockService>(),
+      accountService,
+      lockService,
       intraprocessMessageSender,
       // Wired as `MainBackground` wires it, so ingest tagging is exercised rather than faked.
       new MessageListener(intraprocessMessageSender.messages$({ external$: externalMessages })),
@@ -94,6 +108,32 @@ describe("CommandsBackground", () => {
   afterEach(() => {
     getTabFromCurrentWindowIdSpy.mockRestore();
     jest.clearAllMocks();
+  });
+
+  // Multiwarden
+  describe("lock shortcut", () => {
+    const lock = async (combinedMode: boolean) => {
+      jest
+        .mocked(getMultiwardenSettings)
+        .mockResolvedValue({ ...DEFAULT_MULTIWARDEN_SETTINGS, combinedMode });
+      accountService.activeAccount$ = of({ id: "user-1" as UserId } as Account);
+      const [onCommand] = jest.mocked(chrome.commands.onCommand.addListener).mock.lastCall!;
+      await (onCommand as (command: string) => Promise<void>)(ExtensionCommand.LockVault);
+    };
+
+    it("locks every account in combined mode", async () => {
+      await lock(true);
+
+      expect(lockService.lockAll).toHaveBeenCalledWith(LockSource.Manual);
+      expect(lockService.lock).not.toHaveBeenCalled();
+    });
+
+    it("locks only the active account otherwise", async () => {
+      await lock(false);
+
+      expect(lockService.lock).toHaveBeenCalledWith("user-1", LockSource.Manual);
+      expect(lockService.lockAll).not.toHaveBeenCalled();
+    });
   });
 
   describe("unlockCompleted", () => {
