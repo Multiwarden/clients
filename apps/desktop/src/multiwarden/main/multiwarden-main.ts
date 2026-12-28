@@ -46,4 +46,4 @@ export const MULTIWARDEN_CHROME_ORIGINS = [
 ];
 
 /** Firefox add-on ID of the Multiwarden extension. */
-export const MULTIWARDEN_FIREFOX_IDS = ["multiwarden@mteij.nl"];
+export const MULTIWARDEN_FIREFOX_IDS = ["multiwarden@multiwarden.com"];

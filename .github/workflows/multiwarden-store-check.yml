@@ -2,7 +2,8 @@
 # Run it from the Actions tab after adding or renewing the CWS_* or AMO_* secrets
 # (see chrome-web-store.md and firefox-add-ons.md in multiwarden/store).
 # Chrome Web Store: it signs in with the refresh token and reads the store item's status, which
-# shows whether the IDs and credentials are right. Firefox Add-ons: it only signs in.
+# shows whether the IDs and credentials are right. Firefox Add-ons: it signs in
+# and looks up the add-on.
 name: Multiwarden store check
 
 on:
@@ -60,10 +61,14 @@ jobs:
   firefox-add-ons:
     name: Firefox Add-ons credentials
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
       AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
       - name: Sign in
         run: |
           set -euo pipefail
@@ -95,3 +100,14 @@ jobs:
             exit 1
           fi
           echo "::notice::Firefox Add-ons credentials work."
+          # Uploads also need the account to be an author of the add-on, if it exists already.
+          id="$(sed -n 's/^const GECKO_ID = "\(.*\)";$/\1/p' multiwarden/scripts/brand-build.mjs)"
+          code="$(curl -sS -o /tmp/addon.json -w '%{http_code}' -H "Authorization: JWT $token" \
+            "https://addons.mozilla.org/api/v5/addons/addon/$id/")"
+          case "$code" in
+            200) echo "::notice::The add-on $id exists and this account can see it (status: $(jq -r .status /tmp/addon.json))." ;;
+            404) echo "::notice::The add-on $id does not exist yet. The next release creates it." ;;
+            *)
+              echo "::error::The add-on ID $id is taken, and this account is not an author (HTTP $code): $(jq -c . /tmp/addon.json)"
+              exit 1 ;;
+          esac
