@@ -281,7 +281,7 @@ describe("NativeMessagingMain", () => {
           expect.objectContaining({
             name: "com.multiwarden.desktop",
             path: binary,
-            allowed_extensions: ["multiwarden@mteij.nl"],
+            allowed_extensions: ["multiwarden@multiwarden.com"],
           }),
         );
       });

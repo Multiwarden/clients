@@ -30,7 +30,7 @@ const EXT_NAME = "Multiwarden: multi-account vaults";
 const EXT_DESC =
   "All your vaults, working as one. Unofficial fork of the Bitwarden extension: autofill, saving and passkeys across accounts.";
 const HOMEPAGE = "https://github.com/multiwarden/clients";
-const GECKO_ID = "multiwarden@mteij.nl";
+const GECKO_ID = "multiwarden@multiwarden.com";
 // Firefox Add-ons refuses new add-ons that don't declare the data they send off the device.
 // Firefox shows this list when the add-on is installed. All of it goes to the user's own
 // Bitwarden server, or to a service they turn on; see multiwarden/store/privacy-policy.md.
