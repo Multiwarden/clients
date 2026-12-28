@@ -25,6 +25,7 @@ import {
   RETRY_SENDER,
   RETRY_WHEN_UNLOCK_COMPLETED,
 } from "../autofill/background/abstractions/notification.background";
+import { getMultiwardenSettings } from "../multiwarden/multiwarden-settings";
 import { BrowserApi } from "../platform/browser/browser-api";
 
 import MainBackground from "./main.background";
@@ -113,6 +114,11 @@ export default class CommandsBackground {
         await this.openPopup();
         break;
       case ExtensionCommand.LockVault: {
+        // Multiwarden: combined mode locks every account.
+        if ((await getMultiwardenSettings()).combinedMode) {
+          await this.lockService.lockAll(LockSource.Manual);
+          break;
+        }
         const activeUserId = await firstValueFrom(getUserId(this.accountService.activeAccount$));
         await this.lockService.lock(activeUserId, LockSource.Manual);
         break;

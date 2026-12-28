@@ -139,6 +139,10 @@
     "markers": 2,
     "references": 4
   },
+  "apps/browser/src/background/commands.background.ts": {
+    "markers": 1,
+    "references": 5
+  },
   "apps/browser/src/background/main.background.ts": {
     "markers": 8,
     "references": 17
@@ -396,8 +400,8 @@
     "references": 6
   },
   "apps/desktop/src/app/app.component.ts": {
-    "markers": 6,
-    "references": 18
+    "markers": 7,
+    "references": 20
   },
   "apps/desktop/src/app/layout/desktop-layout.component.html": {
     "markers": 2,
