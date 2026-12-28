@@ -39,22 +39,28 @@ hooks.
 
 ## What changes
 
-| Area                  | Upstream Bitwarden          | Multiwarden                                                                                                    |
-| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Inline autofill**   | Active account only         | Suggestions from all unlocked accounts, each labelled with its account                                         |
-| **Save prompt**       | Saves to the active account | Account selector, pre-set to the account last used on that site; existing logins are recognised in any account |
-| **Password updates**  | Active account              | Written to the account that owns the login                                                                     |
-| **Passkeys**          | Active account              | Found in every unlocked account; new passkeys ask where to save                                                |
-| **Keyboard shortcut** | Active account              | Falls back to other unlocked accounts                                                                          |
-| **Vault view**        | One account at a time       | Optional **Combined** view: all vaults in one list, each item marked with its account                          |
-| **New items**         | Active account              | In combined view, asks which vault to save to                                                                  |
-| **Settings**          | —                           | **Settings → Multiwarden**: per-site save account, hide Premium notices, version details                       |
+| Area                  | Upstream Bitwarden                         | Multiwarden                                                                                                           |
+| --------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| **Inline autofill**   | Active account only                        | Suggestions from all unlocked accounts, each labelled with its account; the account last used on a site comes first   |
+| **Save prompt**       | Saves to the active account                | Account selector, pre-set to the account last used on that site; existing logins are recognised in any account        |
+| **Password updates**  | Active account                             | Written to the account that owns the login                                                                            |
+| **Passkeys**          | Active account                             | Found in every unlocked account; new passkeys ask where to save                                                       |
+| **Keyboard shortcut** | Active account                             | Falls back to other unlocked accounts                                                                                 |
+| **Vault view**        | One account at a time                      | Optional **Combined** view: all vaults in one list, each item marked with its account                                 |
+| **New items**         | Active account                             | In combined view, asks which vault to save to                                                                         |
+| **Health**            | One account; the full reports need Premium | Exposed, weak and reused passwords of every unlocked account, for everyone, and merging duplicate logins              |
+| **Copy or move**      | Not between accounts                       | Copies or moves an item to another account, with its passkeys and attachments, even between servers                   |
+| **Accounts**          | Up to five, shown by email address         | No limit, with your own name for each; any of them can be left out of autofill                                        |
+| **Settings**          | —                                          | **Settings → Multiwarden**: accounts, autofill and saving, hide Premium notices, Bitwarden's colours, version details |
 
-Also included: Multiwarden branding and icons, translations for every extension language,
-builds for Chromium browsers, Firefox and Safari, and an automated nightly sync with upstream.
+Also included: Multiwarden branding and icons, sorting the vault list, wildcards in blocked and
+excluded site lists, translations for every extension language, builds for Chromium browsers,
+Firefox and Safari, and an automated nightly sync with upstream.
 
-The **desktop app** has the Combined view (vault list, account badges, "save to which vault?"),
-the Multiwarden settings tab, and installs next to Bitwarden's desktop app.
+The **desktop app** has the Combined view, Health, copying and moving items, account names and the
+Multiwarden settings tab, and installs next to Bitwarden's desktop app. It doesn't offer autofill or
+passkeys from every account yet. The [feature parity table](https://github.com/multiwarden/multiwarden/blob/main/spec/parity.md)
+lists what works on which platform and since which version.
 
 ## Browser support
 
@@ -74,12 +80,13 @@ the Multiwarden settings tab, and installs next to Bitwarden's desktop app.
 | macOS   | `Multiwarden-*-mac-universal.dmg`                          | Not notarized: right-click → **Open** the first time       |
 | Linux   | `Multiwarden-*-x86_64.AppImage`, `Multiwarden-*-amd64.deb` |                                                            |
 
-It is a separate app with its own data, so Bitwarden's desktop app can stay installed. It does
-not update itself; new versions are on the releases page.
+It is a separate app with its own data, so Bitwarden's desktop app can stay installed. The Windows
+installer and the AppImage update themselves; the macOS, `.deb` and portable versions tell you when a
+new version is out.
 
-Its version number follows Bitwarden's desktop app (for example `2026.11.1.4` in a release
-tagged `v2026.11.0.4`), because Bitwarden's servers turn some features on by app version. The last
-number is the same Multiwarden release number as the extension's.
+Its version number follows Bitwarden's desktop app, because Bitwarden's servers turn some features
+on by app version, so it can differ from the extension's and the release tag. The last number is the
+same Multiwarden release number as the extension's.
 
 ## Install
 
@@ -101,7 +108,7 @@ official Bitwarden extension first.
 2. Choose **Load Temporary Add-on** and select `manifest.json` in the unzipped folder. Firefox
    removes unsigned add-ons when it restarts.
 
-Then sign in to each account through the account switcher (up to five) and unlock them.
+Then sign in to each account through the account switcher and unlock them.
 
 ## How it is built
 
@@ -124,11 +131,12 @@ Build steps, the file map and the sync process are in the
 
 ## Repositories
 
-| Repository                                                            | Contents                                                |
-| --------------------------------------------------------------------- | ------------------------------------------------------- |
-| [multiwarden/clients](https://github.com/multiwarden/clients)         | The browser extension and desktop app (this repository) |
-| [multiwarden/android](https://github.com/multiwarden/android)         | The Android app                                         |
-| [multiwarden/multiwarden](https://github.com/multiwarden/multiwarden) | The website, logos and store screenshots                |
+| Repository                                                            | Contents                                                    |
+| --------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [multiwarden/clients](https://github.com/multiwarden/clients)         | The browser extension and the desktop app (this repository) |
+| [multiwarden/android](https://github.com/multiwarden/android)         | The Android app                                             |
+| [multiwarden/ios](https://github.com/multiwarden/ios)                 | The iOS app                                                 |
+| [multiwarden/multiwarden](https://github.com/multiwarden/multiwarden) | The website, brand material and feature spec                |
 
 ## Contributing and security
 
