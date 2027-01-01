@@ -34,6 +34,8 @@ export type SubFrameOffsetsForTab = Record<TabId, SubFrameOffsetsByFrame>;
 export type UpdateOverlayCiphersParams = {
   updateAllCipherTypes: boolean;
   refocusField: boolean;
+  /** Multiwarden: the tab to show items for, instead of the current window's active tab. */
+  tab?: chrome.tabs.Tab;
 };
 
 export type FocusedFieldData = {

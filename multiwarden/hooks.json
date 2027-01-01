@@ -35,13 +35,21 @@
     "markers": 3,
     "references": 5
   },
+  "apps/browser/src/autofill/background/abstractions/overlay.background.ts": {
+    "markers": 1,
+    "references": 1
+  },
   "apps/browser/src/autofill/background/notification.background.ts": {
     "markers": 15,
     "references": 36
   },
   "apps/browser/src/autofill/background/overlay.background.ts": {
-    "markers": 7,
-    "references": 10
+    "markers": 13,
+    "references": 16
+  },
+  "apps/browser/src/autofill/background/tabs.background.ts": {
+    "markers": 1,
+    "references": 1
   },
   "apps/browser/src/autofill/background/web-request.background.spec.ts": {
     "markers": 1,

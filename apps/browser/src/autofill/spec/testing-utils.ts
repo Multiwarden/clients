@@ -142,6 +142,15 @@ export function triggerWindowOnFocusedChangedEvent(windowId: number) {
   );
 }
 
+export function triggerWindowOnRemovedEvent(windowId: number) {
+  (chrome.windows.onRemoved.addListener as unknown as jest.SpyInstance).mock.calls.forEach(
+    (call) => {
+      const callback = call[0];
+      callback(windowId);
+    },
+  );
+}
+
 export function triggerTabOnActivatedEvent(activeInfo: chrome.tabs.OnActivatedInfo) {
   (chrome.tabs.onActivated.addListener as unknown as jest.SpyInstance).mock.calls.forEach(
     (call) => {

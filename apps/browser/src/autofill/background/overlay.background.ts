@@ -173,6 +173,8 @@ export class OverlayBackground implements OverlayBackgroundInterface {
   private inlineMenuListPort: chrome.runtime.Port | null = null;
   private inlineMenuListMessageConnectorPort: chrome.runtime.Port | null = null;
   private inlineMenuCiphers: Map<string, CipherView> = new Map();
+  /** Multiwarden: the page that `inlineMenuCiphers` was filled for; null while it is not filled. */
+  private inlineMenuCiphersPage: { tabId?: number; url?: string } | null = null;
   /** Multiwarden: cipher id to account label, filled when several accounts are unlocked. */
   private cipherAccountLabels: Map<string, string> = new Map();
   private inlineMenuFido2Credentials: Set<string> = new Set();
@@ -349,7 +351,10 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       .pipe(
         throttleTime(100, undefined, { leading: true, trailing: true }),
         switchMap((updateOverlayCiphersParams) =>
-          this.handleOverlayCiphersUpdate(updateOverlayCiphersParams),
+          // Multiwarden: an error must not end the stream, or the menu stays empty from then on.
+          this.handleOverlayCiphersUpdate(updateOverlayCiphersParams).catch((error) =>
+            this.logService.error(error),
+          ),
         ),
       )
       .subscribe();
@@ -478,12 +483,18 @@ export class OverlayBackground implements OverlayBackgroundInterface {
    *
    * @param updateAllCipherTypes - Identifies credit card and identity cipher types should also be updated
    * @param refocusField - Identifies whether the most recently focused field should be refocused
+   * @param tab - Multiwarden: the tab to show items for, by default the current window's active tab
    */
-  async updateOverlayCiphers(updateAllCipherTypes = true, refocusField = false) {
+  async updateOverlayCiphers(
+    updateAllCipherTypes = true,
+    refocusField = false,
+    tab?: chrome.tabs.Tab,
+  ) {
     const authStatus = await this.getAuthStatus();
     if (authStatus === AuthenticationStatus.Unlocked) {
       this.inlineMenuCiphers = new Map();
-      this.updateOverlayCiphers$.next({ updateAllCipherTypes, refocusField });
+      this.inlineMenuCiphersPage = null;
+      this.updateOverlayCiphers$.next({ updateAllCipherTypes, refocusField, tab });
     }
   }
 
@@ -493,12 +504,14 @@ export class OverlayBackground implements OverlayBackgroundInterface {
    *
    * @param updateAllCipherTypes - Identifies credit card and identity cipher types should also be updated
    * @param refocusField - Identifies whether the most recently focused field should be refocused
+   * @param tab - Multiwarden: the tab to show items for, by default the current window's active tab
    */
   async handleOverlayCiphersUpdate({
     updateAllCipherTypes,
     refocusField,
+    tab,
   }: UpdateOverlayCiphersParams) {
-    const currentTab = await BrowserApi.getTabFromCurrentWindowId();
+    const currentTab = tab ?? (await BrowserApi.getTabFromCurrentWindowId());
 
     if (
       this.focusedFieldData &&
@@ -506,7 +519,10 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       this.focusedFieldData.tabId !== undefined &&
       currentTab?.id !== this.focusedFieldData.tabId
     ) {
-      const focusedFieldTab = await BrowserApi.getTab(this.focusedFieldData.tabId);
+      // Multiwarden: the tab may have been closed in the meantime.
+      const focusedFieldTab = await BrowserApi.getTab(this.focusedFieldData.tabId).catch(
+        (): null => null,
+      );
       if (focusedFieldTab) {
         this.closeInlineMenu({ tab: focusedFieldTab }, { forceCloseInlineMenu: true });
       }
@@ -537,6 +553,7 @@ export class OverlayBackground implements OverlayBackgroundInterface {
     for (let cipherIndex = 0; cipherIndex < ciphersViews.length; cipherIndex++) {
       this.inlineMenuCiphers.set(`inline-menu-cipher-${cipherIndex}`, ciphersViews[cipherIndex]);
     }
+    this.inlineMenuCiphersPage = { tabId: currentTab.id, url: currentTab.url };
 
     await this.updateInlineMenuListCiphers(currentTab);
 
@@ -2126,6 +2143,19 @@ export class OverlayBackground implements OverlayBackgroundInterface {
     this.allFieldData = allFieldsRect ?? [];
     this.isFieldCurrentlyFocused = true;
 
+    // Multiwarden: the items normally follow tab and window events, but a browser can leave those
+    // out (for example when a popup window closes). Never show the items of another page.
+    const ciphersAreForThisPage =
+      this.inlineMenuCiphersPage?.tabId === sender.tab.id &&
+      this.inlineMenuCiphersPage?.url === sender.tab.url;
+    if (!ciphersAreForThisPage) {
+      this.updateOverlayCiphers(
+        !this.focusedFieldMatchesFillType(CipherType.Login),
+        false,
+        sender.tab,
+      ).catch((error) => this.logService.error(error));
+    }
+
     if (this.shouldUpdatePasswordGeneratorMenuOnFieldFocus()) {
       this.updateInlineMenuGeneratedPasswordOnFocus(sender.tab).catch((error) =>
         this.logService.error(error),
@@ -2137,6 +2167,10 @@ export class OverlayBackground implements OverlayBackgroundInterface {
       this.updateInlineMenuAccountCreationDataOnFocus(previousFocusedFieldData, sender).catch(
         (error) => this.logService.error(error),
       );
+      return;
+    }
+
+    if (!ciphersAreForThisPage) {
       return;
     }
 
