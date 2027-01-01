@@ -15,6 +15,7 @@ import {
   triggerTabOnReplacedEvent,
   triggerTabOnUpdatedEvent,
   triggerWindowOnFocusedChangedEvent,
+  triggerWindowOnRemovedEvent,
 } from "../spec/testing-utils";
 
 import NotificationBackground from "./notification.background";
@@ -273,6 +274,21 @@ describe("TabsBackground", () => {
 
         expect(mainBackground.refreshMenu).not.toHaveBeenCalled();
         expect(overlayBackground.updateOverlayCiphers).not.toHaveBeenCalled();
+      });
+
+      it("follows the other windows again once the focused window is closed", async () => {
+        tab.windowId = 20;
+        triggerWindowOnRemovedEvent(focusedWindowId);
+        triggerTabOnUpdatedEvent(tab.id, { status: "loading" }, tab);
+        await flushPromises();
+
+        expect(overlayBackground.updateOverlayCiphers).toHaveBeenCalledWith(false);
+      });
+
+      it("keeps the focused window when another window is closed", async () => {
+        triggerWindowOnRemovedEvent(20);
+
+        expect(tabsBackground["focusedWindowId"]).toBe(focusedWindowId);
       });
 
       it("skips updating the current tab data if the updated tab is not active", async () => {

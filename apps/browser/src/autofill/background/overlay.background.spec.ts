@@ -2453,6 +2453,62 @@ describe("OverlayBackground", () => {
         expect(updateOverlayCiphersSpy).toHaveBeenCalled();
       });
 
+      describe("when the ciphers belong to another page", () => {
+        const url = "https://example.com/login";
+        const tab = createChromeTabMock({ id: 2, url });
+        const sender = mock<chrome.runtime.MessageSender>({ tab, frameId: 100 });
+        const focusedFieldData = createFocusedFieldDataMock({ tabId: tab.id, frameId: 100 });
+        let updateOverlayCiphersSpy: jest.SpyInstance;
+
+        beforeEach(() => {
+          activeAccountStatusMock$.next(AuthenticationStatus.Unlocked);
+          overlayBackground["focusedFieldData"] = focusedFieldData;
+          updateOverlayCiphersSpy = jest.spyOn(overlayBackground, "updateOverlayCiphers");
+        });
+
+        it.each([
+          ["nothing was loaded", null],
+          ["the tab has gone to another page", { tabId: 2, url: "https://example.com/" }],
+          ["they are from another tab", { tabId: 3, url }],
+        ])("loads the ciphers of the field's own tab if %s", async (_, page) => {
+          overlayBackground["inlineMenuCiphersPage"] = page;
+
+          sendMockExtensionMessage({ command: "updateFocusedFieldData", focusedFieldData }, sender);
+          await flushPromises();
+
+          expect(updateOverlayCiphersSpy).toHaveBeenCalledTimes(1);
+          expect(updateOverlayCiphersSpy).toHaveBeenCalledWith(false, false, tab);
+          expect(overlayBackground["inlineMenuCiphersPage"]).toEqual({ tabId: 2, url });
+        });
+
+        it("keeps the ciphers that are already there for the page", async () => {
+          overlayBackground["inlineMenuCiphersPage"] = { tabId: 2, url };
+          overlayBackground["inlineMenuCiphers"] = new Map([
+            ["inline-menu-cipher-0", mock<CipherView>({ type: CipherType.Login })],
+          ]);
+
+          sendMockExtensionMessage({ command: "updateFocusedFieldData", focusedFieldData }, sender);
+          await flushPromises();
+
+          expect(updateOverlayCiphersSpy).not.toHaveBeenCalled();
+        });
+
+        it("keeps updating the ciphers after an update fails", async () => {
+          const updateSpy = jest
+            .spyOn(overlayBackground, "handleOverlayCiphersUpdate")
+            .mockRejectedValueOnce(new Error("failed"));
+
+          await overlayBackground.updateOverlayCiphers();
+          await flushPromises();
+          expect(logService.error).toHaveBeenCalledWith(new Error("failed"));
+
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          await overlayBackground.updateOverlayCiphers();
+          await flushPromises();
+          expect(updateSpy).toHaveBeenCalledTimes(2);
+        });
+      });
+
       describe("displaying the password generation menu", () => {
         const tab = createChromeTabMock({ id: 2 });
         const sender = mock<chrome.runtime.MessageSender>({ tab, frameId: 100 });

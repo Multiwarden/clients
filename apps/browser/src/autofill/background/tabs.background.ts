@@ -72,6 +72,7 @@ export default class TabsBackground {
    */
   private setupTabEventListeners() {
     chrome.windows.onFocusChanged.addListener(this.handleWindowOnFocusChanged);
+    chrome.windows.onRemoved.addListener(this.handleWindowOnRemoved);
     chrome.tabs.onActivated.addListener(this.handleTabOnActivated);
     chrome.tabs.onReplaced.addListener(this.handleTabOnReplaced);
     chrome.tabs.onUpdated.addListener(this.handleTabOnUpdated);
@@ -91,6 +92,19 @@ export default class TabsBackground {
     this.focusedWindowId = windowId;
     await this.updateCurrentTabData();
     this.main.messagingService.send("windowChanged");
+  };
+
+  /**
+   * Multiwarden: forgets the focused window when it closes. The browser does not always report
+   * which window has the focus next, and until then the updates of every other window would be
+   * ignored, which leaves the inline menu and the context menu empty.
+   *
+   * @param windowId - The ID of the window that was closed.
+   */
+  private handleWindowOnRemoved = (windowId: number) => {
+    if (windowId === this.focusedWindowId) {
+      this.focusedWindowId = -1;
+    }
   };
 
   /**
